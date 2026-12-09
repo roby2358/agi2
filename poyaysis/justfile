@@ -1,0 +1,11 @@
+set windows-shell := ["cmd.exe", "/D", "/C"]
+
+# Fit a shared BPE vocabulary on training.txt and Moby Dick.
+train-tokenizer vocab_size="4096":
+    python train_tokenizer.py --vocab-size {{vocab_size}}
+
+alias cc-tokenizer := train-tokenizer
+
+# Score explicit memory, compiled lookup weights, and the one-hop baseline.
+cc-lookup:
+    python score_lookup.py

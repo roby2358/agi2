@@ -4,6 +4,14 @@
 _default:
     @just --list --unsorted
 
+mod poyaysis 'poyaysis/justfile'
+
+# Fit the Poyaysis tokenizer on the synthetic corpus and Moby Dick.
+train-tokenizer vocab_size="4096": (poyaysis::train-tokenizer vocab_size)
+
+# Run the held-out reporting-chain exam.
+cc-lookup: poyaysis::cc-lookup
+
 # Explain how these recipes work
 help:
     @echo 'Usage:'
@@ -15,7 +23,8 @@ help:
     @echo 'transformer, so one pair of recipes covers both. run takes an optional quoted'
     @echo 'prompt (defaults to "Once upon a time"). Since the justfile lives at the repo'
     @echo 'root, it works from anywhere in the repo -- just searches upward for it.'
-    @echo 'The exception is hegel/, which has its own justfile (compile, run).'
+    @echo 'hegel/ and poyaysis/ have their own justfiles.'
+    @echo '  just train-tokenizer [vocab_size]   build the Poyaysis tokenizer'
     @echo ''
     @echo 'Examples:'
     @echo '  just train lilwill               -> uv run python agi2_train.py resources/lilwill.toml'

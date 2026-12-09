@@ -1,0 +1,21 @@
+Ada reports directly to Ben. Ben reports directly to Cora. | Does Ada report up the chain to Cora? | yes
+Ada reports directly to Ben. Ben reports directly to Cora. | Does Ada report directly to Cora? | no
+Ada reports directly to Ben. Ben reports directly to Cora. | Does Cora report up the chain to Ada? | no
+Ada reports directly to Ben. Ben reports directly to Cora. | Does Ada report directly to Ben? | yes
+Ada reports directly to Ben. Ben reports directly to Cora. | Does Ada report up the chain to Ben? | yes
+Ada reports directly to Ben. Ben reports directly to Cora. | Who is two hops above Ada? | Cora
+Ben reports directly to Cora. Dev reports directly to Ema. Ada reports directly to Ben. | Who is two hops above Ada? | Cora
+Dev reports directly to Ema. Ada reports directly to Ben. Ben reports directly to Cora. | Does Ada report up the chain to Ema? | no
+Dev reports directly to Ema. Ada reports directly to Ben. Ben reports directly to Cora. | Does Ada report up the chain to Cora? | yes
+Vera reports directly to Wren. Uma reports directly to Vera. | Who is two hops above Uma? | Wren
+Vera reports directly to Wren. Uma reports directly to Vera. | Does Uma report directly to Wren? | no
+Vera reports directly to Wren. Uma reports directly to Vera. | Does Wren report up the chain to Uma? | no
+Ada reports directly to Ben. Ben reports directly to Jo. | Who is two hops above Ada? | Jo
+Ada reports directly to Ben. Ben reports directly to Jo. | Does Ada report up the chain to Cora? | no
+Ada reports directly to Jo. Ben reports directly to Cora. | Who is one hop above Ada? | Jo
+Ada reports directly to Jo. Ben reports directly to Cora. | Who is two hops above Ada? | unknown
+Ada reports directly to Jo. Ben reports directly to Cora. | Who is one hop above Max? | unknown
+| Who is one hop above Ada? | unknown
+| Who is two hops above Ada? | unknown
+A equals 0. B equals 4. C equals 8. | How close is A to C? | 0.2
+A equals 0. B equals 4. C equals 8. | How close is B to both A and C? | 0.6
