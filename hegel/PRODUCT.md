@@ -11,11 +11,17 @@ chain is compressed, then written into the standard parts of a transformer:
 token embedding, attention heads, feed-forward layers, output decoding. The
 model's size is derived from the data, not chosen up front.
 
-## The two questions
+## The questions
 
 1. **Can we do it?** Does a transformer whose weights were written from a
-   Markov table behave pretty closely like that Markov chain?
-2. **What doors does that open?** Once a working language model can be produced
+   Markov table behave pretty closely like that Markov chain? Answered yes
+   (first to fifth milestones below).
+2. **Can it hold a conversation?** Given something typed, does a model built
+   this way reply on topic, coherently and responsively? This is where the
+   work is headed. The chain cannot do it: it sees three or four tokens. So
+   the model has to gain parts the chain lacks, and its output will diverge
+   from the chain's on purpose.
+3. **What doors does that open?** Once a working language model can be produced
    by construction, what becomes possible that training doesn't offer?
 
 This is not a comparison against a trained model. Whether the compiled model
@@ -23,16 +29,21 @@ beats or loses to SGD is immaterial here.
 
 ## What "works" means
 
-- The compiled transformer's next-token distribution is **pretty close** to the
-  chain's across the corpus. Exact fidelity is not a goal; the compression step
-  is expected to cost something.
-- Text sampled from the transformer reads like text sampled from the chain.
+- **The goal is the reply, not closeness to the chain.** The model is judged
+  on its own: how well it predicts held-out text, and how much it uses what
+  was typed. No measure of the second exists yet; the candidate is the gain
+  in held-out score from the true earlier text over earlier text swapped in
+  from elsewhere, which is zero for the chain by construction.
+- **Closeness is a check on the compiler.** Each build has a reference
+  written in plain code that says what the weights should compute: the
+  chain, plus any part added to it. The transformer is compared with that
+  reference (divergence, top-1 agreement) to show the weights do what was
+  meant. It is a test to pass, not the number to improve.
+- **No training loop.** Weights come from counts and closed-form solves.
+  Iterating such solves is fine (the decoder fit already does); gradient
+  descent on a loss is not.
 - It runs as an ordinary transformer forward pass: no lookup tables on the
   side, no special-case code at inference.
-
-Closeness is reported as numbers (divergence from the chain, top-1 agreement)
-plus side-by-side samples. No pass threshold is fixed yet; picking one is part
-of the first run.
 
 ## Pipeline
 
@@ -113,9 +124,11 @@ The compression that carries into weights is structural:
 
 **Out**
 
-- Training, fine-tuning, or any gradient step.
+- Training, fine-tuning, or any gradient step. Iterated closed-form solves
+  on tables of counts are allowed.
 - Benchmarks against trained models.
-- Exact reproduction of the chain.
+- Exact reproduction of the chain, and staying close to it once parts are
+  added that it does not have.
 - Loading the compiled weights into the `semantic/` model.
 
 ## First milestone
@@ -279,9 +292,42 @@ Held-out nats per token, 3 tokens of context, as shipped:
   top token on 14% of the training text. The threshold has not been
   re-tuned.
 
-## Doors to look behind (question 2)
+## Fifth milestone: one block, applied in a loop
 
-These are hypotheses to test once question 1 is answered, not claims.
+The exact build needed one attention head per token of context. The looped
+build has two heads at any context length and applies the same block once
+per token of context beyond the current one. One head passes each
+position's remembered tokens to the next position, shifted one place; the
+other wipes what the previous pass wrote, so a pass replaces instead of
+adding. The number of passes is chosen when the model is run, not when it
+is compiled.
+
+This is a new shape for the same chain. It passes the compiler check; it
+does not predict better or reply more on topic than the first build, and
+was not meant to.
+
+### Result
+
+On corpus20 with 3 tokens of context (two passes), the looped transformer
+matches its chain exactly as the first build does: mean KL below 1e-6
+nats, the same top token at every position of the training and held-out
+text, and samples identical to the chain's. It has 61 M weights against
+53 M (5.9 M nonzero in both), and the compile-and-check run takes twice
+as long, 45 s against 24 s. Tests on small chains confirm the same match
+for 2 and 4 tokens of context and that extra passes change nothing. Only
+the exact build is looped; the squeezed one is not.
+
+Running fewer passes does not give the chain one would build with a
+shorter context. It gives the longer chain's own fallback: the longest
+kept context that fits in the passes run. Under Kneser-Ney smoothing those
+shorter contexts are counted differently (by how many different tokens
+preceded them) and pruned differently, so the result is not the same
+predictor as a chain built at that length, and is expected to be the
+weaker one. That has not been measured.
+
+## Doors to look behind (question 3)
+
+These are hypotheses to test, not claims.
 
 - **Models without a GPU.** A language model for a small corpus in seconds on
   a CPU.
@@ -320,7 +366,12 @@ These are hypotheses to test once question 1 is answered, not claims.
   which, was measured before building. It carries real signal (a window
   from the wrong place gains nothing) but only 0.01 to 0.03 nats, on
   corpus20 and on Moby Dick. Not built. Samples still have no thread
-  longer than three tokens, and this is not the way to get one.
+  longer than three tokens, and this is not the way to get one. This is
+  now the main question (question 2). Untried: attention by content, with
+  query and key weights factored from co-occurrence counts, so a head picks
+  the relevant earlier tokens where this one averaged them all; and a
+  larger vocabulary for it, since topic lives in words and most of the 512
+  tokens are fragments.
 - **The chain is overconfident.** Dividing its logits by 1.2 gains 0.07 to
   0.14 nats held out, more than anything else tried, and needs no new
   parts. Measured on one split; not yet built.
@@ -328,7 +379,7 @@ These are hypotheses to test once question 1 is answered, not claims.
   minutes on a CPU: 47,062 contexts, 21 M weights, and the squeezed model
   agrees with its chain on the top token 99.3% of the time. Hegel (a
   hundred times) builds in 5 minutes: 207,974 contexts, 94 M weights.
-- **How close is "pretty close"?** Both the pruning sweep and the rank sweep
+- **How close is "pretty close"?** A compiler-check question now. Both the pruning sweep and the rank sweep
   show cost rising steadily with no knee, so it is a choice and not a
   discovery. On held-out text the current defaults cost 0.013 nats
   (pruning) and nothing measurable (squeeze).
@@ -336,8 +387,9 @@ These are hypotheses to test once question 1 is answered, not claims.
   work. Context 4 to 6 improves the chain under Kneser-Ney. Context 4
   compiles on Hegel and gains 0.05 nats held out for 2.3 times the
   weights; whether that is worth shipping is undecided. Context 5 and 6
-  have not been compiled; one idea is a single block applied in a loop,
-  one pass per token of context.
+  have not been compiled on a corpus. A single block applied in a loop,
+  one pass per token of context, works on the exact build (fifth
+  milestone) and is untried on the squeezed one.
 
 Settled: credit assignment under backoff (dropped), the floor for unseen
 tokens (uniform mixing at 1e-4), how to squeeze the output side (weighted

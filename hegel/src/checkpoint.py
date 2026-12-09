@@ -10,7 +10,7 @@ from src.config import HegelConfig
 from src.corpus import new_tokenizer
 from src.model import HegelModel
 
-FORMAT = 1
+FORMAT = 2
 
 # Settings that do not change the weights of a whole-corpus build.
 _NOT_IN_WEIGHTS = (
@@ -61,6 +61,7 @@ def save_weights(
                 "d_head": model.d_head,
                 "d_ff": model.d_ff,
                 "max_offset": model.max_offset,
+                "passes": model.passes,
             },
             "state": model.state_dict(),
             "tokenizer": tokenizer_json,
@@ -68,6 +69,23 @@ def save_weights(
         },
         path,
     )
+
+
+def _from_format_1(saved: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    A format-1 file's contents as format 2.
+
+    Format 1 predates the looped block: every such model applies its block
+    once, has no decoder bias and was built with looped off.
+    """
+    shape = {**saved["shape"], "passes": 1}
+    return {
+        **saved,
+        "format": FORMAT,
+        "shape": shape,
+        "state": {**saved["state"], "b_unembed": torch.zeros(shape["vocab_size"])},
+        "settings": {**saved["settings"], "looped": False},
+    }
 
 
 def load_weights(path: str | Path) -> Tuple[HegelModel, Any, Dict[str, Any]]:
@@ -78,10 +96,14 @@ def load_weights(path: str | Path) -> Tuple[HegelModel, Any, Dict[str, Any]]:
         The model, the tokenizer, and the settings the model was built with
         (compare with build_settings to see whether a config still matches).
 
+    A format-1 file loads as the unlooped model it is; see _from_format_1.
+
     Raises:
-        ValueError: If the file is not in the current format.
+        ValueError: If the file is not a hegel weights file.
     """
     saved = torch.load(path, map_location="cpu", weights_only=True)
+    if isinstance(saved, dict) and saved.get("format") == 1:
+        saved = _from_format_1(saved)
     if not isinstance(saved, dict) or saved.get("format") != FORMAT:
         raise ValueError(f"{path} is not a hegel weights file of format {FORMAT}")
     model = HegelModel(**saved["shape"])

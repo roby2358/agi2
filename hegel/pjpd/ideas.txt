@@ -1,16 +1,23 @@
+Score:   85
+ID: on-topic-mhhs
+Created: 2026-11-27T22:02:42Z
+Updated: 2026-11-27T22:02:42Z
+
+agi2/hegel: change the goal from "behaves like the chain" to "replies on topic". The user (2026-11-27): fidelity to the Markov chain is not what we are after; we are headed toward conversation, meaning the model stays on the topic of what was typed and replies in a coherent, responsive way, so its output will diverge from the chain's. Iteration is fine (alternating least squares and the like); the constraint is no traditional training loop. Consequences to settle with the user: (1) Fidelity becomes a compiler test (transformer against a plain-code reference predictor, which is the chain plus whatever new part is added), reported on a sample, no longer the headline; PRODUCT.md and hegel/CLAUDE.md "What this is" say the opposite today and need rewriting. (2) A measure of "on topic" that needs no dialogue corpus: take a passage as the prompt and what follows as the reply; score the reply with the true prompt and with a prompt swapped in from elsewhere, keeping the last max_context - 1 tokens true, and report the NLL difference ("topic gain"). The chain scores exactly 0 by construction. The wide-window experiment used this control and its best count-based table gained 0.011 to 0.03 nats, more at V = 2048 than at V = 512, which suggests topic lives in words and a 512-token vocabulary of fragments hides it. (3) Mechanisms to try, none built: content attention, with query/key matrices compiled from co-occurrence counts (for example a low-rank factoring of a PMI table) so a head picks relevant earlier tokens where the wide-window head averaged them all; a larger vocabulary or word-level side channel for that head; biasing generation toward the prompt's content words. (4) Open: how much topic gain there is to be had at all (no ceiling is known without a trained model), whether a dialogue or question-answer corpus is wanted later, how "coherent" is judged beyond reading samples, and whether longer local context (the looped block, context 4) still comes first.
+----
+Score:   80
+ID: loop-squeeze-bm6w
+Created: 2026-11-27T18:13:04Z
+Updated: 2026-11-27T22:28:34Z
+
+agi2/hegel: the looped block on the squeezed build. The user (2026-11-27) wants effort to go into the loop. The wide looped build is done and exact (corpus20, context 3, 2 heads, 2 passes: KL below 1e-6, 100% top-1; hegel/CLAUDE.md "Looped block"). What is known for the squeeze: head A's shift is a fixed identity copy between slots, so random 32-dim token vectors pass through it unchanged and the copy itself should add no error; head B's clearing attends to self with weight within exp(-30) of 1; so the feedback risk may be only the near-miss firing of neurons on early passes, when the far slots are still zero (a zero slot scores 0, not a near miss, so that may be safe too). The unigram row has to live at the decoder, outside the factored 128-dim code, since head B clears the logit region each pass. Not known: measured fidelity against the unlooped squeezed build; cost (each pass redoes the whole feed-forward layer, and the looped head maps are dense matrices holding a few thousand nonzeros: 12.6 M weights on corpus20, about 21 M at context 4). To settle with the user: what fidelity loss against the unlooped squeezed build is acceptable; whether the loop is to become the shipped architecture (Hegel at context 4 or longer) or stay a demonstration; whether head maps may be stored structured (a shift, not a dense matrix) and still count as "an ordinary transformer"; and what the loop is for once the goal is on-topic replies: more passes only lengthen the local context (worth 0.05 nats at context 4), unless a pass is given something else to do, such as a content-attention head. Earlier question from the user still open: whether one looped layer is really easier to compile than several distinct layers.
+----
 Score:   70
 ID: ship-ctx4-xkes
 Created: 2026-11-27T18:13:04Z
 Updated: 2026-11-27T20:39:05Z
 
 agi2/hegel: ship context 4 (or longer) in the configs. Measured on Hegel through build_chain and the squeezed compile (split 0, Kneser-Ney 0.9, prune 0.5; hegel/CLAUDE.md "Context 4 on Hegel"): context 4 scores 2.298 held out against 2.347 at context 3 (top-1 44.8% against 43.1%), keeps 398,604 contexts against 195,534, and compiles to 204.8 M weights against 88.1 M (d_model 256, 3 heads); the transformer follows its chain as closely as at context 3 (KL 0.018, 99.2% top-1 agreement against 99.5%). So the gain is 0.049 nats for 2.3 times the weights. The lean scorer says context 5 and 6 add 0.02 and 0.01 more, unpruned. To settle with the user: is 0.049 nats worth 2.3 times the size on Hegel (saved weights would be roughly 800 MB); which corpora (on corpus20, first 20,000 positions, context 4 gives 2.495 against 2.529 with 17,734 contexts against 11,393; Moby Dick is unmeasured); whether discount, prune threshold or logit rank are retuned at context 4 (none was; top-1 agreement fell 0.2 to 0.3 points with KL unchanged, cause unknown); and whether a whole-corpus build, saved-weights size, forward-pass time and the full-position check are measured before deciding. Not yet measured at context 4: all of those, plus pruning cost on the training text.
-----
-Score:   60
-ID: loop-squeeze-bm6w
-Created: 2026-11-27T18:13:04Z
-Updated: 2026-11-27T18:13:04Z
-
-agi2/hegel: the looped block on the squeezed build. In the wide build the slots are exact, so looping should be exact. In the squeezed build each pass copies approximate 32-dim slots and subtracts the old ones, so error is fed back every pass; whether it stays bounded is unknown. To settle: is the copy actually lossy (head A's shift is a fixed linear map, so it may be exact even with random vectors and only the neuron thresholds matter), what fidelity loss is acceptable against the unlooped squeezed build, and whether the loop is wanted as the shipped architecture or as a demonstration. Related question the user raised: whether a single looped layer is really easier to compile than several distinct layers, and what a loop buys beyond saving heads (d_ff is unchanged, each pass costs a full forward pass); the appealing part is depth chosen at run time.
 ----
 Score:   50
 ID: chain-memory-3zyg
@@ -46,6 +53,13 @@ Created: 2026-11-27T18:13:04Z
 Updated: 2026-11-27T18:13:04Z
 
 agi2/hegel: compile a calibration temperature into the model. If the chain is still overconfident under Kneser-Ney (to be measured), dividing its logits by a constant compiles as a rescaled decoder and output bias with no new parts. To settle: whether that belongs in the chain (so the chain stays the reference the transformer is checked against) or only in the transformer, how the value is chosen without tuning on the text it is scored on, and how it relates to the existing sampling `temperature` key.
+----
+Score:   30
+ID: ckpt-keys-54u9
+Created: 2026-11-27T22:28:37Z
+Updated: 2026-11-27T22:28:37Z
+
+agi2/hegel: saved weights are invalidated by any new config key. src/checkpoint.py's build_settings compares the whole settings dict, so adding a key (as `looped` did) makes hegel_generate.py judge compiled/hegel.pt "built with other settings" and recompile Hegel (5 min) each time until someone runs `just build hegel`. `looped` was special-cased for format-1 files. To settle: compare only keys present in the file and treat missing keys as their defaults; or record defaults explicitly; or accept the rebuild as the honest behaviour. Small, but each choice changes what "matches" means.
 ----
 Score:   20
 ID: sim-recheck-jryq

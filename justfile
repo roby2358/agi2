@@ -12,6 +12,8 @@ train-tokenizer vocab_size="4096": (poyaysis::train-tokenizer vocab_size)
 # Run the held-out reporting-chain exam.
 cc-lookup: poyaysis::cc-lookup
 
+cc-transfer: poyaysis::cc-transfer
+
 # Explain how these recipes work
 help:
     @echo 'Usage:'

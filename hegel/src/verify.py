@@ -125,8 +125,8 @@ def model_stream_log_probs(
     """
     Run the model over a long stream in chunks.
 
-    Each chunk is fed with the max_offset tokens before it, which is all the
-    model can see, so the result equals one forward pass over the stream.
+    Each chunk is fed with the model.reach tokens before it, which is all
+    the model can see, so the result equals one forward pass over the stream.
 
     Yields:
         (start position, log-probabilities for positions start..start+chunk).
@@ -134,7 +134,7 @@ def model_stream_log_probs(
     ids = torch.as_tensor(list(tokens), dtype=torch.long)
     with torch.no_grad():
         for start in range(0, len(tokens), chunk):
-            lead = min(start, model.max_offset)
+            lead = min(start, model.reach)
             window = ids[start - lead : start + chunk]
             out = model(window[None, :])[0, lead:]
             yield start, out.double().numpy()
@@ -201,7 +201,7 @@ def model_predictor(model: HegelModel) -> Callable[[Sequence[int]], LogProbs]:
     """Wrap the model as history -> next-token log-probabilities."""
 
     def predict(history: Sequence[int]) -> LogProbs:
-        window = list(history[-(model.max_offset + 1) :])
+        window = list(history[-(model.reach + 1) :])
         with torch.no_grad():
             out = model(torch.as_tensor([window], dtype=torch.long))[0, -1]
         result: LogProbs = out.double().numpy()

@@ -88,8 +88,12 @@ def main(argv: List[str]) -> int:
     logits = (
         "exact logits" if config.logit_dim == 0 else f"{config.logit_dim}-dim logits"
     )
-    print(f"\nModel ({slots}, {logits}; zero gradient steps)")
-    print(f"  d_model {model.d_model}, heads {model.n_heads}, d_ff {model.d_ff}")
+    block = "one looped block" if config.looped else "one head per token back"
+    print(f"\nModel ({slots}, {logits}, {block}; zero gradient steps)")
+    print(
+        f"  d_model {model.d_model}, heads {model.n_heads}, d_ff {model.d_ff}, "
+        f"passes {model.passes}"
+    )
     print(
         f"  weights {model.parameter_count()}, "
         f"of which nonzero {model.nonzero_count()}"

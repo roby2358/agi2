@@ -8,7 +8,9 @@ Residual stream layout, n = max context, d = slot width, r = logit width:
 
 The wide build has d = r = vocab size, with one-hot token vectors and an
 identity decoder; it is exact up to float rounding. The squeezed build uses
-short random token vectors in the slots, a narrow logit code, or both.
+short random token vectors in the slots, a narrow logit code, or both. The
+looped build has the wide layout and one block that is applied once per
+token of context beyond the current one.
 """
 
 import numpy as np
@@ -101,6 +103,7 @@ def compile_chain(
         d_head=width,
         d_ff=len(chain.contexts) - 1,
         max_offset=n_heads,
+        passes=1,
     )
     model.embed[:, :width] = token_codes
     model.unembed[:, logit:] = unembed
@@ -114,6 +117,31 @@ def compile_chain(
         model.w_v[head, :, :width] = identity
         model.w_o[head, back * width : (back + 1) * width, :] = identity
 
+    _write_context_neurons(model, chain, token_codes, outputs, threshold)
+    return model
+
+
+def _write_context_neurons(
+    model: HegelModel,
+    chain: Chain,
+    token_codes: torch.Tensor,
+    outputs: torch.Tensor,
+    threshold: float,
+) -> None:
+    """
+    Fill the feed-forward layer: one neuron per kept context.
+
+    Args:
+        model: The model to write into; its logit region is the last
+            outputs.shape[1] dims of the residual stream.
+        chain: The chain being compiled.
+        token_codes: One vector per token, as the slots hold them.
+        outputs: What each context writes to the logit region, one row per
+            chain context. Neurons write the difference from their parent.
+        threshold: The match threshold; 0 for one-hot token vectors.
+    """
+    width = token_codes.shape[1]
+    logit = model.d_model - outputs.shape[1]
     gain = 1.0 / (1.0 - threshold)
     parents = torch.tensor(chain.parents[1:], dtype=torch.long)
     model.w_out[logit:, :] = (outputs[1:] - outputs[parents]).float().T
@@ -124,9 +152,69 @@ def compile_chain(
             )
         model.b_in[neuron] = -gain * (len(context) - 1 + threshold)
 
-    return model
-
 
 def compile_wide(chain: Chain) -> HegelModel:
     """The exact one-hot build: compile_chain with no squeezing."""
     return compile_chain(chain)
+
+
+def compile_looped(chain: Chain) -> HegelModel:
+    """
+    Write a chain into one block that is applied max_context - 1 times.
+
+    The layout is the wide build's. Two heads, whatever the context length:
+
+    - The shift head attends one position back and copies that position's
+      slot k into this position's slot k + 1, for every slot but the last.
+      At the first position it attends to the sink and writes nothing.
+    - The clear head attends to the position itself and writes minus its
+      slots 1 and up and minus its logit region, so each pass replaces what
+      the pass before left there instead of adding to it. Slot 0 is never
+      written.
+
+    After pass t, slots 1 to t hold the right tokens and stay right. The
+    context neurons are the wide build's and rewrite the logit region from
+    the slots on every pass; a neuron fires only when every slot it covers
+    matches, so a context longer than the passes so far stays silent. After
+    max_context - 1 passes the output is the chain's, and further passes
+    change nothing. The unigram log-probabilities are a bias on the decoder,
+    outside the residual stream, so they are added once.
+
+    Args:
+        chain: The chain to compile; max_context must be at least 2.
+    """
+    vocab = chain.vocab_size
+    slots = chain.max_context
+    if slots < 2:
+        raise ValueError("the looped build needs max_context of at least 2")
+    logit = slots * vocab
+    carried = logit - vocab
+    token_codes = torch.eye(vocab)
+    outputs = torch.from_numpy(chain.log_probs)
+
+    model = HegelModel(
+        vocab_size=vocab,
+        d_model=logit + vocab,
+        n_heads=2,
+        d_head=logit,
+        d_ff=len(chain.contexts) - 1,
+        max_offset=1,
+        passes=slots - 1,
+    )
+    model.embed[:, :vocab] = token_codes
+    model.unembed[:, logit:] = token_codes
+    model.b_unembed[:] = outputs[0].float()
+
+    shift, clear = 0, 1
+    model.rel_bias[:] = -ATTENTION_GAIN
+    model.rel_bias[shift, 1] = ATTENTION_GAIN
+    model.rel_bias[clear, 0] = ATTENTION_GAIN
+    # Shift: read slots 0..n-2, write them one slot further back.
+    model.w_v[shift, :carried, :carried] = torch.eye(carried)
+    model.w_o[shift, vocab:logit, :carried] = torch.eye(carried)
+    # Clear: read everything after slot 0, write it back negated.
+    model.w_v[clear, :, vocab:] = torch.eye(logit)
+    model.w_o[clear, vocab:, :] = -torch.eye(logit)
+
+    _write_context_neurons(model, chain, token_codes, outputs, 0.0)
+    return model

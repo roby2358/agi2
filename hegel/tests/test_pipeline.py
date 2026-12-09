@@ -1,5 +1,6 @@
 """Tests for src/pipeline.py."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -34,3 +35,13 @@ class TestCompileFromConfig:
         assert compiled.held_out
         assert len(compiled.tokens) < len(whole.tokens)
         assert compiled.chain.occurrences[0] == len(compiled.tokens) - 1
+
+    def test_looped_config_compiles_the_looped_block(self, tmp_path: Path) -> None:
+        corpus = tmp_path / "corpus.txt"
+        corpus.write_text(TEXT)
+        wide = HegelConfig(corpus=str(corpus), vocab_size=280, max_context=4)
+        assert compile_from_config(wide).model.n_heads == 3
+        compiled = compile_from_config(replace(wide, looped=True))
+        assert compiled.model.n_heads == 2
+        assert compiled.model.passes == 3
+        assert compiled.model.d_ff == len(compiled.chain.contexts) - 1

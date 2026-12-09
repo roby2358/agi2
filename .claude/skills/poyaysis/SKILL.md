@@ -14,3 +14,15 @@ questions use closed-world yes/no answers. The scorer reloads temporary NumPy
 artifacts for both linear attention and its compiled weight matrix and checks
 each intermediate hop against a dictionary lookup. Fuzzy rows use a separate
 arithmetic reference.
+
+The same exam scores the fixed-weight transformer parser on the reporting
+rows. It takes word and punctuation tokens, binds names with positional heads
+and ReLU template detectors, and sends the resulting fact matrix and subject
+vector to the compiled two-hop lookup. Run `just cc-test-parser` in
+`poyaysis/` for corpus coverage and malformed-input tests.
+
+Run `just cc-transfer` from either directory to induce a shortest sequence of
+forward/backward relation reads from the labeled numerical and chronological
+chains. The second process reads only the saved operation, constructs fresh
+reporting forests, and scores the same questions with and without the operation.
+The parser supplies the meaning of each question form and the direct edge lookup.

@@ -50,6 +50,7 @@ From `hegel/`, via its own justfile:
 cd hegel
 just compile                        # compile + verify: hegel_compile.py resources/corpus20.toml
 just compile corpus20_squeezed      # the squeezed build
+just compile corpus20_looped        # the wide build as one looped block
 just run "What ho"                  # continue a source string; no string = interactive
 just build hegel                    # compile on the whole corpus and save the weights
 just chat hegel                     # interactive, from the saved weights

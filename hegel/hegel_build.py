@@ -38,7 +38,10 @@ def main(argv: List[str]) -> int:
         f"vocabulary {compiled.chain.vocab_size}"
     )
     print(f"Chain: {len(compiled.chain.contexts) - 1} contexts kept")
-    print(f"Model: d_model {model.d_model}, heads {model.n_heads}, d_ff {model.d_ff}")
+    print(
+        f"Model: d_model {model.d_model}, heads {model.n_heads}, "
+        f"d_ff {model.d_ff}, passes {model.passes}"
+    )
     print(
         f"  weights {model.parameter_count()}, "
         f"of which nonzero {model.nonzero_count()}"

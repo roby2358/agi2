@@ -45,6 +45,9 @@ class HegelConfig:
         decoder_rounds: Alternating least-squares rounds for the output
             factoring; 0 keeps a random decoder. Used when logit_dim > 0.
         code_seed: Seed for the random token vectors and decoder.
+        looped: Compile one block that is applied max_context - 1 times,
+            with two heads whatever the context length, instead of one head
+            per token of context. Wide build only.
         seed: Seed for sampling.
         sample_count: Number of side-by-side samples to print.
         sample_tokens: Tokens generated per sample.
@@ -71,6 +74,7 @@ class HegelConfig:
     low_weight: float = 0.003
     decoder_rounds: int = 4
     code_seed: int = 0
+    looped: bool = False
     seed: int = 0
     sample_count: int = 4
     sample_tokens: int = 80
@@ -106,6 +110,10 @@ class HegelConfig:
             raise ValueError("low_weight must be in (0, 1]")
         if self.decoder_rounds < 0:
             raise ValueError("decoder_rounds must not be negative")
+        if self.looped and (self.slot_dim > 0 or self.logit_dim > 0):
+            raise ValueError("looped is for the wide build: no slot_dim or logit_dim")
+        if self.looped and self.max_context < 2:
+            raise ValueError("looped needs max_context of at least 2")
 
 
 def load_config(path: str | Path) -> HegelConfig:

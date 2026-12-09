@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from lookup import parse_reports, save_heads, trace
+from transformer_parser import answer_reporting
 
 DIRECTORY = Path(__file__).resolve().parent
 
@@ -55,6 +56,7 @@ def main() -> None:
                 reference = (first, managers.get(first))
                 save_heads(managers, memory, weights)
                 predictions = {"one-hop baseline": answer((first, None))}
+                predictions["transformer parser + lookup"] = answer_reporting(facts, question)
                 for label, path in (("fact memory", memory), ("compiled weights", weights)):
                     hops = trace(path, subject)
                     if hops != reference:

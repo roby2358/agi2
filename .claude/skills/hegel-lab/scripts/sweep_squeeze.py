@@ -96,6 +96,11 @@ def main(argv: List[str]) -> int:
     built: Optional[SplitChain] = None
     for raw in values:
         config = with_setting(base, key, raw)
+        if config.looped:
+            raise SystemExit(
+                "cc-squeeze compiles the wide and squeezed builds only; "
+                "for a looped config use: just compile <config>"
+            )
         if built is None or key not in COMPILE_ONLY:
             built = None  # free the last chain before building the next
             built = _build(config)

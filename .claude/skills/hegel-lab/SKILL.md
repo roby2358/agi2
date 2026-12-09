@@ -31,7 +31,7 @@ the script or the recipe here; do not work around it inline.
 | `just cc-commit <message-file>` | Stages everything in the repo, commits with that message, pushes. |
 
 `<config>` is a TOML basename in `hegel/resources/` (`corpus20`,
-`corpus20_squeezed`, `moby_dick`, `hegel`).
+`corpus20_squeezed`, `corpus20_looped`, `moby_dick`, `hegel`).
 
 ## Long runs
 
@@ -76,7 +76,9 @@ just cc-timed prune-md just cc-sweep moby_dick prune_threshold 0.2 0.5 1 2
   (`slot_dim`, `logit_dim`, `match_threshold`, `low_weight`,
   `decoder_rounds`, `code_seed`) it builds the chain once; for a chain
   setting it rebuilds the chain for each value. Add `--positions N` to
-  change the sample (0 = everything).
+  change the sample (0 = everything). It compiles the wide and squeezed
+  builds only and stops on a config with `looped = true`; check a looped
+  config with `just compile <config>`.
 - `max_context` on Hegel: `cc-sweep hegel max_context 3 4` took 4.7 min
   and peaked at 18.8 GB of a 20.5 GB machine (it also builds the unpruned
   chain; context 3 alone peaks at 8.4 GB), so check `just cc-status` for

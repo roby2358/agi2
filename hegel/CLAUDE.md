@@ -19,8 +19,13 @@ this file says how.
 ## What this is
 
 A transformer compiled from an adaptive Markov chain with **zero training**.
-Read `PRODUCT.md` first. The test is whether the compiled model behaves pretty
-closely like the chain, not whether it beats a trained model.
+Read `PRODUCT.md` first. The goal (set by the user, 2026-11-27) is a model
+that replies on topic, coherently and responsively, built with no training
+loop. That takes parts the chain does not have, so the model will diverge
+from the chain on purpose. Fidelity to a plain-code reference (the chain,
+plus any added part) stays as the check that the compiler wrote what was
+meant; it is not the number to improve. Beating a trained model is not the
+point either.
 
 ## Status
 
@@ -42,6 +47,11 @@ the chain it was compiled from.
 | held-out: top-1 agreement | 100% | 99.4% |
 | held-out: NLL (chain 2.529) | 2.529 | 2.518 |
 
+A third config, `corpus20_looped`, is the wide build as one block applied
+twice. Every fidelity figure its run prints equals the wide build's (see
+"Looped block"). It is a different shape for the same chain, so it
+predicts no better.
+
 The chain as a language model, held-out NLL in nats per token, mean over 5
 random splits with the range in brackets:
 
@@ -56,15 +66,15 @@ random splits with the range in brackets:
 | Kneser-Ney, context 3, unpruned | 2.31 [2.12, 2.48] | 48.6% |
 | Kneser-Ney, context 3, as configured (11,370 contexts) | 2.37 [2.20, 2.53] | 46.0% |
 
-`hegel_generate.py` continues a source string with either build, compiled
-on the whole corpus.
+`hegel_generate.py` continues a source string with any of the three
+builds, compiled on the whole corpus.
 
 The squeezed build also compiles on `../samples/moby_dick_pg2701.txt` (ten
 times the text) and on `resources/hegel.txt` (a hundred times); see "Moby
 Dick compile" and "Hegel build" below. The Hegel weights are saved and can
 be used without recompiling.
 
-Kneser-Ney replaced Witten-Bell in all four configs: on every corpus it
+Kneser-Ney replaced Witten-Bell in every config: on every corpus it
 scores better held out with about half the contexts, and the squeezed
 transformer follows it at least as closely. It also makes context 4 and
 longer pay, which Witten-Bell did not (see "Smoothing for longer context").
@@ -76,8 +86,13 @@ on Hegel"). Context 3 is still what ships; no config sets 4.
 What comes next is in the backlog, `pjpd/` in this directory (the
 `pjpd_*` tools, with Claude Code opened in `hegel/`; see the
 `pjpd-process` skill). Tasks are ready to work; ideas need a conversation
-with the user first. At the top: the looped block on the wide build. Do
-not keep a to-do list here.
+with the user first. The user has said the looped block is where effort
+goes next. The wide looped build is done; the loop on the squeezed build
+is in the backlog as an idea (`loop-squeeze`), not a task, so its design
+is still to be settled with the user. The tasks ready now, in order: a
+discount per count (modified Kneser-Ney), the temperature result
+rechecked under Kneser-Ney, the full Hegel check. Do not keep a to-do
+list here.
 
 Two extensions were measured as scratch scripts and not adopted: structured
 token vectors and a wide-window head (sections below). Both were measured
@@ -92,6 +107,7 @@ hegel_build.py          compile on the whole corpus and save the weights
 hegel_generate.py       source string in, continuation out; or interactive
 resources/corpus20.toml           the exact wide build
 resources/corpus20_squeezed.toml  32-dim slots, 128-dim logit code
+resources/corpus20_looped.toml    the wide build as one looped block
 resources/moby_dick.toml          the squeezed build on Moby Dick (about 3 min)
 resources/hegel.toml              the squeezed build on resources/hegel.txt
 resources/hegel.txt               13 MB of Hegel in English; not in git
@@ -99,9 +115,9 @@ compiled/                         saved weights; not in git
 src/config.py           HegelConfig, load_config (TOML, unknown keys rejected)
 src/corpus.py           normalize (one stream), tokenize (BPE from semantic/)
 src/chain.py            count_contexts, build_chain (pruning), Chain (backoff)
-src/model.py            HegelModel: the minimal transformer, all weights zero
+src/model.py            HegelModel: one block applied `passes` times, all weights zero
 src/factor.py           random codes; weighted low-rank factoring of the table
-src/compiler.py         compile_chain (wide or squeezed), compile_wide
+src/compiler.py         compile_chain (wide or squeezed), compile_wide, compile_looped
 src/pipeline.py         compile_from_config: corpus -> tokens -> chain -> model
 src/holdout.py          score the chain on several random held-out splits
 src/verify.py           FidelityMeter, chain/model comparisons, coupled sampling
@@ -118,6 +134,7 @@ pjpd/                   the backlog: tasks.txt, ideas.txt (pjpd tools)
 cd hegel
 just compile                         # compile + verify corpus20 (wide)
 just compile corpus20_squeezed       # the squeezed build
+just compile corpus20_looped         # the wide build as one looped block, 45 s
 just compile moby_dick               # squeezed, Moby Dick, about 3 min
 just run "source string"             # continue a string (wide build)
 just run "source string" corpus20_squeezed
@@ -126,7 +143,7 @@ just build hegel                     # whole corpus, save compiled/hegel.pt, 5 m
 just chat hegel                      # interactive, from the saved weights
 uv run python hegel_compile.py resources/corpus20_squeezed.toml
 uv run python hegel_generate.py resources/corpus20.toml "source string"
-uv run pytest tests        # 111 tests, about 15 s
+uv run pytest tests        # 148 tests, about 17 s
 just cc-check              # black, isort, flake8, mypy, pytest; changes nothing
 just cc-fmt                # black and isort, rewriting files
 ```
@@ -147,20 +164,25 @@ and saves nothing. `hegel_build.py` compiles on the whole corpus
 (`holdout_fraction` forced to 0) and saves the model and its tokenizer to
 the config's `checkpoint` path. `hegel_generate.py` loads that file if the
 config names one and it exists, and otherwise compiles on the whole corpus
-itself (about 15 s wide, 40 s squeezed on corpus20), saving nothing. Only
-`hegel.toml` sets `checkpoint`.
+itself (about 15 s wide, 17 s looped, 40 s squeezed on corpus20), saving
+nothing. Only `hegel.toml` sets `checkpoint`.
 
-The weights file records the settings that decide the weights. If the
+The weights file records the settings that decide the weights, `looped`
+among them, and the model's shape with its number of passes. If the
 config no longer matches, `hegel_generate.py` says so and recompiles
 instead of using it. It does not notice a changed corpus file: rebuild after
-editing the text.
+editing the text. The file format is 2 since the model gained `passes`
+and a decoder bias. A format-1 file (`compiled/hegel.pt` is one) still
+loads, as what it is: one pass, zero decoder bias, `looped` off.
 
 ## Working rules
 
 - **Do not commit or push without the user's explicit OK each time.** They
   review changes first.
 - No gradient steps anywhere. If something needs training to work, that is a
-  finding to report, not a thing to add.
+  finding to report, not a thing to add. Iterating closed-form solves on
+  tables of counts is allowed (the user: "iteration is fine but the goal is
+  to do it without a traditional training loop").
 - Environment is the repo root's `pyproject.toml` / `uv.lock`; run with
   `uv run`. Python 3.11+, black (88), isort (profile black), mypy strict.
 - Tokenization reuses `../semantic/src/bpe_tokenizer.py`. Both experiments
@@ -181,8 +203,8 @@ editing the text.
   `holdout_fraction` of the blocks (chosen by `holdout_seed`) is held out.
   Neither the tokenizer nor the chain sees them. Training and held-out text
   are each their blocks joined in order, so each has a few seams (about 13
-  in the held-out stream) where non-adjacent text meets. Both shipped
-  configs hold out 10%. Single tokens cannot be sampled, since a token is
+  in the held-out stream) where non-adjacent text meets. Every shipped
+  config holds out 10%. Single tokens cannot be sampled, since a token is
   scored from its context.
 - **The held-out split is for choosing settings.** `hegel_compile.py` uses
   it; `hegel_generate.py` builds on the whole corpus with the same settings.
@@ -212,7 +234,9 @@ editing the text.
   samples read rougher than hard backoff's.
 - **Single-token suffixes.** A context maps to one next token.
 - **Context length counts the current token.** `max_context = 3` means the
-  current token and the two before it, so 2 attention heads.
+  current token and the two before it, so 2 attention heads in the wide and
+  squeezed builds (one per earlier token). The looped build has 2 heads at
+  any context length and n - 1 passes.
 - **Floor.** `floor = 1e-4` of uniform mass is mixed into the unigram
   distribution (and, with `smoothing = "none"`, into every context's).
 - **Raw counts, no credit assignment.** The original chain's MDL credit
@@ -246,10 +270,20 @@ editing the text.
 
 ### Model shape (confirmed)
 
-One layer: positional attention with the sink, then a ReLU feed-forward layer,
-then a linear decoder and softmax. No LayerNorm, no absolute positions. The
-feed-forward biases do the work a constant-1 residual dimension would, so
-there is none.
+One block: positional attention with the sink, then a ReLU feed-forward
+layer; then a linear decoder with a bias and softmax. No LayerNorm, no
+absolute positions. The feed-forward biases do the work a constant-1
+residual dimension would, so there is none.
+
+- A head reads any part of the residual stream (`w_v`) and writes any part
+  (`w_o`); offset 0 is the position itself.
+- `forward(tokens, passes)` applies the block `passes` times with the same
+  weights, by default the model's own `passes`: 1 for the wide and
+  squeezed builds, n - 1 for the looped one.
+- `model.reach` is `max_offset * passes`, how far back a prediction can
+  depend on. Chunked verification and the sampling window use it.
+- The decoder bias `b_unembed` is zero in the wide and squeezed builds,
+  which keep the unigram row in `b_out`.
 
 ### Wide build (confirmed, `compile_wide`)
 
@@ -677,27 +711,83 @@ positions of each text; 11.8 min for both, peak 12.0 GB). Context 3 took
   full check over every position, samples, and any retuning of the
   discount, the prune threshold or the rank.
 
-### Looped block (design, not built)
+### Looped block (confirmed on the wide build, `compile_looped`)
 
 One block with shared weights, applied n - 1 times for context n, with two
-heads whatever n is. The current block cannot simply be repeated: its
-heads add tokens into slots and its neurons add to the logits, so a second
-pass doubles both.
+heads whatever n is. Selected by `looped = true`, which is rejected with
+`slot_dim` or `logit_dim` set or with `max_context` 1. The wide block
+cannot simply be repeated: its heads add tokens into slots and its neurons
+add to the logits, so a second pass doubles both.
 
-- Head A looks one token back and copies that position's slots shifted by
-  one: its slot 0 into my slot 1, its slot 1 into my slot 2, and so on.
-- Head B attends to the position itself and subtracts its old slots 1 and
-  up and its old logit region, so each pass sets them instead of adding.
-- After pass t, slots 1 to t are right and stay right. The context
-  neurons rewrite the logits from the slots on every pass, so the last
-  pass equals the chain. No step counter is needed.
-- Check it on the wide build, where the match should be exact. In the
-  squeezed build the slots are approximate and the error is fed back each
-  pass; that is the risk.
+- Layout as the wide build: `d_model = V * (n + 1)`. `max_offset` is 1 and
+  `d_head = V * n`.
+- The shift head (bias +30 at offset 1) copies the previous position's
+  slot k into this position's slot k + 1, for k = 0..n-2. At the first
+  position it attends to the sink and writes nothing.
+- The clear head (bias +30 at offset 0) writes minus the position's own
+  slots 1 and up and minus its own logit region, so each pass sets them
+  instead of adding. Slot 0 is never written.
+- Both heads read the stream as the pass found it. After pass t, slots 1
+  to t are right and stay right. No step counter.
+- The neurons are the wide build's, weight for weight. They rewrite the
+  logit region from the slots on every pass. A context longer than the
+  passes so far covers a slot that is still zero and stays silent, by the
+  bias `-(length - 1)`. After n - 1 passes the output is the chain's, at
+  the start of a stream too.
+- The unigram row is the decoder bias `b_unembed`, outside the residual
+  stream, so it is added once and the clear head has nothing to cancel.
+  `b_out` is zero.
+- **Fewer passes are not a shorter chain.** `forward(tokens, passes=t)`
+  with t below n - 1 gives, at each position, the row of the longest kept
+  context of at most t + 1 tokens, taken from the context-n chain (tested
+  at context 4 with 1 and 2 passes, on a pruned hard-backoff chain). That
+  is not the chain `build_chain` gives with `max_context = t + 1`. Under
+  Kneser-Ney the context-n chain's shorter contexts count distinct left
+  neighbours where a chain of that length would count occurrences, and
+  pruning keeps a different set of them (see "Context 4 on Hegel"). So
+  depth can be chosen at run time, but a shallower run is the deeper
+  chain's lower-order estimate. How well it predicts has not been
+  measured on any corpus; backlog task `loop-depth` measures it and idea `depth-nested` is about
+  what to do with the answer.
+
+Measured on corpus20 (`just compile corpus20_looped`, split 0, context 3,
+two passes), next to the wide build on the same chain:
+
+| | wide | looped |
+|---|---|---|
+| heads, `d_head`, passes | 2, 512, 1 | 2, 1536, 2 |
+| weights | 52,971,143 | 61,359,749 |
+| nonzero | 5,877,084 | 5,880,154 |
+| training text: mean KL, largest log-probability difference | below 1e-6, 3.4e-6 | the same |
+| held-out: mean KL, largest log-probability difference | below 1e-6, 3.3e-6 | the same |
+| top-1 agreement, both texts | 100% | 100% |
+| coupled samples, tokens identical | 80 of 80, all four | the same |
+| whole run | 24 s, peak 1.2 GB | 45 s, peak 1.3 GB |
+
+- Every fidelity figure the run prints is identical to the wide build's.
+- The extra weights are the two heads' maps (12.6 M against 4.2 M), nearly
+  all zero. The head count stays 2 at any context length; the wide build's
+  grows with it.
 - It saves heads, not neurons: `d_ff` is still one per kept context, and
-  each pass costs a full forward pass. A block with distinct weights per
-  layer would be the easier compile; the loop's point is depth chosen at
-  run time.
+  each pass is a full forward pass through heads three times as wide. The
+  whole run takes about twice as long; how that divides between the two
+  was not timed.
+- More passes than n - 1 change nothing: tested to 1e-6 in float32 (one
+  and four extra passes) and to 1e-9 in float64 (one extra), at contexts
+  3 and 4. It is not exact to the bit in principle. The clear head's
+  weight on its own position is 1 - exp(-30), so about 1e-13 of what the
+  pass before wrote survives it; float32 rounds that weight to 1. The
+  1e-13 is arithmetic, not a measurement.
+- What the tests cover, on small chains with pruning gaps: the output
+  equals the chain's at every position at contexts 2, 3 and 4 (1e-4 in
+  float32, 1e-9 in float64), and from the first token of a stream at 3
+  and 4. Context 5 is compiled only to check its shape. On a corpus only
+  context 3 has run.
+- `just run "source string" corpus20_looped` works (17 s). Saved weights
+  round-trip a looped model in the tests; no looped config sets
+  `checkpoint`.
+- Not built: the loop on the squeezed build. There the slots are
+  approximate and the error is fed back each pass; that is the risk.
 
 ### Held-out behaviour (measured)
 
@@ -727,8 +817,9 @@ Numbers are NLL in nats per token; see the table in "Status".
   log-probability difference, and both predictors' NLL on the actual next
   token. Reference tokens within 1e-4 nats of the maximum count as tied, so
   rounding an exact tie is not a disagreement.
-- The stream is fed in chunks with `max_offset` tokens of lead-in, which
-  equals one forward pass (tested).
+- The stream is fed in chunks with `model.reach` tokens of lead-in
+  (`max_offset` times the passes), which equals one forward pass (tested,
+  for the looped build down to chunks of one token).
 - Samples from chain and model use the same uniform draws through the inverse
   CDF, so they stay in step exactly as long as the distributions agree.
 - `FidelityMeter` also reports each predictor's top-1 accuracy on the actual
@@ -743,4 +834,4 @@ Numbers are NLL in nats per token; see the table in "Status".
 Tracked in `PRODUCT.md`: shrinking `d_ff`, the closeness threshold,
 vocabulary size and context length, whether token similarity pays, and what
 would give samples a thread longer than the context (the wide-window head
-did not).
+did not). The last is now the main one: see idea `on-topic` in the backlog.

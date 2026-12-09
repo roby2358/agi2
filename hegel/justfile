@@ -1,5 +1,5 @@
 # Run from hegel/. Config names are TOML basenames in resources/
-# (corpus20, corpus20_squeezed, moby_dick, hegel).
+# (corpus20, corpus20_squeezed, corpus20_looped, moby_dick, hegel).
 #
 # The cc- recipes are routines for Claude Code; the hegel-lab skill
 # (../.claude/skills/hegel-lab) says when to use each and holds their scripts.

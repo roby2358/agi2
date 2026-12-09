@@ -1,5 +1,6 @@
 """Tests for src/config.py."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ class TestHegelConfig:
         assert config.vocab_size == 512
         assert config.max_context == 3
         assert config.prune_threshold == 0.0
+        assert config.looped is False
 
     @pytest.mark.parametrize(
         "kwargs",
@@ -35,6 +37,10 @@ class TestHegelConfig:
             {"low_weight": 0.0},
             {"temperature": 0.0},
             {"decoder_rounds": -1},
+            {"looped": True, "slot_dim": 32},
+            {"looped": True, "logit_dim": 128},
+            {"looped": True, "slot_dim": 32, "logit_dim": 128},
+            {"looped": True, "max_context": 1},
         ],
     )
     def test_rejects_bad_values(self, kwargs: dict[str, float]) -> None:
@@ -61,3 +67,10 @@ class TestHegelConfig:
         resources = Path(__file__).resolve().parents[1] / "resources"
         assert load_config(resources / "corpus20.toml").slot_dim == 0
         assert load_config(resources / "corpus20_squeezed.toml").slot_dim == 32
+
+    def test_looped_config_is_the_wide_one_looped(self) -> None:
+        resources = Path(__file__).resolve().parents[1] / "resources"
+        wide = load_config(resources / "corpus20.toml")
+        assert wide.looped is False
+        looped = load_config(resources / "corpus20_looped.toml")
+        assert looped == replace(wide, looped=True)

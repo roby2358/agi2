@@ -21,6 +21,11 @@ def parse_reports(text: str) -> dict[str, str]:
     return managers
 
 
+def compiled_hops(query: np.ndarray, weight: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    first = query @ weight
+    return first, first @ weight
+
+
 def save_heads(managers: dict[str, str], memory: Path, weights: Path) -> None:
     names = sorted(set(managers) | set(managers.values()))
     basis = np.eye(len(names), dtype=np.int32)
@@ -38,8 +43,7 @@ def trace(path: Path, subject: str) -> tuple[str | None, str | None]:
         query = (names == subject).astype(np.int32)
         if "weight" in head:
             weight = head["weight"]
-            first = query @ weight
-            second = first @ weight
+            first, second = compiled_hops(query, weight)
         else:
             keys, values = head["keys"], head["values"]
             first = (query @ keys.T) @ values

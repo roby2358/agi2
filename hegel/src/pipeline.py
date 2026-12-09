@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, List
 
 from src.chain import Chain, Counts, build_chain, count_contexts
-from src.compiler import compile_chain
+from src.compiler import compile_chain, compile_looped
 from src.config import HegelConfig
 from src.corpus import tokenize_split
 from src.model import HegelModel
@@ -36,6 +36,21 @@ class Compiled:
     model: HegelModel
 
 
+def _compile_model(chain: Chain, config: HegelConfig) -> HegelModel:
+    """The transformer for a chain: looped, or wide or squeezed by the config."""
+    if config.looped:
+        return compile_looped(chain)
+    return compile_chain(
+        chain,
+        slot_dim=config.slot_dim,
+        logit_dim=config.logit_dim,
+        match_threshold=config.match_threshold,
+        low_weight=config.low_weight,
+        decoder_rounds=config.decoder_rounds,
+        code_seed=config.code_seed,
+    )
+
+
 def compile_from_config(config: HegelConfig) -> Compiled:
     """Run tokenize, chain and compile for a config. No gradient steps."""
     text = Path(config.corpus).read_text(encoding="utf-8")
@@ -63,13 +78,5 @@ def compile_from_config(config: HegelConfig) -> Compiled:
         tokenizer=tokenizer,
         counts=counts,
         chain=chain,
-        model=compile_chain(
-            chain,
-            slot_dim=config.slot_dim,
-            logit_dim=config.logit_dim,
-            match_threshold=config.match_threshold,
-            low_weight=config.low_weight,
-            decoder_rounds=config.decoder_rounds,
-            code_seed=config.code_seed,
-        ),
+        model=_compile_model(chain, config),
     )

@@ -1,0 +1,27 @@
+# corpus20, the looped wide build: corpus20.toml with one block that is
+# applied max_context - 1 times, two heads whatever the context length.
+# The transformer matches its chain to float rounding.
+# Usage (from hegel/): uv run python hegel_compile.py resources/corpus20_looped.toml
+
+corpus = "../samples/corpus20.txt"
+
+vocab_size = 512
+max_context = 3          # tokens of context, counting the current one
+floor = 1e-4             # uniform mass mixed into the unigram distribution
+smoothing = "kneser_ney"   # or "witten_bell", or "none": each context's own frequencies only
+discount = 0.8           # what kneser_ney takes off every count
+prune_threshold = 0.5    # nats; 0 keeps every context
+
+looped = true            # one shared block, passes = max_context - 1
+
+holdout_fraction = 0.1   # a random 10% of the text is only used for scoring
+holdout_block = 1000     # sampled as blocks of about this many characters
+holdout_seed = 0
+holdout_seeds = 5        # the chain is scored on this many different splits
+
+seed = 0
+sample_count = 4
+sample_tokens = 80
+temperature = 0.8        # for samples and generation; 1 = sample as is
+
+# checkpoint = "compiled/corpus20_looped.pt"   # where `just build` saves weights

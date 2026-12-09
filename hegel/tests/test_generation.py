@@ -1,5 +1,6 @@
 """Tests for src/generation.py."""
 
+from pathlib import Path
 from typing import Callable, Sequence
 
 import numpy as np
@@ -72,3 +73,24 @@ class TestRespond:
         out = respond(tokenizer, predict, "the", 4, np.random.default_rng(2))
         assert len(tokenizer.encode(out)) <= 8
         assert respond(tokenizer, predict, "the", 0, np.random.default_rng(2)) == ""
+
+    def test_looped_model_and_chain_agree_on_the_same_draws(
+        self, tmp_path: Path
+    ) -> None:
+        corpus = tmp_path / "corpus.txt"
+        corpus.write_text(TEXT)
+        compiled = compile_from_config(
+            HegelConfig(corpus=str(corpus), vocab_size=280, max_context=4, looped=True)
+        )
+        tokenizer = compiled.tokenizer
+        predict = model_predictor(compiled.model)
+        for source in ("t", "the dog", "zebra quartz!"):
+            from_model = respond(tokenizer, predict, source, 20, _rng())
+            from_chain = respond(
+                tokenizer, compiled.chain.next_log_probs, source, 20, _rng()
+            )
+            assert from_model == from_chain
+
+
+def _rng() -> np.random.Generator:
+    return np.random.default_rng(3)

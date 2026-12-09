@@ -9,3 +9,11 @@ alias cc-tokenizer := train-tokenizer
 # Score explicit memory, compiled lookup weights, and the one-hop baseline.
 cc-lookup:
     python score_lookup.py
+
+cc-test-parser:
+    python -m unittest discover -s tests
+
+# Separate processes keep source examples out of target evaluation.
+cc-transfer:
+    python transfer.py fit
+    python transfer.py score

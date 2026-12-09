@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import torch
 from src.chain import build_chain, count_contexts
-from src.compiler import compile_wide
+from src.compiler import compile_looped, compile_wide
 from src.verify import (
     FidelityMeter,
     chain_score,
@@ -78,6 +78,25 @@ class TestComparisons:
         assert result.kl_mean < 1e-5
         assert result.top1_agreement == 1.0
 
+    def test_chunked_forward_equals_whole_forward_when_looped(self) -> None:
+        """The lead-in must cover every pass, not one head's offset."""
+        tokens = _stream()
+        chain = build_chain(count_contexts(tokens, 4), 5, 4, prune_threshold=0.5)
+        model = compile_looped(chain)
+        whole = model(torch.tensor([tokens]))[0].double().numpy()
+        for chunk in (1, 2, 37):
+            pieces = [lp for _, lp in model_stream_log_probs(model, tokens, chunk)]
+            assert np.allclose(np.concatenate(pieces), whole, atol=1e-6)
+
+    def test_looped_model_follows_its_chain(self) -> None:
+        tokens = _stream()
+        chain = build_chain(count_contexts(tokens, 4), 5, 4, prune_threshold=1.0)
+        result = compare_model_to_chain(compile_looped(chain), chain, tokens, chunk=3)
+        assert result.positions == len(tokens)
+        assert result.kl_mean < 1e-5
+        assert result.max_abs_diff < 1e-3
+        assert result.top1_agreement == 1.0
+
     def test_pruning_costs_likelihood(self) -> None:
         tokens = _stream()
         counts = count_contexts(tokens, 3)
@@ -133,3 +152,20 @@ class TestSample:
         from_chain = sample(chain.next_log_probs, tokens[:3], 60, draws)
         from_model = sample(model_predictor(model), tokens[:3], 60, draws)
         assert from_chain == from_model
+
+    def test_chain_and_looped_model_stay_in_step(self) -> None:
+        tokens = _stream()
+        chain = build_chain(count_contexts(tokens, 4), 5, 4, prune_threshold=0.5)
+        predict = model_predictor(compile_looped(chain))
+        draws = np.random.default_rng(0).random(60)
+        for prompt in (tokens[:1], tokens[:2], tokens[:9]):
+            from_chain = sample(chain.next_log_probs, prompt, 60, draws)
+            assert sample(predict, prompt, 60, draws) == from_chain
+
+    def test_looped_predictor_sees_enough_history(self) -> None:
+        tokens = _stream()
+        chain = build_chain(count_contexts(tokens, 4), 5, 4, prune_threshold=0.5)
+        predict = model_predictor(compile_looped(chain))
+        for stop in range(1, 60):
+            expected = chain.next_log_probs(tokens[:stop])
+            assert np.abs(predict(tokens[:stop]) - expected).max() < 1e-4
