@@ -529,20 +529,37 @@ class MarkovFFN(nn.Module):
         bpe,
         max_tokens: int = 16,
         rng: random.Random | None = None,
+        semantic=None,
     ) -> str:
-        """Generate a statistical continuation from the compiled Markov weights."""
+        """Generate a statistical continuation from the compiled Markov weights.
+
+        If the exact tail of `prompt_text` has no transition in `MarkovFFN` and a
+        populated `SemanticEmbedding` is provided, backs off to the nearest
+        semantic neighbor that has a valid continuation.
+        """
         if self.num_transitions == 0:
             return ""
         cleaned = prompt_text.strip().rstrip(".!?")
         prompt_ids = [int(i) for i in bpe.encode(" " + cleaned).ids] if cleaned else []
         seed: list[int] = [START_ID]
+        matched = False
         for tail_len in range(min(self.max_n, len(prompt_ids)), 0, -1):
             candidate = prompt_ids[-tail_len:]
             padded = [PAD_ID] * (self.max_n - len(candidate)) + candidate
             ctx = torch.tensor(padded, dtype=torch.int16, device=self.prefix_ids.device)
             if float(self.forward(ctx).sum().item()) > 0.0:
                 seed = [START_ID, *candidate]
+                matched = True
                 break
+
+        if not matched and prompt_ids and semantic is not None and semantic.is_populated:
+            for nbr_id, _ in semantic.nearest(prompt_ids[-1], k=8, min_sim=0.3):
+                padded = [PAD_ID] * (self.max_n - 1) + [nbr_id]
+                ctx = torch.tensor(padded, dtype=torch.int16, device=self.prefix_ids.device)
+                if float(self.forward(ctx).sum().item()) > 0.0:
+                    seed = [START_ID, nbr_id]
+                    break
+
         out_ids = self.generate_ids(max_tokens=max_tokens, seed_ids=seed, rng=rng)
         if not out_ids:
             return ""

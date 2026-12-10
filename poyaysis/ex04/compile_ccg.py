@@ -25,20 +25,26 @@ def compile_to_file(
     output_path: Path | str = DEFAULT_WEIGHTS,
     corpus_path: Path | str | None = DEFAULT_CORPUS,
     max_n: int = 2,
+    semantic_dim: int = 64,
 ) -> Path:
-    """Compile the CCG lexicon and MDL Markov chain into weights and save to `output_path`."""
+    """Compile CCG lexicon, MDL Markov table, and PPMI+SVD semantic embeddings to `output_path`."""
     out = Path(output_path)
     model = CCGTransformer()
     if corpus_path is not None:
         corpus = Path(corpus_path)
         text = corpus.read_text(encoding="utf-8")
         model.markov.compile_from_text(text, model.lexicon.bpe, max_n=max_n)
+        model.semantic.dim = int(semantic_dim)
+        model.semantic = model.semantic.__class__(
+            vocab_size=model.lexicon.vocab_size, dim=int(semantic_dim)
+        ).compile_from_text(text, model.lexicon.bpe)
     model.save_weights(out)
     total_params = sum(p.numel() for p in model.parameters())
     print(
         f"Compiled {model.lexicon.lexicon_path.name} "
         f"({len(model.lexicon.entries_by_surface)} entries, {len(model.lexicon.relations)} relations, "
         f"{total_params} params) + MarkovFFN ({model.markov.num_transitions} MDL transitions, max_n={model.markov.max_n}) "
+        f"+ SemanticEmbedding ({model.semantic.vocab_size}x{model.semantic.dim}) "
         f"-> {out}"
     )
     return out

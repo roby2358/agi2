@@ -128,7 +128,11 @@ def process_turn(
     def _fallback(prompt_str: str) -> str:
         if engine.markov.num_transitions > 0:
             return engine.markov.fallback_reply(
-                prompt_str, engine.lexicon.bpe, max_tokens=16, rng=active_rng
+                prompt_str,
+                engine.lexicon.bpe,
+                max_tokens=16,
+                rng=active_rng,
+                semantic=engine.semantic,
             )
         if chain is not None:
             toks = [t for grp in tokenize_text(prompt_str) for t in grp]
@@ -146,11 +150,12 @@ def process_turn(
         )
         if is_question:
             try:
-                res = engine.ask(sent)
+                res = engine.ask(sent, semantic_fallback=True, min_sim=0.65)
+                tag = f"[semantic match, sim={res.similarity:.2f}] " if res.semantic_match else ""
                 if res.kind == "yes_no":
                     if res.answer and res.triples:
                         t0, rel, t1 = res.triples[0]
-                        outputs.append(f"Yes. {_verbalize(t0, rel, t1)}")
+                        outputs.append(f"{tag}Yes. {_verbalize(t0, rel, t1)}")
                     else:
                         outputs.append("No.")
                 else:
@@ -158,7 +163,7 @@ def process_turn(
                         outputs.append("Unknown.")
                     else:
                         rendered = [_verbalize(t0, rel, t1) for t0, rel, t1 in res.triples]
-                        outputs.append(" ".join(rendered))
+                        outputs.append(tag + " ".join(rendered))
             except OutOfGrammarError:
                 fb = _fallback(sent)
                 outputs.append(f"[markov fallback] {fb}" if fb else "[markov fallback] (empty)")
@@ -205,6 +210,7 @@ def print_spec(engine: CCGTransformer, chain: Markov | None) -> None:
     print(f"  AssociativeMemory: W_down @ ReLU(W_up @ x + b), slots={active_slots}/{engine.memory.max_slots} ({mem_params} params)")
     print(f"  Total params     : {total_params}")
     print(f"  Compiled Markov  : MarkovFFN max_n={engine.markov.max_n}, transitions={engine.markov.num_transitions}")
+    print(f"  Semantic bank    : PPMI+SVD ({engine.semantic.vocab_size}x{engine.semantic.dim}, populated={engine.semantic.is_populated})")
 
 
 def print_vocab(engine: CCGTransformer) -> None:
@@ -257,7 +263,7 @@ def main() -> None:
         f"(loaded {args.weights.name}, {engine.markov.num_transitions} Markov transitions)"
     )
     print("Type facts + questions (e.g. 'Starbuck, who reports to Ahab, knows Ishmael. Who reports to Ahab?')")
-    print("Commands: :sample, :spec, :db, :vocab, :reset, :quit\n")
+    print("Commands: :sample, :spec, :db, :vocab, :neighbors <word>, :sim <w1> <w2>, :reset, :quit\n")
 
     prefill = ""
     while True:
@@ -283,6 +289,30 @@ def main() -> None:
             continue
         if line == ":vocab":
             print_vocab(engine)
+            continue
+        if line.startswith(":neighbors "):
+            word = line.split(None, 1)[1].strip()
+            try:
+                tid = engine.lexicon.encode_single_token(word)
+                nbrs = engine.semantic.nearest(tid, k=8)
+                formatted = ", ".join(
+                    f"{engine.lexicon.decode_token_id(i)} ({s:.3f})" for i, s in nbrs
+                )
+                print(f"  {word} -> {formatted}" if formatted else f"  No semantic vector for {word!r}")
+            except ValueError as err:
+                print(f"  {err}")
+            continue
+        if line.startswith(":sim "):
+            parts = line.split()
+            if len(parts) == 3:
+                try:
+                    id1 = engine.lexicon.encode_single_token(parts[1])
+                    id2 = engine.lexicon.encode_single_token(parts[2])
+                    print(f"  sim({parts[1]}, {parts[2]}) = {engine.semantic.similarity(id1, id2):.3f}")
+                except ValueError as err:
+                    print(f"  {err}")
+            else:
+                print("  Usage: :sim <word1> <word2>")
             continue
         if line == ":reset":
             engine.memory.reset_memory()

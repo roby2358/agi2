@@ -26,6 +26,7 @@ from torch.nn import functional as F
 
 from assoc_db import AssociativeMemoryFFN, FIELD_DIM, decode_id, encode_id
 from markov import MarkovFFN
+from semantic_emb import DEFAULT_SEMANTIC_DIM, SemanticEmbedding
 from ccg_lexicon import (
     ATOM_TO_ID,
     CATEGORY_DIM,
@@ -116,6 +117,8 @@ class QueryResult:
     answer: Any  # bool for yes_no; list[str] for wh-queries
     answer_ids: list[int]
     triples: list[tuple[str, str, str]]
+    semantic_match: bool = False
+    similarity: float = 1.0
 
 
 def _build_pop_matrix() -> Tensor:
@@ -613,10 +616,13 @@ class CCGTransformer(nn.Module):
         self.block = CCGBlock()
         self.memory = AssociativeMemoryFFN(max_slots=max_slots)
         self.markov = MarkovFFN(num_transitions=0, max_n=2)
+        self.semantic = SemanticEmbedding(
+            vocab_size=self.lexicon.vocab_size, dim=DEFAULT_SEMANTIC_DIM
+        )
         self.requires_grad_(False)
 
     def save_weights(self, path: Path | str) -> None:
-        """Save compiled transformer weights (embeddings, CCG block, FFN DB, MarkovFFN)."""
+        """Save compiled transformer weights (CCG, FFN DB, MarkovFFN, SemanticEmbedding)."""
         torch.save(self.state_dict(), Path(path))
 
     @classmethod
@@ -641,6 +647,9 @@ class CCGTransformer(nn.Module):
             n_trans = int(state["markov.weights"].shape[0])
             max_n = int(state["markov.prefix_ids"].shape[1])
             model.markov = MarkovFFN(num_transitions=n_trans, max_n=max_n)
+        if "semantic.embedding.weight" in state:
+            v_size, s_dim = state["semantic.embedding.weight"].shape
+            model.semantic = SemanticEmbedding(vocab_size=int(v_size), dim=int(s_dim))
         model.load_state_dict(state)
         return model
 
@@ -774,9 +783,57 @@ class CCGTransformer(nn.Module):
             )
         return self.memory.state_dict()
 
+    def _semantic_fallback_triples(
+        self,
+        term0: int | None,
+        rel: int | None,
+        term1: int | None,
+        min_sim: float,
+    ) -> tuple[list[tuple[int, int, int]], float]:
+        """Rank stored triples by semantic cosine similarity when exact 12-bit lookup misses."""
+        if not self.semantic.is_populated:
+            return [], 0.0
+        stored = self.memory.list_triples()
+        if not stored:
+            return [], 0.0
+
+        scored: list[tuple[float, tuple[int, int, int]]] = []
+        for s0, sr, s1 in stored:
+            # Relation must match exactly when specified (avoid confusing `report` with `know`)
+            if rel is not None and sr != rel:
+                continue
+            sims: list[float] = []
+            if term0 is not None:
+                sims.append(self.semantic.similarity(term0, s0))
+            if term1 is not None:
+                sims.append(self.semantic.similarity(term1, s1))
+            if not sims:
+                continue
+            score = min(sims)
+            if score >= min_sim:
+                scored.append((score, (s0, sr, s1)))
+
+        if not scored:
+            return [], 0.0
+        scored.sort(key=lambda x: x[0], reverse=True)
+        best_score = scored[0][0]
+        # Keep top matches within a tight band of the best similarity
+        best = [tr for sc, tr in scored if sc >= best_score - 1e-4]
+        return best, best_score
+
     @torch.no_grad()
-    def ask(self, question: str) -> QueryResult:
-        """Parse a single interrogative sentence and query `self.memory`."""
+    def ask(
+        self,
+        question: str,
+        semantic_fallback: bool = False,
+        min_sim: float = 0.60,
+    ) -> QueryResult:
+        """Parse a single interrogative sentence and query `self.memory`.
+
+        Exact 12-bit lookup always runs first. When `semantic_fallback=True` and
+        exact lookup returns empty/False, falls back to cosine similarity in
+        `self.semantic` (compiled PPMI+SVD vectors).
+        """
         h, _, _ = self.parse_states(question)
         active_s = [
             i
@@ -799,6 +856,27 @@ class CCGTransformer(nn.Module):
             t0 = decode_id(st[SL_ARG0])
             t1 = decode_id(st[SL_ARG1])
             rel_ids = self.memory.query_relation(t0, t1)
+            if not rel_ids and semantic_fallback:
+                fb_triples, best_sim = self._semantic_fallback_triples(t0, None, t1, min_sim)
+                if fb_triples:
+                    r_ids = [r for _, r, _ in fb_triples]
+                    r_names = [self.lexicon.decode_token_id(r) for r in r_ids]
+                    triples = [
+                        (
+                            self.lexicon.decode_token_id(s0),
+                            self.lexicon.decode_token_id(sr),
+                            self.lexicon.decode_token_id(s1),
+                        )
+                        for s0, sr, s1 in fb_triples
+                    ]
+                    return QueryResult(
+                        kind="relation",
+                        answer=r_names,
+                        answer_ids=r_ids,
+                        triples=triples,
+                        semantic_match=True,
+                        similarity=best_sim,
+                    )
             rel_names = [self.lexicon.decode_token_id(r) for r in rel_ids]
             t0_s = self.lexicon.decode_token_id(t0)
             t1_s = self.lexicon.decode_token_id(t1)
@@ -840,6 +918,27 @@ class CCGTransformer(nn.Module):
             ans_ids = self.memory.query_subject(
                 rel_id, obj_id, direct_only=direct, transitive=transitive
             )
+            if not ans_ids and semantic_fallback:
+                fb_triples, best_sim = self._semantic_fallback_triples(None, rel_id, obj_id, min_sim)
+                if fb_triples:
+                    a_ids = [s0 for s0, _, _ in fb_triples]
+                    names = [self.lexicon.decode_token_id(i) for i in a_ids]
+                    triples = [
+                        (
+                            self.lexicon.decode_token_id(s0),
+                            rel_name,
+                            self.lexicon.decode_token_id(s1),
+                        )
+                        for s0, _, s1 in fb_triples
+                    ]
+                    return QueryResult(
+                        kind="subject",
+                        answer=names,
+                        answer_ids=a_ids,
+                        triples=triples,
+                        semantic_match=True,
+                        similarity=best_sim,
+                    )
             names = [self.lexicon.decode_token_id(i) for i in ans_ids]
             obj_s = self.lexicon.decode_token_id(obj_id)
             triples = [(n, rel_name, obj_s) for n in names]
@@ -850,6 +949,27 @@ class CCGTransformer(nn.Module):
             ans_ids = self.memory.query_object(
                 subj_id, rel_id, direct_only=direct, transitive=transitive
             )
+            if not ans_ids and semantic_fallback:
+                fb_triples, best_sim = self._semantic_fallback_triples(subj_id, rel_id, None, min_sim)
+                if fb_triples:
+                    a_ids = [s1 for _, _, s1 in fb_triples]
+                    names = [self.lexicon.decode_token_id(i) for i in a_ids]
+                    triples = [
+                        (
+                            self.lexicon.decode_token_id(s0),
+                            rel_name,
+                            self.lexicon.decode_token_id(s1),
+                        )
+                        for s0, _, s1 in fb_triples
+                    ]
+                    return QueryResult(
+                        kind="object",
+                        answer=names,
+                        answer_ids=a_ids,
+                        triples=triples,
+                        semantic_match=True,
+                        similarity=best_sim,
+                    )
             names = [self.lexicon.decode_token_id(i) for i in ans_ids]
             subj_s = self.lexicon.decode_token_id(subj_id)
             triples = [(subj_s, rel_name, n) for n in names]
@@ -860,6 +980,24 @@ class CCGTransformer(nn.Module):
             ok = self.memory.verify(
                 subj_id, rel_id, obj_id, direct_only=direct, transitive=transitive
             )
+            if not ok and semantic_fallback:
+                fb_triples, best_sim = self._semantic_fallback_triples(subj_id, rel_id, obj_id, min_sim)
+                if fb_triples:
+                    s0, sr, s1 = fb_triples[0]
+                    return QueryResult(
+                        kind="yes_no",
+                        answer=True,
+                        answer_ids=[s0, sr, s1],
+                        triples=[
+                            (
+                                self.lexicon.decode_token_id(s0),
+                                self.lexicon.decode_token_id(sr),
+                                self.lexicon.decode_token_id(s1),
+                            )
+                        ],
+                        semantic_match=True,
+                        similarity=best_sim,
+                    )
             subj_s = self.lexicon.decode_token_id(subj_id)
             obj_s = self.lexicon.decode_token_id(obj_id)
             triples = [(subj_s, rel_name, obj_s)] if ok else []
