@@ -36,10 +36,26 @@ from compile_ccg import DEFAULT_WEIGHTS
 from markov import Markov, tokenize_text
 
 SAMPLE_PASSAGE = (
+    "Ahab is Captain. "
+    "Pequod is a ship. "
+    "A ship is a boat. "
+    "Pequod is in Nantucket. "
+    "Ahab is on the Pequod. "
+    "Ahab has a ship. "
     "The brave first mate Starbuck, who reports directly to Ahab, knows Ishmael. "
+    "Starbuck is first mate. "
     "Stubb and Flask report to Ahab. "
     "Ishmael reports to Starbuck. "
+    "Queequeg, who knows Starbuck, is on the Pequod. "
+    "Queequeg is a harpooneer. "
+    "Tashtego and Daggoo are on the Pequod. "
+    "Ishmael sails Pequod. "
+    "Ahab saw whale. "
+    "Starbuck is commanded by Ahab. "
+    "Nantucket is followed by Pequod. "
+    "Queequeg is met by Ishmael. "
     "Stubb does not report to Starbuck. "
+    "Ishmael never knows Fedallah. "
 )
 
 

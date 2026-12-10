@@ -320,7 +320,7 @@ class CCGBlock(nn.Module):
             if not active[i]:
                 continue
             is_aux = h[i, F_AUX] > 0.5
-            is_neg = h[i, F_NEG] > 0.5
+            is_neg = (h[i, F_NEG] > 0.5) and (h[i, F_PRED] < 0.5)
             is_mod = h[i, F_MOD] > 0.5
             if not (is_aux or is_neg or is_mod):
                 continue
