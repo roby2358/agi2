@@ -105,14 +105,35 @@ def split_sentences(text: str) -> list[str]:
 
 def process_turn(
     engine: CCGTransformer,
-    chain: Markov,
+    chain: Markov | None,
     text: str,
     rng: random.Random | None = None,
 ) -> list[str]:
-    """Process one user turn: fold facts, answer questions, or fall back to Markov."""
+    """Process one user turn: fold facts, answer questions, or fall back to Markov.
+
+    Uses the compiled `engine.markov` (`MarkovFFN`) when populated from `ccg_weights.pt`,
+    falling back to an optional sidecar `Markov` instance when `engine.markov` is empty.
+    """
     active_rng = rng if rng is not None else random.Random(17)
     outputs: list[str] = []
     sentences = split_sentences(text)
+
+    def _verbalize(t0: str, rel: str, t1: str) -> str:
+        if engine.markov.num_transitions > 0:
+            return engine.markov.verbalize_triple(t0, rel, t1, engine.lexicon.bpe, rng=active_rng)
+        if chain is not None:
+            return chain.verbalize_triple(t0, rel, t1, rng=active_rng)
+        return f"{t0} {rel} {t1}."
+
+    def _fallback(prompt_str: str) -> str:
+        if engine.markov.num_transitions > 0:
+            return engine.markov.fallback_reply(
+                prompt_str, engine.lexicon.bpe, max_tokens=16, rng=active_rng
+            )
+        if chain is not None:
+            toks = [t for grp in tokenize_text(prompt_str) for t in grp]
+            return chain.fallback_reply(toks, max_tokens=14, rng=active_rng)
+        return ""
 
     for sent in sentences:
         is_question = sent.endswith("?") or sent.split()[0] in (
@@ -129,71 +150,61 @@ def process_turn(
                 if res.kind == "yes_no":
                     if res.answer and res.triples:
                         t0, rel, t1 = res.triples[0]
-                        outputs.append(
-                            f"Yes. {chain.verbalize_triple(t0, rel, t1, rng=active_rng)}"
-                        )
+                        outputs.append(f"Yes. {_verbalize(t0, rel, t1)}")
                     else:
                         outputs.append("No.")
                 else:
                     if not res.triples:
                         outputs.append("Unknown.")
                     else:
-                        rendered = [
-                            chain.verbalize_triple(t0, rel, t1, rng=active_rng)
-                            for t0, rel, t1 in res.triples
-                        ]
+                        rendered = [_verbalize(t0, rel, t1) for t0, rel, t1 in res.triples]
                         outputs.append(" ".join(rendered))
             except OutOfGrammarError:
-                toks = [t for grp in tokenize_text(sent) for t in grp]
-                fb = chain.fallback_reply(toks, max_tokens=14, rng=active_rng)
+                fb = _fallback(sent)
                 outputs.append(f"[markov fallback] {fb}" if fb else "[markov fallback] (empty)")
         else:
             try:
                 before = set(engine.list_triples_readable())
                 engine.read(sent)
                 after = set(engine.list_triples_readable())
-                chain.add_text(sent)
+                if chain is not None:
+                    chain.add_text(sent)
                 added = sorted(after - before)
                 if added:
                     formatted = ", ".join(f"({t0}, {r}, {t1})" for t0, r, t1 in added)
                     outputs.append(f"[stored] {formatted}")
                 else:
-                    # Could be negated, duplicate, or out-of-grammar prose
                     extracted = engine.extract_triples(sent)
                     if any(tr.negated for tr in extracted):
                         outputs.append("[negated — not stored]")
                     elif extracted:
                         outputs.append("[already stored]")
                     else:
-                        toks = [t for grp in tokenize_text(sent) for t in grp]
-                        fb = chain.fallback_reply(toks, max_tokens=14, rng=active_rng)
+                        fb = _fallback(sent)
                         outputs.append(
                             f"[markov fallback] {fb}" if fb else "[noted in markov]"
                         )
             except OutOfGrammarError:
-                chain.add_text(sent)
-                toks = [t for grp in tokenize_text(sent) for t in grp]
-                fb = chain.fallback_reply(toks, max_tokens=14, rng=active_rng)
+                if chain is not None:
+                    chain.add_text(sent)
+                fb = _fallback(sent)
                 outputs.append(f"[markov fallback] {fb}" if fb else "[noted in markov]")
 
     return outputs
 
 
-def print_spec(engine: CCGTransformer, chain: Markov) -> None:
+def print_spec(engine: CCGTransformer, chain: Markov | None) -> None:
     total_params = sum(p.numel() for p in engine.parameters())
     mem_params = sum(p.numel() for p in engine.memory.parameters())
     active_slots = len(engine.memory.list_triples())
-    link_count = sum(
-        sum(1 for c in s.values() if c > 0) for s in chain.links.values()
-    )
-    print("ex04 Looped CCG Transformer + FFN Associative DB + MDL Markov:")
+    print("ex04 Looped CCG Transformer + FFN Associative DB + Compiled MDL Markov:")
     print(f"  Lexicon          : lexicon.ccg ({len(engine.lexicon.entries_by_surface)} entries, {len(engine.lexicon.relations)} relations)")
     print(f"  Tokenizer        : tokenizer.json (frozen BPE, vocab={engine.lexicon.vocab_size})")
     print(f"  Residual dim     : {D_MODEL} (98 cat + 24 feat + 72 bipolar semantic IDs)")
     print(f"  Looped CCGBlock  : max_steps={engine.max_steps} (>, <, >B, rel clauses, coordination)")
     print(f"  AssociativeMemory: W_down @ ReLU(W_up @ x + b), slots={active_slots}/{engine.memory.max_slots} ({mem_params} params)")
     print(f"  Total params     : {total_params}")
-    print(f"  Markov chain     : max_n={chain.max_n}, active MDL links={link_count}")
+    print(f"  Compiled Markov  : MarkovFFN max_n={engine.markov.max_n}, transitions={engine.markov.num_transitions}")
 
 
 def print_vocab(engine: CCGTransformer) -> None:
@@ -233,7 +244,7 @@ def main() -> None:
         )
 
     engine = CCGTransformer.from_weights(args.weights)
-    chain = Markov(max_n=3, rng=random.Random(17))
+    chain = None if engine.markov.num_transitions > 0 else Markov(max_n=3, rng=random.Random(17))
 
     if args.prompt:
         text = " ".join(args.prompt)
@@ -241,7 +252,10 @@ def main() -> None:
             print(line)
         return
 
-    print(f"ex04 Looped CCG Transformer + FFN Associative DB + MDL Markov (loaded {args.weights.name})")
+    print(
+        f"ex04 Looped CCG Transformer + FFN DB + Compiled MDL Markov "
+        f"(loaded {args.weights.name}, {engine.markov.num_transitions} Markov transitions)"
+    )
     print("Type facts + questions (e.g. 'Starbuck, who reports to Ahab, knows Ishmael. Who reports to Ahab?')")
     print("Commands: :sample, :spec, :db, :vocab, :reset, :quit\n")
 

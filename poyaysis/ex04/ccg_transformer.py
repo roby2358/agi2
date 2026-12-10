@@ -25,6 +25,7 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 
 from assoc_db import AssociativeMemoryFFN, FIELD_DIM, decode_id, encode_id
+from markov import MarkovFFN
 from ccg_lexicon import (
     ATOM_TO_ID,
     CATEGORY_DIM,
@@ -611,10 +612,11 @@ class CCGTransformer(nn.Module):
         self.embedding = nn.Embedding.from_pretrained(emb_weight, freeze=True)
         self.block = CCGBlock()
         self.memory = AssociativeMemoryFFN(max_slots=max_slots)
+        self.markov = MarkovFFN(num_transitions=0, max_n=2)
         self.requires_grad_(False)
 
     def save_weights(self, path: Path | str) -> None:
-        """Save compiled transformer weights (embeddings, CCG block, FFN DB) to disk."""
+        """Save compiled transformer weights (embeddings, CCG block, FFN DB, MarkovFFN)."""
         torch.save(self.state_dict(), Path(path))
 
     @classmethod
@@ -626,7 +628,8 @@ class CCGTransformer(nn.Module):
         max_slots: int = 256,
         max_steps: int = 16,
     ) -> CCGTransformer:
-        """Load pre-compiled weights from disk without re-compiling embeddings."""
+        """Load pre-compiled weights from disk without re-compiling embeddings or Markov."""
+        state = torch.load(Path(path), weights_only=True)
         model = cls(
             lexicon_path=lexicon_path,
             tokenizer_path=tokenizer_path,
@@ -634,7 +637,11 @@ class CCGTransformer(nn.Module):
             max_steps=max_steps,
             compile_embeddings=False,
         )
-        model.load_state_dict(torch.load(Path(path), weights_only=True))
+        if "markov.weights" in state:
+            n_trans = int(state["markov.weights"].shape[0])
+            max_n = int(state["markov.prefix_ids"].shape[1])
+            model.markov = MarkovFFN(num_transitions=n_trans, max_n=max_n)
+        model.load_state_dict(state)
         return model
 
     def _compile_embeddings(self) -> Tensor:
