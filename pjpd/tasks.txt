@@ -1,34 +1,118 @@
-Priority:   92
-Status: Done
-ID: dense-tgt-r4mk
-Created: 2026-09-04T18:05:00Z
-Updated: 2026-09-04T18:30:00Z
+Priority:   95
+Status: ToDo
+ID: ex04-markov-chc4
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:32:39Z
 
-agi2/semantic: dense training targets — train every position, not just each window's last. _compute_batch_loss (src/training.py) currently takes only the hidden state at the last real prompt position against the single next token, so a ~250-token window yields ONE training signal; a causal LM extracts one per position from the same forward pass. Over a full lilwill_rwkv run that is ~900K token-level signals where standard training would see ~136M (~150x deficit) — the likely reason raw_gap plateaus by epoch 30. Change: for every real position t, the target is the next token (prompt_ids[t+1] inside the window; target_ids[0] at the last real position; padding positions excluded via prompt_mask), flatten all valid (hidden, target-embedding) pairs and feed them to PairwiseCosineLoss unchanged — its forward is shape-agnostic and num_pairs already scales with N. Behind a dense_targets TOML flag (default true; false = the old last-position path, kept as the control). valid_observations in the metrics will jump from ~batch to ~token-budget (~37k) — expected. Tests for the next-token-target construction (interior positions, last real position, padding exclusion) in tests/test_training.py. Keeps the cosine objective untouched — this is purely a signal-density fix.
+Goal: Port the variable-order MDL adaptive Markov chain from ../yuwakisaweb/markov/js/markov.js into poyaysis/ex04/markov.py so ex04 has a faithful, serializable Python Markov module for English answer verbalization and out-of-grammar fallback.
+
+Settled design:
+- Implement `Markov(tokens, max_n, rng=None)` in `poyaysis/ex04/markov.py` faithfully mirroring `../yuwakisaweb/markov/js/markov.js`:
+  - Boundary constants `START = "<"` and `END = ">"` wrapping each token group.
+  - `ngram_pairs`: record all `(prefix, suffix)` pairs with `1 <= len(prefix) <= max_n` and `1 <= len(suffix) <= max_n` using `"|"`-joined keys.
+  - `assign_credit`: top-down MDL credit assignment iterating total span `P + S` from largest to smallest; for each non-zero parent `(P, S)` with count `c`, subtract `c` (clamped at 0) from every contained same-split child `(p, s)` (`1 <= p <= P`, `1 <= s <= S`, `(p, s) != (P, S)`).
+  - `get_weighted_continuations(prefix_tokens)`: sum remaining positive MDL-adjusted counts across all matching suffix orders `1..max_n` for the tail of `prefix_tokens`.
+  - `generate_tokens(count, seed=None)`: weighted multi-token n-gram sampling emitting groups bounded by `START`/`END`, using an injectable `random.Random` instance for deterministic tests.
+- Add JSON serialization (`to_dict` / `from_dict` / `save` / `load`) so a fresh process can reload only the Markov state.
+- Add two helper methods on top of the chain: `verbalize_triple(term0, relation, term1, rng=None)` (seeds generation from `(term0, relation)` or learned templates to emit a fluent English sentence grounded in the triple) and `fallback_reply(prompt_tokens, max_tokens=16, rng=None)` (generates a continuation seeded from the tail of an out-of-grammar prompt).
+- Do not modify existing files in `poyaysis/ex01`, `ex02`, or `ex03`.
+
+Done when:
+- `poyaysis/ex04/markov.py` and `poyaysis/ex04/tests/test_markov.py` exist.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: exact MDL credit subtraction against hand-computed examples matching `markov.js`, multi-order continuation merging, deterministic seeded generation, JSON save/load round-trip fidelity, triple verbalization, and out-of-grammar fallback generation.
+----
+Priority:   94
+Status: ToDo
+ID: ex04-ccglex-gpjn
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:32:39Z
+
+Goal: Author the declarative CCG lexicon and parser in `poyaysis/ex04/lexicon.ccg` and `poyaysis/ex04/ccg_lexicon.py` over the frozen Moby-Dick BPE vocabulary (`poyaysis/tokenizer.json`), supporting open-vocabulary `(term0, relation, term1)` bindings.
+
+Settled design:
+- Create a human-readable declarative file `poyaysis/ex04/lexicon.ccg` with three sections:
+  1. `RELATIONS`: declares relation axioms such as `transitive: true/false` and optional converse pairs (e.g., `report` transitive, `know` intransitive, `above` converse of `report`).
+  2. `LEXICON`: maps single-token BPE words to CCG categories (e.g., `NP`, `N`, `PP`, `S`, `(S\NP)/PP`, `(S\NP)/NP`, `(N\N)/(S\NP)`, `(N\N)/(S/NP)`, `CONJ`, `NEG`, `AUX`, `WH`, `ADJ`, `ADV`), morphosyntactic features (`voice`, `force`, `polarity`, `wh`, `direct`), and optional canonical `lemma` (e.g., `reports`/`reported` -> `report`, `knows`/`knew` -> `know`).
+  3. Cover core reporting/knowledge vocabulary plus function words needed for active/passive voice, modifiers, negation, wh-questions (`Who`, `What`, `Does`, `Is`), relative clauses (`who`, `that`), and NP coordination (`and`).
+- Implement `poyaysis/ex04/ccg_lexicon.py` to parse `lexicon.ccg` into structured CCG category trees (fixed maximum slash depth, e.g., depth 3), validate that every listed surface form maps to a single BPE token ID in `poyaysis/tokenizer.json` (with leading space for words, raw for punctuation), and provide an open-vocabulary lookup: any unlisted single-token BPE word defaults to an open `NP` entry keyed directly by its BPE token ID, and any unlisted verb/relation slot can bind directly by its BPE token ID without needing a closed entity or predicate table.
+- Do not modify `poyaysis/tokenizer.json` or `ex01`/`ex02`/`ex03`.
+
+Done when:
+- `poyaysis/ex04/lexicon.ccg`, `poyaysis/ex04/ccg_lexicon.py`, and `poyaysis/ex04/tests/test_ccg_lexicon.py` exist.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: deterministic parsing of `lexicon.ccg`, single-token BPE validation for all entries, category tree encoding/decoding, lemma canonicalization, relation axioms (`transitive`), and open-vocabulary fallback for unseen single-token BPE nouns/entities.
+----
+Priority:   93
+Status: ToDo
+ID: ex04-assocdb-ndfe
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:32:39Z
+
+Goal: Implement a PyTorch key-value FFN slot memory (`AssociativeMemoryFFN`) in `poyaysis/ex04/assoc_db.py` storing open `(term0, relation, term1)` triples inside FFN weights and supporting 3-way associative queries and transitive multi-hop chaining.
+
+Settled design:
+- Implement `AssociativeMemoryFFN(nn.Module)` in `poyaysis/ex04/assoc_db.py` using frozen `poyaysis/tokenizer.json` BPE token IDs (vocab size 4096) encoded into fixed-dim orthogonal/sparse or random-orthogonal unit key vectors so arbitrary single-token terms and relations are stored without a closed entity/predicate table.
+- Represent each stored fact `(term0_id, rel_id, term1_id)` as a slot in an FFN layer `W_down @ ReLU(W_up @ x + b)` (with capacity `max_slots`, default e.g. 256, zero-initialized):
+  - `W_up` and `b` perform exact thresholded ReLU matching on any 2-of-3 query components (`(t0, rel, ?)`, `(?, rel, t1)`, `(t0, ?, t1)`) or all 3 (`(t0, rel, t1)` verification), activating only matching slots.
+  - `W_down` outputs the retrieved component vector(s) and confidence/polarity weight.
+  - Writing a triple compiles directly into the FFN slot weights (`write_triple(t0, rel, t1)` / `write_batch(...)`); writing a conflicting/updated triple for the same `(t0, rel)` when functional or explicit update overwrites/updates cleanly; negated facts do not write positive slots.
+- Support:
+  - `query_object(t0, rel, direct_only=False, transitive=False)` -> matching `term1` IDs (with cycle-safe iterative multi-hop FFN rollout when `transitive=True` and `not direct_only`).
+  - `query_subject(rel, t1, direct_only=False, transitive=False)` -> matching `term0` IDs (including multi-hop reverse reachability when transitive).
+  - `query_relation(t0, t1)` -> matching `rel` IDs connecting `t0` and `t1`.
+  - `verify(t0, rel, t1, direct_only=False, transitive=False)` -> bool.
+- All state lives strictly in PyTorch module buffers/parameters (`state_dict()`), serializable via `torch.save`/`torch.load(weights_only=True)` for isolated process transfer.
+
+Done when:
+- `poyaysis/ex04/assoc_db.py` and `poyaysis/ex04/tests/test_assoc_db.py` exist.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: all 3 open query directions `(t0, rel, ?)`, `(?, rel, t1)`, `(t0, ?, t1)`, yes/no verification, open unseen BPE token IDs, cycle-safe multi-hop chaining on transitive vs. intransitive relations, edit/update behavior, and `state_dict()` save/load isolation into a fresh `AssociativeMemoryFFN`.
+----
+Priority:   92
+Status: ToDo
+ID: ex04-ccgxfmr-8eip
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:32:39Z
+
+Goal: Implement the analytically compiled looped CCG Transformer (`CCGTransformer`) in `poyaysis/ex04/ccg_transformer.py` that compiles `poyaysis/ex04/lexicon.ccg` into deterministic PyTorch weights, parses English sentences (including relative clauses and NP coordination), folds extracted `(term0, relation, term1)` triples into `AssociativeMemoryFFN`, and answers queries.
+
+Settled design:
+- Build `CCGTransformer(nn.Module)` in `poyaysis/ex04/ccg_transformer.py` on top of `ccg_lexicon.py`, `assoc_db.py`, and frozen `poyaysis/tokenizer.json`, with zero gradient training (`requires_grad_(False)`):
+  - **Embeddings:** deterministic compiled embedding matrix encoding each BPE token's CCG category stack (fixed depth), morphosyntactic feature bits (`voice`, `force`, `polarity`, `wh`, `direct`), and canonical token/lemma identity.
+  - **Looped CCG block:** a single shared transformer block (attention over nearest active left/right neighbors via active-span masking + ReLU combinator gates) iterated up to `max_steps` until convergence, implementing:
+    1. Forward Application (`X/Y  Y -> X`)
+    2. Backward Application (`Y  X\Y -> X`)
+    3. Forward Composition (`X/Y  Y/Z -> X/Z`)
+    with deterministic conflict resolution (application before composition, left-to-right) so no token is consumed twice in parallel.
+  - **Phenomena supported:** active & passive voice (*"Ahab is reported to by Starbuck"*), adjectives/adverbs (*"The brave first mate Starbuck always reports directly to Ahab"*), negation (*"Stubb does not report to Starbuck"* suppresses fact writing), wh-questions across all 3 slots (*"Who reports to Ahab?"*, *"Who does Starbuck report to?"*, *"How does Starbuck relate to Ahab?"* / *"What is the relation between Starbuck and Ahab?"*), yes/no direct & transitive questions, relative clauses (*"Starbuck, who reports to Ahab, knows Ishmael"* -> extracts both `(Starbuck, report, Ahab)` and `(Starbuck, know, Ishmael)`), and NP coordination (*"Starbuck and Stubb report to Ahab"* -> extracts both `(Starbuck, report, Ahab)` and `(Stubb, report, Ahab)`).
+  - **Read / Ask interface:** `read(text)` parses declarative sentences and compiles positive triples into `self.memory` (`AssociativeMemoryFFN`), returning the compiled memory `state_dict`; `ask(question)` parses an interrogative sentence through the same looped CCG block and queries `self.memory`, returning structured query results (and raising/signaling out-of-grammar cleanly so callers can invoke Markov fallback).
+
+Done when:
+- `poyaysis/ex04/ccg_transformer.py` and `poyaysis/ex04/tests/test_ccg_transformer.py` exist.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: deterministic weight compilation, active/passive paraphrase invariance, negation suppression, relative clause multi-triple extraction, NP coordination multi-triple extraction, all 3 open query forms + yes/no + transitive vs. `directly`-restricted queries, and open-vocabulary entity handling.
 ----
 Priority:   91
-Status: Done
-ID: infonce-w2qh
-Created: 2026-09-04T18:05:00Z
-Updated: 2026-09-04T19:10:00Z
+Status: ToDo
+ID: ex04-integ-c2i8
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:32:39Z
 
-agi2/semantic: InfoNCE objective — cross-entropy over cosine logits. The current sigmoid-gap loss pulls hidden states toward target embeddings but exerts almost no downward pressure on the 4,095 wrong tokens (only sampled pairs), so cosine scores stay packed and sampling looks random even when the representation knows the answer (measured: <|endoftext|> ranks top-3 at true utterance ends but p≈0.018 under the softmax). Replace (or make selectable alongside) the geometric/anchor loss: logits = cosine(hidden, every vocab embedding) / learnable-or-config temperature, then standard NLL against the true next token — this IS cosine-similarity training with proper contrastive normalization (InfoNCE), and it makes training optimize exactly what generation samples from (generation already scores by cosine-softmax). Keep the geometric term available as an auxiliary (config ratio). Requires dense-tgt-r4mk (per-position targets) to be worthwhile. Expected effects: sharper sampling distribution, coherent word boundaries, EOT stopping firing naturally, less need for repetition penalty. TOML: objective = "infonce" | "pairwise", nce_temperature. Update SPEC_SIMILARITY_TRAINING.md with the rationale and keep the pairwise path as the research control.
-----
-Priority:   90
-Status: Done
-ID: ce-control-p8vn
-Created: 2026-09-04T18:05:00Z
-Updated: 2026-09-05T18:30:00Z
+Goal: Wire `CCGTransformer` (`poyaysis/ex04/ccg_transformer.py`) and the adaptive `Markov` module (`poyaysis/ex04/markov.py`) together into an isolated two-process experiment (`poyaysis/ex04/experiment.py`), an interactive REPL (`poyaysis/ex04/chat_ccg.py`), `poyaysis/justfile` recipes, and end-to-end integration tests.
 
-agi2/semantic: plain cross-entropy control run — the missing baseline for the cosine-training experiment. Same architecture (RWKVModel and/or AGI2Model), standard logits (model.forward already projects to vocab) + F.cross_entropy on per-position next tokens, identical data/curriculum/epochs as lilwill_rwkv. Deliverables: a ce (or objective = "ce") training path sharing the dense-target machinery from dense-tgt-r4mk, a trained control checkpoint, held-out perplexity for both models, and a side-by-side sample comparison. Reference expectation: nanoGPT-tiny at this scale (~1M-token Shakespeare corpus, ~10M params) produces recognizable pseudo-Shakespeare — if the control reaches that and the cosine models do not, the gap measures what the cosine objective costs; if it does not, the bottleneck is elsewhere (data/architecture). Do not retire the cosine path — the point is to quantify it, not replace it.
-----
-Priority:   90
-Status: Done
-ID: eot-token-azmi
-Created: 2026-09-03T19:31:16Z
-Updated: 2026-09-04T07:20:00Z
+Settled design:
+- **Isolated two-process experiment (`poyaysis/ex04/experiment.py`):**
+  - Following `ex03/tdl_hpsg.py`'s strict isolation protocol, spawn two separate Python subprocesses:
+    - `read` phase: compiles original and edited passages (including relative clauses, NP coordination, passive edits, negated distractors, and open-vocabulary terms) into `AssociativeMemoryFFN` weights (`torch.save`) and fits `Markov` on the read passages + verbalization seeds (saved to JSON).
+    - `ask` phase: fresh process creates a new `CCGTransformer` and `Markov`, loads ONLY the saved FFN weights and Markov JSON (never sees the passage text), and evaluates probes across `original`, `blank`, and `edited` conditions: verifies 100% factual accuracy (yes/no, 3-way queries, multi-hop transitive vs. direct/intransitive), verifies English verbalization of retrieved triples via `Markov`, and verifies `Markov` statistical fallback on out-of-grammar prompts.
+- **Interactive REPL (`poyaysis/ex04/chat_ccg.py`):**
+  - Supports both interactive REPL mode and CLI one-shot mode.
+  - Commands: `:sample` (prefills the editable prompt buffer using `termios`/`tty` raw-mode input so it works under `libedit`, populated with a passage exercising relative clauses, coordination, negation, and multiple relations), `:spec` (prints CCG transformer + AssociativeMemoryFFN + Markov parameters), `:db` (lists stored `(term0, relation, term1)` triples), `:vocab` (lists lexicon entries), `:reset`, `:quit`.
+  - On each user turn: declarative sentences fold into `AssociativeMemoryFFN` and update `Markov`; grammatical questions query `AssociativeMemoryFFN` and verbalize the answer in English via `Markov`; out-of-grammar prompts fall back to `Markov.fallback_reply`.
+- **Justfile (`poyaysis/justfile`):**
+  - Add `ex04/tests` to `cc-test-parser`, and add `cc-ccg` (`python ex04/experiment.py`) and `chat-ccg` (`python ex04/chat_ccg.py`).
 
-agi2/semantic: register special tokens <|endoftext|>, <|break|>, and <|pad|> in BPETokenizer alongside the existing <EOS> (special_tokens list in BpeTrainer, plus the vocab dict built in fit() and load_vocab()). <|endoftext|> already appears literally ~31.6k times in samples/shakespeare_dialogue.txt but currently tokenizes as ordinary subwords (<| + endoftext + |>), so models learn to emit the text yet generation never stops on it — generation only breaks on <EOS>, which never occurs in training data. Once registered it encodes atomically and the model trains on the real token. <|break|> (future intra-document structure) and <|pad|> (future variable-length batching + loss masking) are reserved only — not emitted or consumed anywhere yet. Update src/generation.py to stop sampling on a set of stop-token ids (<EOS> and <|endoftext|>) instead of the single eos id, in both generate_text and generate_with_beam_search, and let the stop tokens through build_corpus_token_mask (never <|pad|>/<|break|>). Decode cleanup, same change: special tokens belong in the token set and in training, but must not appear in returned inference text — strip them at the generation boundary (skip_special_tokens=True on decode of generated output, or strip the trailing marker), so callers never see literal <EOS>/<|endoftext|> in results. Update tests/test_bpe_tokenizer.py and tests/test_generation.py. Note: tokenizer changes take effect only after a tokenizer re-fit + retrain (e.g. resources/lilwill_rwkv.toml); the existing trained/lilwill_rwkv.pt keeps its old 3-subword encoding.
+Done when:
+- `poyaysis/ex04/experiment.py`, `poyaysis/ex04/chat_ccg.py`, and `poyaysis/ex04/tests/test_ex04_integration.py` exist, and `poyaysis/justfile` is updated.
+- `/work/agi2/.venv-container/bin/python poyaysis/ex04/experiment.py` runs end-to-end with 100% probe verification across original/blank/edited conditions, verbalization, and fallback.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes all unit and integration tests (and `ex01`/`ex02`/`ex03` tests remain green).
 ----
 Priority:   87
 Status: ToDo
@@ -42,6 +126,12 @@ ID: script-merge-gfst
 
 Combine the agi2_* scripts into a single script with a command parameter
 ----
+Priority:   80
+Status: ToDo
+ID: corpus-f8d8
+
+build a synthetic training set in corpus.txt
+----
 Priority:   76
 Status: ToDo
 ID: freeze-emb-t3kq
@@ -49,20 +139,6 @@ Created: 2026-09-05T18:45:00Z
 Updated: 2026-09-05T18:45:00Z
 
 agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for the first time. The 2026-09-05 CE-vs-InfoNCE control established that embeddings were never actually frozen (AdamW receives model.parameters() in full and gradients flow into the embedding matrix through the InfoNCE logits), so both arms trained learned embeddings and the frozen-random-codebook design has never been run. Add a freeze_embeddings TOML flag (default false): when true, set token_embeddings.embedding.weight.requires_grad_(False) and exclude it from the optimizer param group. Run as a third arm vs the existing two: lilwill_rwkv config, objective = "infonce", ~30-50 epochs with val early stop (~50 min). Compare best val perplexity vs learned-embedding InfoNCE (165.0 @ epoch 32) and CE (155.8 @ epoch 30). Outcome updates SPEC_SIMILARITY_TRAINING.md either way: frozen within noise of learned = thesis holds (transformer does all the geometric work); frozen clearly worse = learned embeddings were quietly load-bearing.
------
-Priority:   72
-Status: ToDo
-ID: lr-sched-v8mw
-Created: 2026-09-05T18:45:00Z
-Updated: 2026-09-05T18:45:00Z
-
-agi2/semantic: learning-rate schedule. train_model runs flat AdamW lr with no warmup or decay — the crudest choice, and it likely both raises and hastens the overfitting minimum (both 2026-09-05 arms bottomed at epoch ~30). Add warmup (~2-5% of steps, linear from 0) + cosine decay to ~lr/10 over the scheduled epochs, via torch.optim.lr_scheduler (SequentialLR of LinearLR + CosineAnnealingLR or a small lambda). TOML: lr_schedule = "cosine" | "constant" (default constant for backward compat), lr_warmup_epochs. Step per epoch is sufficient at this scale. Log the current lr in the epoch banner and history metrics. Note resume caveat: optimizer state is not restored on resume, so the schedule restarts too — document it. Update tests/test_training.py.
------
-Priority:   80
-Status: ToDo
-ID: corpus-f8d8
-
-build a synthetic training set in corpus.txt
 ----
 Priority:   75
 Status: ToDo
@@ -179,27 +255,13 @@ ID: corpus20-hsh8
 Build corpus20.txt: Rhetorical Melee Drills content
 A free-flowing, dynamic exchange of arguments and counter-arguments
 ----
-Priority:   70
-Status: Done
-ID: wkv-chunked-un6i
-Created: 2026-09-02T06:38:54Z
-Updated: 2026-09-04T15:40:00Z
+Priority:   72
+Status: ToDo
+ID: lr-sched-v8mw
+Created: 2026-09-05T18:45:00Z
+Updated: 2026-09-05T18:45:00Z
 
-Rewrite the RWKV WKV recurrence in semantic/src/rwkv.py (_wkv, currently a Python `for t in range(seq_len)` loop) as a chunked scan: process blocks of timesteps with batched tensor ops instead of one step at a time, carrying the (numerically stable, log-space max-tracking) state between chunks. The current loop launches ~10 tiny CUDA kernels per timestep, so training is kernel-launch-bound — one CPU core pegged, RTX 4090 at ~240W/450W despite 90% reported utilization. Must preserve the stable WKV formulation (float32 internals, max-shift trick), keep mypy strict clean, and produce outputs matching the loop implementation within float tolerance (add a unit test comparing chunked vs. naive on random inputs). Verify GPU-side speedup with a before/after timing of one epoch of lilwill_rwkv.
-
-OUTCOME (2026-09-04, commit 217c7cf): implemented and equivalence-tested (outputs + gradients match the loop, kept as _wkv_loop). GPU verification at epoch 48/seq 244: 353.02s (loop, 11,252 seqs) vs 294.74s (chunked, 9,170 aligned seqs) — 31.4 vs 32.1 ms/seq, i.e. PERFORMANCE-NEUTRAL per sequence; the wall gain was seq-bounds-v5yr's fewer sequences. Finding: cutting WKV launches ~16x did not move per-batch time (~5s, and roughly CONSTANT across seq 151 vs 244), so training was never WKV-launch-bound. The real bottleneck is seq-independent and unidentified — see train-profile task.
-----
-Priority:   70
-Status: Done
-ID: train-prof-e7qd
-Created: 2026-09-04T15:45:00Z
-Updated: 2026-09-05T04:20:00Z
-
-agi2/semantic: find the real training bottleneck. Evidence (2026-09-04, RTX 4090, lilwill_rwkv 13M params): per-batch fwd+bwd time is ~5s and roughly CONSTANT across sequence lengths (epoch 30 seq=151 batch=244: 345.8s/~61 batches; epoch 48 seq=244 batch=151: 294.7s/~61 batches), and was unchanged by cutting WKV kernel launches ~16x (chunked scan, commit 217c7cf) — so the cost is seq-independent and not WKV or the pairwise cosine loss (which samples index pairs, cheap).
-
-ROOT CAUSE FOUND (2026-09-04): nvidia-smi during training showed 24,058/24,564 MiB used at only 108W — the chunked WKV's autograd intermediates (several (B,c,c,D) tensors per chunk) measured 14.58GB saved-for-backward across 6 layers at the training token budget (saved_tensors_hooks measurement), overflowing VRAM into the Windows driver's system-memory fallback; every touch of spilled pages crosses PCIe, giving the flat ~5s/batch. B x seq is constant by the token-budget design, which is why the cost never varied with seq. FIX: per-chunk gradient checkpointing in _wkv (recompute the chunk forward in backward) cuts saved bytes to 0.75GB (19x); equivalence tests still pass through the checkpointed path. Remaining: user restarts training with the fix and reports the new epoch time to confirm the speedup (expected several-x; the old loop's separate CPU-launch bottleneck is also gone). NOTE the old loop was a DIFFERENT ~5s/batch bottleneck (CPU launch overhead at 240W, core pegged) — two causes, coincidentally similar cost.
-
-CONFIRMED (2026-09-05): with per-chunk gradient checkpointing (commit f9efb16), epoch 48 (seq=244) ran in 39.43s vs 294.74s spill-bound and 353.02s on the original loop — 7.5x / 9x at the same epoch; epoch 100 (seq=512) took 52.57s. Full 100-epoch lilwill_rwkv run now completes in under an hour.
+agi2/semantic: learning-rate schedule. train_model runs flat AdamW lr with no warmup or decay — the crudest choice, and it likely both raises and hastens the overfitting minimum (both 2026-09-05 arms bottomed at epoch ~30). Add warmup (~2-5% of steps, linear from 0) + cosine decay to ~lr/10 over the scheduled epochs, via torch.optim.lr_scheduler (SequentialLR of LinearLR + CosineAnnealingLR or a small lambda). TOML: lr_schedule = "cosine" | "constant" (default constant for backward compat), lr_warmup_epochs. Step per epoch is sufficient at this scale. Log the current lr in the epoch banner and history metrics. Note resume caveat: optimizer state is not restored on resume, so the schedule restarts too — document it. Update tests/test_training.py.
 ----
 Priority:   70
 Status: ToDo
@@ -213,27 +275,11 @@ Implementation requirements:
 - LoRA-specific training configuration
 - Merge functionality to combine LoRA weights with base model
 ----
-Priority:   65
-Status: Done
-ID: train-log-m3xa
-Created: 2026-09-05T04:25:00Z
-Updated: 2026-09-05T06:30:00Z
-
-agi2/semantic: persist training runs. train_model only prints to stdout, so a run's per-epoch history is lost unless the user remembered to tee (the 2026-09-05 infonce milestone run's curve lives only in terminal scrollback). Add: (1) a plain-text log of everything currently printed, written to logs/train-<model>-<timestamp>.log (create logs/, gitignore it) alongside stdout; (2) the history dict train_model already builds (train_loss, epoch_times, metrics per epoch) dumped as trained/<model>_history.json next to the final checkpoint on every epoch (overwrite, crash-safe), so curves can be plotted and runs compared after the fact. No new dependencies — a tee-style writer and json.dump. Update tests/test_training.py.
-----
 Priority:   60
 Status: ToDo
 ID: api-zbgu
 
 Implement HTTP API server for model inference and training management
-----
-Priority:   60
-Status: Done
-ID: seq-bounds-v5yr
-Created: 2026-09-03T19:36:29Z
-Updated: 2026-09-04T07:55:00Z
-
-agi2/semantic: dataset-level boundary handling. TextDataset (src/dataset.py) slices training sequences blindly across utterance/document boundaries, so windows regularly straddle two unrelated utterances (the shakespeare_dialogue.txt corpus is ~31.6k utterances each terminated by <|endoftext|>). Once <|endoftext|> is a registered atomic special token, make the dataset boundary-aware: at minimum verify the marker survives as a single token in training sequences; better, align sequence starts to utterance boundaries so each window begins at the start of an utterance rather than mid-sentence (option: prevent windows from crossing a boundary, or accept crossing but always start on one). Consider making the behavior a TOML config flag. If variable-length sequences result, pad with the reserved <|pad|> token and mask padding out of the cosine-similarity loss. Requires the special-token registration work to land first; takes effect on the next retrain. Update tests/test_dataset.py.
 ----
 Priority:   58
 Status: ToDo
@@ -246,14 +292,6 @@ Status: ToDo
 ID: ngram-tok-pei4
 
 Implement an n-gram encoding tokenizer
-----
-Priority:   50
-Status: Done
-ID: freq-penalty-k9b2
-Created: 2026-09-03T08:29:05Z
-Updated: 2026-09-04T17:30:00Z
-
-Add an inference-time frequency penalty to text generation in semantic/src/generation.py. Before sampling in generate_text, subtract penalty * count from each token's cosine-similarity score, where count is the number of times that token already appears in the generated output (not the prompt). Add a repetition_penalty TOML parameter (default 0.0 = off) read by the generation entry scripts and passed through generate_text; apply it after the corpus-vocab allowed_mask and before top-k/top-p. Cosine scores are bounded in [-1,1] before the temperature divide, so document a suggested range around 0.3-0.5 at temperature 0.3. Optionally also support no_repeat_ngram_size (default 0 = off) to hard-ban tokens completing an already-generated n-gram. Add unit tests (a penalized token's score drops proportionally to its count; disabled by default) and keep black/isort/mypy clean.
 ----
 Priority:   50
 Status: ToDo

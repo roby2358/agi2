@@ -3,18 +3,6 @@ ID: weighted-wxsw
 
 Weighted training sources - implement source weighting in TOML config to control importance of different training data sources (e.g., corpus.txt gets 1.0 weight, corpus01.txt gets 0.8 weight)
 ----
-Score:   70
-ID: svo-assoc-k9m2
-
-Generalize TDL-compiled HPSG facts into an open Subject-Verb-Object (SVO) associative database inside transformer FFN weights: keep the HPSG layer purely syntactic (extracting ARG1/ARG2 across active/passive voice, modifiers, negation, and wh filler-gap questions) and use each verb/noun token's own vector directly instead of closed-set predicates. Scale beyond (P*E)^2 via either dense superposition/bilinear folding (W += o (s * v)^T) or key-value FFN slots (W_down @ ReLU(W_up @ x + b)) supporting symmetric 3-way queries (S,V,?), (?,V,O), and (S,?,O), with optional TDL canonicalization for synonyms/converses and predicate-level inference axioms (e.g. transitivity)
-----
-Score:   65
-ID: hpsg-markov-izb8
-Created: 2026-12-10T09:44:42Z
-Updated: 2026-12-10T09:44:42Z
-
-Combine the compiled LinGO/HPSG fact-folding transformer (poyaysis/tdl_hpsg.py) with a compiled adaptive Markov chain inside a single transformer residual stream. Both circuits use the same outer-product fast-weight primitive (W += v k^T) in two complementary subspaces: (1) a semantic subspace where HPSG type-unification attention routes canonical (PRED, ARG1, ARG2) bindings into a soft, adaptive stochastic transition matrix P (normalized counts + recency decay instead of clamped 0/1 adjacency), enabling probabilistic multi-hop reachability (P^k) and smooth temporal belief updates without explicit resets; and (2) a surface subspace where the adaptive Markov chain tracks token-to-token transitions for fluent English answer generation (closing the token-to-token loop instead of returning Python dicts) and provides a statistical prior/fallback for structural ambiguity or out-of-lexicon tokens. Serves as a transparent, analytically compiled toy model of how surface induction heads and semantic binding circuits cooperate inside one transformer.
-----
 Score:   50
 ID: htp-vcyf
 
@@ -34,3 +22,17 @@ Score:   20
 ID: context-mgmt-kitf
 
 Add configurable context management strategies to InteractivePrompt for flexible conversation handling
+----
+Score:   70
+ID: svo-assoc-k9m2
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:32:39Z
+
+(Done) Generalize TDL-compiled HPSG facts into an open Subject-Verb-Object (SVO) associative database inside transformer FFN weights: keep the HPSG layer purely syntactic (extracting ARG1/ARG2 across active/passive voice, modifiers, negation, and wh filler-gap questions) and use each verb/noun token's own vector directly instead of closed-set predicates. Scale beyond (P*E)^2 via either dense superposition/bilinear folding (W += o (s * v)^T) or key-value FFN slots (W_down @ ReLU(W_up @ x + b)) supporting symmetric 3-way queries (S,V,?), (?,V,O), and (S,?,O), with optional TDL canonicalization for synonyms/converses and predicate-level inference axioms (e.g. transitivity)
+----
+Score:   65
+ID: hpsg-markov-izb8
+Created: 2026-12-10T09:44:42Z
+Updated: 2026-12-10T15:32:39Z
+
+(Done) Combine the compiled LinGO/HPSG fact-folding transformer (poyaysis/tdl_hpsg.py) with a compiled adaptive Markov chain inside a single transformer residual stream. Both circuits use the same outer-product fast-weight primitive (W += v k^T) in two complementary subspaces: (1) a semantic subspace where HPSG type-unification attention routes canonical (PRED, ARG1, ARG2) bindings into a soft, adaptive stochastic transition matrix P (normalized counts + recency decay instead of clamped 0/1 adjacency), enabling probabilistic multi-hop reachability (P^k) and smooth temporal belief updates without explicit resets; and (2) a surface subspace where the adaptive Markov chain tracks token-to-token transitions for fluent English answer generation (closing the token-to-token loop instead of returning Python dicts) and provides a statistical prior/fallback for structural ambiguity or out-of-lexicon tokens. Serves as a transparent, analytically compiled toy model of how surface induction heads and semantic binding circuits cooperate inside one transformer.
