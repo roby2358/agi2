@@ -575,10 +575,14 @@ class MarkovFFN(nn.Module):
     ) -> str:
         """Render a grounded `(term0, relation, term1)` triple using compiled surface phrasing."""
         rel_lower = relation.lower()
+        if rel_lower == "is":
+            return f"{term0} is {term1}."
+        if rel_lower in ("in", "on", "at", "near", "from", "with", "above", "over", "under", "below"):
+            return f"{term0} is {rel_lower} {term1}."
+        if rel_lower == "have":
+            return f"{term0} has {term1}."
         if rel_lower == "report":
             return f"{term0} reports to {term1}."
-        if rel_lower == "above":
-            return f"{term0} is above {term1}."
         if rel_lower == "know":
             return f"{term0} knows {term1}."
         if rel_lower.endswith(("s", "x", "z", "ch", "sh")):

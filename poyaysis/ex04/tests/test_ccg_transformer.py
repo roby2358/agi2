@@ -136,6 +136,31 @@ class CCGTransformerTests(unittest.TestCase):
         with self.assertRaises(OutOfGrammarError):
             m.ask("Tell me a sea story.")
 
+    def test_general_copula_spatial_and_open_relations(self):
+        m = CCGTransformer()
+        m.read(
+            "Ahab is Captain. "
+            "Starbuck is first mate. "
+            "Pequod is a ship. "
+            "A ship is a boat. "
+            "Ahab is on the Pequod. "
+            "Pequod is in Nantucket. "
+            "Ahab has a ship."
+        )
+        self.assertTrue(m.ask("Is Ahab Captain?").answer)
+        self.assertTrue(m.ask("Is Starbuck mate?").answer)
+        self.assertEqual(m.ask("Who is Captain?").answer, ["Ahab"])
+        self.assertEqual(m.ask("What is Ahab?").answer, ["Captain"])
+        # Transitive IS-A inheritance: Pequod -> ship -> boat
+        self.assertTrue(m.ask("Is Pequod a ship?").answer)
+        self.assertTrue(m.ask("Is Pequod a boat?").answer)
+        self.assertEqual(set(m.ask("What is Pequod?").answer), {"ship", "boat"})
+        # Spatial & possessive relations
+        self.assertTrue(m.ask("Is Ahab on the Pequod?").answer)
+        self.assertEqual(m.ask("Who is on the Pequod?").answer, ["Ahab"])
+        self.assertTrue(m.ask("Is Pequod in Nantucket?").answer)
+        self.assertTrue(m.ask("Does Ahab have a ship?").answer)
+
 
 if __name__ == "__main__":
     unittest.main()

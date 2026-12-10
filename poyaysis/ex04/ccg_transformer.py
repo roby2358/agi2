@@ -72,8 +72,10 @@ F_ARG1_BOUND = CATEGORY_DIM + 20
 F_ARG1_WH = CATEGORY_DIM + 21
 F_ARG1_ALT_BOUND = CATEGORY_DIM + 22
 F_REL_BOUND = CATEGORY_DIM + 23
+F_COPULA = CATEGORY_DIM + 24
+F_TITLE = CATEGORY_DIM + 25
 
-SEM_START = CATEGORY_DIM + 24
+SEM_START = CATEGORY_DIM + 26
 SL_TOK = slice(SEM_START, SEM_START + FIELD_DIM)
 SL_ARG0 = slice(SEM_START + FIELD_DIM, SEM_START + 2 * FIELD_DIM)
 SL_ARG0_ALT = slice(SEM_START + 2 * FIELD_DIM, SEM_START + 3 * FIELD_DIM)
@@ -81,7 +83,7 @@ SL_ARG1 = slice(SEM_START + 3 * FIELD_DIM, SEM_START + 4 * FIELD_DIM)
 SL_ARG1_ALT = slice(SEM_START + 4 * FIELD_DIM, SEM_START + 5 * FIELD_DIM)
 SL_REL = slice(SEM_START + 5 * FIELD_DIM, SEM_START + 6 * FIELD_DIM)
 
-D_MODEL = SEM_START + 6 * FIELD_DIM  # 98 + 24 + 72 = 194
+D_MODEL = SEM_START + 6 * FIELD_DIM  # 98 + 26 + 72 = 196
 
 # Category tree node slices (7 nodes x 14 dims)
 _N_ROOT = slice(0 * NODE_DIM, 1 * NODE_DIM)
@@ -192,6 +194,7 @@ class CCGBlock(nn.Module):
         self.register_buffer("cat_s", encode_category(Atom("S")))
         self.register_buffer("cat_s_bwd_np", encode_category(parse_category("S\\NP")))
         self.register_buffer("cat_s_fwd_np", encode_category(parse_category("S/NP")))
+        self.register_buffer("cat_trans_pred", encode_category(parse_category("(S\\NP)/NP")))
         self.register_buffer("cat_np_mod", encode_category(parse_category("N\\N")))
         self.requires_grad_(False)
 
@@ -273,8 +276,45 @@ class CCGBlock(nn.Module):
         r_is_s_bwd_np = _exact_vec_eq(r_cat, self.cat_s_bwd_np.unsqueeze(0)) > 0.5
 
         # ------------------------------------------------------------------
-        # Step A: Absorb transparent modifiers / auxiliaries / negation / CONJ
+        # Step A: Coerce bare title nouns, promote standalone copulas, absorb AUX/NEG/MOD
         # ------------------------------------------------------------------
+        # 0a) Bare title nouns (`captain`, `mate`, `sailor`, `harpooneer`) with no right
+        #     noun neighbor coerce from `N/N` to `NP` (so "Ahab is the captain." works).
+        for i in range(T):
+            if not active[i] or h[i, F_TITLE] < 0.5:
+                continue
+            if _exact_vec_eq(cat[i], self.cat_np) > 0.5:
+                continue
+            has_right_noun = bool(
+                has_right[i] > 0.5
+                and (
+                    r_is_np[i]
+                    or (right_h[i, F_TITLE] > 0.5)
+                    or float(_exact_vec_eq(_normalize_n_to_np(_cat_subtree_root(r_cat[i])), _normalize_n_to_np(_cat_subtree_root(self.cat_np))).item()) > 0.5
+                )
+            )
+            if not has_right_noun:
+                h[i, SL_CAT] = self.cat_np
+                return h, True
+
+        # 0b) Copula promotion: `is`/`Is`/`are`/`was`/`were` becomes `(S\NP)/NP` with
+        #     `rel=is` when no other predicate or `between` exists in the sentence.
+        for i in range(T):
+            if not active[i] or h[i, F_AUX] < 0.5 or h[i, F_COPULA] < 0.5:
+                continue
+            same_s = (sent_ids == sent_ids[i]) & active
+            has_other_pred = bool(
+                ((h[:, F_PRED] > 0.5) & same_s).any()
+                or ((h[:, F_BETWEEN] > 0.5) & same_s).any()
+            )
+            if not has_other_pred:
+                h[i, SL_CAT] = self.cat_trans_pred
+                h[i, F_AUX] = 0.0
+                h[i, F_PRED] = 1.0
+                h[i, SL_REL] = h[i, SL_TOK]
+                h[i, F_REL_BOUND] = 1.0
+                return h, True
+
         # 1) AUX / NEG / MOD attach to their nearest right (or left) active neighbor.
         for i in range(T):
             if not active[i]:
@@ -304,6 +344,30 @@ class CCGBlock(nn.Module):
                     h[target, F_QUES] = 1.0
                 h[i, F_ACTIVE] = 0.0
                 return h, True
+
+        # 1b) Inverted copula polar question: `Is  NP_1  NP_2 -> S` (e.g. "Is Ahab Captain?")
+        for i in range(T):
+            if (
+                not active[i]
+                or h[i, F_COPULA] < 0.5
+                or h[i, F_PRED] < 0.5
+                or h[i, F_QUES] < 0.5
+                or has_left[i] > 0.5
+                or has_right[i] < 0.5
+            ):
+                continue
+            rj = int(right_idx[i].item())
+            if r_is_np[i] and has_right[rj] > 0.5:
+                rrj = int(right_idx[rj].item())
+                if is_np[rrj]:
+                    h[i, SL_CAT] = self.cat_s
+                    self._bind_arg0_from(h, i, rj)
+                    self._bind_arg1_from(h, i, rrj)
+                    self._merge_features(h, i, rj)
+                    self._merge_features(h, i, rrj)
+                    h[rj, F_ACTIVE] = 0.0
+                    h[rrj, F_ACTIVE] = 0.0
+                    return h, True
 
         # 2) NP Coordination: `NP  and  NP  ->  NP` carrying both entity codes.
         for i in range(T):
@@ -431,6 +495,22 @@ class CCGBlock(nn.Module):
                 h[rj, SL_CAT] = self.cat_s
                 h[rj, F_ARG0_WH] = 1.0
                 h[rj, F_ARG0_BOUND] = 1.0
+                h[rj, F_QUES] = 1.0
+                self._merge_features(h, rj, i)
+                h[i, F_ACTIVE] = 0.0
+                return h, True
+
+        # Copular What-query: `What  [is <NP>: S\NP] -> S` (asks `(NP, is, ?)`)
+        for i in range(T):
+            if not active[i] or h[i, F_WH_REL] < 0.5 or has_right[i] < 0.5:
+                continue
+            rj = int(right_idx[i].item())
+            if r_is_s_bwd_np[i] and h[rj, F_COPULA] > 0.5 and h[rj, F_ARG1_BOUND] > 0.5:
+                h[rj, SL_CAT] = self.cat_s
+                h[rj, SL_ARG0] = h[rj, SL_ARG1]
+                h[rj, F_ARG0_BOUND] = 1.0
+                h[rj, F_ARG1_WH] = 1.0
+                h[rj, F_ARG1_BOUND] = 1.0
                 h[rj, F_QUES] = 1.0
                 self._merge_features(h, rj, i)
                 h[i, F_ACTIVE] = 0.0
@@ -698,6 +778,10 @@ class CCGTransformer(nn.Module):
                 row[F_REL_OBJ] = 1.0
             if feats.get("role") == "between":
                 row[F_BETWEEN] = 1.0
+            if feats.get("copula") == "true":
+                row[F_COPULA] = 1.0
+            if feats.get("role") == "title":
+                row[F_TITLE] = 1.0
             if entry.category == Atom("CONJ"):
                 row[F_CONJ] = 1.0
             if entry.category == Atom("MOD"):

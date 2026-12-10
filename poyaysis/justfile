@@ -2,57 +2,57 @@ set windows-shell := ["cmd.exe", "/D", "/C"]
 
 # Fit a shared BPE vocabulary on training.txt and Moby Dick.
 train-tokenizer vocab_size="4096":
-    python train_tokenizer.py --vocab-size {{vocab_size}}
+    uv run python train_tokenizer.py --vocab-size {{vocab_size}}
 
 alias cc-tokenizer := train-tokenizer
 
 # Score explicit memory, compiled lookup weights, and the one-hop baseline.
 cc-lookup:
-    python ex01/score_lookup.py
+    uv run python ex01/score_lookup.py
 
 cc-test-parser:
-    python -m unittest discover -s ex01/tests
-    python -m unittest discover -s ex02/tests
-    python -m unittest discover -s ex03/tests
-    python -m unittest discover -s ex04/tests
+    uv run python -m unittest discover -s ex01/tests
+    uv run python -m unittest discover -s ex02/tests
+    uv run python -m unittest discover -s ex03/tests
+    uv run python -m unittest discover -s ex04/tests
 
 # Separate processes keep source examples out of target evaluation.
 cc-transfer:
-    python ex01/transfer.py fit
-    python ex01/transfer.py score
+    uv run python ex01/transfer.py fit
+    uv run python ex01/transfer.py score
 
 # Run the saved operation through the looped transformer and score the ablation.
 cc-transformer:
-    python ex01/relation_transformer.py
+    uv run python ex01/relation_transformer.py
 
 # Compile fact-reading activations and interrogate fresh engines.
 cc-acquire-facts:
-    python ex02/acquire_facts.py
+    uv run python ex02/acquire_facts.py
 
 # Train a content-attention reader, fold its activations into a dense FFN update.
 cc-context-weights:
-    python ex02/context_weights.py
+    uv run python ex02/context_weights.py
 
 # Run the same experiment with analytically constructed base weights.
 cc-compiled-base:
-    python ex02/context_weights.py compiled
+    uv run python ex02/context_weights.py compiled
 
 # Compile the LinGO/HPSG TDL grammar into transformer weights and run probes.
 cc-hpsg:
-    python ex03/tdl_hpsg.py
+    uv run python ex03/tdl_hpsg.py
 
 # Interactive HPSG transformer REPL.
 chat-hpsg:
-    python ex03/chat_hpsg.py
+    uv run python ex03/chat_hpsg.py
 
 # Compile ex04 CCGTransformer base weights to ex04/ccg_weights.pt.
 compile-ccg:
-    python ex04/compile_ccg.py
+    uv run python ex04/compile_ccg.py
 
 # Run the isolated two-process looped CCG + FFN DB + MDL Markov experiment.
 cc-ccg:
-    python ex04/experiment.py
+    uv run python ex04/experiment.py
 
 # Interactive looped CCG + FFN DB + MDL Markov REPL (loads ex04/ccg_weights.pt).
 chat-ccg:
-    python ex04/chat_ccg.py
+    uv run python ex04/chat_ccg.py

@@ -4,6 +4,14 @@
 # to open-vocabulary NP entries keyed directly by their frozen BPE token ID.
 
 [RELATIONS]
+is       transitive=true
+have     transitive=false
+in       transitive=true
+on       transitive=false
+at       transitive=false
+near     transitive=false
+from     transitive=false
+with     transitive=false
 report   transitive=true
 know     transitive=false
 follow   transitive=true
@@ -11,6 +19,20 @@ command  transitive=true
 see      transitive=false
 hear     transitive=false
 answer   transitive=false
+fear     transitive=false
+love     transitive=false
+help     transitive=false
+watch    transitive=false
+lead     transitive=true
+find     transitive=false
+meet     transitive=false
+call     transitive=false
+tell     transitive=false
+respect  transitive=false
+sail     transitive=false
+hunt     transitive=false
+own      transitive=false
+live     transitive=false
 above    transitive=true  converse_of=report
 over     transitive=true  converse_of=report
 under    transitive=true  alias_of=report
@@ -18,6 +40,9 @@ below    transitive=true  alias_of=report
 
 [LEXICON]
 # --- Predicates (active & passive) ---
+has         (S\NP)/NP          lemma=have     voice=active
+have        (S\NP)/NP          lemma=have     voice=active
+had         (S\NP)/NP          lemma=have     voice=active
 report      (S\NP)/PP          lemma=report   voice=active
 reports     (S\NP)/PP          lemma=report   voice=active
 know        (S\NP)/NP          lemma=know     voice=active
@@ -35,8 +60,35 @@ hear        (S\NP)/NP          lemma=hear     voice=active
 heard       (S\NP)/PP          lemma=hear     voice=passive
 answer      (S\NP)/NP          lemma=answer   voice=active
 answered    (S\NP)/PP          lemma=answer   voice=passive
+fear        (S\NP)/NP          lemma=fear     voice=active
+love        (S\NP)/NP          lemma=love     voice=active
+help        (S\NP)/NP          lemma=help     voice=active
+watch       (S\NP)/NP          lemma=watch    voice=active
+lead        (S\NP)/NP          lemma=lead     voice=active
+find        (S\NP)/NP          lemma=find     voice=active
+found       (S\NP)/PP          lemma=find     voice=passive
+meet        (S\NP)/NP          lemma=meet     voice=active
+met         (S\NP)/PP          lemma=meet     voice=passive
+call        (S\NP)/NP          lemma=call     voice=active
+called      (S\NP)/PP          lemma=call     voice=passive
+tell        (S\NP)/NP          lemma=tell     voice=active
+told        (S\NP)/PP          lemma=tell     voice=passive
+respect     (S\NP)/NP          lemma=respect  voice=active
+sail        (S\NP)/NP          lemma=sail     voice=active
+sails       (S\NP)/NP          lemma=sail     voice=active
+sailed      (S\NP)/PP          lemma=sail     voice=passive
+hunt        (S\NP)/NP          lemma=hunt     voice=active
+own         (S\NP)/NP          lemma=own      voice=active
+live        (S\NP)/NP          lemma=live     voice=active
+lives       (S\NP)/NP          lemma=live     voice=active
 
 # --- Relational prepositions / converses (copular predicates) ---
+in          (S\NP)/NP          lemma=in       voice=active
+on          (S\NP)/NP          lemma=on       voice=active
+at          (S\NP)/NP          lemma=at       voice=active
+near        (S\NP)/NP          lemma=near     voice=active
+from        (S\NP)/NP          lemma=from     voice=active
+with        (S\NP)/NP          lemma=with     voice=active
 above       (S\NP)/NP          lemma=above    voice=active
 over        (S\NP)/NP          lemma=over     voice=active
 under       (S\NP)/NP          lemma=under    voice=active
@@ -48,10 +100,11 @@ by          PP/NP              role=agent
 between     PP/NP              role=between
 
 # --- Auxiliaries & copulas ---
-is          AUX                force=decl
-Is          AUX                force=ques
-are         AUX                force=decl
-was         AUX                force=decl
+is          AUX                force=decl     lemma=is copula=true
+Is          AUX                force=ques     lemma=is copula=true
+are         AUX                force=decl     lemma=is copula=true
+was         AUX                force=decl     lemma=is copula=true
+were        AUX                force=decl     lemma=is copula=true
 does        AUX                force=decl
 Does        AUX                force=ques
 do          AUX                force=decl
