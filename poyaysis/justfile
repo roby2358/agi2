@@ -17,3 +17,19 @@ cc-test-parser:
 cc-transfer:
     python transfer.py fit
     python transfer.py score
+
+# Run the saved operation through the looped transformer and score the ablation.
+cc-transformer:
+    python relation_transformer.py
+
+# Compile fact-reading activations and interrogate fresh engines.
+cc-acquire-facts:
+    python acquire_facts.py
+
+# Train a content-attention reader, fold its activations into a dense FFN update.
+cc-context-weights:
+    python context_weights.py
+
+# Run the same experiment with analytically constructed base weights.
+cc-compiled-base:
+    python context_weights.py compiled

@@ -26,3 +26,25 @@ forward/backward relation reads from the labeled numerical and chronological
 chains. The second process reads only the saved operation, constructs fresh
 reporting forests, and scores the same questions with and without the operation.
 The parser supplies the meaning of each question form and the direct edge lookup.
+
+Run `just cc-transformer` to compile the saved operation into a standalone
+PyTorch reporting transformer and score the same 864 membership questions
+with the operation enabled and disabled. Input is word/punctuation IDs in a
+64-entry local vocabulary. The transformer builds fact slots from tokens and
+returns no/yes scores. A single linear-attention head reads the same fact
+slots on each iteration, using the previous query state as input. The saved
+direction sequence controls the orientation and number of reads.
+
+Run `just cc-acquire-facts` to test activation-derived fact memory. A reader
+process receives facts, encodes them with the frozen BPE vocabulary, and saves
+only compiled weight tensors. After it exits, a question-only process tests
+original, empty, and edited memories. The harness checks individual answers.
+
+Run `just cc-context-weights` for the learned transformer variant. It trains
+a tied self-attention block on synthetic two-fact episodes, freezes the base,
+and compiles reader activations into a query-side feed-forward projection.
+A fresh process receives only base weights, deltas, and BPE questions.
+
+Run `just cc-compiled-base` to repeat that experiment with deterministic
+base weights derived from the reporting template and vocabulary. This
+variant uses the same model class and folding test with zero optimizer steps.

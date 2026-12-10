@@ -78,10 +78,8 @@ def fit() -> None:
     print(f"Fit {dict(Counter(e.domain for e in examples))}; saved {steps} to {ARTIFACT.name}")
 
 
-def score() -> None:
-    steps = tuple(json.loads(ARTIFACT.read_text(encoding="utf-8"))["steps"])
+def reporting_exam():
     rng = random.Random(713)
-    totals, full, ablated = Counter(), Counter(), Counter()
     for trial in range(12):
         names = [f"Person{trial}_{i}" for i in range(6)]
         rng.shuffle(names)
@@ -91,23 +89,42 @@ def score() -> None:
         rng.shuffle(facts)
         for subject, target, indirect in product(names, names, (False, True)):
             phrase = "up the chain to" if indirect else "directly to"
-            state = encode_reporting(" ".join(facts), f"Does {subject} report {phrase} {target}?")
-            direct = bool((state.subject @ state.weight) @ state.target)
-            prediction = direct
-            if state.rule == CHAIN:
-                prediction |= bool(traverse(state.subject, state.weight, steps) @ state.target)
             manager = parents.get(subject)
             expected = manager == target or (indirect and parents.get(manager) == target)
             group = "direct questions"
             if indirect:
                 group = "requires second link" if expected and manager != target else "other chain questions"
-            totals[group] += 1
-            full[group] += prediction == expected
-            ablated[group] += direct == expected
+            yield " ".join(facts), f"Does {subject} report {phrase} {target}?", expected, group
+
+
+def score_exam(predict_pair) -> None:
+    totals, full, ablated = Counter(), Counter(), Counter()
+    for facts, question, expected, group in reporting_exam():
+        prediction, direct = predict_pair(facts, question)
+        totals[group] += 1
+        full[group] += prediction == expected
+        ablated[group] += direct == expected
     for group, count in totals.items():
         print(f"{group}: artifact {full[group]}/{count}, removed {ablated[group]}/{count}")
-    if full != totals or ablated["requires second link"] != 0:
+    if full != totals or any(
+        ablated[group] != (0 if group == "requires second link" else total)
+        for group, total in totals.items()
+    ):
         raise SystemExit("Transfer check failed")
+
+
+def score() -> None:
+    steps = tuple(json.loads(ARTIFACT.read_text(encoding="utf-8"))["steps"])
+
+    def predict_pair(facts, question):
+        state = encode_reporting(facts, question)
+        direct = bool((state.subject @ state.weight) @ state.target)
+        prediction = direct
+        if state.rule == CHAIN:
+            prediction |= bool(traverse(state.subject, state.weight, steps) @ state.target)
+        return prediction, direct
+
+    score_exam(predict_pair)
 
 
 if __name__ == "__main__":

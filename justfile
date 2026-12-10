@@ -14,6 +14,14 @@ cc-lookup: poyaysis::cc-lookup
 
 cc-transfer: poyaysis::cc-transfer
 
+cc-transformer: poyaysis::cc-transformer
+
+cc-acquire-facts: poyaysis::cc-acquire-facts
+
+cc-context-weights: poyaysis::cc-context-weights
+
+cc-compiled-base: poyaysis::cc-compiled-base
+
 # Explain how these recipes work
 help:
     @echo 'Usage:'
