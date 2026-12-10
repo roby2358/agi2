@@ -698,7 +698,8 @@ class CCGTransformer(nn.Module):
             if (h[mask, F_QUES] > 0.5).any():
                 h[mask, F_QUES] = 1.0
 
-        for _ in range(self.max_steps):
+        steps = max(self.max_steps, 2 * h.shape[0])
+        for _ in range(steps):
             h, changed = self.block(h, sent_ids, emitted)
             if not changed:
                 break

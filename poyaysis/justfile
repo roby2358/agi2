@@ -14,6 +14,7 @@ cc-test-parser:
     python -m unittest discover -s ex01/tests
     python -m unittest discover -s ex02/tests
     python -m unittest discover -s ex03/tests
+    python -m unittest discover -s ex04/tests
 
 # Separate processes keep source examples out of target evaluation.
 cc-transfer:
@@ -43,3 +44,11 @@ cc-hpsg:
 # Interactive HPSG transformer REPL.
 chat-hpsg:
     python ex03/chat_hpsg.py
+
+# Run the isolated two-process looped CCG + FFN DB + MDL Markov experiment.
+cc-ccg:
+    python ex04/experiment.py
+
+# Interactive looped CCG + FFN DB + MDL Markov REPL.
+chat-ccg:
+    python ex04/chat_ccg.py

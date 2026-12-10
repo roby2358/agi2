@@ -1,0 +1,262 @@
+"""Interactive REPL for the ex04 Looped CCG Transformer + FFN DB + MDL Markov.
+
+Usage:
+  /work/agi2/.venv-container/bin/python poyaysis/ex04/chat_ccg.py
+  /work/agi2/.venv-container/bin/python poyaysis/ex04/chat_ccg.py "Starbuck, who reports to Ahab, knows Ishmael. Who reports to Ahab?"
+
+REPL commands:
+  :sample  Pre-fill the prompt with a rich CCG passage ready to edit or extend
+  :spec    Print architecture, parameter, and Markov chain specifications
+  :db      Show stored (term0, relation, term1) triples in AssociativeMemoryFFN
+  :vocab   Show declared lexicon entries from lexicon.ccg
+  :reset   Clear AssociativeMemoryFFN and Markov state
+  :quit    Exit
+"""
+
+from __future__ import annotations
+
+import random
+import re
+import sys
+from pathlib import Path
+
+try:
+    import termios
+    import tty
+except ImportError:  # pragma: no cover
+    termios = None
+    tty = None
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from ccg_transformer import CCGTransformer, D_MODEL, OutOfGrammarError
+from markov import Markov, tokenize_text
+
+SAMPLE_PASSAGE = (
+    "The brave first mate Starbuck, who reports directly to Ahab, knows Ishmael. "
+    "Stubb and Flask report to Ahab. "
+    "Ishmael reports to Starbuck. "
+    "Stubb does not report to Starbuck. "
+)
+
+
+def read_line_with_prefill(prompt: str, prefill: str = "") -> str:
+    """Read a line from stdin, pre-filling an editable buffer when possible."""
+    if not prefill:
+        return input(prompt)
+    if not sys.stdin.isatty() or termios is None or tty is None:
+        print(f"{prompt}{prefill}", end="", flush=True)
+        return prefill + input()
+
+    fd = sys.stdin.fileno()
+    old_settings = termios.tcgetattr(fd)
+    buf = list(prefill)
+    sys.stdout.write(f"{prompt}{prefill}")
+    sys.stdout.flush()
+    try:
+        tty.setraw(fd)
+        while True:
+            ch = sys.stdin.read(1)
+            if ch in ("\r", "\n"):
+                sys.stdout.write("\r\n")
+                sys.stdout.flush()
+                return "".join(buf)
+            if ch == "\x03":
+                sys.stdout.write("^C\r\n")
+                sys.stdout.flush()
+                raise KeyboardInterrupt
+            if ch == "\x04":
+                if not buf:
+                    sys.stdout.write("\r\n")
+                    sys.stdout.flush()
+                    raise EOFError
+            elif ch in ("\x7f", "\x08"):
+                if buf:
+                    buf.pop()
+                    sys.stdout.write("\b \b")
+                    sys.stdout.flush()
+            elif ch == "\x15":
+                if buf:
+                    sys.stdout.write("\b \b" * len(buf))
+                    sys.stdout.flush()
+                    buf.clear()
+            elif ch == "\x1b":
+                nxt = sys.stdin.read(1)
+                if nxt == "[":
+                    while True:
+                        c = sys.stdin.read(1)
+                        if c.isalpha() or c == "~":
+                            break
+            elif ch >= " ":
+                buf.append(ch)
+                sys.stdout.write(ch)
+                sys.stdout.flush()
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.?;])\s+", text.strip())
+    return [p.strip() for p in parts if p.strip()]
+
+
+def process_turn(
+    engine: CCGTransformer,
+    chain: Markov,
+    text: str,
+    rng: random.Random | None = None,
+) -> list[str]:
+    """Process one user turn: fold facts, answer questions, or fall back to Markov."""
+    active_rng = rng if rng is not None else random.Random(17)
+    outputs: list[str] = []
+    sentences = split_sentences(text)
+
+    for sent in sentences:
+        is_question = sent.endswith("?") or sent.split()[0] in (
+            "Does",
+            "Is",
+            "Do",
+            "Who",
+            "What",
+            "How",
+        )
+        if is_question:
+            try:
+                res = engine.ask(sent)
+                if res.kind == "yes_no":
+                    if res.answer and res.triples:
+                        t0, rel, t1 = res.triples[0]
+                        outputs.append(
+                            f"Yes. {chain.verbalize_triple(t0, rel, t1, rng=active_rng)}"
+                        )
+                    else:
+                        outputs.append("No.")
+                else:
+                    if not res.triples:
+                        outputs.append("Unknown.")
+                    else:
+                        rendered = [
+                            chain.verbalize_triple(t0, rel, t1, rng=active_rng)
+                            for t0, rel, t1 in res.triples
+                        ]
+                        outputs.append(" ".join(rendered))
+            except OutOfGrammarError:
+                toks = [t for grp in tokenize_text(sent) for t in grp]
+                fb = chain.fallback_reply(toks, max_tokens=14, rng=active_rng)
+                outputs.append(f"[markov fallback] {fb}" if fb else "[markov fallback] (empty)")
+        else:
+            try:
+                before = set(engine.list_triples_readable())
+                engine.read(sent)
+                after = set(engine.list_triples_readable())
+                chain.add_text(sent)
+                added = sorted(after - before)
+                if added:
+                    formatted = ", ".join(f"({t0}, {r}, {t1})" for t0, r, t1 in added)
+                    outputs.append(f"[stored] {formatted}")
+                else:
+                    # Could be negated, duplicate, or out-of-grammar prose
+                    extracted = engine.extract_triples(sent)
+                    if any(tr.negated for tr in extracted):
+                        outputs.append("[negated — not stored]")
+                    elif extracted:
+                        outputs.append("[already stored]")
+                    else:
+                        toks = [t for grp in tokenize_text(sent) for t in grp]
+                        fb = chain.fallback_reply(toks, max_tokens=14, rng=active_rng)
+                        outputs.append(
+                            f"[markov fallback] {fb}" if fb else "[noted in markov]"
+                        )
+            except OutOfGrammarError:
+                chain.add_text(sent)
+                toks = [t for grp in tokenize_text(sent) for t in grp]
+                fb = chain.fallback_reply(toks, max_tokens=14, rng=active_rng)
+                outputs.append(f"[markov fallback] {fb}" if fb else "[noted in markov]")
+
+    return outputs
+
+
+def print_spec(engine: CCGTransformer, chain: Markov) -> None:
+    total_params = sum(p.numel() for p in engine.parameters())
+    mem_params = sum(p.numel() for p in engine.memory.parameters())
+    active_slots = len(engine.memory.list_triples())
+    link_count = sum(
+        sum(1 for c in s.values() if c > 0) for s in chain.links.values()
+    )
+    print("ex04 Looped CCG Transformer + FFN Associative DB + MDL Markov:")
+    print(f"  Lexicon          : lexicon.ccg ({len(engine.lexicon.entries_by_surface)} entries, {len(engine.lexicon.relations)} relations)")
+    print(f"  Tokenizer        : tokenizer.json (frozen BPE, vocab={engine.lexicon.vocab_size})")
+    print(f"  Residual dim     : {D_MODEL} (98 cat + 24 feat + 72 bipolar semantic IDs)")
+    print(f"  Looped CCGBlock  : max_steps={engine.max_steps} (>, <, >B, rel clauses, coordination)")
+    print(f"  AssociativeMemory: W_down @ ReLU(W_up @ x + b), slots={active_slots}/{engine.memory.max_slots} ({mem_params} params)")
+    print(f"  Total params     : {total_params}")
+    print(f"  Markov chain     : max_n={chain.max_n}, active MDL links={link_count}")
+
+
+def print_vocab(engine: CCGTransformer) -> None:
+    print("Declared entries in lexicon.ccg (plus open-vocabulary BPE nouns):")
+    for surface, entry in sorted(engine.lexicon.entries_by_surface.items()):
+        print(f"  {surface:<12} {str(entry.category):<16} lemma={entry.lemma}")
+
+
+def print_db(engine: CCGTransformer) -> None:
+    triples = engine.list_triples_readable()
+    if not triples:
+        print("(AssociativeMemoryFFN is empty)")
+        return
+    for t0, rel, t1 in triples:
+        print(f"  ({t0}, {rel}, {t1})")
+
+
+def main() -> None:
+    engine = CCGTransformer()
+    chain = Markov(max_n=3, rng=random.Random(17))
+
+    if len(sys.argv) > 1:
+        text = " ".join(sys.argv[1:])
+        for line in process_turn(engine, chain, text):
+            print(line)
+        return
+
+    print("ex04 Looped CCG Transformer + FFN Associative DB + MDL Markov")
+    print("Type facts + questions (e.g. 'Starbuck, who reports to Ahab, knows Ishmael. Who reports to Ahab?')")
+    print("Commands: :sample, :spec, :db, :vocab, :reset, :quit\n")
+
+    prefill = ""
+    while True:
+        try:
+            line = read_line_with_prefill("> ", prefill=prefill).strip()
+            prefill = ""
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+
+        if not line:
+            continue
+        if line == ":quit":
+            break
+        if line == ":sample":
+            prefill = SAMPLE_PASSAGE
+            continue
+        if line == ":spec":
+            print_spec(engine, chain)
+            continue
+        if line == ":db":
+            print_db(engine)
+            continue
+        if line == ":vocab":
+            print_vocab(engine)
+            continue
+        if line == ":reset":
+            engine.memory.reset_memory()
+            chain = Markov(max_n=3, rng=random.Random(17))
+            print("Memory and Markov chain cleared.")
+            continue
+
+        for out in process_turn(engine, chain, line):
+            print(out)
+
+
+if __name__ == "__main__":
+    main()

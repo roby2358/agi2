@@ -99,6 +99,31 @@ agi2/semantic: dense training targets — train every position, not just each wi
 ----
 Priority:   91
 Status: Done
+ID: ex04-integ-c2i8
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:46:33Z
+
+Goal: Wire `CCGTransformer` (`poyaysis/ex04/ccg_transformer.py`) and the adaptive `Markov` module (`poyaysis/ex04/markov.py`) together into an isolated two-process experiment (`poyaysis/ex04/experiment.py`), an interactive REPL (`poyaysis/ex04/chat_ccg.py`), `poyaysis/justfile` recipes, and end-to-end integration tests.
+
+Settled design:
+- **Isolated two-process experiment (`poyaysis/ex04/experiment.py`):**
+  - Following `ex03/tdl_hpsg.py`'s strict isolation protocol, spawn two separate Python subprocesses:
+    - `read` phase: compiles original and edited passages (including relative clauses, NP coordination, passive edits, negated distractors, and open-vocabulary terms) into `AssociativeMemoryFFN` weights (`torch.save`) and fits `Markov` on the read passages + verbalization seeds (saved to JSON).
+    - `ask` phase: fresh process creates a new `CCGTransformer` and `Markov`, loads ONLY the saved FFN weights and Markov JSON (never sees the passage text), and evaluates probes across `original`, `blank`, and `edited` conditions: verifies 100% factual accuracy (yes/no, 3-way queries, multi-hop transitive vs. direct/intransitive), verifies English verbalization of retrieved triples via `Markov`, and verifies `Markov` statistical fallback on out-of-grammar prompts.
+- **Interactive REPL (`poyaysis/ex04/chat_ccg.py`):**
+  - Supports both interactive REPL mode and CLI one-shot mode.
+  - Commands: `:sample` (prefills the editable prompt buffer using `termios`/`tty` raw-mode input so it works under `libedit`, populated with a passage exercising relative clauses, coordination, negation, and multiple relations), `:spec` (prints CCG transformer + AssociativeMemoryFFN + Markov parameters), `:db` (lists stored `(term0, relation, term1)` triples), `:vocab` (lists lexicon entries), `:reset`, `:quit`.
+  - On each user turn: declarative sentences fold into `AssociativeMemoryFFN` and update `Markov`; grammatical questions query `AssociativeMemoryFFN` and verbalize the answer in English via `Markov`; out-of-grammar prompts fall back to `Markov.fallback_reply`.
+- **Justfile (`poyaysis/justfile`):**
+  - Add `ex04/tests` to `cc-test-parser`, and add `cc-ccg` (`python ex04/experiment.py`) and `chat-ccg` (`python ex04/chat_ccg.py`).
+
+Done when:
+- `poyaysis/ex04/experiment.py`, `poyaysis/ex04/chat_ccg.py`, and `poyaysis/ex04/tests/test_ex04_integration.py` exist, and `poyaysis/justfile` is updated.
+- `/work/agi2/.venv-container/bin/python poyaysis/ex04/experiment.py` runs end-to-end with 100% probe verification across original/blank/edited conditions, verbalization, and fallback.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes all unit and integration tests (and `ex01`/`ex02`/`ex03` tests remain green).
+----
+Priority:   91
+Status: Done
 ID: infonce-w2qh
 Created: 2026-09-04T18:05:00Z
 Updated: 2026-09-04T19:10:00Z
