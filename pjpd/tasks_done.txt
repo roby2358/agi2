@@ -68,6 +68,29 @@ Done when:
 ----
 Priority:   92
 Status: Done
+ID: ex04-ccgxfmr-8eip
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:41:55Z
+
+Goal: Implement the analytically compiled looped CCG Transformer (`CCGTransformer`) in `poyaysis/ex04/ccg_transformer.py` that compiles `poyaysis/ex04/lexicon.ccg` into deterministic PyTorch weights, parses English sentences (including relative clauses and NP coordination), folds extracted `(term0, relation, term1)` triples into `AssociativeMemoryFFN`, and answers queries.
+
+Settled design:
+- Build `CCGTransformer(nn.Module)` in `poyaysis/ex04/ccg_transformer.py` on top of `ccg_lexicon.py`, `assoc_db.py`, and frozen `poyaysis/tokenizer.json`, with zero gradient training (`requires_grad_(False)`):
+  - **Embeddings:** deterministic compiled embedding matrix encoding each BPE token's CCG category stack (fixed depth), morphosyntactic feature bits (`voice`, `force`, `polarity`, `wh`, `direct`), and canonical token/lemma identity.
+  - **Looped CCG block:** a single shared transformer block (attention over nearest active left/right neighbors via active-span masking + ReLU combinator gates) iterated up to `max_steps` until convergence, implementing:
+    1. Forward Application (`X/Y  Y -> X`)
+    2. Backward Application (`Y  X\Y -> X`)
+    3. Forward Composition (`X/Y  Y/Z -> X/Z`)
+    with deterministic conflict resolution (application before composition, left-to-right) so no token is consumed twice in parallel.
+  - **Phenomena supported:** active & passive voice (*"Ahab is reported to by Starbuck"*), adjectives/adverbs (*"The brave first mate Starbuck always reports directly to Ahab"*), negation (*"Stubb does not report to Starbuck"* suppresses fact writing), wh-questions across all 3 slots (*"Who reports to Ahab?"*, *"Who does Starbuck report to?"*, *"How does Starbuck relate to Ahab?"* / *"What is the relation between Starbuck and Ahab?"*), yes/no direct & transitive questions, relative clauses (*"Starbuck, who reports to Ahab, knows Ishmael"* -> extracts both `(Starbuck, report, Ahab)` and `(Starbuck, know, Ishmael)`), and NP coordination (*"Starbuck and Stubb report to Ahab"* -> extracts both `(Starbuck, report, Ahab)` and `(Stubb, report, Ahab)`).
+  - **Read / Ask interface:** `read(text)` parses declarative sentences and compiles positive triples into `self.memory` (`AssociativeMemoryFFN`), returning the compiled memory `state_dict`; `ask(question)` parses an interrogative sentence through the same looped CCG block and queries `self.memory`, returning structured query results (and raising/signaling out-of-grammar cleanly so callers can invoke Markov fallback).
+
+Done when:
+- `poyaysis/ex04/ccg_transformer.py` and `poyaysis/ex04/tests/test_ccg_transformer.py` exist.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: deterministic weight compilation, active/passive paraphrase invariance, negation suppression, relative clause multi-triple extraction, NP coordination multi-triple extraction, all 3 open query forms + yes/no + transitive vs. `directly`-restricted queries, and open-vocabulary entity handling.
+----
+Priority:   92
+Status: Done
 ID: dense-tgt-r4mk
 Created: 2026-09-04T18:05:00Z
 Updated: 2026-09-04T18:30:00Z
