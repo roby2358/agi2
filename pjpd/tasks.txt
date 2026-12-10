@@ -1,26 +1,3 @@
-Priority:   95
-Status: ToDo
-ID: ex04-markov-chc4
-Created: 2026-12-10T15:32:39Z
-Updated: 2026-12-10T15:32:39Z
-
-Goal: Port the variable-order MDL adaptive Markov chain from ../yuwakisaweb/markov/js/markov.js into poyaysis/ex04/markov.py so ex04 has a faithful, serializable Python Markov module for English answer verbalization and out-of-grammar fallback.
-
-Settled design:
-- Implement `Markov(tokens, max_n, rng=None)` in `poyaysis/ex04/markov.py` faithfully mirroring `../yuwakisaweb/markov/js/markov.js`:
-  - Boundary constants `START = "<"` and `END = ">"` wrapping each token group.
-  - `ngram_pairs`: record all `(prefix, suffix)` pairs with `1 <= len(prefix) <= max_n` and `1 <= len(suffix) <= max_n` using `"|"`-joined keys.
-  - `assign_credit`: top-down MDL credit assignment iterating total span `P + S` from largest to smallest; for each non-zero parent `(P, S)` with count `c`, subtract `c` (clamped at 0) from every contained same-split child `(p, s)` (`1 <= p <= P`, `1 <= s <= S`, `(p, s) != (P, S)`).
-  - `get_weighted_continuations(prefix_tokens)`: sum remaining positive MDL-adjusted counts across all matching suffix orders `1..max_n` for the tail of `prefix_tokens`.
-  - `generate_tokens(count, seed=None)`: weighted multi-token n-gram sampling emitting groups bounded by `START`/`END`, using an injectable `random.Random` instance for deterministic tests.
-- Add JSON serialization (`to_dict` / `from_dict` / `save` / `load`) so a fresh process can reload only the Markov state.
-- Add two helper methods on top of the chain: `verbalize_triple(term0, relation, term1, rng=None)` (seeds generation from `(term0, relation)` or learned templates to emit a fluent English sentence grounded in the triple) and `fallback_reply(prompt_tokens, max_tokens=16, rng=None)` (generates a continuation seeded from the tail of an out-of-grammar prompt).
-- Do not modify existing files in `poyaysis/ex01`, `ex02`, or `ex03`.
-
-Done when:
-- `poyaysis/ex04/markov.py` and `poyaysis/ex04/tests/test_markov.py` exist.
-- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: exact MDL credit subtraction against hand-computed examples matching `markov.js`, multi-order continuation merging, deterministic seeded generation, JSON save/load round-trip fidelity, triple verbalization, and out-of-grammar fallback generation.
-----
 Priority:   94
 Status: ToDo
 ID: ex04-ccglex-gpjn
