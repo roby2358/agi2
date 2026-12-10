@@ -1,28 +1,3 @@
-Priority:   93
-Status: ToDo
-ID: ex04-assocdb-ndfe
-Created: 2026-12-10T15:32:39Z
-Updated: 2026-12-10T15:32:39Z
-
-Goal: Implement a PyTorch key-value FFN slot memory (`AssociativeMemoryFFN`) in `poyaysis/ex04/assoc_db.py` storing open `(term0, relation, term1)` triples inside FFN weights and supporting 3-way associative queries and transitive multi-hop chaining.
-
-Settled design:
-- Implement `AssociativeMemoryFFN(nn.Module)` in `poyaysis/ex04/assoc_db.py` using frozen `poyaysis/tokenizer.json` BPE token IDs (vocab size 4096) encoded into fixed-dim orthogonal/sparse or random-orthogonal unit key vectors so arbitrary single-token terms and relations are stored without a closed entity/predicate table.
-- Represent each stored fact `(term0_id, rel_id, term1_id)` as a slot in an FFN layer `W_down @ ReLU(W_up @ x + b)` (with capacity `max_slots`, default e.g. 256, zero-initialized):
-  - `W_up` and `b` perform exact thresholded ReLU matching on any 2-of-3 query components (`(t0, rel, ?)`, `(?, rel, t1)`, `(t0, ?, t1)`) or all 3 (`(t0, rel, t1)` verification), activating only matching slots.
-  - `W_down` outputs the retrieved component vector(s) and confidence/polarity weight.
-  - Writing a triple compiles directly into the FFN slot weights (`write_triple(t0, rel, t1)` / `write_batch(...)`); writing a conflicting/updated triple for the same `(t0, rel)` when functional or explicit update overwrites/updates cleanly; negated facts do not write positive slots.
-- Support:
-  - `query_object(t0, rel, direct_only=False, transitive=False)` -> matching `term1` IDs (with cycle-safe iterative multi-hop FFN rollout when `transitive=True` and `not direct_only`).
-  - `query_subject(rel, t1, direct_only=False, transitive=False)` -> matching `term0` IDs (including multi-hop reverse reachability when transitive).
-  - `query_relation(t0, t1)` -> matching `rel` IDs connecting `t0` and `t1`.
-  - `verify(t0, rel, t1, direct_only=False, transitive=False)` -> bool.
-- All state lives strictly in PyTorch module buffers/parameters (`state_dict()`), serializable via `torch.save`/`torch.load(weights_only=True)` for isolated process transfer.
-
-Done when:
-- `poyaysis/ex04/assoc_db.py` and `poyaysis/ex04/tests/test_assoc_db.py` exist.
-- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: all 3 open query directions `(t0, rel, ?)`, `(?, rel, t1)`, `(t0, ?, t1)`, yes/no verification, open unseen BPE token IDs, cycle-safe multi-hop chaining on transitive vs. intransitive relations, edit/update behavior, and `state_dict()` save/load isolation into a fresh `AssociativeMemoryFFN`.
-----
 Priority:   92
 Status: ToDo
 ID: ex04-ccgxfmr-8eip
