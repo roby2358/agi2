@@ -21,6 +21,26 @@ Done when:
 - `poyaysis/ex04/markov.py` and `poyaysis/ex04/tests/test_markov.py` exist.
 - `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: exact MDL credit subtraction against hand-computed examples matching `markov.js`, multi-order continuation merging, deterministic seeded generation, JSON save/load round-trip fidelity, triple verbalization, and out-of-grammar fallback generation.
 ----
+Priority:   94
+Status: Done
+ID: ex04-ccglex-gpjn
+Created: 2026-12-10T15:32:39Z
+Updated: 2026-12-10T15:37:12Z
+
+Goal: Author the declarative CCG lexicon and parser in `poyaysis/ex04/lexicon.ccg` and `poyaysis/ex04/ccg_lexicon.py` over the frozen Moby-Dick BPE vocabulary (`poyaysis/tokenizer.json`), supporting open-vocabulary `(term0, relation, term1)` bindings.
+
+Settled design:
+- Create a human-readable declarative file `poyaysis/ex04/lexicon.ccg` with three sections:
+  1. `RELATIONS`: declares relation axioms such as `transitive: true/false` and optional converse pairs (e.g., `report` transitive, `know` intransitive, `above` converse of `report`).
+  2. `LEXICON`: maps single-token BPE words to CCG categories (e.g., `NP`, `N`, `PP`, `S`, `(S\NP)/PP`, `(S\NP)/NP`, `(N\N)/(S\NP)`, `(N\N)/(S/NP)`, `CONJ`, `NEG`, `AUX`, `WH`, `ADJ`, `ADV`), morphosyntactic features (`voice`, `force`, `polarity`, `wh`, `direct`), and optional canonical `lemma` (e.g., `reports`/`reported` -> `report`, `knows`/`knew` -> `know`).
+  3. Cover core reporting/knowledge vocabulary plus function words needed for active/passive voice, modifiers, negation, wh-questions (`Who`, `What`, `Does`, `Is`), relative clauses (`who`, `that`), and NP coordination (`and`).
+- Implement `poyaysis/ex04/ccg_lexicon.py` to parse `lexicon.ccg` into structured CCG category trees (fixed maximum slash depth, e.g., depth 3), validate that every listed surface form maps to a single BPE token ID in `poyaysis/tokenizer.json` (with leading space for words, raw for punctuation), and provide an open-vocabulary lookup: any unlisted single-token BPE word defaults to an open `NP` entry keyed directly by its BPE token ID, and any unlisted verb/relation slot can bind directly by its BPE token ID without needing a closed entity or predicate table.
+- Do not modify `poyaysis/tokenizer.json` or `ex01`/`ex02`/`ex03`.
+
+Done when:
+- `poyaysis/ex04/lexicon.ccg`, `poyaysis/ex04/ccg_lexicon.py`, and `poyaysis/ex04/tests/test_ccg_lexicon.py` exist.
+- `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex04/tests -v` passes, verifying: deterministic parsing of `lexicon.ccg`, single-token BPE validation for all entries, category tree encoding/decoding, lemma canonicalization, relation axioms (`transitive`), and open-vocabulary fallback for unseen single-token BPE nouns/entities.
+----
 Priority:   92
 Status: Done
 ID: dense-tgt-r4mk

@@ -1,0 +1,103 @@
+# Declarative CCG lexicon and relation axioms for ex04.
+# Every listed surface form is validated at compile time to be a single BPE
+# token in poyaysis/tokenizer.json. Unlisted single-token BPE words default
+# to open-vocabulary NP entries keyed directly by their frozen BPE token ID.
+
+[RELATIONS]
+report   transitive=true
+know     transitive=false
+follow   transitive=true
+command  transitive=true
+see      transitive=false
+hear     transitive=false
+answer   transitive=false
+above    transitive=true  converse_of=report
+over     transitive=true  converse_of=report
+under    transitive=true  alias_of=report
+below    transitive=true  alias_of=report
+
+[LEXICON]
+# --- Predicates (active & passive) ---
+report      (S\NP)/PP          lemma=report   voice=active
+reports     (S\NP)/PP          lemma=report   voice=active
+know        (S\NP)/NP          lemma=know     voice=active
+knows       (S\NP)/NP          lemma=know     voice=active
+knew        (S\NP)/NP          lemma=know     voice=active
+known       (S\NP)/PP          lemma=know     voice=passive
+follow      (S\NP)/NP          lemma=follow   voice=active
+followed    (S\NP)/PP          lemma=follow   voice=passive
+command     (S\NP)/NP          lemma=command  voice=active
+commanded   (S\NP)/PP          lemma=command  voice=passive
+see         (S\NP)/NP          lemma=see      voice=active
+saw         (S\NP)/NP          lemma=see      voice=active
+seen        (S\NP)/PP          lemma=see      voice=passive
+hear        (S\NP)/NP          lemma=hear     voice=active
+heard       (S\NP)/PP          lemma=hear     voice=passive
+answer      (S\NP)/NP          lemma=answer   voice=active
+answered    (S\NP)/PP          lemma=answer   voice=passive
+
+# --- Relational prepositions / converses (copular predicates) ---
+above       (S\NP)/NP          lemma=above    voice=active
+over        (S\NP)/NP          lemma=over     voice=active
+under       (S\NP)/NP          lemma=under    voice=active
+below       (S\NP)/NP          lemma=below    voice=active
+
+# --- Prepositions ---
+to          PP/NP              role=obj
+by          PP/NP              role=agent
+between     PP/NP              role=between
+
+# --- Auxiliaries & copulas ---
+is          AUX                force=decl
+Is          AUX                force=ques
+are         AUX                force=decl
+was         AUX                force=decl
+does        AUX                force=decl
+Does        AUX                force=ques
+do          AUX                force=decl
+Do          AUX                force=ques
+did         AUX                force=decl
+
+# --- Polarity (negation) ---
+not         NEG                polarity=neg
+never       NEG                polarity=neg
+no          NEG                polarity=neg
+
+# --- Wh-words & relativizers ---
+Who         WH                 force=ques  wh=entity
+What        WH                 force=ques  wh=relation
+How         WH                 force=ques  wh=relation
+who         (N\N)/(S\NP)       rel=subj
+that        (N\N)/(S/NP)       rel=obj
+which       (N\N)/(S\NP)       rel=subj
+
+# --- Coordination ---
+and         CONJ               coord=and
+
+# --- Determiners & nominal/adverbial modifiers ---
+the         NP/N               role=det
+The         NP/N               role=det
+a           NP/N               role=det
+an          NP/N               role=det
+brave       N/N                role=adj
+first       N/N                role=adj
+second      N/N                role=adj
+third       N/N                role=adj
+chief       N/N                role=adj
+old         N/N                role=adj
+young       N/N                role=adj
+good        N/N                role=adj
+mate        N/N                role=title
+captain     N/N                role=title
+sailor      N/N                role=title
+harpooneer  N/N                role=title
+always      MOD                role=adv
+often       MOD                role=adv
+still       MOD                role=adv
+directly    MOD                role=adv   direct=true
+
+# --- Punctuation ---
+.           PUNCT              force=decl
+?           PUNCT              force=ques
+,           PUNCT              role=comma
+;           PUNCT              force=decl
