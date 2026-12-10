@@ -45,10 +45,14 @@ cc-hpsg:
 chat-hpsg:
     python ex03/chat_hpsg.py
 
+# Compile ex04 CCGTransformer base weights to ex04/ccg_weights.pt.
+compile-ccg:
+    python ex04/compile_ccg.py
+
 # Run the isolated two-process looped CCG + FFN DB + MDL Markov experiment.
 cc-ccg:
     python ex04/experiment.py
 
-# Interactive looped CCG + FFN DB + MDL Markov REPL.
+# Interactive looped CCG + FFN DB + MDL Markov REPL (loads ex04/ccg_weights.pt).
 chat-ccg:
     python ex04/chat_ccg.py

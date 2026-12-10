@@ -15,6 +15,7 @@ REPL commands:
 
 from __future__ import annotations
 
+import argparse
 import random
 import re
 import sys
@@ -31,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from ccg_transformer import CCGTransformer, D_MODEL, OutOfGrammarError
+from compile_ccg import DEFAULT_WEIGHTS
 from markov import Markov, tokenize_text
 
 SAMPLE_PASSAGE = (
@@ -210,16 +212,36 @@ def print_db(engine: CCGTransformer) -> None:
 
 
 def main() -> None:
-    engine = CCGTransformer()
+    parser = argparse.ArgumentParser(description="Interactive REPL for ex04 CCG Transformer.")
+    parser.add_argument(
+        "--weights",
+        type=Path,
+        default=DEFAULT_WEIGHTS,
+        help=f"Pre-compiled CCGTransformer weights file (default: {DEFAULT_WEIGHTS})",
+    )
+    parser.add_argument(
+        "prompt",
+        nargs="*",
+        help="Optional one-shot prompt to evaluate instead of entering interactive mode.",
+    )
+    args = parser.parse_args()
+
+    if not args.weights.exists():
+        raise SystemExit(
+            f"Compiled weights not found at {args.weights}.\n"
+            f"Run: python {HERE / 'compile_ccg.py'} (or `just compile-ccg` from poyaysis/)"
+        )
+
+    engine = CCGTransformer.from_weights(args.weights)
     chain = Markov(max_n=3, rng=random.Random(17))
 
-    if len(sys.argv) > 1:
-        text = " ".join(sys.argv[1:])
+    if args.prompt:
+        text = " ".join(args.prompt)
         for line in process_turn(engine, chain, text):
             print(line)
         return
 
-    print("ex04 Looped CCG Transformer + FFN Associative DB + MDL Markov")
+    print(f"ex04 Looped CCG Transformer + FFN Associative DB + MDL Markov (loaded {args.weights.name})")
     print("Type facts + questions (e.g. 'Starbuck, who reports to Ahab, knows Ishmael. Who reports to Ahab?')")
     print("Commands: :sample, :spec, :db, :vocab, :reset, :quit\n")
 

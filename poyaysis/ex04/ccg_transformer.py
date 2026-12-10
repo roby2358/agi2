@@ -596,17 +596,46 @@ class CCGTransformer(nn.Module):
         tokenizer_path: Path | str = TOKENIZER_PATH,
         max_slots: int = 256,
         max_steps: int = 16,
+        compile_embeddings: bool = True,
     ) -> None:
         super().__init__()
         self.lexicon = CCGLexicon(lexicon_path=lexicon_path, tokenizer_path=tokenizer_path)
         self.max_steps = int(max_steps)
 
-        # Deterministic compiled embedding table for all 4,096 BPE tokens.
-        emb_weight = self._compile_embeddings()
+        # Deterministic compiled embedding table for all 4,096 BPE tokens
+        # (or zero-allocated when loading pre-compiled weights from disk).
+        if compile_embeddings:
+            emb_weight = self._compile_embeddings()
+        else:
+            emb_weight = torch.zeros(self.lexicon.vocab_size, D_MODEL, dtype=torch.float32)
         self.embedding = nn.Embedding.from_pretrained(emb_weight, freeze=True)
         self.block = CCGBlock()
         self.memory = AssociativeMemoryFFN(max_slots=max_slots)
         self.requires_grad_(False)
+
+    def save_weights(self, path: Path | str) -> None:
+        """Save compiled transformer weights (embeddings, CCG block, FFN DB) to disk."""
+        torch.save(self.state_dict(), Path(path))
+
+    @classmethod
+    def from_weights(
+        cls,
+        path: Path | str,
+        lexicon_path: Path | str = DEFAULT_LEXICON,
+        tokenizer_path: Path | str = TOKENIZER_PATH,
+        max_slots: int = 256,
+        max_steps: int = 16,
+    ) -> CCGTransformer:
+        """Load pre-compiled weights from disk without re-compiling embeddings."""
+        model = cls(
+            lexicon_path=lexicon_path,
+            tokenizer_path=tokenizer_path,
+            max_slots=max_slots,
+            max_steps=max_steps,
+            compile_embeddings=False,
+        )
+        model.load_state_dict(torch.load(Path(path), weights_only=True))
+        return model
 
     def _compile_embeddings(self) -> Tensor:
         """Compile `lexicon.ccg` + open-vocab BPE defaults into a (4096, D_MODEL) tensor."""

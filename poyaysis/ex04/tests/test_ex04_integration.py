@@ -2,16 +2,34 @@ import random
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ccg_transformer import CCGTransformer
 from chat_ccg import process_turn
+from compile_ccg import compile_to_file
 from experiment import experiment
 from markov import Markov
 
 
 class Ex04IntegrationTests(unittest.TestCase):
+    def test_compile_weights_and_load_without_recompiling(self):
+        with TemporaryDirectory() as tmp:
+            weights_path = Path(tmp) / "ccg_weights.pt"
+            compile_to_file(weights_path)
+            self.assertTrue(weights_path.exists())
+
+            fresh = CCGTransformer()
+            loaded = CCGTransformer.from_weights(weights_path)
+            self.assertTrue(torch.equal(fresh.embedding.weight, loaded.embedding.weight))
+            self.assertTrue(torch.equal(fresh.block.w_pop, loaded.block.w_pop))
+
+            loaded.read("Starbuck, who reports to Ahab, knows Ishmael.")
+            self.assertTrue(loaded.ask("Does Starbuck report to Ahab?").answer)
+            self.assertEqual(loaded.ask("Who does Starbuck know?").answer, ["Ishmael"])
     def test_isolated_two_process_experiment(self):
         summary = experiment()
         self.assertGreaterEqual(summary["probes_verified"], 20)
