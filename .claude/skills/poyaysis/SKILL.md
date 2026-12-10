@@ -7,6 +7,13 @@ From the root or `poyaysis/`, run `just train-tokenizer` with the project's Pyth
 Pass a vocabulary size such as `just train-tokenizer 2048` to change the target.
 The recipe fits both corpora once and writes `poyaysis/tokenizer.json`.
 
+The reporting rows in `training.txt` use the Pequod's whaleboat assignments
+from chapters 26–27 of `samples/moby_dick_pg2701.txt`. Starbuck, Stubb, and
+Flask answer to Ahab; their harpooneers are Queequeg, Tashtego, and Daggoo,
+respectively. The learned reader samples its training episodes from these
+same facts. Synthetic switch controls can assign different managers to test
+whether answers follow the supplied text.
+
 Run `just cc-lookup` from either directory to score `poyaysis/eval.txt`.
 Each row describes its own complete reporting forest, with queries limited to
 two hops. Missing names return `unknown` for identity queries. Membership

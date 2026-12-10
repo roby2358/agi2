@@ -5,9 +5,23 @@ from pathlib import Path
 DIRECTORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DIRECTORY))
 from transformer_parser import answer_reporting
+from lookup import parse_reports
 
 
 class ReportingParserTests(unittest.TestCase):
+    def test_training_facts_follow_the_pequod_boat_assignments(self):
+        # Melville, chapters 26–27, "Knights and Squires."
+        expected = {"Starbuck": "Ahab", "Stubb": "Ahab", "Flask": "Ahab",
+                    "Queequeg": "Starbuck", "Tashtego": "Stubb", "Daggoo": "Flask"}
+        seen = set()
+        for row in (DIRECTORY / "training.txt").read_text(encoding="utf-8").splitlines():
+            facts = row.partition(" | ")[0]
+            if "reports directly to" in facts:
+                for employee, manager in parse_reports(facts).items():
+                    self.assertEqual(manager, expected[employee])
+                    seen.add(employee)
+        self.assertEqual(seen, set(expected))
+
     def test_labeled_reporting_records(self):
         for file in ("training.txt", "eval.txt"):
             rows = (DIRECTORY / file).read_text(encoding="utf-8").splitlines()

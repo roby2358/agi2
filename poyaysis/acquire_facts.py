@@ -82,25 +82,32 @@ def compile_update(gates: Tensor, words: Tensor) -> Tensor:
     return edges.T.contiguous()
 
 
-def scenarios():
-    """Select one corpus example per manager, then extend it by one editable edge."""
-    seen = set()
+def crew_assignments():
+    """Collect the direct assignments asserted in the book-grounded corpus."""
+    assignments = {}
     for row in (HERE / "training.txt").read_text(encoding="utf-8").splitlines():
         facts = row.partition(" | ")[0]
         if "reports directly to" not in facts:
             continue
-        parents = parse_reports(facts)
-        employee, peer = parents.keys()
-        middle = parents[employee]
-        if middle in seen:
-            continue
-        seen.add(middle)
-        old, new = [n for n in NAMES if n not in (employee, peer, middle)][:2]
+        for employee, manager in parse_reports(facts).items():
+            if assignments.setdefault(employee, manager) != manager:
+                raise ValueError(f"Inconsistent training assignments for {employee}")
+    return assignments
+
+
+def scenarios():
+    """Edit each mate's assignment while keeping another boat's crew intact."""
+    parents = crew_assignments()
+    crews = sorted((person, mate) for person, mate in parents.items() if mate in parents)
+    for employee, middle in crews:
+        peer, new = next(crew for crew in crews if crew[1] != middle)
+        old = parents[middle]
+        facts = f"{employee} reports directly to {middle}. {peer} reports directly to {new}."
         texts = [f"{facts} {middle} reports directly to {boss}." for boss in (old, new)]
         # Gold labels live only in the harness. Each pair is (original, edited).
         probes = [
             (f"Does {employee} report directly to {middle}?", True, True),
-            (f"Does {peer} report directly to {middle}?", True, True),
+            (f"Does {peer} report directly to {new}?", True, True),
             (f"Does {middle} report directly to {old}?", True, False),
             (f"Does {middle} report directly to {new}?", False, True),
             (f"Does {employee} report up the chain to {old}?", True, False),
@@ -113,8 +120,8 @@ def scenarios():
 
 def experiment() -> None:
     cases = list(scenarios())
-    if len(cases) != len(NAMES):
-        raise ValueError("Missing a reporting example for one or more names")
+    if not cases:
+        raise ValueError("No two-link reporting chains in the corpus")
     with TemporaryDirectory() as folder:
         command = [sys.executable, __file__]
         for phase, payload in (("read", [texts for texts, _ in cases]),

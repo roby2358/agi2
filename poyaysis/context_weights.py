@@ -12,7 +12,7 @@ from tokenizers import Tokenizer
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from acquire_facts import NAMES
+from acquire_facts import NAMES, crew_assignments
 from transfer import HERE
 
 WIDTH = 48
@@ -77,12 +77,13 @@ def train(text: Text, held_out: set, folder: Path) -> ContextTransformer:
     rng = random.Random(713)
     model = ContextTransformer()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0015)
+    edges = [(NAMES.index(person), NAMES.index(boss)) for person, boss in crew_assignments().items()]
+    pairs = [(*first, *second) for first in edges for second in edges
+             if first not in held_out and second not in held_out and len(set(first + second)) == 4]
+    if not pairs:
+        raise ValueError("No eligible pairs of crew assignments for training")
     for _ in range(1000):
-        episodes = []
-        while len(episodes) < 48:
-            a, b, c, d = rng.sample(range(len(NAMES)), 4)
-            if (a, b) not in held_out and (c, d) not in held_out:
-                episodes.append((a, b, c, d))
+        episodes = rng.choices(pairs, k=48)
         a, b, c, d = torch.tensor(episodes).T
         facts = torch.cat((text.facts[a, b], text.facts[c, d]), dim=1)
         hidden = model.encode(facts)
