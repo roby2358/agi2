@@ -12,7 +12,7 @@ from transfer import Example, induce, read_order_examples
 
 class TransferTests(unittest.TestCase):
     def test_each_source_domain_selects_the_same_program(self):
-        examples = read_order_examples(DIRECTORY / "training.txt")
+        examples = read_order_examples(DIRECTORY.parent / "training.txt")
         for domain in ("less", "earlier"):
             cases = [e for e in examples if e.domain == domain]
             self.assertEqual(len(cases), 400)

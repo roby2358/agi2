@@ -14,6 +14,7 @@ import numpy as np
 from transformer_parser import CHAIN, encode_reporting
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 ARTIFACT = HERE / "order_operation.json"
 STEPS = ("forward", "backward")
 
@@ -72,7 +73,7 @@ def induce(examples: list[Example]) -> tuple[str, ...]:
 
 
 def fit() -> None:
-    examples = read_order_examples(HERE / "training.txt")
+    examples = read_order_examples(ROOT / "training.txt")
     steps = induce(examples)
     ARTIFACT.write_text(json.dumps({"steps": steps}, indent=2) + "\n", encoding="utf-8")
     print(f"Fit {dict(Counter(e.domain for e in examples))}; saved {steps} to {ARTIFACT.name}")

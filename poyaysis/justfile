@@ -8,28 +8,38 @@ alias cc-tokenizer := train-tokenizer
 
 # Score explicit memory, compiled lookup weights, and the one-hop baseline.
 cc-lookup:
-    python score_lookup.py
+    python ex01/score_lookup.py
 
 cc-test-parser:
-    python -m unittest discover -s tests
+    python -m unittest discover -s ex01/tests
+    python -m unittest discover -s ex02/tests
+    python -m unittest discover -s ex03/tests
 
 # Separate processes keep source examples out of target evaluation.
 cc-transfer:
-    python transfer.py fit
-    python transfer.py score
+    python ex01/transfer.py fit
+    python ex01/transfer.py score
 
 # Run the saved operation through the looped transformer and score the ablation.
 cc-transformer:
-    python relation_transformer.py
+    python ex01/relation_transformer.py
 
 # Compile fact-reading activations and interrogate fresh engines.
 cc-acquire-facts:
-    python acquire_facts.py
+    python ex02/acquire_facts.py
 
 # Train a content-attention reader, fold its activations into a dense FFN update.
 cc-context-weights:
-    python context_weights.py
+    python ex02/context_weights.py
 
 # Run the same experiment with analytically constructed base weights.
 cc-compiled-base:
-    python context_weights.py compiled
+    python ex02/context_weights.py compiled
+
+# Compile the LinGO/HPSG TDL grammar into transformer weights and run probes.
+cc-hpsg:
+    python ex03/tdl_hpsg.py
+
+# Interactive HPSG transformer REPL.
+chat-hpsg:
+    python ex03/chat_hpsg.py

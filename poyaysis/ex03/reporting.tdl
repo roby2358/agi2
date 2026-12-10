@@ -1,0 +1,277 @@
+;;; Minimal LinGO-style TDL grammar for Moby-Dick reporting & knowledge facts
+;;; and questions. Compiled directly into PyTorch transformer weights by
+;;; tdl_hpsg.py using the frozen Moby-Dick BPE vocabulary (tokenizer.json).
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; 1. Type Hierarchy
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+top := *top*.
+
+;;; Syntactic categories
+cat := top.
+nominal := cat.
+entity_noun := nominal.
+wh_noun := nominal.
+mod_n := cat.
+det := mod_n.
+adj := mod_n.
+title := mod_n.
+
+pred_head := cat.
+verb := pred_head.
+v_fin := verb.
+v_base := verb.
+v_part := verb.
+prep_rel := pred_head.
+
+prep_mark := cat.
+prep_to := prep_mark.
+prep_by := prep_mark.
+
+aux := cat.
+aux_do := aux.
+aux_be := aux.
+
+adv := cat.
+adv_pos := adv.
+adv_direct := adv_pos.
+adv_neg := adv.
+
+punct := cat.
+punct_prop := punct.
+punct_ques := punct.
+
+;;; Semantic relations (MRS-style predicates)
+pred := top.
+none_rel := pred.
+report_rel := pred.
+know_rel := pred.
+
+;;; Argument linking order
+role_order := top.
+direct := role_order.
+inverse := role_order.
+
+;;; Sentence force & polarity
+sf := top.
+sf_underspec := sf.
+prop := sf.
+ques := sf.
+
+pol := top.
+pos := pol.
+neg := pol.
+
+;;; Relation transitivity
+transitivity := top.
+trans := transitivity.
+intrans := transitivity.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; 2. Lexical Types (HPSG Signs)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+sign := top.
+
+proper-name-lex := sign &
+  [ HEAD entity_noun,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+wh-pronoun-lex := sign &
+  [ HEAD wh_noun,
+    CONT [ PRED none_rel, ROLE direct, SF ques, POL pos ] ].
+
+det-lex := sign &
+  [ HEAD det,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+adj-lex := sign &
+  [ HEAD adj,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+title-lex := sign &
+  [ HEAD title,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+adv-pos-lex := sign &
+  [ HEAD adv_pos,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+adv-direct-lex := sign &
+  [ HEAD adv_direct,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+adv-neg-lex := sign &
+  [ HEAD adv_neg,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL neg ] ].
+
+prep-to-lex := sign &
+  [ HEAD prep_to,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+prep-by-lex := sign &
+  [ HEAD prep_by,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+aux-do-decl-lex := sign &
+  [ HEAD aux_do,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+aux-do-ques-lex := sign &
+  [ HEAD aux_do,
+    CONT [ PRED none_rel, ROLE direct, SF ques, POL pos ] ].
+
+aux-be-decl-lex := sign &
+  [ HEAD aux_be,
+    CONT [ PRED none_rel, ROLE direct, SF sf_underspec, POL pos ] ].
+
+aux-be-ques-lex := sign &
+  [ HEAD aux_be,
+    CONT [ PRED none_rel, ROLE direct, SF ques, POL pos ] ].
+
+punct-prop-lex := sign &
+  [ HEAD punct_prop,
+    CONT [ PRED none_rel, ROLE direct, SF prop, POL pos ] ].
+
+punct-ques-lex := sign &
+  [ HEAD punct_ques,
+    CONT [ PRED none_rel, ROLE direct, SF ques, POL pos ] ].
+
+;;; Predicate-bearing lexical types
+report-fin-direct-lex := sign &
+  [ HEAD v_fin,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED report_rel, ROLE direct, TRANS trans, SF sf_underspec, POL pos ] ].
+
+report-base-direct-lex := sign &
+  [ HEAD v_base,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED report_rel, ROLE direct, TRANS trans, SF sf_underspec, POL pos ] ].
+
+report-part-direct-lex := sign &
+  [ HEAD v_part,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED report_rel, ROLE direct, TRANS trans, SF sf_underspec, POL pos ] ].
+
+report-base-inverse-lex := sign &
+  [ HEAD v_base,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED report_rel, ROLE inverse, TRANS trans, SF sf_underspec, POL pos ] ].
+
+report-part-inverse-lex := sign &
+  [ HEAD v_part,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED report_rel, ROLE inverse, TRANS trans, SF sf_underspec, POL pos ] ].
+
+report-prep-direct-lex := sign &
+  [ HEAD prep_rel,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED report_rel, ROLE direct, TRANS trans, SF sf_underspec, POL pos ] ].
+
+report-prep-inverse-lex := sign &
+  [ HEAD prep_rel,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED report_rel, ROLE inverse, TRANS trans, SF sf_underspec, POL pos ] ].
+
+know-fin-direct-lex := sign &
+  [ HEAD v_fin,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED know_rel, ROLE direct, TRANS intrans, SF sf_underspec, POL pos ] ].
+
+know-base-direct-lex := sign &
+  [ HEAD v_base,
+    VAL [ SUBJ nominal, COMPS nominal ],
+    CONT [ PRED know_rel, ROLE direct, TRANS intrans, SF sf_underspec, POL pos ] ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; 3. Lexicon (Single-token entries in tokenizer.json)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;; Crew proper names
+Ahab := proper-name-lex & [ STEM "Ahab" ].
+Starbuck := proper-name-lex & [ STEM "Starbuck" ].
+Stubb := proper-name-lex & [ STEM "Stubb" ].
+Flask := proper-name-lex & [ STEM "Flask" ].
+Queequeg := proper-name-lex & [ STEM "Queequeg" ].
+Tashtego := proper-name-lex & [ STEM "Tashtego" ].
+Daggoo := proper-name-lex & [ STEM "Daggoo" ].
+Pip := proper-name-lex & [ STEM "Pip" ].
+Peleg := proper-name-lex & [ STEM "Peleg" ].
+Bildad := proper-name-lex & [ STEM "Bildad" ].
+Ishmael := proper-name-lex & [ STEM "Ishmael" ].
+Gabriel := proper-name-lex & [ STEM "Gabriel" ].
+Fedallah := proper-name-lex & [ STEM "Fedallah" ].
+Perth := proper-name-lex & [ STEM "Perth" ].
+Jonah := proper-name-lex & [ STEM "Jonah" ].
+
+;;; Wh-pronouns
+Who_cap := wh-pronoun-lex & [ STEM "Who" ].
+who_low := wh-pronoun-lex & [ STEM "who" ].
+whom_low := wh-pronoun-lex & [ STEM "whom" ].
+
+;;; Determiners, adjectives, and titles (transparent NP modifiers)
+The_det := det-lex & [ STEM "The" ].
+the_det := det-lex & [ STEM "the" ].
+A_det := det-lex & [ STEM "A" ].
+a_det := det-lex & [ STEM "a" ].
+old_adj := adj-lex & [ STEM "old" ].
+young_adj := adj-lex & [ STEM "young" ].
+brave_adj := adj-lex & [ STEM "brave" ].
+wise_adj := adj-lex & [ STEM "wise" ].
+wild_adj := adj-lex & [ STEM "wild" ].
+quiet_adj := adj-lex & [ STEM "quiet" ].
+tall_adj := adj-lex & [ STEM "tall" ].
+calm_adj := adj-lex & [ STEM "calm" ].
+bold_adj := adj-lex & [ STEM "bold" ].
+first_adj := adj-lex & [ STEM "first" ].
+second_adj := adj-lex & [ STEM "second" ].
+third_adj := adj-lex & [ STEM "third" ].
+mate_title := title-lex & [ STEM "mate" ].
+Captain_title := title-lex & [ STEM "Captain" ].
+captain_title := title-lex & [ STEM "captain" ].
+sailor_title := title-lex & [ STEM "sailor" ].
+master_title := title-lex & [ STEM "master" ].
+chief_title := title-lex & [ STEM "chief" ].
+
+;;; Adverbs & negation
+directly_adv := adv-direct-lex & [ STEM "directly" ].
+always_adv := adv-pos-lex & [ STEM "always" ].
+still_adv := adv-pos-lex & [ STEM "still" ].
+now_adv := adv-pos-lex & [ STEM "now" ].
+only_adv := adv-pos-lex & [ STEM "only" ].
+also_adv := adv-pos-lex & [ STEM "also" ].
+not_adv := adv-neg-lex & [ STEM "not" ].
+never_adv := adv-neg-lex & [ STEM "never" ].
+
+;;; Case/voice-marking prepositions
+to_prep := prep-to-lex & [ STEM "to" ].
+by_prep := prep-by-lex & [ STEM "by" ].
+
+;;; Auxiliaries (sentence-initial capitalized forms mark polar questions)
+does_aux := aux-do-decl-lex & [ STEM "does" ].
+did_aux := aux-do-decl-lex & [ STEM "did" ].
+Does_aux := aux-do-ques-lex & [ STEM "Does" ].
+is_aux := aux-be-decl-lex & [ STEM "is" ].
+was_aux := aux-be-decl-lex & [ STEM "was" ].
+Is_aux := aux-be-ques-lex & [ STEM "Is" ].
+
+;;; Reporting predicates (active, passive-capable, and prepositional)
+reports_v := report-fin-direct-lex & [ STEM "reports" ].
+report_v := report-base-direct-lex & [ STEM "report" ].
+followed_v := report-part-direct-lex & [ STEM "followed" ].
+follow_v := report-base-direct-lex & [ STEM "follow" ].
+commanded_v := report-part-inverse-lex & [ STEM "commanded" ].
+command_v := report-base-inverse-lex & [ STEM "command" ].
+under_p := report-prep-direct-lex & [ STEM "under" ].
+below_p := report-prep-direct-lex & [ STEM "below" ].
+above_p := report-prep-inverse-lex & [ STEM "above" ].
+over_p := report-prep-inverse-lex & [ STEM "over" ].
+
+;;; Knowledge predicates (second distinct semantic relation)
+knows_v := know-fin-direct-lex & [ STEM "knows" ].
+know_v := know-base-direct-lex & [ STEM "know" ].
+
+;;; Clause boundaries
+period_p := punct-prop-lex & [ STEM "." ].
+question_p := punct-ques-lex & [ STEM "?" ].

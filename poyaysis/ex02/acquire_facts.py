@@ -11,9 +11,12 @@ import torch
 from tokenizers import Tokenizer
 from torch import Tensor, nn
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "ex01"))
+
 from lookup import parse_reports
 from relation_transformer import CAPACITY, GrammarEncoder, LEXICON
-from transfer import ARTIFACT, HERE
+from transfer import ARTIFACT
 from transformer_parser import FACT, DIRECT, CHAIN, RULES, role_offset
 
 NAMES = "Ahab Starbuck Stubb Flask Queequeg Tashtego Daggoo Pip Peleg Bildad Ishmael Gabriel Fedallah Perth Jonah".split()
@@ -22,7 +25,7 @@ NAMES = "Ahab Starbuck Stubb Flask Queequeg Tashtego Daggoo Pip Peleg Bildad Ish
 class FactEngine(nn.Module):
     def __init__(self):
         super().__init__()
-        self.bpe = Tokenizer.from_file(str(HERE / "tokenizer.json"))
+        self.bpe = Tokenizer.from_file(str(ROOT / "tokenizer.json"))
         self.encoder = GrammarEncoder()
         # Stable embedding coordinates indexed by actual BPE IDs. Directly
         # address only the grammar and names used by this experiment.
@@ -85,7 +88,7 @@ def compile_update(gates: Tensor, words: Tensor) -> Tensor:
 def crew_assignments():
     """Collect the direct assignments asserted in the book-grounded corpus."""
     assignments = {}
-    for row in (HERE / "training.txt").read_text(encoding="utf-8").splitlines():
+    for row in (ROOT / "training.txt").read_text(encoding="utf-8").splitlines():
         facts = row.partition(" | ")[0]
         if "reports directly to" not in facts:
             continue

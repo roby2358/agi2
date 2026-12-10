@@ -1,10 +1,13 @@
 """Construct ContextTransformer weights for the reporting and manager templates."""
 
+from pathlib import Path
+
 import torch
 from tokenizers import Tokenizer
 
 from acquire_facts import NAMES
-from transfer import HERE
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @torch.no_grad()
@@ -15,7 +18,7 @@ def construct(model):
     for norm in (model.norm, model.block.norm1, model.block.norm2):
         norm.weight.fill_(1)
 
-    bpe = Tokenizer.from_file(str(HERE / "tokenizer.json"))
+    bpe = Tokenizer.from_file(str(ROOT / "tokenizer.json"))
 
     def single(surface):
         token, = bpe.encode(surface).ids

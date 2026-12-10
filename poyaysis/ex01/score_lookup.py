@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from lookup import parse_reports, save_heads, trace
 from transformer_parser import answer_reporting
 
-DIRECTORY = Path(__file__).resolve().parent
+DATA_DIR = Path(__file__).resolve().parents[1]
 
 
 def report_query(question: str):
@@ -39,8 +39,8 @@ def main() -> None:
     scores = Counter()
     totals = Counter()
     failures = []
-    rows = (DIRECTORY / "eval.txt").read_text(encoding="utf-8").splitlines()
-    training = set((DIRECTORY / "training.txt").read_text(encoding="utf-8").splitlines())
+    rows = (DATA_DIR / "eval.txt").read_text(encoding="utf-8").splitlines()
+    training = set((DATA_DIR / "training.txt").read_text(encoding="utf-8").splitlines())
     if training.intersection(rows):
         raise ValueError("Exam contains a training record")
     with TemporaryDirectory() as folder:

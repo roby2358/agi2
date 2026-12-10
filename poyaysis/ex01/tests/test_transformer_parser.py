@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 DIRECTORY = Path(__file__).resolve().parents[1]
+DATA_DIR = DIRECTORY.parent
 sys.path.insert(0, str(DIRECTORY))
 from transformer_parser import answer_reporting
 from lookup import parse_reports
@@ -14,7 +15,7 @@ class ReportingParserTests(unittest.TestCase):
         expected = {"Starbuck": "Ahab", "Stubb": "Ahab", "Flask": "Ahab",
                     "Queequeg": "Starbuck", "Tashtego": "Stubb", "Daggoo": "Flask"}
         seen = set()
-        for row in (DIRECTORY / "training.txt").read_text(encoding="utf-8").splitlines():
+        for row in (DATA_DIR / "training.txt").read_text(encoding="utf-8").splitlines():
             facts = row.partition(" | ")[0]
             if "reports directly to" in facts:
                 for employee, manager in parse_reports(facts).items():
@@ -24,7 +25,7 @@ class ReportingParserTests(unittest.TestCase):
 
     def test_labeled_reporting_records(self):
         for file in ("training.txt", "eval.txt"):
-            rows = (DIRECTORY / file).read_text(encoding="utf-8").splitlines()
+            rows = (DATA_DIR / file).read_text(encoding="utf-8").splitlines()
             checked = 0
             for row in rows:
                 facts, question, expected = (field.strip() for field in row.split("|"))

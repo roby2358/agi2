@@ -13,7 +13,8 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 
 from acquire_facts import NAMES, crew_assignments
-from transfer import HERE
+
+ROOT = Path(__file__).resolve().parents[1]
 
 WIDTH = 48
 HIDDEN = 96
@@ -21,7 +22,7 @@ HIDDEN = 96
 
 class Text:
     def __init__(self):
-        bpe = Tokenizer.from_file(str(HERE / "tokenizer.json"))
+        bpe = Tokenizer.from_file(str(ROOT / "tokenizer.json"))
         # Cache tokenizations of actual text. Only the data generator knows
         # which name plays which role. The model receives raw frozen BPE IDs.
         self.facts = torch.tensor([[bpe.encode(f" {a} reports directly to {b}.").ids
