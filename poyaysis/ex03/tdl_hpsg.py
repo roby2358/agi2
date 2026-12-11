@@ -250,7 +250,9 @@ class HPSGTransformer(nn.Module):
         self.embedding = nn.Embedding(vocab_size, self.embed_dim)
         self.register_buffer("known_token", torch.zeros(vocab_size, dtype=torch.bool))
 
-        # Compiled HPSG attention projections (Q, K operate in type-lattice space).
+        # Compiled HPSG stick-breaking attention projections (Tan et al., ICLR 2025).
+        # Q and K operate in type-lattice space with a compiled CLAUSE_END barrier.
+        self.stick_scale = 30.0
         self.q_subj = nn.Linear(self.embed_dim, self.num_cats, bias=False)
         self.q_comp = nn.Linear(self.embed_dim, self.num_cats, bias=False)
         self.q_wh = nn.Linear(self.embed_dim, self.num_cats, bias=False)
@@ -258,15 +260,16 @@ class HPSGTransformer(nn.Module):
         self.q_direct = nn.Linear(self.embed_dim, self.num_cats, bias=False)
         self.q_be = nn.Linear(self.embed_dim, self.num_cats, bias=False)
         self.q_by = nn.Linear(self.embed_dim, self.num_cats, bias=False)
-        self.q_ques = nn.Linear(self.embed_dim, 1, bias=False)
+        self.q_ques = nn.Linear(self.embed_dim, 2, bias=False)
 
         self.k_cat = nn.Linear(self.embed_dim, self.num_cats, bias=False)
-        self.k_ques = nn.Linear(self.embed_dim, 1, bias=False)
+        self.k_ques = nn.Linear(self.embed_dim, 2, bias=False)
 
         self.v_entity = nn.Linear(self.embed_dim, self.num_entities, bias=False)
         self.v_cat_one = nn.Linear(self.embed_dim, 1, bias=False)
         self.v_neg = nn.Linear(self.embed_dim, 1, bias=False)
-        self.v_ques = nn.Linear(self.embed_dim, 1, bias=False)
+        self.v_ques_left = nn.Linear(self.embed_dim, 1, bias=False)
+        self.v_ques_right = nn.Linear(self.embed_dim, 1, bias=False)
 
         # Fact memory FFN layer: filled by folding compiled reader activations.
         self.memory = nn.Linear(self.mem_dim, self.mem_dim, bias=False)
@@ -315,33 +318,83 @@ class HPSGTransformer(nn.Module):
             if g.is_subtype(head, "punct"):
                 row[self.clause_end_idx] = 1.0
 
-        # 2. Compile HPSG schemata -> attention Q/K/V weights from type bitvectors.
+        # 2. Compile HPSG schemata -> stick-breaking attention Q/K/V weights.
         def type_vec(name: str) -> Tensor:
             return torch.tensor(g.cat_bitvectors[name])
 
+        ones_cat = torch.ones(self.num_cats)
+        punct_cat = type_vec("punct")
         pred_head = type_vec("pred_head")
         v_part = type_vec("v_part")
+        m = self.stick_scale
 
-        # Each Q maps a head token's CAT bitvector to the required dependent CAT bitvector:
-        #   Q(x) = outer(target_cat, source_cat) @ x[CAT]
-        # Since every token's CAT is a leaf 1-hot vector, (source_cat @ x[CAT]) == 1 iff
-        # x is a subtype of source_cat, yielding exact type unification Q(x) @ K(y) in {0, 1}.
-        self.q_subj.weight[:, self.cat_slice] = torch.outer(type_vec("entity_noun"), pred_head)
-        self.q_comp.weight[:, self.cat_slice] = torch.outer(type_vec("entity_noun"), pred_head)
-        self.q_wh.weight[:, self.cat_slice] = torch.outer(type_vec("wh_noun"), pred_head)
-        self.q_neg.weight[:, self.cat_slice] = torch.outer(type_vec("adv_neg"), pred_head)
-        self.q_direct.weight[:, self.cat_slice] = torch.outer(type_vec("adv_direct"), pred_head)
-        self.q_be.weight[:, self.cat_slice] = torch.outer(type_vec("aux_be"), v_part)
-        self.q_by.weight[:, self.cat_slice] = torch.outer(type_vec("prep_by"), v_part)
-        self.q_ques.weight[0, self.cat_slice] = pred_head
+        def stick_q(target_name: str, source_vec: Tensor) -> Tensor:
+            # Query produces +M on target_cat or punct (breaking the stick at matches
+            # and clause boundaries) and -M on all other tokens (and on non-source rows).
+            target_or_barrier = torch.minimum(ones_cat, type_vec(target_name) + punct_cat)
+            signed_target = 2.0 * target_or_barrier - ones_cat
+            return m * (
+                torch.outer(signed_target, source_vec)
+                - torch.outer(ones_cat, ones_cat - source_vec)
+            )
+
+        self.q_subj.weight[:, self.cat_slice] = stick_q("entity_noun", pred_head)
+        self.q_comp.weight[:, self.cat_slice] = stick_q("entity_noun", pred_head)
+        self.q_wh.weight[:, self.cat_slice] = stick_q("wh_noun", pred_head)
+        self.q_neg.weight[:, self.cat_slice] = stick_q("adv_neg", pred_head)
+        self.q_direct.weight[:, self.cat_slice] = stick_q("adv_direct", pred_head)
+        self.q_be.weight[:, self.cat_slice] = stick_q("aux_be", v_part)
+        self.q_by.weight[:, self.cat_slice] = stick_q("prep_by", v_part)
+
+        # QUES matches SF_QUES or CLAUSE_END: k_ques = [SF_QUES + CLAUSE_END, 1],
+        # so q_ques = (+2M, -M) on pred_head yields {-M, +M, +3M} and (0, -M) elsewhere.
+        self.q_ques.weight[0, self.cat_slice] = 2.0 * m * pred_head
+        self.q_ques.weight[1, self.cat_slice] = -m * ones_cat
 
         self.k_cat.weight[:, self.cat_slice] = torch.eye(self.num_cats)
         self.k_ques.weight[0, self.sf_ques_idx] = 1.0
+        self.k_ques.weight[0, self.clause_end_idx] = 1.0
+        self.k_ques.weight[1, self.cat_slice] = 1.0
 
         self.v_entity.weight[:, self.ent_slice] = torch.eye(self.num_entities)
-        self.v_cat_one.weight[0, self.cat_slice] = 1.0
+        # Non-punct indicator so CLAUSE_END tokens break the stick with zero value.
+        self.v_cat_one.weight[0, self.cat_slice] = ones_cat - punct_cat
         self.v_neg.weight[0, self.pol_neg_idx] = 1.0
-        self.v_ques.weight[0, self.sf_ques_idx] = 1.0
+        # Leftward QUES ignores previous clauses' '?' (punct_ques) while breaking on it;
+        # rightward QUES reads the current clause's closing '?'.
+        self.v_ques_left.weight[0, self.sf_ques_idx] = 1.0
+        self.v_ques_left.weight[0, self.cat_slice] = -type_vec("punct_ques")
+        self.v_ques_right.weight[0, self.sf_ques_idx] = 1.0
+
+    @staticmethod
+    def _stick_breaking_attention(q: Tensor, k: Tensor, v: Tensor, direction: str) -> Tensor:
+        """Tan et al. (ICLR 2025) stick-breaking attention in log-space.
+
+        Leftward (causal, i < j):
+            A[j, i] = beta[j, i] * prod_{i < m < j} (1 - beta[j, m]),  beta = sigmoid(q @ k.T)
+        Rightward (anti-causal, i > j):
+            A[j, i] = beta[j, i] * prod_{j < m < i} (1 - beta[j, m])
+        """
+        seq_len = q.size(0)
+        logits = q @ k.T
+        log_beta = F.logsigmoid(logits)
+        log_1m_beta = F.logsigmoid(-logits)
+
+        if direction == "left":
+            mask = torch.tril(torch.ones(seq_len, seq_len, dtype=torch.bool, device=q.device), diagonal=-1)
+            masked_1m = log_1m_beta.masked_fill(~mask, 0.0)
+            rev = masked_1m.flip(-1)
+            cum_1m = (rev.cumsum(-1) - rev).flip(-1)
+        elif direction == "right":
+            mask = torch.triu(torch.ones(seq_len, seq_len, dtype=torch.bool, device=q.device), diagonal=1)
+            masked_1m = log_1m_beta.masked_fill(~mask, 0.0)
+            cum_1m = masked_1m.cumsum(-1) - masked_1m
+        else:
+            raise ValueError(f"Unsupported stick-breaking direction: {direction!r}")
+
+        log_attn = log_beta + cum_1m
+        attn = torch.where(mask, log_attn.exp(), torch.zeros_like(log_attn))
+        return attn @ v
 
     def tokenize(self, text: str) -> Tensor:
         ids = self.bpe.encode(" " + text.strip()).ids
@@ -352,31 +405,35 @@ class HPSGTransformer(nn.Module):
         return tensor
 
     def encode(self, ids: Tensor) -> dict[str, Tensor]:
-        """Run the compiled HPSG attention + unification MLP over raw BPE IDs."""
+        """Run the compiled HPSG stick-breaking attention + unification MLP over raw BPE IDs."""
         x = self.embedding(ids)
-        seq_len = ids.numel()
-        pos = torch.arange(seq_len, device=ids.device)
+        sb = self._stick_breaking_attention
 
-        # Clause segmentation purely from the compiled CLAUSE_END channel.
-        is_end = x[:, self.clause_end_idx]
-        clause_id = is_end.cumsum(0) - is_end
-        same_clause = (clause_id[:, None] == clause_id[None, :]).float()
-        left_mask = same_clause * (pos[None, :] < pos[:, None]).float()
-        right_mask = same_clause * (pos[None, :] > pos[:, None]).float()
-
-        # Clause-scoped HPSG type-unification attention heads.
+        # HPSG type-unification stick-breaking heads (no positional embeddings or
+        # explicit clause masks: CLAUSE_END tokens break the remaining stick to 0).
         k_cat = self.k_cat(x)
+        k_ques = self.k_ques(x)
         v_ent = self.v_entity(x)
         v_one = self.v_cat_one(x)
+        v_neg = self.v_neg(x)
 
-        subj_ent = ((self.q_subj(x) @ k_cat.T) * left_mask) @ v_ent
-        comp_ent = ((self.q_comp(x) @ k_cat.T) * right_mask) @ v_ent
-        has_wh = (((self.q_wh(x) @ k_cat.T) * left_mask) @ v_one).clamp_max(1)
-        has_neg = (((self.q_neg(x) @ k_cat.T) * same_clause) @ self.v_neg(x)).clamp_max(1)
-        has_direct = (((self.q_direct(x) @ k_cat.T) * same_clause) @ v_one).clamp_max(1)
-        has_be = (((self.q_be(x) @ k_cat.T) * left_mask) @ v_one).clamp_max(1)
-        has_by = (((self.q_by(x) @ k_cat.T) * right_mask) @ v_one).clamp_max(1)
-        has_ques = (((self.q_ques(x) @ self.k_ques(x).T) * same_clause) @ self.v_ques(x)).clamp_max(1)
+        subj_ent = sb(self.q_subj(x), k_cat, v_ent, "left")
+        comp_ent = sb(self.q_comp(x), k_cat, v_ent, "right")
+        has_wh = sb(self.q_wh(x), k_cat, v_one, "left").clamp_max(1)
+        has_neg = (
+            sb(self.q_neg(x), k_cat, v_neg, "left")
+            + sb(self.q_neg(x), k_cat, v_neg, "right")
+        ).clamp_max(1)
+        has_direct = (
+            sb(self.q_direct(x), k_cat, v_one, "left")
+            + sb(self.q_direct(x), k_cat, v_one, "right")
+        ).clamp_max(1)
+        has_be = sb(self.q_be(x), k_cat, v_one, "left").clamp_max(1)
+        has_by = sb(self.q_by(x), k_cat, v_one, "right").clamp_max(1)
+        has_ques = (
+            sb(self.q_ques(x), k_ques, self.v_ques_left(x), "left")
+            + sb(self.q_ques(x), k_ques, self.v_ques_right(x), "right")
+        ).clamp_max(1)
 
         # HPSG unification & role-linking ReLU gates.
         pred = x[:, self.pred_slice]

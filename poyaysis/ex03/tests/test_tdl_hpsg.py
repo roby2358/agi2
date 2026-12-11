@@ -151,6 +151,24 @@ class TDLHPSGTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             engine.ask("Starbuck reports to Ahab.")
 
+    @torch.inference_mode()
+    def test_stick_breaking_clause_barrier_and_recency_bias(self):
+        engine = HPSGTransformer().eval()
+        # A preceding '?' must break the leftward stick with zero value, so the
+        # following declarative clause still compiles as a positive fact.
+        mixed = "Who reports to Ahab? Starbuck reports to Queequeg."
+        weights = engine.compile_facts(mixed)
+        engine.memory.weight.copy_(weights)
+        self.assertEqual(engine.ask("Who does Starbuck report directly to?"), {"kind": "wh", "answers": ["Queequeg"]})
+        self.assertEqual(engine.ask("Does Starbuck report directly to Ahab?"), {"kind": "polar", "answer": False})
+
+        # Recency bias: with two entities to the left of the predicate, leftward
+        # stick-breaking breaks on the nearest entity (Starbuck) and suppresses Ahab.
+        recency = HPSGTransformer().eval()
+        recency.memory.weight.copy_(recency.compile_facts("Ahab Starbuck reports to Queequeg."))
+        self.assertEqual(recency.ask("Who does Starbuck report directly to?"), {"kind": "wh", "answers": ["Queequeg"]})
+        self.assertEqual(recency.ask("Does Ahab report directly to Queequeg?"), {"kind": "polar", "answer": False})
+
     def test_isolated_subprocess_experiment(self):
         experiment()
 

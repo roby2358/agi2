@@ -132,9 +132,10 @@ def print_spec(engine: HPSGTransformer) -> None:
         f"    banks         : CAT({engine.num_cats}) | ENTITY({engine.num_entities}) | "
         f"PRED({engine.num_preds}) | ROLE_INV(1) | TRANS(1) | POL_NEG(1) | SF_QUES(1) | CLAUSE_END(1)"
     )
-    print("  Attention       : 1 clause-masked HPSG type-unification layer (8 heads)")
-    print("    heads         : SUBJ(left), COMP(right), WH(left), NEG(clause), DIRECT(clause),")
-    print("                    BE(left), BY(right), QUES(clause)")
+    print("  Attention       : 1 stick-breaking HPSG type-unification layer (Tan et al., 2025; 8 heads)")
+    print("    scoping       : implicit CLAUSE_END stick barrier (no positional embeddings or clause masks)")
+    print("    heads         : SUBJ(left), COMP(right), WH(left), NEG(bidir), DIRECT(bidir),")
+    print("                    BE(left), BY(right), QUES(bidir)")
     print("  Unification MLP : ReLU gates for passive XOR, wh filler-gap, role swap,")
     print("                    negation suppression, and transitivity (trans & ~directly)")
     print(f"  Fact Memory FFN : nn.Linear({engine.mem_dim}, {engine.mem_dim}, bias=False)  [PRED (x) ENTITY]")

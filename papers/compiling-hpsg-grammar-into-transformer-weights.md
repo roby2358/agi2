@@ -4,7 +4,7 @@
 
 Prior work showed that an analytically compiled transformer can read fixed-template sentences (*“X reports directly to Y.”*) and fold their facts into a persistent feed-forward weight matrix across isolated processes. That construction relied on rigid token offsets: inserting a single adjective, switching to passive voice, or negating a sentence broke positional routing. We remove fixed templates by compiling a declarative **LinGO-style Type Description Language (TDL)** grammar—grounded in **Head-Driven Phrase Structure Grammar (HPSG)**—directly into PyTorch transformer weights with zero gradient steps.
 
-Given a 141-type grammar ([reporting.tdl](../poyaysis/reporting.tdl)) and a frozen 4,096-token *Moby-Dick* BPE vocabulary, our compiler builds a deterministic `HPSGTransformer` whose 39-dimensional embeddings encode a downward-closed syntactic type lattice alongside entity, predicate, voice, transitivity, polarity, force, and clause-boundary channels. Out of 166,728 total parameters, only **199 base weights are nonzero** (121 lexicon weights and 78 attention weights). Clause-scoped attention heads execute exact type unification via rank-1 outer products in lattice space, while piecewise-linear ReLU gates resolve passive voice, wh-filler-gap extraction, role inversion, negation, and lexicalized transitivity. Positive declarative facts fold via outer products into a single $30 \times 30$ feed-forward weight matrix (`memory.weight`), storing two non-interfering semantic relations (`report_rel` and `know_rel`) over 15 crew entities. In an isolated two-process experiment, a fresh model loaded with only `memory.weight` answers **22/22** English probes across original, blank, and edited passages (**66/66** total, with 12/22 answers updating after a passive-voice edit), compiles 10 diverse fact paraphrases into bitwise-identical weight matrices, suppresses negated distractors to zero, and separates multi-hop transitive reachability from `directly`-restricted and non-transitive queries.
+Given a 141-type grammar ([reporting.tdl](../poyaysis/ex03/reporting.tdl)) and a frozen 4,096-token *Moby-Dick* BPE vocabulary, our compiler builds a deterministic `HPSGTransformer` with **no LayerNorms, no positional embeddings, and no explicit clause masks**. Its 39-dimensional embeddings encode a downward-closed syntactic type lattice alongside entity, predicate, voice, transitivity, polarity, force, and clause-boundary channels. Out of 166,845 total parameters, only **2,235 base weights are nonzero** (121 lexicon weights and 2,114 stick-breaking attention weights). Eight attention heads implement **Tan et al. (2025) stick-breaking attention** [6] in type-lattice space with a compiled `CLAUSE_END` barrier: matching dependents consume the remaining stick—giving nearest-constituent recency bias—while clause-ending punctuation breaks the stick to zero with zero value, isolating clauses implicitly without manual segmentation masks. Piecewise-linear ReLU gates then resolve passive voice, wh-filler-gap extraction, role inversion, negation, and lexicalized transitivity. Positive declarative facts fold via outer products into a single $30 \times 30$ feed-forward weight matrix (`memory.weight`), storing two non-interfering semantic relations (`report_rel` and `know_rel`) over 15 crew entities. In an isolated two-process experiment, a fresh model loaded with only `memory.weight` answers **22/22** English probes across original, blank, and edited passages (**66/66** total, with 12/22 answers updating after a passive-voice edit), compiles 10 diverse fact paraphrases into bitwise-identical weight matrices, suppresses negated distractors to zero, enforces clause-barrier and nearest-constituent recency bias, and separates multi-hop transitive reachability from `directly`-restricted and non-transitive queries.
 
 ## 1. Motivation: From Positional Templates to Compiled Syntax
 
@@ -26,7 +26,7 @@ One could bolt an external symbolic parser onto a neural memory, but our goal is
 
 ### The TDL grammar (`reporting.tdl`)
 
-The entire linguistic specification lives in a single human-readable TDL file ([reporting.tdl](../poyaysis/reporting.tdl)) containing **141 types** and **70 single-token BPE lexicon entries** over the frozen 4,096-token *Moby-Dick* tokenizer ([tokenizer.json](../poyaysis/tokenizer.json)):
+The entire linguistic specification lives in a single human-readable TDL file ([reporting.tdl](../poyaysis/ex03/reporting.tdl)) containing **141 types** and **70 single-token BPE lexicon entries** over the frozen 4,096-token *Moby-Dick* tokenizer ([tokenizer.json](../poyaysis/tokenizer.json)):
 
 - **Syntactic categories (`cat`, 17 leaf types):** nominals (`entity_noun`, `wh_noun`), transparent noun modifiers (`det`, `adj`, `title`), predicate heads (`v_fin`, `v_base`, `v_part`, `prep_rel`), case/voice prepositions (`prep_to`, `prep_by`), auxiliaries (`aux_do`, `aux_be`), adverbs (`adv_pos`, `adv_direct`, `adv_neg`), and clause-ending punctuation (`punct_prop`, `punct_ques`).
 - **Semantic predicates (`pred`, 2 active relations):** `report_rel` (marked `TRANS trans`) and `know_rel` (marked `TRANS intrans`), plus `none_rel` for non-predicative words.
@@ -66,7 +66,7 @@ Each of the 4,096 BPE tokens receives a 39-dimensional embedding partitioned int
 
 Tokens outside the 70-word lexicon remain zero (and are rejected by `tokenize()`). Transparent NP modifiers such as `The`, `brave`, `first`, `mate`, and `Captain` write only into their `CAT` coordinates (`det`, `adj`, `title`) and leave `ENTITY`, `PRED`, and all semantic flags at zero—making arbitrarily long noun-phrase modifiers invisible to argument-linking heads.
 
-Across the entire `HPSGTransformer`, there are **166,728** total parameters (dominated by the $4096 \times 39$ embedding table), of which only **199 base parameters are nonzero**: 121 entries in `embedding.weight` and 78 entries across the compiled attention projections.
+Across the entire `HPSGTransformer`, there are **166,845** total parameters (dominated by the $4096 \times 39$ embedding table), of which **2,235 base parameters are nonzero**: 121 entries in `embedding.weight` and 2,114 entries across the compiled stick-breaking attention projections.
 
 ## 3. Tracing What the Compiled Operations Mean
 
@@ -79,44 +79,50 @@ followed by a transitive question:
 
 > (3) *“Is Ahab over Queequeg?”*
 
-### Step 1: Clause segmentation from compiled punctuation
+### Step 1: Stick-breaking attention with compiled `CLAUSE_END` barriers
 
-Rather than assuming fixed sentence lengths, `encode()` reads the compiled `CLAUSE_END` channel $e_t = x_{t,38} \in \{0, 1\}$ and assigns every token $t$ a clause index:
-
-$$
-c_t = \sum_{j=0}^{t} e_j - e_t.
-$$
-
-Tokens up to and including the first `.` or `?` receive $c_t = 0$; the next clause receives $c_t = 1$, and so on. From $c$, the model forms three binary masks: `same_clause` ($c_i = c_j$), `left_mask` ($c_i = c_j \land j < i$), and `right_mask` ($c_i = c_j \land j > i$). Sentences of any length now isolate their own syntactic scope cleanly.
-
-### Step 2: Type-unification attention heads
-
-Every HPSG selection schema has the form “a head of supertype $\tau_{\text{head}}$ selects a dependent of supertype $\tau_{\text{dep}}$ in direction $D \in \{\text{left}, \text{right}, \text{clause}\}$.” The compiler encodes each schema into a query projection $W_Q \in \mathbb{R}^{17 \times 39}$ whose `CAT` block is a single rank-1 outer product:
+Rather than using positional embeddings (such as RoPE) or constructing explicit `cumsum`-based clause masks, `encode()` uses **stick-breaking attention** (Tan et al., ICLR 2025) [6]. Starting from a unit attention budget at query position $j$, each token $i$ encountered moving outward from $j$ breaks a proportion $\beta_{j,i} = \sigma(z_{j,i})$ of the remaining stick, leaving $\prod (1 - \beta)$ for farther tokens:
 
 $$
-W_Q[:,\;\mathrm{CAT}] = b(\tau_{\text{dep}})\, b(\tau_{\text{head}})^\top, \qquad W_{K,\mathrm{cat}}[:,\;\mathrm{CAT}] = I_{17}.
+A^{\leftarrow}_{j,i} = \beta_{j,i} \prod_{i < m < j} (1 - \beta_{j,m}) \quad (i < j), \qquad
+A^{\rightarrow}_{j,i} = \beta_{j,i} \prod_{j < m < i} (1 - \beta_{j,m}) \quad (i > j),
 $$
 
-When token $i$ attends to token $j$, the unnormalized attention score is:
+where $z_{j,i} = Q(x_j)^\top K(x_i)$ and products are evaluated in log-space via $\log \sigma(z)$ and cumulative sums of $\log \sigma(-z)$ for numerical stability [6].
+
+Every HPSG selection schema has the form “a head of supertype $\tau_{\text{head}}$ selects the nearest dependent of supertype $\tau_{\text{dep}}$ in direction $D \in \{\text{left}, \text{right}, \text{bidir}\}$ without crossing a clause boundary.” Because every lexicon token has a one-hot leaf category ($\mathbf{1}_{17}^\top x_{i,\mathrm{CAT}} = 1$), the compiler encodes both **type unification** and the **clause-boundary barrier** directly into the signed query projection $W_Q \in \mathbb{R}^{17 \times 39}$ with logit scale $M = 30$:
 
 $$
-Q(x_i)^\top K(x_j) = \bigl(b(\tau_{\text{head}})^\top x_{i,\mathrm{CAT}}\bigr)\,\bigl(b(\tau_{\text{dep}})^\top x_{j,\mathrm{CAT}}\bigr) \in \{0, 1\}.
+t_{\text{target}} = \min\!\bigl(1,\; b(\tau_{\text{dep}}) + b(\mathrm{punct})\bigr), \qquad
+W_Q[:,\;\mathrm{CAT}] = M \Bigl( (2\, t_{\text{target}} - \mathbf{1})\, b(\tau_{\text{head}})^\top - \mathbf{1}\, (\mathbf{1} - b(\tau_{\text{head}}))^\top \Bigr),
 $$
 
-This score is $1$ **if and only if** token $i$ unifies with $\tau_{\text{head}}$ and token $j$ unifies with $\tau_{\text{dep}}$. Eight compiled heads execute in parallel over the clause masks:
+with $W_{K,\mathrm{cat}}[:,\;\mathrm{CAT}] = I_{17}$. Evaluating $z_{j,i} = Q(x_j)^\top K(x_i)$ yields exact two-level break logits:
 
-| Head | $\tau_{\text{head}}$ | $\tau_{\text{dep}}$ | Mask | Value read | Linguistic role |
+- If token $j$ unifies with $\tau_{\text{head}}$ and token $i$ unifies with $\tau_{\text{dep}}$ **or** `punct`: $z_{j,i} = +M \implies \beta_{j,i} = \sigma(+30) \approx 1$.
+- Otherwise (intervening modifiers, non-matching words, or any non-head query $j$): $z_{j,i} = -M \implies \beta_{j,i} = \sigma(-30) \approx 0$.
+
+Two structural properties follow automatically:
+
+1. **Implicit clause scoping:** Whenever a scan hits a `CLAUSE_END` punctuation token (`.` or `?`), $\beta \approx 1$ consumes the entire remaining stick so no token in an adjacent clause can receive weight. Because value projections map `punct` to zero (`ENTITY`, `POL_NEG`, and the non-punctuation indicator `v_cat_one` are all $0$ on `.` and `?`), punctuation acts as a silent, absorbing barrier. (For the bidirectional `QUES` head, `k_ques` matches `SF_QUES` or `CLAUSE_END`; `v_ques_left` zeros out `punct_ques` so a preceding question's `?` breaks the leftward stick without leaking interrogative force into the next clause, while `v_ques_right` reads the current clause's closing `?`.)
+2. **Nearest-constituent recency bias:** When a scan encounters a matching dependent ($\tau_{\text{dep}}$), it likewise breaks the entire remaining stick ($\beta \approx 1$), suppressing any farther candidate in the same clause.
+
+### Step 2: Compiled HPSG stick-breaking heads
+
+Eight compiled stick-breaking heads execute in parallel with no positional encodings and no manual clause masks:
+
+| Head | $\tau_{\text{head}}$ | $\tau_{\text{dep}}$ | Direction | Value read | Linguistic role |
 |---|---|---|---|---|---|
-| `SUBJ` | `pred_head` | `entity_noun` | `left_mask` | `ENTITY` | Collect subject entity to the left |
-| `COMP` | `pred_head` | `entity_noun` | `right_mask` | `ENTITY` | Collect complement entity to the right |
-| `WH` | `pred_head` | `wh_noun` | `left_mask` | `1` | Detect fronted wh-filler (*Who/whom*) |
-| `NEG` | `pred_head` | `adv_neg` | `same_clause` | `POL_NEG` | Detect clause negation (*not/never*) |
-| `DIRECT` | `pred_head` | `adv_direct` | `same_clause` | `1` | Detect 1-hop modifier (*directly*) |
-| `BE` | `v_part` | `aux_be` | `left_mask` | `1` | Detect passive auxiliary (*is/was*) |
-| `BY` | `v_part` | `prep_by` | `right_mask` | `1` | Detect passive agent marker (*by*) |
-| `QUES` | `pred_head` | `SF_QUES` | `same_clause` | `SF_QUES` | Detect interrogative force (`Who`, `Does`, `Is`, `?`) |
+| `SUBJ` | `pred_head` | `entity_noun` | `left` | `ENTITY` | Collect nearest subject entity to the left |
+| `COMP` | `pred_head` | `entity_noun` | `right` | `ENTITY` | Collect nearest complement entity to the right |
+| `WH` | `pred_head` | `wh_noun` | `left` | `1` (non-`punct`) | Detect fronted wh-filler (*Who/whom*) |
+| `NEG` | `pred_head` | `adv_neg` | `bidir` | `POL_NEG` | Detect clause negation (*not/never*) |
+| `DIRECT` | `pred_head` | `adv_direct` | `bidir` | `1` (non-`punct`) | Detect 1-hop modifier (*directly*) |
+| `BE` | `v_part` | `aux_be` | `left` | `1` (non-`punct`) | Detect passive auxiliary (*is/was*) |
+| `BY` | `v_part` | `prep_by` | `right` | `1` (non-`punct`) | Detect passive agent marker (*by*) |
+| `QUES` | `pred_head` | `SF_QUES` | `bidir` | `v_ques_left` / `v_ques_right` | Detect interrogative force (`Who`, `Does`, `Is`, `?`) |
 
-**Meaning of Step 2:** In sentence (1), only `"reports"` unifies with `pred_head`. Its `SUBJ` head skips `The`, `brave`, `first`, `mate`, and `always` (none of which unify with `entity_noun`) and copies `Starbuck` directly from the left; its `COMP` head skips `directly`, `to`, and `Captain` and copies `Ahab` from the right. In sentence (2), `"commanded"` unifies with both `pred_head` and `v_part`, so it simultaneously gathers `Queequeg` (left), `Starbuck` (right), `has_be = 1` (from `"was"`), and `has_by = 1` (from `"by"`). All syntactic dependencies are now **co-located at the single predicate head token**.
+**Meaning of Steps 1–2:** In sentence (1), only `"reports"` unifies with `pred_head`. Its leftward `SUBJ` head passes through `always` ($\beta \approx 0$) and breaks the stick on `Starbuck` ($\beta \approx 1$), never even reaching `The`, `brave`, `first`, or `mate`; its rightward `COMP` head passes through `directly`, `to`, and `Captain` and breaks on `Ahab`. In sentence (2), `"commanded"` unifies with both `pred_head` and `v_part`, simultaneously gathering `Queequeg` (left), `Starbuck` (right), `has_be = 1` (from `"was"`), and `has_by = 1` (from `"by"`), while the preceding sentence's `.` absorbs any leftover stick. All syntactic dependencies are now **co-located at the single predicate head token**.
 
 ### Step 3: Unification and role-linking ReLU gates
 
@@ -214,7 +220,8 @@ Following the strict isolation protocol of our companion studies, `tdl_hpsg.py` 
 | Question paraphrase invariance | 21 question phrasings | **21/21** | Active, passive, converse, filler-gap wh, and polar all agree |
 | Negation suppression | 4 negated statements | **4/4** | Compiled memory sum $\sum |W_{\text{mem}}| = 0.0$ |
 | Multi-relation & transitivity | 10 chain/direct/know probes | **10/10** | 2-hop `report_rel` succeeds; `directly` and `know_rel` stay 1-hop |
-| Lattice & compiler determinism | `test_tdl_hpsg.py` (8 tests) | **8/8** | Exact bitvector unification, identical weights across runs |
+| Stick-breaking barrier & recency | Mixed Q+fact & 2-entity clause | **2/2** | `?` barrier blocks cross-clause leak; leftward head picks nearest entity |
+| Lattice & compiler determinism | `test_tdl_hpsg.py` (9 tests) | **9/9** | Exact bitvector unification, identical weights across runs |
 
 **A subtle behavioral check on transitivity under edits.** In the `edited` passage, Starbuck moves from reporting to Ahab to being commanded by Stubb, while Stubb still reports to Ahab (`Stubb -> Ahab`). The updated model reflects all three consequences simultaneously:
 
@@ -230,15 +237,17 @@ Across the three experiments in this series, a coherent picture emerges:
 
 1. **Linear-attention memory is a graph operator** ([two-hop-linear-attention.md](two-hop-linear-attention.md)): $W = K^\top V$ stores directed edges, and repeated multiplication executes multi-hop traversal.
 2. **Reading compiles into persistent weights** ([compiling-facts-into-transformer-weights.md](compiling-facts-into-transformer-weights.md)): self-attention co-locates syntactic roles onto a single token so an outer product folds transient activations into an FFN matrix across processes.
-3. **Linguistic grammar compiles into the transformer itself (this work):** replacing fixed positional offsets with a compiled LinGO-style TDL/HPSG type lattice decouples *surface syntax* from *semantic storage*. A 199-nonzero-parameter compiled transformer absorbs arbitrary NP modifiers, active/passive alternations, converse prepositions, filler-gap wh-extraction, negation, multiple relations, and lexicalized transitivity—all inside standard tensor operations over raw BPE token IDs, with zero training steps.
+3. **Linguistic grammar compiles into the transformer itself (this work):** replacing fixed positional offsets and explicit clause masks with a compiled LinGO-style TDL/HPSG type lattice and **Tan et al. (2025) stick-breaking attention** [6] decouples *surface syntax* from *semantic storage*. A 2,235-nonzero-parameter compiled transformer—with no LayerNorms, no positional embeddings, and zero training steps—absorbs arbitrary NP modifiers, active/passive alternations, converse prepositions, filler-gap wh-extraction, negation, multiple relations, and lexicalized transitivity inside standard tensor operations over raw BPE token IDs.
+
+**Why there are no LayerNorms—and what changes under gradient training.** `HPSGTransformer` omits LayerNorm (and SwiGLU) entirely: its residual stream is a flat, heterogeneous binary bank where exact $\{0, 1\}$ amplitudes encode truth values and type membership, and its weights are frozen (`requires_grad_(False)`), so no backward pass ever runs. Standard LayerNorm would project those binary slots onto a unit sphere and destroy the compiled threshold gates (`ReLU(a + b - 1)`). By contrast, if one wanted to *fine-tune* or backpropagate through a compiled grammatical skeleton—learning new lexical entries or soft semantics without exploding gradients or erasing compiled amplitudes—a scale-preserving parameterization (such as Lorentz/Minkowski 4-vector blocks that preserve rest mass, or lifted dissipative operations for reversible backprop) paired with stick-breaking attention would be the natural bridge.
 
 **Explicit boundaries and next steps.** The construction is intentionally sharp about what it does *not* yet solve:
 
 - **Single-token BPE lexicon:** Each of the 70 lexical stems must map to a single token in `tokenizer.json`; multi-token words (e.g., capitalized `Did` or `Was`) require a subword-composition layer.
-- **Flat clause structure:** Attention masks segment on `.` and `?`, without embedded relative clauses (*“Starbuck, who reports to Ahab, commanded Queequeg”*), coordination, or nested quantification.
+- **Flat clause structure:** Stick-breaking barriers segment on `.` and `?` and attach to the nearest matching constituent, without embedded relative clauses (*“Starbuck, who reports to Ahab, commanded Queequeg”*), coordination, or nested quantification.
 - **Closed entity and predicate inventory:** `memory.weight` allocates fixed orthogonal slots for 15 entities and 2 predicates. Generalizing the fact memory to an open **Subject–Verb–Object (SVO) associative database**—using distributed or random-projection keys over arbitrary BPE vocabularies rather than a pre-enumerated entity table—is the natural next experiment.
 
-**Reproduction.** Run `/work/agi2/.venv-container/bin/python poyaysis/tdl_hpsg.py` for the isolated two-process experiment, `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/tests -v` for the full 22-test suite, or `/work/agi2/.venv-container/bin/python poyaysis/chat_hpsg.py` for an interactive REPL (`:sample`, `:spec`, `:memory`, `:vocab`). [Grammar](../poyaysis/reporting.tdl) · [Compiler & Experiment](../poyaysis/tdl_hpsg.py) · [Interactive REPL](../poyaysis/chat_hpsg.py) · [Tests](../poyaysis/tests/test_tdl_hpsg.py)
+**Reproduction.** Run `/work/agi2/.venv-container/bin/python poyaysis/ex03/tdl_hpsg.py` for the isolated two-process experiment, `/work/agi2/.venv-container/bin/python -m unittest discover -s poyaysis/ex03/tests -v` for the 9-test suite, or `/work/agi2/.venv-container/bin/python poyaysis/ex03/chat_hpsg.py` for an interactive REPL (`:sample`, `:spec`, `:memory`, `:vocab`). [Grammar](../poyaysis/ex03/reporting.tdl) · [Compiler & Experiment](../poyaysis/ex03/tdl_hpsg.py) · [Interactive REPL](../poyaysis/ex03/chat_hpsg.py) · [Tests](../poyaysis/ex03/tests/test_tdl_hpsg.py)
 
 ## References
 
@@ -247,3 +256,4 @@ Across the three experiments in this series, a coherent picture emerges:
 3. D. Flickinger. [On Building a More Efficient Grammar by Exploiting Types](https://doi.org/10.1017/S1351324900002370). *Natural Language Engineering*, 6(1):15–28, 2000.
 4. D. Lindner et al. [Tracr: Compiled Transformers as a Laboratory for Interpretability](https://arxiv.org/abs/2301.05062). NeurIPS, 2023.
 5. I. Schlag, K. Irie, and J. Schmidhuber. [Linear Transformers Are Secretly Fast Weight Programmers](https://proceedings.mlr.press/v139/schlag21a.html). ICML, 2021.
+6. S. Tan, S. Yang, A. Courville, R. Panda, and Y. Shen. [Scaling Stick-Breaking Attention: An Efficient Implementation and In-depth Study](https://arxiv.org/abs/2410.17980). *ICLR*, 2025.
