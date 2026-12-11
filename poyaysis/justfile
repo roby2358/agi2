@@ -16,6 +16,8 @@ cc-test-parser:
     uv run python -m unittest discover -s ex03/tests
     uv run python -m unittest discover -s ex04/tests
     uv run python -m unittest discover -s ex05/tests
+    uv run python -m unittest discover -s ex06/tests
+    uv run python -m unittest discover -s ex07/tests
 
 # Separate processes keep source examples out of target evaluation.
 cc-transfer:
@@ -65,3 +67,15 @@ cc-prng:
 # Interactive ex05 PRNG transformer REPL (loads ex05/*.pt).
 chat-prng:
     uv run python ex05/chat_prng.py
+
+# Compile and run ex06 Two-Way HPSG/TDL Stochastic Parrot demo.
+cc-parrot:
+    uv run python ex06/parrot_hpsg.py
+
+# Interactive ex06 Two-Way HPSG/TDL Stochastic Parrot REPL.
+chat-parrot:
+    uv run python ex06/chat_parrot.py
+
+# Interactive ex07 Compiled Perfect Tic-Tac-Toe Transformer REPL.
+chat-ttt:
+    uv run python ex07/chat_ttt.py

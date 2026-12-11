@@ -1,0 +1,302 @@
+;;; Two-way LinGO-style HPSG/TDL grammar for an English stochastic parrot
+;;; with associative triple memory and in-transformer question answering.
+;;;
+;;; Compiled into a single unified PyTorch transformer (parrot_hpsg.py) with:
+;;;   1. Forward direction: Tan et al. (ICLR 2025) stick-breaking attention
+;;;      (no positional embeddings, no LayerNorm, CLAUSE_END barriers).
+;;;   2. Reverse direction: compiled realization slot matrices mapping
+;;;      (S, R, O, MODE) signs back into grammatical English token sequences.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; 1. Type Hierarchy
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+top := *top*.
+
+;;; Syntactic categories (HEAD types)
+cat := top.
+content := cat.
+nominal := content.
+entity_noun := nominal.
+title := entity_noun.
+wh_noun := nominal.
+wh_who := wh_noun.
+wh_what := wh_noun.
+
+verb := content.
+v_fin := verb.
+v_base := verb.
+v_part := verb.
+
+mod_n := cat.
+det := mod_n.
+adj := mod_n.
+
+aux := cat.
+aux_be := aux.
+aux_do := aux.
+
+prep := cat.
+prep_by := prep.
+prep_part := prep.
+
+adv := cat.
+adv_neg := adv.
+
+answer_word := cat.
+word_yes := answer_word.
+word_no := answer_word.
+word_unknown := answer_word.
+
+punct := cat.
+punct_prop := punct.
+punct_ques := punct.
+
+;;; Sentence force & voice
+sf := top.
+sf_underspec := sf.
+prop := sf.
+ques := sf.
+
+voice := top.
+active := voice.
+passive := voice.
+
+;;; Output realization modes (used by the reverse HPSG generator)
+gen_mode := top.
+active_decl := gen_mode.
+passive_decl := gen_mode.
+yn_ques := gen_mode.
+wh_subj_ques := gen_mode.
+wh_obj_ques := gen_mode.
+qa_ans := gen_mode.
+qa_yes := gen_mode.
+qa_no := gen_mode.
+qa_unknown := gen_mode.
+
+;;; Realization slot fillers (registers in the reverse sign bank)
+slot_filler := top.
+slot_pad := slot_filler.
+slot_subj := slot_filler.
+slot_obj := slot_filler.
+slot_v_fin := slot_filler.
+slot_v_base := slot_filler.
+slot_v_part := slot_filler.
+slot_aux_be := slot_filler.
+slot_aux_do := slot_filler.
+slot_prep_by := slot_filler.
+slot_wh_who := slot_filler.
+slot_wh_what := slot_filler.
+slot_word_yes := slot_filler.
+slot_word_no := slot_filler.
+slot_word_unknown := slot_filler.
+slot_punct_prop := slot_filler.
+slot_punct_ques := slot_filler.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; 2. Lexical Sign Types
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+sign := top.
+
+det-lex := sign & [ HEAD det, SF sf_underspec ].
+adj-lex := sign & [ HEAD adj, SF sf_underspec ].
+title-lex := sign & [ HEAD title, SF sf_underspec ].
+aux-be-lex := sign & [ HEAD aux_be, SF sf_underspec ].
+aux-do-lex := sign & [ HEAD aux_do, SF sf_underspec ].
+prep-by-lex := sign & [ HEAD prep_by, SF sf_underspec ].
+prep-part-lex := sign & [ HEAD prep_part, SF sf_underspec ].
+adv-neg-lex := sign & [ HEAD adv_neg, SF sf_underspec ].
+wh-who-lex := sign & [ HEAD wh_who, SF ques ].
+wh-what-lex := sign & [ HEAD wh_what, SF ques ].
+word-yes-lex := sign & [ HEAD word_yes, SF prop ].
+word-no-lex := sign & [ HEAD word_no, SF prop ].
+word-unknown-lex := sign & [ HEAD word_unknown, SF prop ].
+punct-prop-lex := sign & [ HEAD punct_prop, SF prop ].
+punct-ques-lex := sign & [ HEAD punct_ques, SF ques ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; 3. Closed-Class Lexicon (Open-vocab nouns & verbs handled dynamically)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+the_det := det-lex & [ STEM "the" ].
+a_det := det-lex & [ STEM "a" ].
+an_det := det-lex & [ STEM "an" ].
+my_det := det-lex & [ STEM "my" ].
+your_det := det-lex & [ STEM "your" ].
+his_det := det-lex & [ STEM "his" ].
+her_det := det-lex & [ STEM "her" ].
+its_det := det-lex & [ STEM "its" ].
+our_det := det-lex & [ STEM "our" ].
+their_det := det-lex & [ STEM "their" ].
+this_det := det-lex & [ STEM "this" ].
+that_det := det-lex & [ STEM "that" ].
+
+is_aux := aux-be-lex & [ STEM "is" ].
+am_aux := aux-be-lex & [ STEM "am" ].
+are_aux := aux-be-lex & [ STEM "are" ].
+was_aux := aux-be-lex & [ STEM "was" ].
+were_aux := aux-be-lex & [ STEM "were" ].
+
+does_aux := aux-do-lex & [ STEM "does" ].
+do_aux := aux-do-lex & [ STEM "do" ].
+did_aux := aux-do-lex & [ STEM "did" ].
+
+by_prep := prep-by-lex & [ STEM "by" ].
+to_prep := prep-part-lex & [ STEM "to" ].
+at_prep := prep-part-lex & [ STEM "at" ].
+in_prep := prep-part-lex & [ STEM "in" ].
+on_prep := prep-part-lex & [ STEM "on" ].
+for_prep := prep-part-lex & [ STEM "for" ].
+with_prep := prep-part-lex & [ STEM "with" ].
+from_prep := prep-part-lex & [ STEM "from" ].
+about_prep := prep-part-lex & [ STEM "about" ].
+of_prep := prep-part-lex & [ STEM "of" ].
+into_prep := prep-part-lex & [ STEM "into" ].
+over_prep := prep-part-lex & [ STEM "over" ].
+under_prep := prep-part-lex & [ STEM "under" ].
+after_prep := prep-part-lex & [ STEM "after" ].
+
+captain_title := title-lex & [ STEM "captain" ].
+doctor_title := title-lex & [ STEM "doctor" ].
+dr_title := title-lex & [ STEM "dr" ].
+king_title := title-lex & [ STEM "king" ].
+queen_title := title-lex & [ STEM "queen" ].
+professor_title := title-lex & [ STEM "professor" ].
+sir_title := title-lex & [ STEM "sir" ].
+lady_title := title-lex & [ STEM "lady" ].
+lord_title := title-lex & [ STEM "lord" ].
+mr_title := title-lex & [ STEM "mr" ].
+mrs_title := title-lex & [ STEM "mrs" ].
+ms_title := title-lex & [ STEM "ms" ].
+president_title := title-lex & [ STEM "president" ].
+
+not_adv := adv-neg-lex & [ STEM "not" ].
+never_adv := adv-neg-lex & [ STEM "never" ].
+
+who_wh := wh-who-lex & [ STEM "who" ].
+what_wh := wh-what-lex & [ STEM "what" ].
+
+yes_ans := word-yes-lex & [ STEM "yes" ].
+no_ans := word-no-lex & [ STEM "no" ].
+unknown_ans := word-unknown-lex & [ STEM "unknown" ].
+
+period_p := punct-prop-lex & [ STEM "." ].
+exclam_p := punct-prop-lex & [ STEM "!" ].
+qmark_p := punct-ques-lex & [ STEM "?" ].
+
+;;; Common modifiers (ignored as head nouns during NP reduction)
+big_adj := adj-lex & [ STEM "big" ].
+small_adj := adj-lex & [ STEM "small" ].
+old_adj := adj-lex & [ STEM "old" ].
+young_adj := adj-lex & [ STEM "young" ].
+brave_adj := adj-lex & [ STEM "brave" ].
+wild_adj := adj-lex & [ STEM "wild" ].
+wise_adj := adj-lex & [ STEM "wise" ].
+great_adj := adj-lex & [ STEM "great" ].
+white_adj := adj-lex & [ STEM "white" ].
+black_adj := adj-lex & [ STEM "black" ].
+red_adj := adj-lex & [ STEM "red" ].
+blue_adj := adj-lex & [ STEM "blue" ].
+green_adj := adj-lex & [ STEM "green" ].
+fast_adj := adj-lex & [ STEM "fast" ].
+slow_adj := adj-lex & [ STEM "slow" ].
+happy_adj := adj-lex & [ STEM "happy" ].
+angry_adj := adj-lex & [ STEM "angry" ].
+clever_adj := adj-lex & [ STEM "clever" ].
+loud_adj := adj-lex & [ STEM "loud" ].
+quiet_adj := adj-lex & [ STEM "quiet" ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; 4. Two-Way Phrase-Structure & Realization Rules
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+realization-rule := top.
+
+;;; Active declarative: "Ahab chases Moby."
+active-decl-rule := realization-rule &
+  [ MODE active_decl,
+    S0 slot_subj,
+    S1 slot_v_fin,
+    S2 slot_obj,
+    S3 slot_punct_prop,
+    S4 slot_pad,
+    S5 slot_pad ].
+
+;;; Passive declarative: "Moby is chased by Ahab."
+passive-decl-rule := realization-rule &
+  [ MODE passive_decl,
+    S0 slot_obj,
+    S1 slot_aux_be,
+    S2 slot_v_part,
+    S3 slot_prep_by,
+    S4 slot_subj,
+    S5 slot_punct_prop ].
+
+;;; Yes/No question: "Does Ahab chase Moby?"
+yn-ques-rule := realization-rule &
+  [ MODE yn_ques,
+    S0 slot_aux_do,
+    S1 slot_subj,
+    S2 slot_v_base,
+    S3 slot_obj,
+    S4 slot_punct_ques,
+    S5 slot_pad ].
+
+;;; Wh-subject question: "Who chases Moby?"
+wh-subj-ques-rule := realization-rule &
+  [ MODE wh_subj_ques,
+    S0 slot_wh_who,
+    S1 slot_v_fin,
+    S2 slot_obj,
+    S3 slot_punct_ques,
+    S4 slot_pad,
+    S5 slot_pad ].
+
+;;; Wh-object question: "What does Ahab chase?"
+wh-obj-ques-rule := realization-rule &
+  [ MODE wh_obj_ques,
+    S0 slot_wh_what,
+    S1 slot_aux_do,
+    S2 slot_subj,
+    S3 slot_v_base,
+    S4 slot_punct_ques,
+    S5 slot_pad ].
+
+;;; QA direct entity answer: "Ahab."
+qa-ans-rule := realization-rule &
+  [ MODE qa_ans,
+    S0 slot_subj,
+    S1 slot_punct_prop,
+    S2 slot_pad,
+    S3 slot_pad,
+    S4 slot_pad,
+    S5 slot_pad ].
+
+;;; QA yes / no / unknown
+qa-yes-rule := realization-rule &
+  [ MODE qa_yes,
+    S0 slot_word_yes,
+    S1 slot_punct_prop,
+    S2 slot_pad,
+    S3 slot_pad,
+    S4 slot_pad,
+    S5 slot_pad ].
+
+qa-no-rule := realization-rule &
+  [ MODE qa_no,
+    S0 slot_word_no,
+    S1 slot_punct_prop,
+    S2 slot_pad,
+    S3 slot_pad,
+    S4 slot_pad,
+    S5 slot_pad ].
+
+qa-unknown-rule := realization-rule &
+  [ MODE qa_unknown,
+    S0 slot_word_unknown,
+    S1 slot_punct_prop,
+    S2 slot_pad,
+    S3 slot_pad,
+    S4 slot_pad,
+    S5 slot_pad ].
