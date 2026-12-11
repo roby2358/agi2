@@ -15,6 +15,7 @@ cc-test-parser:
     uv run python -m unittest discover -s ex02/tests
     uv run python -m unittest discover -s ex03/tests
     uv run python -m unittest discover -s ex04/tests
+    uv run python -m unittest discover -s ex05/tests
 
 # Separate processes keep source examples out of target evaluation.
 cc-transfer:
@@ -56,3 +57,11 @@ cc-ccg:
 # Interactive looped CCG + FFN DB + MDL Markov REPL (loads ex04/ccg_weights.pt).
 chat-ccg:
     uv run python ex04/chat_ccg.py
+
+# Compile ex05 Xorshift32 transformer, train GPT baseline, and run comparison + stats.
+cc-prng:
+    uv run python ex05/compile_and_train.py
+
+# Interactive ex05 PRNG transformer REPL (loads ex05/*.pt).
+chat-prng:
+    uv run python ex05/chat_prng.py
