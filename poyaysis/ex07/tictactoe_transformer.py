@@ -1,20 +1,19 @@
 """
-ex07: Ultra-Compact Compiled Perfect Tic-Tac-Toe Transformer (~3.5K parameters).
+ex07: Minimal Compiled Perfect Tic-Tac-Toe Transformer (~2.3K parameters).
 
 A 4-layer, LayerNorm-free, position-invariant PyTorch Transformer whose weights
 are analytically compiled (zero training steps, all parameters frozen) to play
 provably optimal Tic-Tac-Toe for either side (X or O) from a 9-token board.
 
-Compression techniques (39.6K -> 8.0K -> ~3.5K parameters):
-  1. 2D signed grid coordinates (r, r^2, c, c^2, d1, d2) with d_k=2 quadratic
+Compression progression (39,624 -> 7,959 -> 3,395 -> ~2.3K parameters):
+  1. 2D signed coordinates (r, r^2, c, c^2, d1, d2) with d_k=2 quadratic
      matching Q=(2r_i, -1), K=(r_j, r_j^2) -> exact row/col/diag attention.
-  2. Local incident-line attention (4 heads: row, col, d1, d2) -> position-
-     invariant FFNs shared across all 9 squares.
-  3. Residual channel reuse: (is_X, is_O) overwritten in-place to (is_me, is_opp);
-     Layer 1 line-count channels cleared in Layer 2 FFN and reused for Layer 3
-     opp_fork sums; turn_O channel cleared in Layer 0 FFN and reused for opp_open_sum.
-  4. Direct score accumulation into a single CH_SCORE channel across layers.
-  5. Unclamped ReLU indicators where lexicographic weights preserve strict order.
+  2. Local incident-line attention (row, col, d1, d2) -> position-invariant FFNs.
+  3. Base-4 signed line packing: s = me_L - 4*opp_L + 12 packs both counts into
+     d_v=1 (lossless for every line with an empty square: 6 distinct values in [4..14]).
+  4. Residual register reuse: in-place (X, O) -> (me, opp), scratch channels
+     cleared and reused across layers, direct accumulation into CH_SCORE.
+  5. Weight-tied local-line Q/K projections shared between Layer 1 and Layer 3.
 
 Input tokens (vocab size = 11):
     0..8  -> '1'..'9'  (empty square)
@@ -46,19 +45,17 @@ LINES: Tuple[Tuple[int, int, int], ...] = (
     (2, 4, 6),  # anti-diagonal
 )
 
-# Ultra-compact residual stream layout (d_model = 22)
-CH_R, CH_R2 = 0, 1           # 0..1  (2): r in {-1,0,+1}, r^2 in {0,1}
-CH_C, CH_C2 = 2, 3           # 2..3  (2): c in {-1,0,+1}, c^2 in {0,1}
-CH_D1, CH_D2 = 4, 5          # 4..5  (2): on main/anti diagonal
-CH_ME, CH_OPP = 6, 7         # 6..7  (2): initialized as (is_X, is_O) -> swapped to (is_me, is_opp)
-CH_SCORE = 8                 # 8     (1): running lexicographic move score
-CH_S0 = 9                    # 9..12 (4): L1 me_L[0..3] -> cleared in L2 -> L3 line_opp_fork[0..3]
-CH_S4 = 13                   # 13..16(4): L1 opp_L[0..3] -> ch13 reused as tot_opp_forks, ch14 as opp_fork
-CH_TOT_OPP_FORKS = 13        # alias after L2 clear
-CH_OPP_FORK = 14             # alias after L2 clear
-CH_ME_OPEN = 17              # 17..20(4): me_open on (row, col, d1, d2)
-CH_AUX = 21                  # 21    (1): L0 turn_O -> cleared in L0 -> L1 opp_open_sum
-D_MODEL = 22
+# Minimal residual stream layout (d_model = 19)
+CH_R, CH_R2 = 0, 1          # 0..1  (2): r in {-1,0,+1}, r^2 in {0,1}
+CH_C, CH_C2 = 2, 3          # 2..3  (2): c in {-1,0,+1}, c^2 in {0,1}
+CH_D1, CH_D2 = 4, 5         # 4..5  (2): on main/anti diagonal
+CH_ME, CH_OPP = 6, 7        # 6..7  (2): (is_X, is_O) -> swapped in-place to (is_me, is_opp)
+CH_SCORE = 8                # 8     (1): running lexicographic move score
+CH_LINE = 9                 # 9..12 (4): L1 packed s[0..3] -> cleared in L2 -> L3 line_opp_fork[0..3]
+CH_ME_OPEN = 13             # 13..16(4): me_open on (row, col, d1, d2)
+CH_AUX = 17                 # 17    (1): L0 turn_O -> L1 opp_open_sum -> L3 tot_opp_forks
+CH_OPP_FORK = 18            # 18    (1): L2 opp_fork in {0, 1}
+D_MODEL = 19
 
 ATTN_BETA = 60.0
 
@@ -88,19 +85,27 @@ def format_board(board: List[str]) -> str:
 class CompiledAttention(nn.Module):
     """Standard multi-head self-attention with no LayerNorm and exact compiled weights."""
 
-    def __init__(self, d_model: int, n_heads: int, d_k: int, d_v: int, q_bias: bool = False) -> None:
+    def __init__(
+        self,
+        d_model: int,
+        n_heads: int,
+        d_k: int,
+        d_v: int,
+        q_bias: bool = False,
+        v_bias: bool = False,
+    ) -> None:
         super().__init__()
         self.n_heads = n_heads
         self.d_k = d_k
         self.d_v = d_v
         self.W_q = nn.Linear(d_model, n_heads * d_k, bias=q_bias)
         self.W_k = nn.Linear(d_model, n_heads * d_k, bias=False)
-        self.W_v = nn.Linear(d_model, n_heads * d_v, bias=False)
+        self.W_v = nn.Linear(d_model, n_heads * d_v, bias=v_bias)
         self.W_o = nn.Linear(n_heads * d_v, d_model, bias=False)
         for m in (self.W_q, self.W_k, self.W_v, self.W_o):
             nn.init.zeros_(m.weight)
-        if q_bias and self.W_q.bias is not None:
-            nn.init.zeros_(self.W_q.bias)
+            if m.bias is not None:
+                nn.init.zeros_(m.bias)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, T, _ = x.shape
@@ -111,6 +116,39 @@ class CompiledAttention(nn.Module):
         attn = F.softmax(scores, dim=-1)
         out = torch.matmul(attn, v).transpose(1, 2).contiguous().view(B, T, self.n_heads * self.d_v)
         return self.W_o(out)
+
+
+class TiedGlobalAndLineAttention(nn.Module):
+    """
+    5-head attention (1 uniform global head + 4 local-line heads) that ties
+    W_q and W_k of the 4 line heads to Layer 1's local-line projections.
+    """
+
+    def __init__(self, d_model: int, shared_line_attn: CompiledAttention) -> None:
+        super().__init__()
+        self.n_line_heads = shared_line_attn.n_heads  # 4
+        self.d_k = shared_line_attn.d_k               # 2
+        # Share parameter tensors directly (no duplicate parameters registered)
+        self.W_q = shared_line_attn.W_q
+        self.W_k = shared_line_attn.W_k
+        self.W_v = nn.Linear(d_model, 1 + self.n_line_heads, bias=False)
+        self.W_o = nn.Linear(1 + self.n_line_heads, d_model, bias=False)
+        nn.init.zeros_(self.W_v.weight)
+        nn.init.zeros_(self.W_o.weight)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, T, _ = x.shape
+        v_all = self.W_v(x)  # (B, T, 5)
+        # Head 0: uniform attention over all T squares (scores = 0 -> attn = 1/T)
+        out_global = v_all[:, :, :1].mean(dim=1, keepdim=True).expand(B, T, 1)
+        # Heads 1..4: tied local-line Q/K attention
+        q = self.W_q(x).view(B, T, self.n_line_heads, self.d_k).transpose(1, 2)
+        k = self.W_k(x).view(B, T, self.n_line_heads, self.d_k).transpose(1, 2)
+        v = v_all[:, :, 1:].view(B, T, self.n_line_heads, 1).transpose(1, 2)
+        scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(self.d_k)
+        attn = F.softmax(scores, dim=-1)
+        out_lines = torch.matmul(attn, v).transpose(1, 2).contiguous().view(B, T, self.n_line_heads)
+        return self.W_o(torch.cat([out_global, out_lines], dim=-1))
 
 
 class CompiledFFN(nn.Module):
@@ -129,19 +167,11 @@ class CompiledFFN(nn.Module):
 
 
 class CompiledTransformerBlock(nn.Module):
-    """Residual Transformer block (Attention + ReLU FFN, no LayerNorm)."""
+    """Residual Transformer block (optional Attention + ReLU FFN, no LayerNorm)."""
 
-    def __init__(
-        self,
-        d_model: int,
-        n_heads: int,
-        d_k: int,
-        d_v: int,
-        d_ff: int,
-        q_bias: bool = False,
-    ) -> None:
+    def __init__(self, attn: nn.Module | None, d_model: int, d_ff: int) -> None:
         super().__init__()
-        self.attn = CompiledAttention(d_model, n_heads, d_k, d_v, q_bias=q_bias) if n_heads > 0 else None
+        self.attn = attn
         self.ffn = CompiledFFN(d_model, d_ff)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -153,7 +183,7 @@ class CompiledTransformerBlock(nn.Module):
 
 class TicTacToeTransformer(nn.Module):
     """
-    4-layer ultra-compact compiled Transformer (~3.5K params) that plays provably
+    4-layer minimal compiled Transformer (~2.3K params) that plays provably
     optimal Tic-Tac-Toe for both X and O. Zero training steps; all weights frozen.
     """
 
@@ -163,13 +193,19 @@ class TicTacToeTransformer(nn.Module):
         self.pos_emb = nn.Embedding(9, D_MODEL)
 
         # Layer 0: 1 global turn head, 3 FFN units (in-place X/O -> me/opp + clear turn_O)
-        self.layer0 = CompiledTransformerBlock(D_MODEL, n_heads=1, d_k=1, d_v=1, d_ff=3)
-        # Layer 1: 4 local line heads (d_k=2, d_v=2), 16 FFN units (win/blk/me_open/opp_open)
-        self.layer1 = CompiledTransformerBlock(D_MODEL, n_heads=4, d_k=2, d_v=2, d_ff=16, q_bias=True)
-        # Layer 2: FFN-only (9 units: my_fork, opp_fork, clear 6 scratch channels)
-        self.layer2 = CompiledTransformerBlock(D_MODEL, n_heads=0, d_k=0, d_v=0, d_ff=9)
-        # Layer 3: 5 heads (global + 4 local opp_fork sums, d_k=2, d_v=1), 5 FFN units (fork defense)
-        self.layer3 = CompiledTransformerBlock(D_MODEL, n_heads=5, d_k=2, d_v=1, d_ff=5, q_bias=True)
+        l0_attn = CompiledAttention(D_MODEL, n_heads=1, d_k=1, d_v=1)
+        self.layer0 = CompiledTransformerBlock(l0_attn, D_MODEL, d_ff=3)
+
+        # Layer 1: 4 local line heads (d_k=2, d_v=1 base-4 packed), 16 FFN units
+        l1_attn = CompiledAttention(D_MODEL, n_heads=4, d_k=2, d_v=1, q_bias=True, v_bias=True)
+        self.layer1 = CompiledTransformerBlock(l1_attn, D_MODEL, d_ff=16)
+
+        # Layer 2: FFN-only (8 units: my_fork, opp_fork, clear 5 scratch channels)
+        self.layer2 = CompiledTransformerBlock(None, D_MODEL, d_ff=8)
+
+        # Layer 3: 5 heads (global + 4 line heads with Q/K tied to Layer 1), 5 FFN units
+        l3_attn = TiedGlobalAndLineAttention(D_MODEL, shared_line_attn=l1_attn)
+        self.layer3 = CompiledTransformerBlock(l3_attn, D_MODEL, d_ff=5)
 
         self._compile_weights()
         for p in self.parameters():
@@ -187,13 +223,11 @@ class TicTacToeTransformer(nn.Module):
         self.tok_emb.weight.zero_()
         self.pos_emb.weight.zero_()
 
-        # Piece identity + illegal-move score penalty
         self.tok_emb.weight[TOKEN_TO_ID["X"], CH_ME] = 1.0
         self.tok_emb.weight[TOKEN_TO_ID["X"], CH_SCORE] = -500000.0
         self.tok_emb.weight[TOKEN_TO_ID["O"], CH_OPP] = 1.0
         self.tok_emb.weight[TOKEN_TO_ID["O"], CH_SCORE] = -500000.0
 
-        # 2D signed coordinates + static positional priority (center=8, corner=4, side=0)
         for sq in range(9):
             r_idx, c_idx = divmod(sq, 3)
             r = float(r_idx - 1)
@@ -208,31 +242,6 @@ class TicTacToeTransformer(nn.Module):
             self.pos_emb.weight[sq, CH_D2] = d2
             self.pos_emb.weight[sq, CH_SCORE] = 4.0 * (d1 + d2)
 
-    def _set_local_line_qk(self, attn: CompiledAttention, head_offset: int) -> None:
-        """Configure 4 d_k=2 heads to attend to (row, col, d1, d2) via Q=(2r,-1), K=(r,r^2)."""
-        d_k = 2
-        scale = ATTN_BETA * math.sqrt(d_k)
-        # Head +0: same row: 2*r_i*r_j - r_j^2 = r_i^2 - (r_i - r_j)^2
-        h = head_offset
-        attn.W_q.weight[h * d_k + 0, CH_R] = 2.0 * scale
-        attn.W_q.bias[h * d_k + 1] = -scale
-        attn.W_k.weight[h * d_k + 0, CH_R] = 1.0
-        attn.W_k.weight[h * d_k + 1, CH_R2] = 1.0
-        # Head +1: same col: 2*c_i*c_j - c_j^2 = c_i^2 - (c_i - c_j)^2
-        h = head_offset + 1
-        attn.W_q.weight[h * d_k + 0, CH_C] = 2.0 * scale
-        attn.W_q.bias[h * d_k + 1] = -scale
-        attn.W_k.weight[h * d_k + 0, CH_C] = 1.0
-        attn.W_k.weight[h * d_k + 1, CH_C2] = 1.0
-        # Head +2: main diagonal (d1)
-        h = head_offset + 2
-        attn.W_q.weight[h * d_k + 0, CH_D1] = scale
-        attn.W_k.weight[h * d_k + 0, CH_D1] = 1.0
-        # Head +3: anti-diagonal (d2)
-        h = head_offset + 3
-        attn.W_q.weight[h * d_k + 0, CH_D2] = scale
-        attn.W_k.weight[h * d_k + 0, CH_D2] = 1.0
-
     def _compile_layer0(self) -> None:
         # Head 0: uniform over all 9 squares -> CH_AUX = turn_O = count(X) - count(O) in {0, 1}
         attn = self.layer0.attn
@@ -241,91 +250,108 @@ class TicTacToeTransformer(nn.Module):
         attn.W_o.weight[CH_AUX, 0] = 1.0
 
         # FFN (3 units): swap (CH_ME, CH_OPP) in-place when turn_O == 1, and clear CH_AUX
-        # delta = ReLU(is_O + turn_O - 1) - ReLU(is_X + turn_O - 1)
         ffn = self.layer0.ffn
-        # Unit 0: ReLU(is_O + turn_O - 1) -> +CH_ME, -CH_OPP
         ffn.fc1.weight[0, CH_OPP] = 1.0
         ffn.fc1.weight[0, CH_AUX] = 1.0
         ffn.fc1.bias[0] = -1.0
         ffn.fc2.weight[CH_ME, 0] = 1.0
         ffn.fc2.weight[CH_OPP, 0] = -1.0
-        # Unit 1: ReLU(is_X + turn_O - 1) -> -CH_ME, +CH_OPP
+
         ffn.fc1.weight[1, CH_ME] = 1.0
         ffn.fc1.weight[1, CH_AUX] = 1.0
         ffn.fc1.bias[1] = -1.0
         ffn.fc2.weight[CH_ME, 1] = -1.0
         ffn.fc2.weight[CH_OPP, 1] = 1.0
-        # Unit 2: clear CH_AUX (turn_O >= 0) -> -CH_AUX
+
         ffn.fc1.weight[2, CH_AUX] = 1.0
         ffn.fc2.weight[CH_AUX, 2] = -1.0
 
     def _compile_layer1(self) -> None:
-        # 4 local line heads -> CH_S0[0..3] = me_L, CH_S4[0..3] = opp_L
+        # 4 local-line heads (row, col, d1, d2) with d_k=2 quadratic matching
+        # and base-4 signed packing: s = me_L - 4*opp_L + 12 in [0..15] (always >= 0).
         attn = self.layer1.attn
-        self._set_local_line_qk(attn, head_offset=0)
-        for h in range(4):
-            attn.W_v.weight[2 * h + 0, CH_ME] = 3.0
-            attn.W_v.weight[2 * h + 1, CH_OPP] = 3.0
-            attn.W_o.weight[CH_S0 + h, 2 * h + 0] = 1.0
-            attn.W_o.weight[CH_S4 + h, 2 * h + 1] = 1.0
+        d_k = 2
+        scale = ATTN_BETA * math.sqrt(d_k)
 
-        # FFN (16 units = 4 lines * 4 units):
-        #   win_line -> +50000 to CH_SCORE
-        #   blk_line -> +10000 to CH_SCORE
-        #   me_open  -> CH_ME_OPEN + k  (unclamped ReLU(me - 3*opp))
-        #   opp_open -> CH_AUX          (unclamped sum of ReLU(opp - 3*me))
+        # Head 0: same row
+        attn.W_q.weight[0, CH_R] = 2.0 * scale
+        attn.W_q.bias[1] = -scale
+        attn.W_k.weight[0, CH_R] = 1.0
+        attn.W_k.weight[1, CH_R2] = 1.0
+        # Head 1: same col
+        attn.W_q.weight[2, CH_C] = 2.0 * scale
+        attn.W_q.bias[3] = -scale
+        attn.W_k.weight[2, CH_C] = 1.0
+        attn.W_k.weight[3, CH_C2] = 1.0
+        # Head 2: main diagonal (d1)
+        attn.W_q.weight[4, CH_D1] = scale
+        attn.W_k.weight[4, CH_D1] = 1.0
+        # Head 3: anti-diagonal (d2)
+        attn.W_q.weight[6, CH_D2] = scale
+        attn.W_k.weight[6, CH_D2] = 1.0
+
+        for h in range(4):
+            attn.W_v.weight[h, CH_ME] = 3.0
+            attn.W_v.weight[h, CH_OPP] = -12.0
+            attn.W_v.bias[h] = 12.0
+            attn.W_o.weight[CH_LINE + h, h] = 1.0
+
+        # FFN (16 units = 4 lines * 4 units) decoding s = me_L - 4*opp_L + 12:
+        #   For any line with an empty square (me + opp <= 2):
+        #     (0,2)->4, (0,1)->8, (1,1)->9, (0,0)->12, (1,0)->13, (2,0)->14
+        #   win_line = ReLU( s - 13) -> +50000 to CH_SCORE
+        #   blk_line = ReLU(-s +  5) -> +10000 to CH_SCORE
+        #   me_open  = ReLU( s - 12) -> CH_ME_OPEN + k
+        #   opp_open = ReLU(-s +  9) -> accumulate into CH_AUX
         ffn = self.layer1.ffn
         u = 0
         diag_gate = {2: CH_D1, 3: CH_D2}
 
         def gate(idx: int, k: int) -> None:
             if k in diag_gate:
-                ffn.fc1.weight[idx, diag_gate[k]] = 10.0
-                ffn.fc1.bias[idx] -= 10.0
+                ffn.fc1.weight[idx, diag_gate[k]] = 30.0
+                ffn.fc1.bias[idx] -= 30.0
 
         for k in range(4):
-            m_ch = CH_S0 + k
-            o_ch = CH_S4 + k
+            s_ch = CH_LINE + k
 
-            # win_line
-            ffn.fc1.weight[u, m_ch] = 1.0
-            ffn.fc1.weight[u, o_ch] = -2.0
-            ffn.fc1.bias[u] = -1.0
+            # win_line: ReLU(s - 13)
+            ffn.fc1.weight[u, s_ch] = 1.0
+            ffn.fc1.bias[u] = -13.0
             gate(u, k)
             ffn.fc2.weight[CH_SCORE, u] = 50000.0
             u += 1
 
-            # blk_line
-            ffn.fc1.weight[u, o_ch] = 1.0
-            ffn.fc1.weight[u, m_ch] = -2.0
-            ffn.fc1.bias[u] = -1.0
+            # blk_line: ReLU(-s + 5)
+            ffn.fc1.weight[u, s_ch] = -1.0
+            ffn.fc1.bias[u] = 5.0
             gate(u, k)
             ffn.fc2.weight[CH_SCORE, u] = 10000.0
             u += 1
 
-            # me_open[k]
-            ffn.fc1.weight[u, m_ch] = 1.0
-            ffn.fc1.weight[u, o_ch] = -3.0
+            # me_open[k]: ReLU(s - 12)
+            ffn.fc1.weight[u, s_ch] = 1.0
+            ffn.fc1.bias[u] = -12.0
             gate(u, k)
             ffn.fc2.weight[CH_ME_OPEN + k, u] = 1.0
             u += 1
 
-            # opp_open[k] -> accumulate into CH_AUX
-            ffn.fc1.weight[u, o_ch] = 1.0
-            ffn.fc1.weight[u, m_ch] = -3.0
+            # opp_open[k]: ReLU(-s + 9) -> CH_AUX
+            ffn.fc1.weight[u, s_ch] = -1.0
+            ffn.fc1.bias[u] = 9.0
             gate(u, k)
             ffn.fc2.weight[CH_AUX, u] = 1.0
             u += 1
 
     def _compile_layer2(self) -> None:
-        # FFN-only (9 units):
-        #   Unit 0   : my_fork = ReLU(sum(me_open) - 1 - 10*(is_me + is_opp)) -> +2000 to CH_SCORE
-        #   Units 1-2: opp_fork = clamp01(CH_AUX - 1 - 10*(is_me + is_opp))   -> CH_OPP_FORK & +12 to CH_SCORE
-        #   Units 3-8: clear scratch channels 9..14 (all >= 0) so Layer 3 can reuse them!
+        # FFN-only (8 units):
+        #   Unit 0   : my_fork -> +2000 to CH_SCORE
+        #   Units 1-2: opp_fork in {0, 1} -> CH_OPP_FORK & +12 to CH_SCORE
+        #   Units 3-6: clear CH_LINE[0..3] (all >= 0) for Layer 3 reuse
+        #   Unit 7   : clear CH_AUX (opp_open_sum >= 0) for Layer 3 tot_opp_forks
         ffn = self.layer2.ffn
         u = 0
 
-        # my_fork
         for k in range(4):
             ffn.fc1.weight[u, CH_ME_OPEN + k] = 1.0
         ffn.fc1.weight[u, CH_ME] = -10.0
@@ -334,7 +360,6 @@ class TicTacToeTransformer(nn.Module):
         ffn.fc2.weight[CH_SCORE, u] = 2000.0
         u += 1
 
-        # opp_fork (exact {0, 1} written to CH_OPP_FORK after clearing ch 14 below)
         for sign, shift in ((1.0, 0.0), (-1.0, -1.0)):
             ffn.fc1.weight[u, CH_AUX] = 1.0
             ffn.fc1.weight[u, CH_ME] = -10.0
@@ -344,32 +369,27 @@ class TicTacToeTransformer(nn.Module):
             ffn.fc2.weight[CH_SCORE, u] = 12.0 * sign
             u += 1
 
-        # Clear scratch channels 9..14 (me_L[0..3], opp_L[0], opp_L[1] — all >= 0)
-        for ch in range(9, 15):
+        for ch in (*range(CH_LINE, CH_LINE + 4), CH_AUX):
             ffn.fc1.weight[u, ch] = 1.0
             ffn.fc2.weight[ch, u] = -1.0
             u += 1
 
     def _compile_layer3(self) -> None:
-        # Head 0: global sum of CH_OPP_FORK -> CH_TOT_OPP_FORKS (ch 13)
-        # Heads 1..4: local (row, col, d1, d2) sums of CH_OPP_FORK -> CH_S0[0..3] (ch 9..12)
+        # Head 0 (global) -> CH_AUX = tot_opp_forks
+        # Heads 1..4 (tied Q/K) -> CH_LINE[0..3] = line_opp_fork[0..3]
         attn = self.layer3.attn
         attn.W_v.weight[0, CH_OPP_FORK] = 9.0
-        attn.W_o.weight[CH_TOT_OPP_FORKS, 0] = 1.0
-
-        self._set_local_line_qk(attn, head_offset=1)
+        attn.W_o.weight[CH_AUX, 0] = 1.0
         for k in range(4):
             h = k + 1
             attn.W_v.weight[h, CH_OPP_FORK] = 3.0
-            attn.W_o.weight[CH_S0 + k, h] = 1.0
+            attn.W_o.weight[CH_LINE + k, h] = 1.0
 
-        # FFN (5 units):
-        #   Unit 0   : single_opp_fork_blk -> +1000 to CH_SCORE
-        #   Units 1-4: safe_force[k] (unclamped, +25 per unit; max 32*25=800 < 1000) -> CH_SCORE
+        # FFN (5 units): single_opp_fork_blk (+1000) and safe_force[0..3] (+25)
         ffn = self.layer3.ffn
         u = 0
         ffn.fc1.weight[u, CH_OPP_FORK] = 10.0
-        ffn.fc1.weight[u, CH_TOT_OPP_FORKS] = -1.0
+        ffn.fc1.weight[u, CH_AUX] = -1.0
         ffn.fc1.bias[u] = -8.0
         ffn.fc2.weight[CH_SCORE, u] = 1000.0
         u += 1
@@ -379,8 +399,8 @@ class TicTacToeTransformer(nn.Module):
             ffn.fc1.weight[u, CH_ME] = -20.0
             ffn.fc1.weight[u, CH_OPP] = -20.0
             ffn.fc1.weight[u, CH_OPP_FORK] = 10.0
-            ffn.fc1.weight[u, CH_S0 + k] = -10.0
-            ffn.fc1.weight[u, CH_TOT_OPP_FORKS] = 1.0
+            ffn.fc1.weight[u, CH_LINE + k] = -10.0
+            ffn.fc1.weight[u, CH_AUX] = 1.0
             ffn.fc1.bias[u] = -21.0
             ffn.fc2.weight[CH_SCORE, u] = 25.0
             u += 1
