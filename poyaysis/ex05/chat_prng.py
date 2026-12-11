@@ -1,12 +1,12 @@
 """Interactive REPL for ex05: Compiled Xorshift32 Transformer vs. Trained GPT.
 
 Commands:
-    :seed <hex>      Set the 32-bit hex seed (default: deadbeef)
-    :next [N]        Generate N next uint32 values (default: 5) with compiled transformer
-    :compare [N]     Side-by-side rollout: reference vs. compiled vs. trained GPT
-    :stats [N]       Run statistical randomness suite on N generated states (default: 500)
-    :spec            Print architecture & parameter specs of loaded models
-    :quit            Exit the REPL
+    /seed <hex>      Set the 32-bit hex seed (default: deadbeef)
+    /next [N]        Generate N next uint32 values (default: 5) with compiled transformer
+    /compare [N]     Side-by-side rollout: reference vs. compiled vs. trained GPT
+    /stats [N]       Run statistical randomness suite on N generated states (default: 500)
+    /spec            Print architecture & parameter specs of loaded models
+    /exit            Exit the REPL
 
 Pressing Enter on a bare line steps the compiled transformer by 1 state.
 """
@@ -90,7 +90,7 @@ def main() -> None:
 
     print("ex05: Compiled Xorshift32 Transformer REPL")
     print(f"Current seed/state: 0x{int_to_hex(state)}")
-    print("Commands: :seed <hex>, :next [N], :compare [N], :stats [N], :spec, :quit")
+    print("Commands: /seed <hex>, /next [N], /compare [N], /stats [N], /spec, /exit")
     print("(Press Enter to step once, or type a hex seed directly)")
 
     while True:
@@ -111,20 +111,20 @@ def main() -> None:
         parts = line.split()
         cmd = parts[0].lower()
 
-        if cmd in (":quit", ":q", "quit", "exit"):
+        if cmd == "/exit":
             break
-        elif cmd == ":spec":
+        elif cmd == "/spec":
             _print_spec(compiled, small_gpt, large_gpt)
-        elif cmd == ":seed":
+        elif cmd == "/seed":
             if len(parts) < 2:
-                print("Usage: :seed <hex>  (e.g. :seed deadbeef)")
+                print("Usage: /seed <hex>  (e.g. /seed deadbeef)")
                 continue
             try:
                 state = parse_seed(parts[1])
                 print(f"Seed set to 0x{int_to_hex(state)}")
             except ValueError as exc:
                 print(f"Invalid seed: {exc}")
-        elif cmd == ":next":
+        elif cmd == "/next":
             n = int(parts[1]) if len(parts) > 1 else 5
             seq = compiled.generate_states(state, n)[1:]
             refs = xorshift32_sequence(state, n)[1:]
@@ -132,7 +132,7 @@ def main() -> None:
                 tag = "OK" if g == r else f"DIFF(ref={int_to_hex(r)})"
                 print(f"  [{idx:3d}] 0x{int_to_hex(g)}  ({g / (1 << 32):.6f})  {tag}")
             state = seq[-1]
-        elif cmd == ":compare":
+        elif cmd == "/compare":
             n = int(parts[1]) if len(parts) > 1 else 5
             refs = xorshift32_sequence(state, n)[1:]
             comp = compiled.generate_states(state, n)[1:]
@@ -147,7 +147,7 @@ def main() -> None:
                 print(f"  {'GPT (large)':<14}: " + " ".join(int_to_hex(x) for x in lg))
             if small_gpt is None and large_gpt is None:
                 print("  (Run compile_and_train.py to compare against trained GPT weights)")
-        elif cmd == ":stats":
+        elif cmd == "/stats":
             n = int(parts[1]) if len(parts) > 1 else 500
             stream = compiled.generate_states(state, n)[1:]
             print(format_stats_report(f"Compiled Xorshift32 (N={n})", run_stats_suite(stream)))
@@ -161,7 +161,7 @@ def main() -> None:
                 state = parse_seed(line)
                 print(f"Seed set to 0x{int_to_hex(state)}")
             except ValueError:
-                print("Unknown command. Try :seed <hex>, :next [N], :compare [N], :stats [N], :spec, :quit")
+                print("Unknown command. Try /seed <hex>, /next [N], /compare [N], /stats [N], /spec, /exit")
 
 
 if __name__ == "__main__":

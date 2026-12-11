@@ -8,12 +8,12 @@ Enter either:
       Who was Starbuck commanded by?
 
 Commands:
-  :sample  Pre-fill the prompt with the sample passage so you can append a question
-  :spec    Show the specification of the compiled HPSGTransformer
-  :vocab   Show words defined in reporting.tdl
-  :memory  Show facts currently compiled into session memory
-  :reset   Clear session memory
-  :quit    Exit
+  /sample  Pre-fill the prompt with the sample passage so you can append a question
+  /spec    Show the specification of the compiled HPSGTransformer
+  /vocab   Show words defined in reporting.tdl
+  /memory  Show facts currently compiled into session memory
+  /reset   Clear session memory
+  /exit    Exit
 """
 
 from __future__ import annotations
@@ -205,7 +205,7 @@ def main() -> None:
 
     print("HPSG Transformer (compiled from reporting.tdl)")
     print("Type facts + a question (e.g. 'Starbuck reports to Ahab. Who is above Starbuck?')")
-    print("Commands: :sample, :spec, :vocab, :memory, :reset, :quit\n")
+    print("Commands: /sample, /spec, /vocab, /memory, /reset, /exit\n")
 
     prefill = ""
     while True:
@@ -217,22 +217,22 @@ def main() -> None:
         prefill = ""
         if not line:
             continue
-        if line in (":quit", ":q", "quit", "exit"):
+        if line == "/exit":
             break
-        if line == ":sample":
+        if line == "/sample":
             prefill = SAMPLE_PASSAGE + " "
             continue
-        if line == ":spec":
+        if line == "/spec":
             print_spec(engine)
             continue
-        if line == ":vocab":
+        if line == "/vocab":
             print_vocab(engine)
             continue
-        if line == ":memory":
+        if line == "/memory":
             facts = decode_memory(engine)
             print("  " + ("\n  ".join(facts) if facts else "(empty)"))
             continue
-        if line == ":reset":
+        if line == "/reset":
             engine.memory.weight.zero_()
             print("(memory cleared)")
             continue
@@ -240,7 +240,7 @@ def main() -> None:
             print(handle_line(engine, line))
         except ValueError as err:
             print(f"Error: {err}")
-            print("Tip: type :vocab to see supported words, and end sentences with '.' or '?'.")
+            print("Tip: type /vocab to see supported words, and end sentences with '.' or '?'.")
 
 
 if __name__ == "__main__":

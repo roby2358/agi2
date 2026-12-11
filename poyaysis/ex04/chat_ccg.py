@@ -5,12 +5,12 @@ Usage:
   /work/agi2/.venv-container/bin/python poyaysis/ex04/chat_ccg.py "Starbuck, who reports to Ahab, knows Ishmael. Who reports to Ahab?"
 
 REPL commands:
-  :sample  Pre-fill the prompt with a rich CCG passage ready to edit or extend
-  :spec    Print architecture, parameter, and Markov chain specifications
-  :db      Show stored (term0, relation, term1) triples in AssociativeMemoryFFN
-  :vocab   Show declared lexicon entries from lexicon.ccg
-  :reset   Clear AssociativeMemoryFFN and Markov state
-  :quit    Exit
+  /sample  Pre-fill the prompt with a rich CCG passage ready to edit or extend
+  /spec    Print architecture, parameter, and Markov chain specifications
+  /db      Show stored (term0, relation, term1) triples in AssociativeMemoryFFN
+  /vocab   Show declared lexicon entries from lexicon.ccg
+  /reset   Clear AssociativeMemoryFFN and Markov state
+  /exit    Exit
 """
 
 from __future__ import annotations
@@ -279,7 +279,7 @@ def main() -> None:
         f"(loaded {args.weights.name}, {engine.markov.num_transitions} Markov transitions)"
     )
     print("Type facts + questions (e.g. 'Starbuck, who reports to Ahab, knows Ishmael. Who reports to Ahab?')")
-    print("Commands: :sample, :spec, :db, :vocab, :neighbors <word>, :sim <w1> <w2>, :reset, :quit\n")
+    print("Commands: /sample, /spec, /db, /vocab, /neighbors <word>, /sim <w1> <w2>, /reset, /exit\n")
 
     prefill = ""
     while True:
@@ -292,21 +292,21 @@ def main() -> None:
 
         if not line:
             continue
-        if line == ":quit":
+        if line == "/exit":
             break
-        if line == ":sample":
+        if line == "/sample":
             prefill = SAMPLE_PASSAGE
             continue
-        if line == ":spec":
+        if line == "/spec":
             print_spec(engine, chain)
             continue
-        if line == ":db":
+        if line == "/db":
             print_db(engine)
             continue
-        if line == ":vocab":
+        if line == "/vocab":
             print_vocab(engine)
             continue
-        if line.startswith(":neighbors "):
+        if line.startswith("/neighbors "):
             word = line.split(None, 1)[1].strip()
             try:
                 tid = engine.lexicon.encode_single_token(word)
@@ -318,7 +318,7 @@ def main() -> None:
             except ValueError as err:
                 print(f"  {err}")
             continue
-        if line.startswith(":sim "):
+        if line.startswith("/sim "):
             parts = line.split()
             if len(parts) == 3:
                 try:
@@ -328,9 +328,9 @@ def main() -> None:
                 except ValueError as err:
                     print(f"  {err}")
             else:
-                print("  Usage: :sim <word1> <word2>")
+                print("  Usage: /sim <word1> <word2>")
             continue
-        if line == ":reset":
+        if line == "/reset":
             engine.memory.reset_memory()
             chain = Markov(max_n=3, rng=random.Random(17))
             print("Memory and Markov chain cleared.")

@@ -32,11 +32,11 @@ uv run python -m unittest discover -s ex04/tests -v
 
 ## REPL Commands
 
-- `:sample` — prefill the prompt with a sample passage (relative clauses, coordination, negation)
-- `:db` — list stored `(term0, relation, term1)` triples
-- `:neighbors <word>` — show nearest *Moby-Dick* semantic neighbors
-- `:sim <w1> <w2>` — cosine similarity between two tokens
-- `:spec` — print model, FFN DB, Markov, and semantic bank specs
-- `:vocab` — list declared `lexicon.ccg` entries
-- `:reset` — clear runtime FFN DB slots
-- `:quit` — exit
+- `/sample` — prefill the prompt with a sample passage (relative clauses, coordination, negation)
+- `/db` — list stored `(term0, relation, term1)` triples
+- `/neighbors <word>` — show nearest *Moby-Dick* semantic neighbors
+- `/sim <w1> <w2>` — cosine similarity between two tokens
+- `/spec` — print model, FFN DB, Markov, and semantic bank specs
+- `/vocab` — list declared `lexicon.ccg` entries
+- `/reset` — clear runtime FFN DB slots
+- `/exit` — exit
