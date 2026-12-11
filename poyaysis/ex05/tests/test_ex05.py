@@ -14,6 +14,13 @@ EX05_DIR = Path(__file__).resolve().parent.parent
 if str(EX05_DIR) not in sys.path:
     sys.path.insert(0, str(EX05_DIR))
 
+from bit_prng import (
+    BitXorshiftTransformer,
+    compile_bit_xorshift_transformer,
+    load_bit_compiled,
+    save_bit_compiled,
+    states_to_bits,
+)
 from compiled_prng import (
     CompiledXorshiftTransformer,
     compile_xorshift_transformer,
@@ -163,6 +170,63 @@ class TestTrainedGPTAndStats(unittest.TestCase):
         # For df=15, mean is 15; P(Chi2_15 >= 15) is ~0.4514
         p = chi2_sf(15.0, df=15)
         self.assertAlmostEqual(p, 0.4514, places=3)
+
+
+class TestBitXorshiftTransformer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.model = compile_bit_xorshift_transformer()
+
+    def test_parameter_counts(self) -> None:
+        stats = self.model.parameter_stats()
+        self.assertEqual(stats["total_params"], 1792)
+        self.assertEqual(stats["core_params"], 1024)
+        self.assertEqual(stats["core_nonzero"], 132)
+
+    def test_bit_exact_edge_and_random_seeds(self) -> None:
+        rng = random.Random(2026)
+        seeds = [
+            1,
+            2,
+            0x0000000F,
+            0x80000000,
+            0xFFFFFFFF,
+            0xDEADBEEF,
+            0xCAFEBABE,
+            0x55555555,
+            0xAAAAAAAA,
+        ] + [rng.randint(1, MASK32) for _ in range(40)]
+        for seed in seeds:
+            ref = xorshift32_sequence(seed, 3)
+            got = self.model.generate_states(seed, 3)
+            self.assertEqual(got, ref, f"Bit-level mismatch for seed 0x{seed:08x}")
+
+    def test_full_64bit_single_forward_pass(self) -> None:
+        seq = xorshift32_sequence(0xDEADBEEF, 1)  # 2 states = 64 bits
+        bits = states_to_bits(seq)
+        inp = torch.tensor([bits[:-1]], dtype=torch.long)
+        tgt = torch.tensor([bits[1:]], dtype=torch.long)
+        with torch.no_grad():
+            logits = self.model(inp)
+            preds = logits[0, 31:].argmax(dim=-1)
+        self.assertTrue(torch.equal(preds, tgt[0, 31:]))
+
+    def test_save_load_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bit.pt"
+            save_bit_compiled(self.model, path)
+            loaded = load_bit_compiled(path)
+            self.assertIsInstance(loaded, BitXorshiftTransformer)
+            self.assertEqual(
+                loaded.generate_states(0x1337C0DE, 5),
+                xorshift32_sequence(0x1337C0DE, 5),
+            )
+
+    def test_stats_suite_passes(self) -> None:
+        stream = self.model.generate_states(0xDEADBEEF, 500)[1:]
+        report = run_stats_suite(stream)
+        for name, res in report.items():
+            self.assertTrue(res["pass"], f"Expected {name} to pass on BitXorshiftTransformer: {res}")
 
 
 if __name__ == "__main__":

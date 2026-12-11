@@ -11,6 +11,12 @@ Autoregressive hex-nibble transformer (`vocab=16`, 8 tokens per `uint32`) implem
 - **Layer 2**: ReLU FFN (`d_ff=54`) computes `x ^= (x << 5) & 0xFFFFFFFF`.
 - **Layer 3**: ReLU FFN (`d_ff=36`) selects the target nibble `(pos + 1) % 8` into dims `0..3`; `lm_head` scores `0..15` by exact negative Hamming distance.
 
+## Ultra-Minimal Bit-Level Variant (`bit_prng.py` — 1,792 params, 12 KB)
+
+- **Vocab**: 2 (`0`/`1`), 32 bit tokens per `uint32` (LSB-first), eliminating the 32-dim `STATE` register.
+- **Shape**: `d_model=12`, `max_seq_len=64`, 8-head causal MQA (`d_qk=2`, `d_v=1`, 324 params) using 2D unit-circle rotations to attend to the 8 fixed relative offsets of $M = (I+L^5)(I+R^{17})(I+L^{13})$ over $\mathbb{F}_2^{32}$, followed by a 20-unit interval-gate FFN and a 6-unit ReLU sawtooth parity FFN.
+- **Parameters**: **1,792** total (**1,024** core, **132** nonzero core weights), saved to `bit_weights.pt` (12 KB), 100% bit-exact.
+
 ## Usage
 
 From `poyaysis/`:

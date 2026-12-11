@@ -19,6 +19,10 @@ EX05_DIR = Path(__file__).resolve().parent
 if str(EX05_DIR) not in sys.path:
     sys.path.insert(0, str(EX05_DIR))
 
+from bit_prng import (
+    compile_bit_xorshift_transformer,
+    save_bit_compiled,
+)
 from compiled_prng import (
     compile_xorshift_transformer,
     load_compiled,
@@ -35,6 +39,7 @@ from trained_gpt import (
 from xorshift import int_to_hex, xorshift32_sequence
 
 COMPILED_PATH = EX05_DIR / "compiled_weights.pt"
+BIT_COMPILED_PATH = EX05_DIR / "bit_weights.pt"
 SMALL_GPT_PATH = EX05_DIR / "trained_small.pt"
 LARGE_GPT_PATH = EX05_DIR / "trained_large.pt"
 
@@ -78,9 +83,22 @@ def main() -> None:
     compile_ms = (time.perf_counter() - t0) * 1000.0
     c_stats = compiled.parameter_stats()
     print(
-        f"\n[Compiled] Saved to {COMPILED_PATH.name} in {compile_ms:.1f} ms | "
+        f"\n[Compiled Hex] Saved to {COMPILED_PATH.name} in {compile_ms:.1f} ms | "
         f"total={c_stats['total_params']:,} params "
         f"(core={c_stats['core_params']:,}, core nonzero={c_stats['core_nonzero']:,})"
+    )
+
+    t0 = time.perf_counter()
+    bit_compiled = compile_bit_xorshift_transformer()
+    save_bit_compiled(bit_compiled, BIT_COMPILED_PATH)
+    bit_ms = (time.perf_counter() - t0) * 1000.0
+    b_stats = bit_compiled.parameter_stats()
+    bit_prefix, _, _ = rollout_exact_steps(bit_compiled, seed=0xDEADBEEF, n_states=100)
+    print(
+        f"[Compiled Bit] Saved to {BIT_COMPILED_PATH.name} in {bit_ms:.1f} ms | "
+        f"total={b_stats['total_params']:,} params "
+        f"(core={b_stats['core_params']:,}, core nonzero={b_stats['core_nonzero']:,}) "
+        f"| 100-step rollout: {bit_prefix}/100"
     )
 
     models: List[Tuple[str, object, Dict[str, int]]] = [
