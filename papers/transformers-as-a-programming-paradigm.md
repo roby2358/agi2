@@ -2,9 +2,9 @@
 
 ## Abstract
 
-Transformers were introduced to most practitioners as autoregressive language models, and that origin story still shapes how we design, evaluate, and reason about them. Yet once we separate a transformer's **stateless parallel transition step** (attention plus feed-forward layers over a residual stream) from its **control-flow harness** (autoregressive decoding, fixed-point iteration, sliding windows, or external state), the architecture emerges as a general-purpose parallel programming substrate rather than a sequence-modeling heuristic. Most perceived architectural limitations—such as bounded depth, lack of loops, or finite context—are properties of the harness, not the substrate.
+Transformers were introduced to most practitioners as autoregressive language models, and that origin story still shapes how we design, evaluate, and reason about them. Yet once we separate a transformer's **stateless parallel transition step** (attention plus feed-forward layers over a residual stream) from its **control-flow harness** (autoregressive decoding, halting loops, equilibrium iteration, sliding windows, or external state), the architecture emerges as a general-purpose parallel programming substrate rather than a sequence-modeling heuristic. For the architecture class (with free weights, before training or compilation fixes a harness), many perceived limitations—such as bounded depth or lack of loops—are properties of the harness rather than the step function itself.
 
-In this note, we present **six distinct conceptual framings** of the transformer substrate—as a content-addressable parallel computer, a differentiable relational database, a blackboard rule engine, a soft FPGA, a dynamic-topology graph computer, and an interacting particle system—and unify them with a **category-theoretic synthesis**. In categorical terms, a transformer layer is a pure monoidal dataflow morphism whose attention mechanism is a coend (left Kan extension) and whose residual subspaces form a biproduct accessed via lenses; the surrounding harness supplies control flow as traced monoidal feedback (loops), $F$-coalgebras (autoregressive streams), or monads (external state). Within the $\operatorname{Para}/\operatorname{Lens}$ framework of Categorical Deep Learning, gradient descent traverses bidirectional lenses to search parameter space, whereas analytical weight compilation maps symbolic programs directly into $\operatorname{Para}$ without invoking gradients at all.
+In this note, we present **six distinct conceptual framings** of the transformer substrate—as a content-addressable parallel computer, a differentiable relational database, a blackboard rule engine, a soft FPGA, a dynamic-topology graph computer, and an interacting particle system—and examine the **categorical structures** underlying them. Rather than treating category theory as a decorative correspondence table, we choose structures that predict concrete architectural constraints: softmax attention as a Kleisli arrow into the finite distribution monad $\operatorname{Dist}$ followed by a barycenter (Eilenberg–Moore algebra), predicting its averaging-vs.-counting blindness; residual updates as additive monoid actions rather than lawful lenses, highlighting why LayerNorm and superposition break subspace isolation; and harnesses as Elgot iteration (halting loops), traced fixed points (equilibrium loops), $\operatorname{Dist}(O \times -)$-coalgebras (sampled autoregressive streams), or monads (external I/O). Within the $\operatorname{Para}/\operatorname{Lens}$ framework of Categorical Deep Learning, expressivity is existence in $\operatorname{Para}$ while learnability is reachability under $\operatorname{Lens}$, separating gradient search from analytical weight compilation.
 
 ---
 
@@ -17,11 +17,11 @@ $$X' = T_{\theta}(X), \qquad \text{where } T_{\theta} = (I + \operatorname{FFN})
 Nothing in $T_{\theta}$ inherently mentions natural language, probabilities over words, or even left-to-right generation. Those emerge only when $T_{\theta}$ is wrapped in a specific **harness**:
 
 - **Autoregressive harness:** apply a causal mask, project the final slot to logits, sample a token, append it to $X$, and repeat.
-- **Fixed-point / looped harness:** feed $X^{(k+1)} = T_{\theta}(X^{(k)})$ until a halting predicate or convergence criterion fires, unlocking unbounded depth and iterative algorithms.
+- **Halting-loop / equilibrium harness:** feed $X^{(k+1)} = T_{\theta}(X^{(k)})$ either until a halting predicate branches to output (iterative algorithms) or until convergence $X^{(k+1)} \approx X^{(k)}$ (fixed-point solvers), unlocking unbounded depth.
 - **Sliding-window / stream harness:** drop old slots beyond a finite horizon $W$ to run Markovian state machines in $O(1)$ per step indefinitely.
 - **Tool / memory harness:** intercept designated output channels to read or write external storage, databases, or environments.
 
-Framing transformers through this **step–harness split** clarifies a common confusion: when we say "a transformer cannot loop" or "a transformer has fixed circuit depth," we are describing a single unrolled invocation of $T_{\theta}$ under a one-shot harness. Separating the pure parallel step from the control-flow wrapper lets us ask a more productive question: *what kind of computer is $T_{\theta}$ itself?*
+Framing transformers through this **step–harness split** clarifies a common confusion: when we say "a transformer cannot loop" or "a transformer has fixed circuit depth," we are describing a single unrolled invocation of $T_{\theta}$ under a one-shot harness. Two important caveats apply: first, this separation holds for the *architecture class* (free weights $\theta$), not for an already-trained checkpoint—weights fit under an autoregressive harness will not behave meaningfully if dropped into a fixed-point loop at deployment time. Second, looping alone does not erase per-step precision or finite-memory bounds; escaping finite-state limits requires either unbounded external memory/context supplied by the harness or idealized precision. With those bounds clear, separating the pure parallel step from its control-flow wrapper lets us ask a productive question: *what kind of computer is $T_{\theta}$ itself?*
 
 ---
 
@@ -102,33 +102,46 @@ $$\dot{x}_i(t) = \sum_{j} A_{ij}(X(t)) \, V x_j(t) + F(x_i(t)).$$
 
 ## 3. A Categorical Synthesis
 
-Category theory does not merely provide another metaphor—it explains *why* all six framings above are isomorphic views of the same underlying mathematical object, and why the **step–harness split** is so clean.
+A correspondence table between transformer components and categorical names is only useful if each identification *earns its keep*—by predicting a real limitation, exposing a hidden invariant, or constraining how components can be composed. Rather than claiming formal isomorphisms between the six informal framings above, we identify the specific algebraic structures that govern attention, residual updates, harnesses, and parameterization, and note what each structure predicts.
 
-### 3.1 Attention as a Coend and Left Kan Extension
+### 3.1 Attention as a $\operatorname{Dist}$-Algebra (Barycenter), Not a Colimit
 
-Stripped of matrix indexing, attention computes a weighted combination of values indexed by keys:
+*Unnormalized* (linear or kernel) attention $\sum_j \kappa(q, k_j) \, v_j$ behaves like a $\mathbf{Vect}$-enriched **coend** (weighted colimit): weights scale values linearly without forgetting total mass. Once **softmax** is introduced, however, the sum is normalized into a convex combination:
 
-$$\operatorname{Attn}(q) = \int^{j} \operatorname{score}(q, k_j) \cdot v_j.$$
+$$\operatorname{Attn}(q) = \sum_{j} \alpha_j(q) \, v_j, \qquad \alpha(q) = \operatorname{softmax}_j\!\left(\frac{q^\top k_j}{\sqrt{d_k}}\right) \in \Delta(\mathcal{J}).$$
 
-In enriched category theory (Mac Lane, 1998), this integral is a **coend**—the canonical generalization of convolution, matrix multiplication, and weighted colimits. Viewing keys $K : \mathcal{J} \to \mathcal{C}$ and values $V : \mathcal{J} \to \mathcal{D}$ as functors from the discrete index category $\mathcal{J}$ of sequence positions, attention computes a **left Kan extension** ($\operatorname{Lan}_K V$) evaluated at $q$: the universal best approximation of $V$ along $K$. This unifies the CAM gather, relational join, message-passing aggregate, and pairwise force into a single universal construction.
+A convex combination is *not* a colimit. The right categorical reading factors softmax attention into two steps:
 
-### 3.2 Residual Subspaces as Biproducts and Lenses
+1. **Querying as a Kleisli arrow:** $q \mapsto \alpha(q)$ maps a query into the finite distribution (convex-combination) monad $\operatorname{Dist}(\mathcal{J})$ over sequence positions.
+2. **Value aggregation as a barycenter:** $\sum_j \alpha_j v_j$ applies the **Eilenberg–Moore algebra** $\operatorname{Dist}(\mathbb{R}^d) \to \mathbb{R}^d$ of $\operatorname{Dist}$ on the convex space $\mathbb{R}^d$.
 
-When the residual stream is partitioned into orthogonal channels,
+This identification earns its keep because it predicts a well-known architectural limitation that coend language hides: **barycenters forget total mass**. A single softmax head *averages* rather than *counts*—attending uniformly to 3 matching tokens yields the exact same output vector as attending uniformly to 300 matching tokens. Counting or multiplicity detection in a softmax transformer therefore requires breaking scale invariance via an anchor/BOS token, a fixed sequence length, or unnormalized scoring.
+
+### 3.2 Residual Updates as Monoid Actions (and Why Biproducts Break)
+
+In analytically compiled transformers, the residual stream is partitioned into orthogonal channels,
 
 $$X = X_1 \oplus X_2 \oplus \dots \oplus X_m,$$
 
-computation takes place in a **biproduct** (additive) category equipped with canonical projections $\pi_a : X \to X_a$ and injections $\iota_b : X_b \to X$. Each attention head or FFN block behaves like a **lens (optic)**: it projects out the subspaces it reads (`W_Q, W_K, W_V`, `fc1`), computes a local morphism, and additively injects its update back into the full stream (`W_O`, `fc2`). This is precisely the categorical formulation of the blackboard pub/sub bus and FPGA wire bundle.
+with projections $\pi_a : X \to X_a$ and injections $\iota_b : X_b \to X$. It is tempting to call a residual block $x \mapsto x + \iota(f(\pi x))$ a "lens," but it fails the **put-put law** of a lawful lens: two consecutive writes *add* ($\Delta_1 + \Delta_2$) rather than overwrite ($\operatorname{put}(\operatorname{put}(x, a), b) = \operatorname{put}(x, b)$). Structurally, a residual update is a **monoid action** of the additive subspace on $X$—a delta update, not an overwrite lens.
 
-### 3.3 The Step–Harness Split: Monoidal Morphisms, Traces, and Coalgebras
+Just as importantly, clean $\oplus$-decomposition is an *idealization* that standard trained transformers systematically violate in two ways:
 
-The cleanest payoff of the categorical view is how sharply it separates the transformer body from its harness:
+1. **Global LayerNorm:** In Pre-LN architectures, every block reads through LayerNorm—a nonlinear function of the *entire* residual vector—so no block truly reads only its own summand $\pi_a(x)$. (Analytically compiled circuits typically omit or isolate LayerNorm for precisely this reason.)
+2. **Superposition:** Gradient-trained models pack more features than dimensions in deliberately non-orthogonal directions, so learned modules do not respect a fixed orthogonal channel partition.
 
-- **Single forward pass $\to$ Monoidal Dataflow Morphism:** Parallel residual channels are tensor/biproduct wires, and attention/FFN blocks are boxes composed sequentially ($\circ$) and in parallel ($\otimes$) inside a symmetric monoidal category.
-- **Looped transformer $\to$ Traced Monoidal Category:** Adding a fixed-point loop corresponds to equipping the category with a **trace operator** $\operatorname{Tr}^U_{X,Y}(f) : X \to Y$ (Joyal, Street & Verity, 1996), which wires a feedback channel $U$ from the output back into the input.
-- **Autoregressive generation $\to$ $F$-Coalgebra:** A causal generator $S \to O \times S$ (mapping current context state to an emitted token plus updated context) is an **$F$-coalgebra** whose unfolding produces an infinite stream—an element of the **final coalgebra** of streams.
+The biproduct/monoid-action picture therefore tells us *what must be enforced*—not what comes for free—whenever we want modular channel isolation.
+
+### 3.3 The Step–Harness Split: Elgot Iteration, Traces, and Coalgebras
+
+The cleanest payoff of the categorical view is how sharply it distinguishes the pure step morphism from the different control-flow harnesses wrapped around it:
+
+- **Single forward pass $\to$ Monoidal Dataflow Morphism:** Parallel residual channels are wires, and attention/FFN blocks are boxes composed sequentially ($\circ$) and in parallel ($\otimes$) inside a symmetric monoidal category.
+- **Halting-predicate loop $\to$ Elgot Iteration:** Running $T_\theta$ repeatedly until a halting predicate fires is a control-flow branch $X \to Y + X$ (halt with output $Y$, or continue with updated state $X$) iterated over the **coproduct** $+$. Categorically, this is **Elgot iteration** (Bloom & Ésik, 1993), not a dataflow trace on $\otimes$.
+- **Equilibrium / fixed-point loop $\to$ Traced Monoidal Category:** By contrast, feeding a state wire $U$ back into itself on $\otimes$ corresponds to a **trace operator** $\operatorname{Tr}^U_{X,Y}(f) : X \to Y$ (Joyal, Street & Verity, 1996), which in a cartesian setting amounts to a **Conway fixed-point operator** (Hasegawa, 1997)—modeling steady-state equilibrium layers ($x^* = T_\theta(x^*)$) rather than conditional halting.
+- **Autoregressive generation $\to$ $\operatorname{Dist}(O \times -)$-Coalgebra:** Deterministic greedy generation is an $F$-coalgebra $S \to O \times S$ unfolding into the final coalgebra of streams. **Sampled** autoregression folds stochasticity directly into the coalgebra functor as $S \to \operatorname{Dist}(O \times S)$ (a probabilistic transition system / Markov kernel), rather than bolting on a separate monadic layer.
 - **Causal masking $\to$ Mealy Machine / Causal Stream Transducer:** Lower-triangular masking enforces that output $y_t$ depends only on prefixes $(x_1, \dots, x_t)$, placing causal transformers in the category of stateful stream functions.
-- **External tools & memory $\to$ Monadic Effects:** Reading or writing external state, sampling nondeterministically, or invoking external APIs wraps the pure step morphism in a **monad** $M$ (Kleisli composition $X \to M(Y)$).
+- **External tools & memory $\to$ Monadic Effects:** Interacting with external state, databases, or APIs wraps the pure step in a **monad** $M$ (Kleisli composition $X \to M(Y)$).
 
 ### 3.4 Parameters, Learning, and Compilation via `Para` and `Lens`
 
@@ -149,38 +162,42 @@ Finally, architectural symmetries correspond directly to **naturality**:
 - Causal masking restricts naturality from arbitrary permutations to monotone prefix inclusions.
 - Relative or rotational positional encodings (such as RoPE or 2D circle rotations) replace permutation naturality with **translation equivariance**—a functor preserving the group action of $(\mathbb{Z}, +)$.
 
-### 3.6 Summary of Categorical Correspondences
+### 3.6 Summary of Categorical Structures and Predictions
 
-| Transformer Concept | Categorical Structure |
-|---|---|
-| Attention ($\operatorname{softmax}(QK^\top) V$) | Coend / Left Kan extension ($\operatorname{Lan}_K V$) |
-| Residual stream with subspaces | Biproduct $X = \bigoplus_m X_m$ |
-| Head / FFN read–modify–write | Lens / Optic via projections $\pi_a$ and injections $\iota_b$ |
-| Single forward pass | Morphism in a symmetric monoidal category |
-| Looped / fixed-point harness | Traced monoidal category ($\operatorname{Tr}^U_{X,Y}$) |
-| Autoregressive harness | $F$-coalgebra unfolding the final coalgebra of streams |
-| External tools / sampling / I/O | Kleisli morphism in a monad $M$ |
-| Parameterized layer | Morphism in $\operatorname{Para}(\mathcal{C})$ |
-| Backpropagation | Functor $\operatorname{Para}(\mathcal{C}) \to \operatorname{Lens}(\mathcal{C})$ |
-| Analytical weight compilation | Direct functor $\mathcal{S} \to \operatorname{Para}(\mathcal{C})$ |
-| Permutation / shift symmetry | Naturality / group-equivariant functor |
+| Transformer Concept | Categorical Structure | Concrete Prediction / Constraint |
+|---|---|---|
+| Softmax attention ($\operatorname{softmax}(QK^\top) V$) | Kleisli arrow into $\operatorname{Dist}$ + barycenter ($\operatorname{Dist}$-algebra) | Forgets total mass: single head averages rather than counts |
+| Unnormalized / linear attention | $\mathbf{Vect}$-enriched coend / weighted colimit | Preserves mass; supports linear counting |
+| Residual stream (compiled / LN-free) | Orthogonal direct sum $X = \bigoplus_m X_m$ | Broken by global LayerNorm and learned superposition |
+| Head / FFN additive update | Monoid action ($x \mapsto x + \iota(f(\pi x))$) | Fails lens put-put; writes accumulate rather than overwrite |
+| Single forward pass | Morphism in a symmetric monoidal category | Fixed depth; parallel dataflow without control flow |
+| Halting-predicate loop | Elgot iteration ($X \to Y + X$ on coproduct $+$) | Explicit halt/continue branching; bounded by per-step precision |
+| Equilibrium / steady-state loop | Traced monoidal / Conway fixed point ($\operatorname{Tr}^U_{X,Y}$) | Requires contractive / convergent step dynamics |
+| Sampled autoregressive harness | $\operatorname{Dist}(O \times -)$-coalgebra | Stochasticity lives inside the transition coalgebra |
+| External tools & memory I/O | Kleisli morphism in a monad $M$ | Side effects isolated from the pure step $T_\theta$ |
+| Parameterized layer | Morphism in $\operatorname{Para}(\mathcal{C})$ | Expressivity = existence of $p \in P$ |
+| Backpropagation | Functor $\operatorname{Para}(\mathcal{C}) \to \operatorname{Lens}(\mathcal{C})$ | Learnability = reachability under gradient updates |
+| Analytical weight compilation | Direct functor $\mathcal{S} \to \operatorname{Para}(\mathcal{C})$ | Bypasses gradient barren plateaus entirely |
+| Permutation / shift symmetry | Naturality / group-equivariant functor | Bare attention is $S_n$-equivariant; RoPE is $(\mathbb{Z},+)$-equivariant |
 
 ---
 
 ## 4. Implications for Programming Transformers
 
-Treating transformers as a general monoidal programming substrate rather than merely a language model has three immediate practical consequences:
+Treating transformers as a general monoidal programming substrate rather than merely a language model has three practical consequences—each with a clear boundary condition:
 
-1. **Choose the harness to fit the problem.** Rather than encoding every algorithm as left-to-right text generation, we can wrap the exact same PyTorch module in a fixed-point trace loop (for constraint solvers or parsers), a sliding-window coalgebra (for streaming state machines), or an event-sourced monadic reducer (for interactive worlds).
-2. **Compose compiled and learned modules on the same bus.** Because the residual stream is an additive biproduct, analytically compiled circuits (exact routing, grammar rules, finite-field arithmetic, symbolic databases) and gradient-trained statistical components can share a single residual stream cleanly—each reading and writing its own orthogonal subspaces.
+1. **Choose the harness at training or compilation time.** Rather than forcing every algorithm into left-to-right text generation, we can design, train, or compile the same transformer block for an Elgot halting loop (parsers, search), an equilibrium trace (constraint solvers), a sliding-window coalgebra (streaming state machines), or a monadic tool reducer (interactive worlds). Crucially, harness selection is a *training- or compilation-time* decision rather than a drop-in deployment wrapper: weights optimized for one-step autoregressive prediction will not suddenly converge under a fixed-point loop, and escaping finite-state limits under finite precision still requires the harness to supply unbounded context or external memory.
+2. **Compose compiled and learned modules on the same bus—with subspace discipline.** Because residual updates act additively, analytically compiled circuits (exact routing, grammar rules, finite-field arithmetic, symbolic databases) and gradient-trained statistical components can share a residual stream—*provided* the learned components are constrained not to clobber the compiled subspaces. In practice, that means avoiding global LayerNorm across the boundary and projecting or masking learned write weights (`W_O`, `fc2`) out of the compiled channels so superposition cannot bleed across.
 3. **Separate expressivity from learnability.** In $\operatorname{Para}/\operatorname{Lens}$ terms, asking *"can a transformer represent algorithm $A$?"* is a question about existence in $\operatorname{Para}$, whereas asking *"can SGD find $A$?"* is a question about reachability under $\operatorname{Lens}$. Conflating the two obscures how extraordinarily expressive tiny transformers actually are.
 
 ---
 
 ## 5. References
 
+- Bloom, S. L., & Ésik, Z. (1993). *Iteration Theories: The Equational Logic of Iterative Processes*. Springer.
 - Gavranović, B., Lessard, P., Dudzik, A., von Glehn, T., Araújo, J. G. M., & Veličković, P. (2024). *Categorical Deep Learning: An Algebraic Theory of Architectures*. arXiv:2402.15332.
 - Geshkovski, B., Letrouit, C., Polyanskiy, Y., & Rigollet, P. (2023). *A Mathematical Perspective on Transformers*. arXiv:2312.10794.
+- Hasegawa, M. (1997). Recursion from cyclic sharing: Traced monoidal categories and models of cyclic lambda calculi. *TLCA 1997*, LNCS 1210, 196–213.
 - Joyal, A., Street, R., & Verity, D. (1996). Traced monoidal categories. *Mathematical Proceedings of the Cambridge Philosophical Society*, 119(3), 447–468.
 - Lindner, D., Kramár, J., Farquhar, S., Rahtz, M., McGrath, T., & Mikulik, V. (2023). Tracr: Compiled Transformers as a Laboratory for Interpretability. *NeurIPS 2023*.
 - Mac Lane, S. (1998). *Categories for the Working Mathematician* (2nd ed.). Springer.
