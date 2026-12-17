@@ -1,0 +1,83 @@
+{
+  "references": [
+    {
+      "id": "gentner1983",
+      "text": "D. Gentner (1983), \"Structure-Mapping: A Theoretical Framework for Analogy,\" *Cognitive Science* 7(2), 155–170. doi:10.1207/s15516709cog0702_3",
+      "doi": "10.1207/s15516709cog0702_3",
+      "url": "https://doi.org/10.1207/s15516709cog0702_3",
+      "checked": "index",
+      "csl": {
+        "id": "gentner1983",
+        "type": "article-journal",
+        "title": "Structure-Mapping: A Theoretical Framework for Analogy",
+        "author": [{ "family": "Gentner", "given": "Dedre" }],
+        "container-title": "Cognitive Science",
+        "volume": "7",
+        "issue": "2",
+        "page": "155-170",
+        "issued": { "date-parts": [[1983, 4]] },
+        "DOI": "10.1207/s15516709cog0702_3"
+      },
+      "note": "Theoretical framing: analogies align domains by preserving systems of relations rather than isolated object attributes. Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "schonemann1966",
+      "text": "P. H. Schönemann (1966), \"A Generalized Solution of the Orthogonal Procrustes Problem,\" *Psychometrika* 31(1), 1–10. doi:10.1007/BF02289451",
+      "doi": "10.1007/BF02289451",
+      "url": "https://doi.org/10.1007/BF02289451",
+      "checked": "index",
+      "csl": {
+        "id": "schonemann1966",
+        "type": "article-journal",
+        "title": "A Generalized Solution of the Orthogonal Procrustes Problem",
+        "author": [{ "family": "Schönemann", "given": "Peter H." }],
+        "container-title": "Psychometrika",
+        "volume": "31",
+        "issue": "1",
+        "page": "1-10",
+        "issued": { "date-parts": [[1966, 3]] },
+        "DOI": "10.1007/BF02289451"
+      },
+      "note": "Closed-form SVD solution for orthogonal Procrustes alignment (baseline Method C). Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "mikolov2013",
+      "text": "T. Mikolov, Q. V. Le, and I. Sutskever (2013), \"Exploiting Similarities among Languages for Machine Translation,\" *arXiv:1309.4168*.",
+      "url": "https://arxiv.org/abs/1309.4168",
+      "checked": "index",
+      "csl": {
+        "id": "mikolov2013",
+        "type": "article",
+        "title": "Exploiting Similarities among Languages for Machine Translation",
+        "author": [
+          { "family": "Mikolov", "given": "Tomas" },
+          { "family": "Le", "given": "Quoc V." },
+          { "family": "Sutskever", "given": "Ilya" }
+        ],
+        "issued": { "date-parts": [[2013, 9, 17]] },
+        "URL": "https://arxiv.org/abs/1309.4168"
+      },
+      "note": "Linear alignment of independent word embedding spaces from bilingual anchor pairs. Bibliographic record verified via arXiv API."
+    },
+    {
+      "id": "wedin1972",
+      "text": "P.-Å. Wedin (1972), \"Perturbation Bounds in Connection with Singular Value Decomposition,\" *BIT Numerical Mathematics* 12(1), 99–111. doi:10.1007/BF01932678",
+      "doi": "10.1007/BF01932678",
+      "url": "https://doi.org/10.1007/BF01932678",
+      "checked": "index",
+      "csl": {
+        "id": "wedin1972",
+        "type": "article-journal",
+        "title": "Perturbation bounds in connection with singular value decomposition",
+        "author": [{ "family": "Wedin", "given": "Per-Åke" }],
+        "container-title": "BIT",
+        "volume": "12",
+        "issue": "1",
+        "page": "99-111",
+        "issued": { "date-parts": [[1972, 3]] },
+        "DOI": "10.1007/BF01932678"
+      },
+      "note": "Singular subspace perturbation bounds explaining sensitivity of closely spaced trailing singular values under graph rewiring. Bibliographic record verified via Crossref."
+    }
+  ]
+}

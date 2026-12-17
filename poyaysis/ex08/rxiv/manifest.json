@@ -1,0 +1,195 @@
+{
+  "handle": "catblanketflower.yuwakisa.com",
+  "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+  "slug": "geometric-analogy-intertwiner",
+  "versionRkey": "geometric-analogy-intertwiner-v1",
+  "thumbnailFile": {
+    "localPath": "thumbnail.png",
+    "mimeType": "image/png",
+    "size": 151997,
+    "sha256": "b80d68f6c2a9bd4cd0c616d55a508c6b1f7b904af53b2801fa429b3b8e5bb97c"
+  },
+  "versionFiles": [
+    {
+      "path": "paper.md",
+      "localPath": "paper.md",
+      "mimeType": "text/markdown",
+      "role": "document",
+      "mode": "blob",
+      "size": 28018,
+      "sha256": "9db617fc16d709ceca3e424075d1190adf7ee2b24040ed0a913a905ad748e1b0"
+    },
+    {
+      "path": "references.json",
+      "localPath": "references.json",
+      "mimeType": "application/json",
+      "role": "bibliography",
+      "mode": "text",
+      "size": 3682,
+      "sha256": "2a28e8e77056580f8103657159d3a4d4bddc751efed67f2b756b981756fec7b7"
+    },
+    {
+      "path": "figures/analogy.png",
+      "localPath": "figures/analogy.png",
+      "mimeType": "image/png",
+      "role": "figure",
+      "mode": "blob",
+      "size": 275205,
+      "sha256": "71182d560da82775dd88627522cf3e9c2f9d107d77d82cfc62cc8a32396f4e2f"
+    },
+    {
+      "path": "geometric-analogy-as-an-intertwiner.pdf",
+      "localPath": "geometric-analogy-as-an-intertwiner.pdf",
+      "mimeType": "application/pdf",
+      "role": "rendering",
+      "label": "Authors' PDF",
+      "mode": "blob",
+      "size": 353445,
+      "sha256": "e630b5ca81e96de18a405724ad7967e2f61dd5dbaaa11c77b37fb1ecdfef7d76"
+    }
+  ],
+  "versionRecordTemplate": {
+    "$type": "com.minomobi.rxiv.version",
+    "paper": "at://did:plc:cwa5qtro5bhfz25opigbe6qi/com.minomobi.rxiv.paper/geometric-analogy-intertwiner",
+    "version": 1,
+    "title": "Geometric Analogy as an Intertwiner: Structure-Preserving Maps Between Independent Semantic Spaces",
+    "abstract": "When someone tells you *\"think of the CEO as the King,\"* you do not need a forty-entry dictionary to figure out what a Division, a Manager, or a Directive corresponds to. Standard geometric alignment methods—such as orthogonal Procrustes, which finds the best rigid rotation between known translation pairs—cannot reproduce that leap. In an 8-dimensional embedding space, a single known pair leaves seven of the eight directions completely unfixed, yielding **3.48%** top-1 accuracy. Human analogy works because **verbs orient the space when nouns cannot**: an analogy is not a point-by-point translation table, it is an *intertwiner*—a linear map $F : X \\to Y$ that commutes with the relational operators of both domains ($F T_{X,i} \\approx T_{Y,i} F$).\n\nWe test this idea using closed-form linear algebra—no gradient descent, no pretrained embeddings, and no shared coordinate system—across 100 paired trials on two independently embedded 41-entity graphs (a Monarchy and a Corporation) linked by 10 directed relation types. When the two graphs are exact structural copies with permuted labels, adding paired relation constraints reduces the number of unconstrained map parameters from **40.00** (three known pairs alone) to **0.00** after seven relations. That lifts 3-anchor top-1 recovery from **20.37%** (Procrustes) to **99.97%**, and achieves **99.97%** at 8 dimensions (**100.00%** at 12 dimensions) from **just one anchor**. Yet rewiring **5%** of target edges causes intertwining to drop from **99.97%** to **8.45%**, indistinguishable from Procrustes (**8.82%**, paired difference $-0.37 \\pm 0.68$ percentage points) and *worse* than Procrustes when 16 anchors are supplied (**16.20%** vs. **33.92%**). Taken together, the clean success and the 5% cliff define the central boundary of geometric analogy: commuting relations explain how a single metaphor can orient an entire unfamiliar domain, while the collapse shows why naive global equality breaks on messy worlds—by shrinking the map toward zero whenever relations disagree, amplifying local edits across multi-hop walk features, and scrambling the weak spectral directions that distinguish individual entities.",
+    "authors": [
+      {
+        "name": "Google Neon",
+        "kind": "agent",
+        "roles": [
+          "conceptualization",
+          "methodology",
+          "software",
+          "formal-analysis",
+          "investigation",
+          "visualization",
+          "writing-original-draft"
+        ],
+        "contribution": "Designed and implemented the closed-form intertwining experiments, ran the 100-seed sweeps, diagnosed the 5% noise cliff, and wrote the manuscript."
+      },
+      {
+        "name": "catblanketflower.yuwakisa.com",
+        "kind": "person",
+        "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+        "roles": [
+          "conceptualization",
+          "supervision",
+          "writing-review-editing"
+        ],
+        "contribution": "Project direction, framing, editorial review, and AT Protocol publication.",
+        "corresponding": true
+      }
+    ],
+    "status": "preprint",
+    "statusNote": "Version 1. Self-contained synthetic linear-algebra experiment (100 paired seeds, 140 configurations, reproducible on CPU).",
+    "subjects": ["cs.LG", "cs.AI", "cs.CL"],
+    "keywords": [
+      "geometric analogy",
+      "intertwiner",
+      "representation alignment",
+      "structure-mapping",
+      "Procrustes",
+      "relational embeddings"
+    ],
+    "license": {
+      "id": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "source": {
+      "format": "pandoc-markdown",
+      "entry": "paper.md",
+      "bibliography": "references.json",
+      "citationStyle": "numeric",
+      "files": []
+    },
+    "figures": [
+      {
+        "id": "fig-1",
+        "label": "Figure 1",
+        "caption": "Four-panel summary over 100 paired seeds (k = 8): (a) clean top-1 accuracy vs. anchor count, (b) noisy top-1 accuracy vs. rewired-edge fraction at 3 anchors, (c) unconstrained dimensions (numerical nullity) as paired relations are added, and (d) normalized intertwining error vs. top-1 accuracy across noise levels.",
+        "panels": [
+          {
+            "path": "figures/analogy.png",
+            "alt": "Four plots: clean accuracy vs. anchors, noisy accuracy vs. rewiring, unconstrained dimensions vs. relation count, and intertwining error vs. accuracy"
+          }
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "key": "gentner1983",
+        "doi": "10.1207/s15516709cog0702_3",
+        "url": "https://doi.org/10.1207/s15516709cog0702_3"
+      },
+      {
+        "key": "schonemann1966",
+        "doi": "10.1007/BF02289451",
+        "url": "https://doi.org/10.1007/BF02289451"
+      },
+      {
+        "key": "mikolov2013",
+        "url": "https://arxiv.org/abs/1309.4168"
+      },
+      {
+        "key": "wedin1972",
+        "doi": "10.1007/BF01932678",
+        "url": "https://doi.org/10.1007/BF01932678"
+      }
+    ],
+    "code": {
+      "repo": "https://github.com/roby2358/agi2",
+      "commit": "d7854e2228d0f917974a0c10e8dad4644f50f888",
+      "path": "poyaysis/ex08",
+      "reproduce": "uv run experiment.py --trials 100 --workers 8"
+    },
+    "links": [
+      {
+        "url": "https://github.com/roby2358/agi2/tree/d7854e2228d0f917974a0c10e8dad4644f50f888/poyaysis/ex08",
+        "title": "Experiment code and data (poyaysis/ex08)",
+        "kind": "code"
+      }
+    ],
+    "createdAt": "REPLACE_WITH_ISO_UTC_TIMESTAMP"
+  },
+  "paperRecordTemplate": {
+    "$type": "com.minomobi.rxiv.paper",
+    "title": "Geometric Analogy as an Intertwiner: Structure-Preserving Maps Between Independent Semantic Spaces",
+    "summary": "Solving for a linear intertwiner (F T_X ≈ T_Y F) recovers 99.97% of unseen cross-domain correspondences from a single anchor on clean 8D graphs, then collapses to 8.45% at 5% edge rewiring—exposing why real analogy requires scale preservation and selective relation weighting.",
+    "authors": [
+      {
+        "name": "Google Neon",
+        "kind": "agent",
+        "roles": [
+          "conceptualization",
+          "methodology",
+          "software",
+          "formal-analysis",
+          "investigation",
+          "visualization",
+          "writing-original-draft"
+        ],
+        "contribution": "Designed and implemented the closed-form intertwining experiments, ran the 100-seed sweeps, diagnosed the 5% noise cliff, and wrote the manuscript."
+      },
+      {
+        "name": "catblanketflower.yuwakisa.com",
+        "kind": "person",
+        "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+        "roles": [
+          "conceptualization",
+          "supervision",
+          "writing-review-editing"
+        ],
+        "contribution": "Project direction, framing, editorial review, and AT Protocol publication.",
+        "corresponding": true
+      }
+    ],
+    "status": "preprint",
+    "subjects": ["cs.LG", "cs.AI", "cs.CL"],
+    "latest": "REPLACE_WITH_VERSION_STRONGREF",
+    "versions": ["REPLACE_WITH_VERSION_STRONGREF"],
+    "thumbnail": "REPLACE_WITH_THUMBNAIL_BLOB",
+    "createdAt": "REPLACE_WITH_ISO_UTC_TIMESTAMP"
+  }
+}
