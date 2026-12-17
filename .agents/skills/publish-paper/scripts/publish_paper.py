@@ -5,7 +5,7 @@ and insert/update its entry at the top of yuwakisaweb/papers/index.html.
 Usage:
     uv run --with weasyprint --with markdown-it-py \
         python .agents/skills/publish-paper/scripts/publish_paper.py \
-        papers/my-paper.md \
+        poyaysis/ex08/my-paper.md \
         --summary "One-sentence description for the papers index."
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
-DEFAULT_MD2PDF = REPO_ROOT / "papers" / "md2pdf.py"
+DEFAULT_MD2PDF = REPO_ROOT / "md2pdf.py"
 DEFAULT_DEST_DIR = REPO_ROOT.parent / "yuwakisaweb" / "papers"
 INSERT_MARKER = "<!-- Add new papers at the top (newest to oldest) -->"
 
