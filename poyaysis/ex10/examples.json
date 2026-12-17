@@ -1,0 +1,1646 @@
+{
+  "biology/colony/15": {
+    "input": [
+      "contains",
+      "exchanges",
+      "plans",
+      "repairs",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ],
+    "local_terms": [
+      "biology/colony/15 adapts adaptation",
+      "adaptation adjusts receptor",
+      "biology/colony/15 allocates transporter",
+      "transporter routes reservoir",
+      "biology/colony/15 audits checkpoint",
+      "checkpoint checks repressor",
+      "biology/colony/15 balances homeostat",
+      "homeostat limits repressor",
+      "biology/colony/15 buffers reservoir",
+      "reservoir supplies vacuole",
+      "biology/colony/15 converts catalyst",
+      "catalyst feeds channel",
+      "biology/colony/15 coordinates pathway",
+      "pathway synchronizes catalyst",
+      "biology/colony/15 indexes marker",
+      "marker locates membrane",
+      "biology/colony/15 monitors observer",
+      "observer reads messenger",
+      "developmental-program schedules homeostat",
+      "biology/colony/15 regulates repressor",
+      "repressor directs membrane",
+      "repair-complex restores checkpoint"
+    ],
+    "predicted": {
+      "adapts": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "adapts adjusts senses": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "allocates": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "allocates routes buffers": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "audits checks regulates": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "balances": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "balances limits regulates": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "buffers": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "buffers supplies stores": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "converts": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "converts feeds exchanges": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "coordinates": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "coordinates synchronizes converts": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "indexes": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "indexes locates contains": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "monitors": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "monitors reads signals": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "plans schedules balances": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "regulates": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "regulates directs contains": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "repairs restores audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ]
+    },
+    "truth": [
+      "adapts",
+      "adapts adjusts senses",
+      "allocates",
+      "allocates routes buffers",
+      "audits",
+      "audits checks regulates",
+      "balances",
+      "balances limits regulates",
+      "buffers",
+      "buffers supplies stores",
+      "contains",
+      "converts",
+      "converts feeds exchanges",
+      "coordinates",
+      "coordinates synchronizes converts",
+      "exchanges",
+      "indexes",
+      "indexes locates contains",
+      "monitors",
+      "monitors reads signals",
+      "plans",
+      "plans schedules balances",
+      "regulates",
+      "regulates directs contains",
+      "repairs",
+      "repairs restores audits",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ]
+  },
+  "computing/server/13": {
+    "input": [
+      "contains",
+      "exchanges",
+      "repairs",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ],
+    "local_terms": [
+      "computing/server/13 adapts optimizer",
+      "optimizer adjusts sensor",
+      "computing/server/13 audits verifier",
+      "verifier checks controller",
+      "computing/server/13 buffers cache",
+      "cache supplies memory",
+      "computing/server/13 converts compiler",
+      "compiler feeds socket",
+      "computing/server/13 coordinates orchestrator",
+      "orchestrator synchronizes compiler",
+      "computing/server/13 indexes index",
+      "index locates container",
+      "computing/server/13 monitors monitor",
+      "monitor reads message",
+      "computing/server/13 regulates controller",
+      "controller directs container",
+      "debugger restores verifier"
+    ],
+    "predicted": {
+      "adapts": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "adapts adjusts senses": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "audits checks regulates": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "buffers": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "buffers supplies stores": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "converts": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "converts feeds exchanges": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "coordinates": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "coordinates synchronizes converts": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "indexes": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "indexes locates contains": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "monitors": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "monitors reads signals": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "regulates": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "regulates directs contains": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "repairs restores audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ]
+    },
+    "truth": [
+      "adapts",
+      "adapts adjusts senses",
+      "allocates",
+      "allocates routes buffers",
+      "audits",
+      "audits checks regulates",
+      "balances",
+      "balances limits regulates",
+      "buffers",
+      "buffers supplies stores",
+      "contains",
+      "converts",
+      "converts feeds exchanges",
+      "coordinates",
+      "coordinates synchronizes converts",
+      "exchanges",
+      "indexes",
+      "indexes locates contains",
+      "monitors",
+      "monitors reads signals",
+      "plans",
+      "plans schedules balances",
+      "regulates",
+      "regulates directs contains",
+      "repairs",
+      "repairs restores audits",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ]
+  },
+  "economics/market/9": {
+    "input": [
+      "audits",
+      "balances",
+      "contains",
+      "coordinates",
+      "exchanges",
+      "monitors",
+      "plans",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ],
+    "local_terms": [
+      "economics/market/9 adapts innovation",
+      "innovation adjusts survey",
+      "economics/market/9 allocates distributor",
+      "distributor routes stockpile",
+      "auditor checks regulator",
+      "central-bank limits regulator",
+      "economics/market/9 buffers stockpile",
+      "stockpile supplies inventory",
+      "economics/market/9 converts factory",
+      "factory feeds market",
+      "exchange synchronizes factory",
+      "economics/market/9 indexes catalog",
+      "catalog locates firm",
+      "analyst reads price",
+      "strategy schedules central-bank",
+      "economics/market/9 regulates regulator",
+      "regulator directs firm",
+      "economics/market/9 repairs insurer",
+      "insurer restores auditor"
+    ],
+    "predicted": {
+      "adapts": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "adapts adjusts senses": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "allocates": [
+        1.0,
+        115,
+        [
+          "balances",
+          "stores"
+        ]
+      ],
+      "allocates routes buffers": [
+        1.0,
+        115,
+        [
+          "balances",
+          "stores"
+        ]
+      ],
+      "audits checks regulates": [
+        1.0,
+        175,
+        [
+          "contains",
+          "monitors"
+        ]
+      ],
+      "balances limits regulates": [
+        1.0,
+        115,
+        [
+          "balances",
+          "stores"
+        ]
+      ],
+      "buffers": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "buffers supplies stores": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "converts": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "converts feeds exchanges": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "coordinates synchronizes converts": [
+        1.0,
+        154,
+        [
+          "coordinates",
+          "transforms"
+        ]
+      ],
+      "indexes": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "indexes locates contains": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "monitors reads signals": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "plans schedules balances": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "regulates": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "regulates directs contains": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "repairs": [
+        1.0,
+        112,
+        [
+          "audits",
+          "transforms"
+        ]
+      ],
+      "repairs restores audits": [
+        1.0,
+        112,
+        [
+          "audits",
+          "transforms"
+        ]
+      ]
+    },
+    "truth": [
+      "adapts",
+      "adapts adjusts senses",
+      "allocates",
+      "allocates routes buffers",
+      "audits",
+      "audits checks regulates",
+      "balances",
+      "balances limits regulates",
+      "buffers",
+      "buffers supplies stores",
+      "contains",
+      "converts",
+      "converts feeds exchanges",
+      "coordinates",
+      "coordinates synchronizes converts",
+      "exchanges",
+      "indexes",
+      "indexes locates contains",
+      "monitors",
+      "monitors reads signals",
+      "plans",
+      "plans schedules balances",
+      "regulates",
+      "regulates directs contains",
+      "repairs",
+      "repairs restores audits",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ]
+  },
+  "engineering/satellite/10": {
+    "input": [
+      "contains",
+      "exchanges",
+      "indexes",
+      "plans",
+      "repairs",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ],
+    "local_terms": [
+      "engineering/satellite/10 adapts feedback",
+      "feedback adjusts sensor",
+      "engineering/satellite/10 allocates manifold",
+      "manifold routes accumulator",
+      "engineering/satellite/10 audits diagnostic",
+      "diagnostic checks controller",
+      "engineering/satellite/10 balances governor",
+      "governor limits controller",
+      "engineering/satellite/10 buffers accumulator",
+      "accumulator supplies tank",
+      "engineering/satellite/10 converts converter",
+      "converter feeds valve",
+      "engineering/satellite/10 coordinates linkage",
+      "linkage synchronizes converter",
+      "address locates housing",
+      "engineering/satellite/10 monitors gauge",
+      "gauge reads signal",
+      "program schedules governor",
+      "engineering/satellite/10 regulates controller",
+      "controller directs housing",
+      "maintenance restores diagnostic"
+    ],
+    "predicted": {
+      "adapts": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "adapts adjusts senses": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "allocates": [
+        1.0,
+        173,
+        [
+          "exchanges",
+          "indexes"
+        ]
+      ],
+      "allocates routes buffers": [
+        1.0,
+        173,
+        [
+          "exchanges",
+          "indexes"
+        ]
+      ],
+      "audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "audits checks regulates": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "balances": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "balances limits regulates": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "buffers": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "buffers supplies stores": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "converts": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "converts feeds exchanges": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "coordinates": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "coordinates synchronizes converts": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "indexes locates contains": [
+        1.0,
+        274,
+        [
+          "indexes",
+          "stores"
+        ]
+      ],
+      "monitors": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "monitors reads signals": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "plans schedules balances": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "regulates": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "regulates directs contains": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "repairs restores audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ]
+    },
+    "truth": [
+      "adapts",
+      "adapts adjusts senses",
+      "allocates",
+      "allocates routes buffers",
+      "audits",
+      "audits checks regulates",
+      "balances",
+      "balances limits regulates",
+      "buffers",
+      "buffers supplies stores",
+      "contains",
+      "converts",
+      "converts feeds exchanges",
+      "coordinates",
+      "coordinates synchronizes converts",
+      "exchanges",
+      "indexes",
+      "indexes locates contains",
+      "monitors",
+      "monitors reads signals",
+      "plans",
+      "plans schedules balances",
+      "regulates",
+      "regulates directs contains",
+      "repairs",
+      "repairs restores audits",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ]
+  },
+  "government/municipality/14": {
+    "input": [
+      "contains",
+      "exchanges",
+      "plans",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ],
+    "local_terms": [
+      "government/municipality/14 adapts amendment",
+      "amendment adjusts census",
+      "government/municipality/14 allocates budget-office",
+      "budget-office routes reserve",
+      "government/municipality/14 audits auditor",
+      "auditor checks regulator",
+      "government/municipality/14 balances commission",
+      "commission limits regulator",
+      "government/municipality/14 buffers reserve",
+      "reserve supplies archive",
+      "government/municipality/14 converts agency",
+      "agency feeds trade",
+      "government/municipality/14 coordinates cabinet",
+      "cabinet synchronizes agency",
+      "government/municipality/14 indexes registry",
+      "registry locates district",
+      "government/municipality/14 monitors inspector",
+      "inspector reads notice",
+      "planning-office schedules commission",
+      "government/municipality/14 regulates regulator",
+      "regulator directs district",
+      "government/municipality/14 repairs ombudsman",
+      "ombudsman restores auditor"
+    ],
+    "predicted": {
+      "adapts": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "adapts adjusts senses": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "allocates": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "allocates routes buffers": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "audits": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "audits checks regulates": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "balances": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "balances limits regulates": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "buffers": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "buffers supplies stores": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "converts": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "converts feeds exchanges": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "coordinates": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "coordinates synchronizes converts": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "indexes": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "indexes locates contains": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "monitors": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "monitors reads signals": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "plans schedules balances": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "regulates": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "regulates directs contains": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "repairs": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ],
+      "repairs restores audits": [
+        1.0,
+        42,
+        [
+          "plans",
+          "transforms"
+        ]
+      ]
+    },
+    "truth": [
+      "adapts",
+      "adapts adjusts senses",
+      "allocates",
+      "allocates routes buffers",
+      "audits",
+      "audits checks regulates",
+      "balances",
+      "balances limits regulates",
+      "buffers",
+      "buffers supplies stores",
+      "contains",
+      "converts",
+      "converts feeds exchanges",
+      "coordinates",
+      "coordinates synchronizes converts",
+      "exchanges",
+      "indexes",
+      "indexes locates contains",
+      "monitors",
+      "monitors reads signals",
+      "plans",
+      "plans schedules balances",
+      "regulates",
+      "regulates directs contains",
+      "repairs",
+      "repairs restores audits",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ]
+  },
+  "language/dialogue/13": {
+    "input": [
+      "audits",
+      "balances",
+      "contains",
+      "coordinates",
+      "exchanges",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ],
+    "local_terms": [
+      "language/dialogue/13 adapts accommodation",
+      "accommodation adjusts listener",
+      "language/dialogue/13 allocates retrieval",
+      "retrieval routes redundancy",
+      "editor checks grammar",
+      "turn-taking limits grammar",
+      "language/dialogue/13 buffers redundancy",
+      "redundancy supplies lexicon",
+      "language/dialogue/13 converts translator",
+      "translator feeds dialogue",
+      "discourse synchronizes translator",
+      "language/dialogue/13 indexes dictionary",
+      "dictionary locates phrase",
+      "language/dialogue/13 monitors parser",
+      "parser reads utterance",
+      "language/dialogue/13 plans outline",
+      "outline schedules turn-taking",
+      "language/dialogue/13 regulates grammar",
+      "grammar directs phrase",
+      "language/dialogue/13 repairs correction",
+      "correction restores editor"
+    ],
+    "predicted": {
+      "adapts": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "adapts adjusts senses": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "allocates": [
+        1.0,
+        115,
+        [
+          "balances",
+          "stores"
+        ]
+      ],
+      "allocates routes buffers": [
+        1.0,
+        115,
+        [
+          "balances",
+          "stores"
+        ]
+      ],
+      "audits checks regulates": [
+        1.0,
+        175,
+        [
+          "audits",
+          "signals"
+        ]
+      ],
+      "balances limits regulates": [
+        1.0,
+        115,
+        [
+          "balances",
+          "stores"
+        ]
+      ],
+      "buffers": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "buffers supplies stores": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "converts": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "converts feeds exchanges": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "coordinates synchronizes converts": [
+        1.0,
+        154,
+        [
+          "coordinates",
+          "transforms"
+        ]
+      ],
+      "indexes": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "indexes locates contains": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "monitors": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "monitors reads signals": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "plans": [
+        1.0,
+        42,
+        [
+          "balances",
+          "coordinates"
+        ]
+      ],
+      "plans schedules balances": [
+        1.0,
+        42,
+        [
+          "balances",
+          "coordinates"
+        ]
+      ],
+      "regulates": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "regulates directs contains": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "repairs": [
+        1.0,
+        112,
+        [
+          "audits",
+          "transforms"
+        ]
+      ],
+      "repairs restores audits": [
+        1.0,
+        112,
+        [
+          "audits",
+          "transforms"
+        ]
+      ]
+    },
+    "truth": [
+      "adapts",
+      "adapts adjusts senses",
+      "allocates",
+      "allocates routes buffers",
+      "audits",
+      "audits checks regulates",
+      "balances",
+      "balances limits regulates",
+      "buffers",
+      "buffers supplies stores",
+      "contains",
+      "converts",
+      "converts feeds exchanges",
+      "coordinates",
+      "coordinates synchronizes converts",
+      "exchanges",
+      "indexes",
+      "indexes locates contains",
+      "monitors",
+      "monitors reads signals",
+      "plans",
+      "plans schedules balances",
+      "regulates",
+      "regulates directs contains",
+      "repairs",
+      "repairs restores audits",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ]
+  },
+  "society/community/10": {
+    "input": [
+      "buffers",
+      "contains",
+      "exchanges",
+      "repairs",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ],
+    "local_terms": [
+      "society/community/10 adapts reform",
+      "reform adjusts witness",
+      "society/community/10 allocates charity",
+      "charity routes commons",
+      "society/community/10 audits committee",
+      "committee checks council",
+      "society/community/10 balances mediator",
+      "mediator limits council",
+      "commons supplies library",
+      "society/community/10 converts school",
+      "school feeds trade",
+      "society/community/10 coordinates association",
+      "association synchronizes school",
+      "society/community/10 indexes directory",
+      "directory locates community",
+      "society/community/10 monitors watchdog",
+      "watchdog reads announcement",
+      "society/community/10 plans agenda",
+      "agenda schedules mediator",
+      "society/community/10 regulates council",
+      "council directs community",
+      "clinic restores committee"
+    ],
+    "predicted": {
+      "adapts": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "adapts adjusts senses": [
+        1.0,
+        251,
+        [
+          "senses",
+          "transforms"
+        ]
+      ],
+      "allocates": [
+        1.0,
+        173,
+        [
+          "buffers",
+          "contains"
+        ]
+      ],
+      "allocates routes buffers": [
+        1.0,
+        173,
+        [
+          "buffers",
+          "contains"
+        ]
+      ],
+      "audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "audits checks regulates": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ],
+      "balances": [
+        1.0,
+        42,
+        [
+          "buffers",
+          "repairs"
+        ]
+      ],
+      "balances limits regulates": [
+        1.0,
+        42,
+        [
+          "buffers",
+          "repairs"
+        ]
+      ],
+      "buffers supplies stores": [
+        1.0,
+        261,
+        [
+          "exchanges",
+          "stores"
+        ]
+      ],
+      "converts": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "converts feeds exchanges": [
+        1.0,
+        254,
+        [
+          "exchanges",
+          "transforms"
+        ]
+      ],
+      "coordinates": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "coordinates synchronizes converts": [
+        1.0,
+        67,
+        [
+          "exchanges",
+          "repairs"
+        ]
+      ],
+      "indexes": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "indexes locates contains": [
+        1.0,
+        274,
+        [
+          "contains",
+          "stores"
+        ]
+      ],
+      "monitors": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "monitors reads signals": [
+        1.0,
+        263,
+        [
+          "senses",
+          "signals"
+        ]
+      ],
+      "plans": [
+        1.0,
+        42,
+        [
+          "buffers",
+          "repairs"
+        ]
+      ],
+      "plans schedules balances": [
+        1.0,
+        42,
+        [
+          "buffers",
+          "repairs"
+        ]
+      ],
+      "regulates": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "regulates directs contains": [
+        1.0,
+        300,
+        [
+          "contains",
+          "signals"
+        ]
+      ],
+      "repairs restores audits": [
+        1.0,
+        112,
+        [
+          "repairs",
+          "transforms"
+        ]
+      ]
+    },
+    "truth": [
+      "adapts",
+      "adapts adjusts senses",
+      "allocates",
+      "allocates routes buffers",
+      "audits",
+      "audits checks regulates",
+      "balances",
+      "balances limits regulates",
+      "buffers",
+      "buffers supplies stores",
+      "contains",
+      "converts",
+      "converts feeds exchanges",
+      "coordinates",
+      "coordinates synchronizes converts",
+      "exchanges",
+      "indexes",
+      "indexes locates contains",
+      "monitors",
+      "monitors reads signals",
+      "plans",
+      "plans schedules balances",
+      "regulates",
+      "regulates directs contains",
+      "repairs",
+      "repairs restores audits",
+      "senses",
+      "signals",
+      "stores",
+      "transforms"
+    ]
+  }
+}
