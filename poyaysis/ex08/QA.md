@@ -100,3 +100,33 @@ Two real LLMs are never exact structural copies of each other — they differ in
 That unoccupied coordinate $\hat{y}$ is the mathematical form of *"there ought to be a corporate Fool."* It is the same move as **Mendeleev leaving empty cells in the periodic table** and predicting undiscovered elements from the relations around the hole — or noticing why organizations keep reinventing partial shadows of the Fool (red-teamers, ombudsmen, devil's advocates, certain Chiefs of Staff) because the relational slot sits empty.
 
 Instead of only asking *"which existing thing in $Y$ matches $x$?"*, an intertwiner lets you ask **"where does $F(X)$ land in $Y$ with *nothing* there?"** — turning analogy from a translation map into a **blind-spot detector and concept generator**.
+
+---
+
+## 6. Is `ex08` something we could address in a Lean proof?
+
+> *"Is ex08 something we could address in a Lean proof?"*
+
+**Yes — the algebraic core of `ex08` is a great fit for Lean 4 + Mathlib, while the empirical/numerical sweep is not.**
+
+### What fits Lean 4 cleanly (high value, tractable)
+
+Both halves of the paper's theoretical mechanism can be machine-verified in a compact, zero-`sorry` Lean 4 file:
+
+1. **Exact Orthogonal Equivariance of Ridge Operators (Clean Recovery):**
+   If two embeddings are related by an orthogonal map $E_Y = F E_X$ ($F \in O(k)$), then the ridge-regressed within-domain relation operators $T_i = Q_i P_i^\top (P_i P_i^\top + \alpha I)^{-1}$ automatically satisfy $T_{Y,i} = F T_{X,i} F^\top$, so $F$ is an exact intertwiner ($F T_{X,i} = T_{Y,i} F$) paying **zero** intertwining penalty.
+2. **Identifiability / Uniqueness:**
+   Whenever the combined anchor + intertwining linear constraints have trivial kernel ($\ker = \{0\}$), the unregularized clean objective has a **unique** minimizer — namely the true $F$ (matching the `40.00 → 0.00` nullity collapse).
+3. **The Noise-Shrinkage Theorem (Section 5.1):**
+   When relations are inconsistent so that no nonzero $F$ commutes with all paired operators ($G = \sum_i C_i^\top C_i \succ 0$), the unconstrained minimizer shrinks to zero as $\|F^*(\lambda)\|_F = O(1/\lambda) \to 0$, whereas restricting to $F \in O(k)$ fixes $\|F\|_F^2 = k$ and rules out zero-shrinkage.
+4. **Self-Intertwiners and Commutant Structure (from Q3):**
+   For $Y = X$, the intertwiners $\{F : F T_i = T_i F\ \forall i\}$ form a unital subalgebra (the commutant) that preserves joint invariant subspaces, connecting directly to Schur's Lemma in Mathlib.
+
+### What does *not* fit Lean well
+
+- **The 100-seed sweep numbers** (`99.97%`, `8.45%`, `33.92%`) and floating-point SVD numerics — Lean is not a replacement for NumPy/SciPy for Monte Carlo experiments.
+- **Full Wedin $\sin\Theta$ SVD perturbation bounds** (Section 5.2) — formally provable in principle, but proving Wedin from scratch in Mathlib would be a large standalone project.
+
+### The sweet spot
+
+A compact Lean 4 + Mathlib formalization of **(1) Exact Orthogonal Equivariance**, **(2) Kernel-Zero Uniqueness**, and **(3) The $G \succ 0$ Zero-Shrinkage Bound** — giving machine-checked proofs for *why* clean intertwining works and *why* unconstrained intertwining collapses under noise.
