@@ -130,3 +130,94 @@ Both halves of the paper's theoretical mechanism can be machine-verified in a co
 ### The sweet spot
 
 A compact Lean 4 + Mathlib formalization of **(1) Exact Orthogonal Equivariance**, **(2) Kernel-Zero Uniqueness**, and **(3) The $G \succ 0$ Zero-Shrinkage Bound** — giving machine-checked proofs for *why* clean intertwining works and *why* unconstrained intertwining collapses under noise.
+
+---
+
+## 7. Can the collapse of $F$ help us discover shared abstractions?
+
+> *"F collapses under dissimilarites in the spaces. Does that mean we could identify F's, take them as far as we can until they collapse, and build a shared set of abstractions between the spaces?"*
+
+Yes! And I think that could be the more interesting direction for this experiment.
+
+The collapse of $F$ might itself be informative. It tells us where the structural analogy between two domains stops working.
+
+### 1. Find partial mappings
+
+Currently, we're asking for a single $F$ satisfying
+
+$$
+FA_i \approx B_iF
+$$
+
+across all corresponding relations.
+
+Instead, we could search for multiple mappings $F_1,\ldots,F_n$, each covering a subset of relations, entities, or subspaces where the correspondence holds.
+
+Each mapping represents a candidate shared abstraction.
+
+### 2. Grow each mapping until it breaks
+
+Start with a small, reliable correspondence and progressively incorporate additional structure.
+
+At each step, measure the increase in intertwining error.
+
+- **Low error** — the new structure belongs to the analogy.
+- **Increasing error** — we're approaching the analogy's boundary.
+- **Abrupt collapse** — we've encountered a domain-specific distinction.
+
+This gives us a way to discover the extent of an analogy empirically.
+
+### 3. Extract the shared abstraction
+
+We could then introduce an intermediate space $Z$, with projections from both domains.
+
+$$
+X \xrightarrow{P_X} Z \xleftarrow{P_Y} Y
+$$
+
+And discover abstract operators $C_i$ satisfying
+
+$$
+P_X A_i \approx C_i P_X
+$$
+
+$$
+P_Y B_i \approx C_i P_Y
+$$
+
+The shared space retains the structure that both domains agree on, while allowing each domain to have its own additional structure.
+
+For example:
+
+| Company | University | Shared abstraction |
+|---|---|---|
+| CEO | President | Leader |
+| Division | Faculty | Organizational unit |
+| Employee | Academic | Member |
+| Reports to | Reports to | Authority |
+| Manufactures | Publishes | Possibly domain-specific |
+
+### 4. Build a hierarchy of abstractions
+
+Different mappings could overlap, nest, or compose.
+
+We might discover that two domains share a very broad abstraction of *organization*, a narrower abstraction of *hierarchical authority*, and an even narrower abstraction of *resource allocation*.
+
+Introduce a third domain and see which abstractions survive. Repeat with a fourth.
+
+**The abstractions that survive across increasingly diverse domains become candidates for general concepts.**
+
+### The important caveat
+
+Our current experiment hasn't established that collapse reliably identifies semantic boundaries. It could also result from embedding instability, insufficient anchors, or numerical conditioning. We'd need controls to distinguish those causes, and constraints to prevent trivial projections.
+
+### What I'd do for ex09
+
+Construct two deliberately different domains with several known shared structures and several incompatible ones. Then test whether the system can independently recover:
+
+1. Which structures are shared.
+2. Where each analogy breaks down.
+3. The dimensionality of each shared abstraction.
+4. Whether the extracted abstractions transfer to an unseen third domain.
+
+The really exciting possibility here is that **analogy becomes a mechanism for concept formation**. We wouldn't have to specify the abstract concepts beforehand. We'd discover them through the systematic exploration of where analogies hold and where they fail.
