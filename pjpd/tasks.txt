@@ -16,14 +16,6 @@ build a synthetic training set in corpus.txt
 ----
 Priority:   60
 Status: ToDo
-ID: corpus18-p69u
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Build corpus18.txt: Philosophy & Existential Questions content
-----
-Priority:   60
-Status: ToDo
 ID: corpus19-twvr
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z

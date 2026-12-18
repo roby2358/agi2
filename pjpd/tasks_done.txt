@@ -278,6 +278,14 @@ jack jane primer task, 3000 word vocabularly, 1 megabyte
 ----
 Priority:   60
 Status: Done
+ID: corpus18-p69u
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T07:28:55Z
+
+Build corpus18.txt: Philosophy & Existential Questions content
+----
+Priority:   60
+Status: Done
 ID: corpus17-mfcd
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T07:28:50Z
