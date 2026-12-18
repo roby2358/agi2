@@ -1,15 +1,3 @@
-Priority:   78
-Status: ToDo
-ID: exchange-mh2y
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex30 — Compile a complete conversational exchange
-
-Run a new utterance through discovered phrase boundaries, event roles and an analogy answer. Export the accepted operators, weights and vocabulary. Restart with search and discovery disabled. Trace every stage, check parity against direct reasoning including wrong answers, and identify all handwritten routing decisions.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   75
 Status: ToDo
 ID: writeadapter-9zcs

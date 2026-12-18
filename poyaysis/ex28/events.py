@@ -4,9 +4,6 @@ import sys, json
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ex27"))
 from spans import chunk
 
-bank = json.loads(
-    (Path(__file__).resolve().parents[1] / "ex27/groups.json").read_text()
-)
 
 
 def learn(pairs):
@@ -55,6 +52,7 @@ def read(line, model, groups):
 
 
 if __name__ == "__main__":
+    bank=json.loads(Path("../ex27/groups.json").read_text())
     from itertools import permutations
 
     def pair(a, b, v):
