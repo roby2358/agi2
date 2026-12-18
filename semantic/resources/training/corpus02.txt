@@ -1,0 +1,27 @@
+# Critical Thinking & Fallacy Detection
+
+The library that stayed open late
+
+“Attendance doubled after we painted the door blue. Paint all the branches blue!”
+
+Mira checked the minutes. The same week, the library had extended its hours. Two changes went into the building, and one came out in the report.
+
+What follows from the count? Attendance rose. What remains open? How much of the increase either change caused. Compare visits during the old hours separately, and look for similar branches that changed just one thing.
+
+A critic says the director's taste in paint is terrible. Does that weaken the attendance claim? Taste tells us little about how the count was made. Ask whether the counter counts people leaving as well as people entering.
+
+“Either you support blue doors or you want the library to fail.” Find the missing option. A supporter could favor longer hours, a trial at one branch, or a different color entirely.
+
+Which observation would make you revise your view? If traffic rose at several branches that repainted without changing hours and stayed flat at comparable unpainted branches, the door hypothesis would deserve another look. The comparison still depends on how branches were chosen.
+
+A second opinion
+
+“Every person I interviewed loved the new hours.” “Where did you interview them?” “In the reading room at midnight.” A perfectly truthful answer can describe a sample that leaves the relevant question unanswered.
+
+Try a repair. Interview a sample of residents drawn independently of library use. Ask what times they can attend before naming the proposed change.
+
+A different trap
+
+If the order shipped by rail, it went through West Junction. The order went through West Junction. Did it ship by rail? A truck could have taken the same route. The conclusion requires an additional premise excluding every other route.
+
+Change the evidence. The order never went through West Junction. Given the original conditional and reliable records, rule out rail by contradiction.

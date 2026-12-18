@@ -16,14 +16,6 @@ build a synthetic training set in corpus.txt
 ----
 Priority:   60
 Status: ToDo
-ID: corpus02-az57
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Build corpus02.txt: Critical Thinking & Fallacy Detection content
-----
-Priority:   60
-Status: ToDo
 ID: corpus03-hv8d
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z
