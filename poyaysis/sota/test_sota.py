@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+import tempfile
+import unittest
+from pathlib import Path
+
+from play import query
+from repl import Session
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.s = Session()
+        self.ask = self.s.respond
+
+    def test_sample(self):
+        answers = [
+            self.ask(line)
+            for line in Path(__file__).with_name("sample.txt").read_text().splitlines()
+        ]
+        for i, x in [
+            (1, "Manager."),
+            (2, "Chief physician."),
+            (6, "Recorded"),
+            (7, "Alpha."),
+            (8, "Tied"),
+            (13, "Captain."),
+            (16, "Tied"),
+            (19, "King."),
+            (20, "Admiral."),
+            (23, "Officer."),
+            (26, "Admiral."),
+            (27, "Story matches"),
+        ]:
+            self.assertIn(x, answers[i])
+
+    def test_empty(self):
+        self.ask("forest | A dog barks.")
+        self.assertIn("No shared", self.ask("Who in forest is like a king?"))
+        self.assertIn("No candidates", self.ask("/contenders"))
+
+    def test_ambiguity(self):
+        self.ask("island | A king rules an island.")
+        self.assertIn("Specify", self.ask("Who in a school is like a king?"))
+        self.assertIn("Principal", self.ask("Who in a school is like kingdom/king?"))
+
+    def test_atomic(self):
+        for phrase in ["A dog barks. nonsense.", "A dog never barks."]:
+            with self.assertRaises(ValueError):
+                self.ask("pack | " + phrase)
+        self.assertNotIn("pack", self.s.mem.db)
+
+    def test_reset(self):
+        self.ask("/install")
+        self.ask("/reset")
+        self.assertIn("Admiral", self.ask("Who in fleet is like a king?"))
+        self.assertIn("Nothing", self.ask("/undo"))
+
+    def test_export(self):
+        self.ask("Who in a hospital is like a king?")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "snapshot.npz"
+            self.s.mem.export(path)
+            with self.assertRaises(FileExistsError):
+                self.s.mem.export(path)
+            self.assertEqual(
+                query(path, "kingdom", "hospital", "governor")[0],
+                (1.0, "chief physician"),
+            )
+            self.ask("hospital | A doctor administers a ward.")
+            self.assertFalse(self.s.mem.cache)
+            self.assertNotIn(
+                "doctor", str(query(path, "kingdom", "hospital", "governor"))
+            )
+
+    def test_appointment(self):
+        self.ask(
+            "ship | The chief navigator is appointed by the council. The chief navigator plans sea routes."
+        )
+        self.ask(
+            "island | On the island, the elders choose the pathfinder. The pathfinder settles disputes."
+        )
+        self.assertIn(
+            "Pathfinder", self.ask("Who on the island is like the chief navigator?")
+        )
+        why = self.ask("Why?")
+        for word in ["council", "elders", "plans", "settles"]:
+            self.assertIn(word, why)
+
+    def test_gap_is_not_a_fact(self):
+        self.ask("ship | A pilot administers a section. A section belongs to a ship.")
+        self.ask("Who on a ship is like a governor?")
+        self.assertIn("issues", self.ask("/gaps"))
+        self.assertNotIn("issues", self.ask("/facts ship"))
+        self.assertIn("Unknown", self.ask("Does a governor issue medical protocols?"))
+        self.assertIn("Yes", self.ask("Does a governor issue a decree?"))

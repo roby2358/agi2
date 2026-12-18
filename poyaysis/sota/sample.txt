@@ -1,0 +1,28 @@
+What is a governor?
+Who would that be in a corporation?
+And in a hospital?
+Why?
+What do they all have in common?
+What is a king?
+pack | An alpha rules a pack.
+Who in a pack is like a king?
+Who in an expedition is like a king?
+/contenders
+/ask
+kingdom | A king appoints a governor.
+expedition | A captain appoints a coordinator.
+Who in an expedition is like a king?
+Why?
+/undo
+Who in an expedition is like a king?
+harbor | The chief navigator is helped by a king. A pilot helps a guard.
+Who helps the guard?
+And chief navigator?
+And in a fleet?
+Why?
+/install
+Who in a fleet is like a king?
+Why?
+/rollback
+Who in a fleet is like a king?
+/story dog

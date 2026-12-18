@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Interactive Poyaysis workbench."""
+
+import re
+import sys
+
+from engine import VERBS, Memory, evidence, followup, noun
+
+HELP = """Teach with world | sentence. For ambiguous names use kingdom/king. Multiple sentences can share a turn.
+  pack | An alpha rules a pack.
+  What is a king?
+  Who in a pack is like a king?
+  And in a hospital?
+  Why?
+  What do they all have in common?
+  Does a governor issue medical protocols?
+
+Try a tie, then add evidence and ask again.
+  Who in an expedition is like a king?
+  /contenders
+  /ask
+  kingdom | A king appoints a governor.
+  expedition | A captain appoints a coordinator.
+  Who in an expedition is like a king?
+  Why?
+
+Ask about events and carry a question forward.
+  harbor | The chief navigator is helped by a king. A pilot helps a guard.
+  Who helps the guard?
+  And chief navigator?
+  And in a fleet?
+
+/worlds                 List worlds and fact counts
+/facts kingdom          Show recorded facts
+/vocabulary             List nouns and supported predicates
+/contenders             Show matches and overlap scores
+/why                    Explain shared and missing evidence
+/gaps                   Propose missing duties without asserting them
+/ask                    Suggest a distinguishing observation
+/export maps.npz        Save current compiled world pairs to a new file
+/story dog              Look up noisy story evidence
+/adapter                Inspect the frozen fleet route
+/install                Apply the ex31 rank-one correction
+/rollback               Remove that correction
+/undo                   Reverse the last teaching or adapter turn
+/reset                  Start over with the original worlds
+/help                   Show this guide
+/quit                   Leave (session changes are temporary)"""
+
+
+def describe(edge):
+    return " ".join(edge).strip()
+
+
+def display(x):
+    return "CEO" if x == "ceo" else x.capitalize()
+
+
+class Session:
+    def __init__(self):
+        self.mem = Memory()
+        self.clear()
+
+    def clear(self):
+        self.topic = self.question = self.last = None
+        self.common = None
+        self.trace = "Try a comparison first."
+
+    def compare(self, role, target):
+        source, _, role = role.rpartition("/")
+        if role != self.topic or source:
+            self.common = None
+        self.topic = role
+        self.question = None
+        self.last = None
+        self.trace = "No successful comparison yet."
+        if (
+            target == "fleet"
+            and target not in self.mem.db
+            and source in ("", "kingdom")
+        ):
+            pair = self.mem.fleet(role)
+            if not pair:
+                return "No frozen route for that role."
+            answer, mid = pair
+            self.common = None
+            self.trace = (
+                f"{role} → {mid} → {answer} via kingdom → pack → fleet. "
+                + self.status()
+            )
+            return display(answer) + "."
+        if target not in self.mem.db:
+            self.common = None
+            return f"Teach me about {target} with {target} | sentence."
+        sources = [
+            w
+            for w, edges in self.mem.db.items()
+            if (not source or source == w)
+            and w != target
+            and any(role in (a, b) for a, v, b in edges)
+        ]
+        if len(sources) != 1:
+            self.common = None
+            return (
+                "Specify world/role (e.g. kingdom/king). Sources for "
+                + role
+                + " — "
+                + (", ".join(sources) or "none")
+            )
+        src = sources[0]
+        if source:
+            self.topic = source + "/" + role
+        left, rows = self.mem.rank(src, role, target)
+        self.last = src, target, left, rows
+        if not rows:
+            self.common = None
+            return "No shared relation found."
+        best = [x for s, x, r in rows if abs(s - rows[0][0]) < 1e-8]
+        notes = [f"{src} → {target} · compiled overlap, not probability"]
+        for s, x, r in rows[:6]:
+            shared = left.keys() & r.keys()
+            notes.append(f"{x} ({s:.2f})")
+            notes.extend(
+                f"  {describe(left[k])} ↔ {describe(r[k])}" for k in sorted(shared)
+            )
+            if left.keys() - shared:
+                notes.append(
+                    "  Unmatched in target — " + ", ".join(sorted(left.keys() - shared))
+                )
+            if r.keys() - shared:
+                notes.append("  Target only — " + ", ".join(sorted(r.keys() - shared)))
+        self.trace = "\n".join(notes)
+        if len(best) > 1:
+            self.common = None
+            return "Tied — " + " or ".join(sorted(best)) + ". Try /ask."
+        keys = left.keys() & rows[0][2].keys()
+        self.common = keys if self.common is None else self.common & keys
+        return display(best[0]) + f". Shared — {', '.join(sorted(keys))}."
+
+    def status(self):
+        return "Pack → fleet uses " + (
+            "rank one (alpha → officer)."
+            if self.mem.patched
+            else "the frozen base (alpha → admiral)."
+        )
+
+    def respond(self, line):
+        raw = " ".join(line.strip().removeprefix(">").split())
+        t = raw.lower().rstrip("?.")
+        db = self.mem.db
+        if not t:
+            return ""
+        if t == "/help":
+            return HELP
+        if t == "/reset":
+            self.__init__()
+            return "Fresh session."
+        if t == "/undo":
+            self.clear()
+            return self.mem.undo()
+        if t == "/adapter":
+            return (
+                self.status()
+                + " /install assumes alpha maps to officer. Only the frozen fleet route changes."
+            )
+        if t in ("/install", "/rollback"):
+            if self.mem.patched != (t == "/install"):
+                self.mem.toggle()
+                self.clear()
+            return self.status()
+        if t == "/worlds":
+            return (
+                ", ".join(f"{w} ({len(es)})" for w, es in db.items())
+                + " · fleet (frozen route unless taught)"
+            )
+        if t.startswith("/facts "):
+            return "\n".join(map(describe, db.get(t[7:], []))) or "No recorded facts."
+        if t == "/vocabulary":
+            return (
+                "\n".join(
+                    w
+                    + " — "
+                    + ", ".join(sorted({x for a, v, b in es for x in (a, b) if x}))
+                    for w, es in db.items()
+                )
+                + "\nVerbs — "
+                + ", ".join(sorted(VERBS))
+                + ", choose, is appointed by. New nouns are welcome."
+            )
+        if t.startswith("/export "):
+            path = raw.split(" ", 1)[1]
+            if not path.endswith(".npz"):
+                return "Choose a new .npz filename."
+            return f"Saved {self.mem.export(path)} compiled pair(s) in {path}."
+        if t.startswith("/story "):
+            return evidence(t[7:])
+        if t in ("/why", "why"):
+            return self.trace
+        if t in ("/gaps", "what might be missing"):
+            if not self.last:
+                return "Compare recorded worlds first."
+            src, dst, left, rows = self.last
+            if not rows or len(rows) > 1 and rows[0][0] == rows[1][0]:
+                return "Resolve the comparison first."
+            _, winner, right = rows[0]
+            proposals = []
+            for k in sorted(left.keys() - right.keys()):
+                a, v, b = left[k]
+                if k.startswith("receives ") or "→" in k:
+                    continue
+                hint = "something"
+                if b:
+                    _, objects = self.mem.rank(src, b, dst)
+                    if objects and (len(objects) == 1 or objects[0][0] > objects[1][0]):
+                        hint = objects[0][1]
+                proposals.append(
+                    f"Could {winner} have a duty like “{describe(left[k])}”? Candidate object — {hint}."
+                )
+            return "\n".join(proposals) or "No unmatched outgoing duties."
+        if t in ("/ask", "/contenders", "what would change your mind"):
+            if not self.last:
+                return "Compare two recorded worlds first."
+            src, dst, left, rows = self.last
+            if t == "/contenders":
+                return (
+                    "\n".join(f"{s:.3f}  {x}" for s, x, r in rows) or "No candidates."
+                )
+            if not rows:
+                return "Which relation do these roles share?"
+            split = sorted(
+                left, key=lambda k: abs(sum(k in r for s, x, r in rows) * 2 - len(rows))
+            )
+            for k in split:
+                missing = [x for s, x, r in rows if k not in r]
+                if missing:
+                    return f"Which of {', '.join(missing)} also matches “{describe(left[k])}”? Teach me with {dst} | sentence."
+            return f"What else does {self.topic} do in {src}? Teach another duty with {src} | sentence."
+        if t.startswith("/"):
+            return "Unknown command. Try /help."
+        if "|" in raw:
+            w, s = map(str.strip, raw.split("|", 1))
+            new = self.mem.add(w.lower(), s)
+            previous = self.topic
+            self.clear()
+            self.topic = previous
+            return (
+                "Recorded in " + w + " — " + ", ".join(map(describe, new))
+                if new
+                else "Already recorded."
+            )
+        if t == "what do they all have in common":
+            return (
+                "Shared — " + ", ".join(sorted(self.common))
+                if self.common
+                else "No common pattern established."
+            )
+        if t.startswith("does "):
+            self.clear()
+            for verb in VERBS:
+                stem = verb.removesuffix("s") if verb != "belongs to" else "belong to"
+                if stem == "choose":
+                    continue
+                if m := re.fullmatch(rf"does (.+?) {stem} (.+)", t):
+                    a, b = noun(m[1]), noun(m[2])
+                    self.topic = a
+                    found = [w for w, es in db.items() if (a, verb, b) in es]
+                    if found:
+                        return "Yes, in " + ", ".join(found) + "."
+                    related = [
+                        describe(e)
+                        for es in db.values()
+                        for e in es
+                        if e[1:] == (verb, b)
+                    ]
+                    return "Unknown." + (
+                        " Recorded instead — " + ", ".join(related) if related else ""
+                    )
+            return "Try Does a governor issue medical protocols?"
+        if m := re.fullmatch(r"what is (.+)", t):
+            role = noun(m[1])
+            self.clear()
+            self.topic = role
+            return (
+                "\n".join(
+                    f"{w} — {describe(e)}."
+                    for w, es in db.items()
+                    for e in es
+                    if e[0] == role
+                )
+                or "No description for " + role + "."
+            )
+        if m := re.fullmatch(r"who (?:in|on) (.+?) is (?:like|analogous to) (.+)", t):
+            return self.compare(noun(m[2]), noun(m[1]))
+        if m := re.fullmatch(
+            r"(?:and|who would that be|who is that) (?:in|on) (.+)", t
+        ):
+            if not self.topic:
+                return "Which role? Try What is a king?"
+            return self.compare(self.topic, noun(m[1]))
+        if t.startswith("and ") and self.question:
+            options = followup(self.question, t)
+            if len(options) != 1:
+                return "Please repeat the full question."
+            t = options[0]
+        if m := re.fullmatch(r"who (\w+) (.+)", t):
+            v, b = m[1], noun(m[2])
+            hits = [(w, e) for w, es in db.items() for e in es if e[1:] == (v, b)]
+            self.clear()
+            self.question = t
+            if not hits:
+                return "No recorded answer."
+            if len(hits) == 1:
+                self.topic = hits[0][1][0]
+            self.trace = t + "?\n" + "\n".join(w + " — " + describe(e) for w, e in hits)
+            return ", ".join(display(e[0]) for w, e in hits) + "."
+        return "Try /help for question forms."
+
+
+def main():
+    session = Session()
+    print("+ Poyaysis · /help for a guided conversation · /quit to exit")
+    try:
+        while True:
+            line = input("> ")
+            if not sys.stdin.isatty():
+                print(line)
+            if line.strip().lower() in ("/quit", "/exit"):
+                break
+            try:
+                answer = session.respond(line)
+            except (ValueError, OSError) as exc:
+                answer = str(exc)
+            for part in answer.splitlines():
+                print("+", part)
+    except (EOFError, KeyboardInterrupt):
+        print()
+
+
+if __name__ == "__main__":
+    main()
