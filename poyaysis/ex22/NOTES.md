@@ -1,0 +1,7 @@
+# Ex22 — Can three sides of a square fill the fourth?
+
+Run `sh poyaysis/ex22/run.sh`. For each of 30 seeds assign independent coordinate permutations to kingdom A, corporation B, fleet C and hospital D. Each pair gets its own labelled star operators and one root anchor. Fit F from A to B, U from A to C, V from B to D and G from C to D. Only G sees a damaged star. Remove two leaf operators and their inverses before constructing its Gram matrix. Neither C–D leaf pair is supplied to any solver. Two omissions prevent recovery by elimination.
+
+Test VF ≈ GU on the four observed source coordinates, then predict the missing columns with VF times the pseudoinverse of U. The direct ridge solution abstained on 60/60 held-out leaves. The other route recovered all 60. Shifting the rows of F recovered zero. Dropping the corresponding two U operators also forced abstention. Each results.json entry records the seed, coordinate assignments in A,B,C,D order, matrices, predictions and observed residual. The operator IDs on each leg are the ordered nonroot positions in that leg's permutation, truncated to three for G.
+
+The three intact routes share the same latent star order by construction. They supply enough information for exact transitive recovery. These are correlated witnesses. Counting them as independent votes would overstate confidence. We demonstrated completion from compatible maps in a clean invertible case. We supplied the square and labels. Finding which maps to compare and handling ill-conditioned intermediate maps remain open.

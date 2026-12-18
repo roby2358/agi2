@@ -1,15 +1,3 @@
-Priority:   72
-Status: ToDo
-ID: mapsofmap-vm9s
-Created: 2026-12-18T06:52:10Z
-Updated: 2026-12-18T06:54:53Z
-
-Analogies between analogies — Compare maps across four worlds
-
-Fit F from kingdom to corporation and G from fleet to hospital. Align their sources with U and targets with V. Test whether VF and GU agree on shared roles and help recover a withheld correspondence in G. Exclude the pair from every route, trace shared evidence and compare against fitting G from its own evidence alone.
-
-See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
-----
 Priority:   69
 Status: ToDo
 ID: beam-stop-bmj4

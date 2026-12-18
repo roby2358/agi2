@@ -218,6 +218,18 @@ Use ex04 CCG structures and paired active and passive sentences to discover and 
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   72
+Status: Done
+ID: mapsofmap-vm9s
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T07:18:38Z
+
+Analogies between analogies — Compare maps across four worlds
+
+Fit F from kingdom to corporation and G from fleet to hospital. Align their sources with U and targets with V. Test whether VF and GU agree on shared roles and help recover a withheld correspondence in G. Exclude the pair from every route, trace shared evidence and compare against fitting G from its own evidence alone.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
 Priority:   70
 Status: Done
 ID: wkv-chunked-un6i
