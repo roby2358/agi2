@@ -8,6 +8,7 @@ land near the embedding of the next (unseen) target token.
 
 import json
 import logging
+import math
 import os
 import time
 from pathlib import Path
@@ -317,6 +318,23 @@ def _build_dataloader(
     )
 
 
+def epoch_lr(base, index, epochs, schedule, warmup):
+    """Index counts epochs since the optimizer was initialized."""
+    if schedule == "constant":
+        return base
+    if schedule != "cosine":
+        raise ValueError(f"Unknown lr_schedule: {schedule}")
+    if warmup is None:
+        warmup = min(max(0, epochs - 1), max(1, round(epochs * .04)))
+    if not isinstance(warmup, int) or not 0 <= warmup <= epochs:
+        raise ValueError("lr_warmup_epochs must be between zero and epochs")
+    if index < warmup:
+        return base * (index + 1) / warmup
+    peak = max(0, warmup - 1)
+    fraction = (index - peak) / max(1, epochs - 1 - peak)
+    return base * (0.55 + 0.45 * math.cos(math.pi * fraction))
+
+
 def train_model(
     model: nn.Module,
     tokenizer: object,
@@ -345,6 +363,8 @@ def train_model(
     seq_len_ramp_epochs: int = 0,
     val_fraction: float = 0.0,
     freeze_embeddings: bool = False,
+    lr_schedule: str = "constant",
+    lr_warmup_epochs: int | None = None,
 ) -> Dict[str, Any]:
     """
     Train the AGI2 model using pairwise cosine similarity loss.
@@ -461,6 +481,9 @@ def train_model(
         os.makedirs("trained", exist_ok=True)
 
     for epoch in range(start_epoch, start_epoch + epochs):
+        lr = epoch_lr(learning_rate, epoch - start_epoch, epochs, lr_schedule, lr_warmup_epochs)
+        for group in optimizer.param_groups:
+            group["lr"] = lr
         # Ramp sigmoid scale (whole run) and seq_len (seq_len_ramp_epochs)
         total_epochs = start_epoch + epochs
         progress = epoch / max(total_epochs - 1, 1)
@@ -494,7 +517,7 @@ def train_model(
         start_time = time.time()
         print(
             f"\nEpoch {epoch + 1}/{total_epochs} "
-            f"(seq={current_seq_len}, batch={current_batch_size}, scale={current_scale:.2f})"
+            f"(seq={current_seq_len}, batch={current_batch_size}, scale={current_scale:.2f}, lr={lr:.6g})"
         )
         print("-" * 50)
 
@@ -515,6 +538,7 @@ def train_model(
                 _evaluate(model, val_batches, loss_fn, device_obj, dense_targets)
             )
 
+        epoch_metrics["learning_rate"] = lr
         epoch_time = time.time() - start_time
         avg_loss = epoch_metrics["avg_loss"]
 

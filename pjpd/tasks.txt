@@ -8,14 +8,6 @@ agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for
 ----
 Priority:   57
 Status: ToDo
-ID: lr-sched-v8mw
-Created: 2026-09-05T18:45:00Z
-Updated: 2026-12-18T06:54:53Z
-
-agi2/semantic: learning-rate schedule. train_model runs flat AdamW lr with no warmup or decay — the crudest choice, and it likely both raises and hastens the overfitting minimum (both 2026-09-05 arms bottomed at epoch ~30). Add warmup (~2-5% of steps, linear from 0) + cosine decay to ~lr/10 over the scheduled epochs, via torch.optim.lr_scheduler (SequentialLR of LinearLR + CosineAnnealingLR or a small lambda). TOML: lr_schedule = "cosine" | "constant" (default constant for backward compat), lr_warmup_epochs. Step per epoch is sufficient at this scale. Log the current lr in the epoch banner and history metrics. Note resume caveat: optimizer state is not restored on resume, so the schedule restarts too — document it. Update tests/test_training.py.
-----
-Priority:   57
-Status: ToDo
 ID: script-merge-gfst
 Created: 2026-12-18T06:54:01Z
 Updated: 2026-12-18T06:54:53Z

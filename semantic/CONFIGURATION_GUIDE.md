@@ -314,3 +314,14 @@ batch_size = 8
 ```
 
 This configuration system makes AGI2 much easier to use and maintain, while providing the flexibility to experiment with different parameters and reproduce results consistently.
+
+### Learning rate
+
+The default `lr_schedule = "constant"` keeps the configured learning rate.
+Set `lr_schedule = "cosine"` for a linear warmup (about 4% of epochs)
+followed by cosine decay to one tenth of the peak. For example,
+`lr_warmup_epochs = 2` starts at half rate and reaches full rate on the
+second epoch. Set this to zero to start at full rate. Leave at least one
+epoch after warmup for decay. Each epoch logs its rate in the banner and
+metrics history. Resume restores weights without optimizer state, so the
+learning rate schedule restarts over the requested additional epochs.

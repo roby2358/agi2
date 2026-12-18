@@ -312,7 +312,8 @@ class TestTraining:
             f.write("test text for training " * 100)
 
         try:
-            history = self._train(corpus_path, epochs=2)
+            history = self._train(corpus_path, epochs=2, lr_schedule="cosine")
+            assert [m["learning_rate"] for m in history["metrics"]] == pytest.approx([1e-4, 1e-5])
 
             assert "metrics" in history
             assert len(history["metrics"]) == 2
@@ -377,10 +378,23 @@ class TestCEObjectiveAndValidation:
 
         corpus_path = self._corpus()
         try:
-            history = self._train(corpus_path, epochs=2)
+            history = self._train(corpus_path, epochs=2, lr_schedule="cosine")
+            assert [m["learning_rate"] for m in history["metrics"]] == pytest.approx([1e-4, 1e-5])
             with open("trained/test_model_history.json") as f:
                 dumped = json.load(f)
             assert dumped["train_loss"] == history["train_loss"]
             assert len(dumped["metrics"]) == 2
         finally:
             os.remove(corpus_path)
+
+
+def test_cosine_epoch_schedule():
+    from src.training import epoch_lr
+
+    assert [epoch_lr(1., t, 5, 'cosine', 2) for t in range(5)] == pytest.approx(
+        [.5, 1., .775, .325, .1]
+    )
+    assert epoch_lr(.01, 0, 1, 'constant', None) == .01
+    assert epoch_lr(1., 0, 50, 'cosine', None) == .5
+    with pytest.raises(ValueError):
+        epoch_lr(1., 0, 3, 'cosine', -1)
