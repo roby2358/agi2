@@ -398,3 +398,26 @@ def test_cosine_epoch_schedule():
     assert epoch_lr(1., 0, 50, 'cosine', None) == .5
     with pytest.raises(ValueError):
         epoch_lr(1., 0, 3, 'cosine', -1)
+
+
+@pytest.mark.skipif(not hasattr(torch.amp, "GradScaler"), reason="requires torch.amp")
+def test_scaled_half_update():
+    from src.training import _step_with_amp
+    from src.cosine_loss import CrossEntropyLoss
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model = AGI2Model(AGI2Config(vocab_size=24, n_layer=1, n_head=2,
+                                n_embd=16, n_positions=8)).to(device)
+    opt = torch.optim.AdamW(model.parameters())
+    scaler = torch.amp.GradScaler(device, init_scale=8)
+    seen = []
+    model.transformer_blocks[0].attention.w_q.register_forward_hook(
+        lambda m, args, out: seen.append(out.dtype)
+    )
+    ids = torch.tensor([[1, 2, 3]], device=device)
+    before = model.token_embeddings.embedding.weight.detach().clone()
+    loss, _ = _step_with_amp(model, opt, scaler, ids, ids.bool(), ids[:, :1],
+                        CrossEntropyLoss(), 1.)
+    assert seen == [torch.float16]
+    assert torch.isfinite(loss)
+    assert not torch.equal(model.token_embeddings.embedding.weight, before)

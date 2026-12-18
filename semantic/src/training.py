@@ -146,7 +146,7 @@ def _step_with_amp(
     dense_targets: bool = True,
 ) -> tuple:
     """Forward + backward with AMP."""
-    with torch.cuda.amp.autocast():
+    with torch.autocast(device_type=prompt_ids.device.type, dtype=torch.float16):
         loss, metrics = _compute_batch_loss(
             model,
             prompt_ids,
@@ -438,7 +438,13 @@ def train_model(
         loss_fn = PairwiseCosineLoss(geometric_ratio, anchor_ratio, sigmoid_scale_start)
     else:
         raise ValueError(f"Unknown objective: {objective!r} (pairwise | infonce | ce)")
-    scaler = torch.cuda.amp.GradScaler() if use_amp and is_cuda else None
+    scaler = None
+    if use_amp and is_cuda:
+        # Keep compatibility with PyTorch 2.0 through 2.2.
+        if hasattr(torch.amp, "GradScaler"):
+            scaler = torch.amp.GradScaler("cuda")
+        else:
+            scaler = torch.cuda.amp.GradScaler()
 
     history: Dict[str, Any] = {
         "train_loss": [],

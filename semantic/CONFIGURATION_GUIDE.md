@@ -354,3 +354,11 @@ block have their own quantize/dequantize boundaries. Residual arithmetic,
 attention scores, embeddings and normalization remain floating point.
 Validate the converted model on your target corpus. The unit test covers
 training and conversion, with no claim of better accuracy than PTQ.
+
+### Automatic mixed precision
+
+Set `use_amp = true` on CUDA to autocast training to float16, scale
+the loss, unscale gradients before clipping, and update the gradient
+scaler each step. CPU training retains full precision. The test suite
+also exercises the scaled step directly on CPU with modern PyTorch
+when CUDA is unavailable. That fallback test does not measure GPU speed.
