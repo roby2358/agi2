@@ -36,6 +36,22 @@ class Tests(unittest.TestCase):
         self.ask("/facts absent")
         self.assertNotIn("absent", self.s.mem.db)
 
+    def test_source_question(self):
+        self.ask("kingdom | A king appoints a governor.")
+        q = "Who in expedition is like a king?"
+        self.assertIn("Tied", self.ask(q))
+        before = self.ask("/facts expedition")
+        self.assertIn("king appoints governor", self.ask("/gaps"))
+        self.assertIn("king appoints governor", self.ask("/ask"))
+        self.ask("/answer unknown")
+        self.assertIn("scientist", self.ask("/contenders"))
+        self.assertIn("captain", self.ask("/answer captain"))
+        self.assertIn("Could captain", self.ask("/gaps"))
+        self.assertEqual(before, self.ask("/facts expedition"))
+        self.assertIn("Tied", self.ask(q))
+        self.ask("expedition | A captain appoints a deputy.")
+        self.assertIn("Captain.", self.ask(q))
+
     def test_sample(self):
         answers = [
             self.ask(line)
@@ -127,6 +143,7 @@ class Tests(unittest.TestCase):
         self.assertIn("indirect", self.ask(q))
         self.assertIn("0.2125", self.ask("/paths"))
         self.assertIn("scout guards post", self.ask("/why"))
+        self.assertIn("No feature survives", self.ask("/why"))
         self.assertIn("indirect", self.ask("/gaps"))
         self.ask("yellow | A ranger guards a gate. A ranger helps a guest.")
         self.ask(q)

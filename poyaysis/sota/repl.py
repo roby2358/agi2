@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from constructions import VERB_FORMS, say, understand, vocabulary
 
-from clarify import Choice, reading, demo
+from clarify import Choice, reading, demo, missing_duties
 from ex50.ccg import parse as ccg_parse
 from engine import VERBS, Memory, followup, noun, roles
 from geometry import suggest, walk
@@ -181,10 +181,17 @@ class Session:
             if len(paths[x][0][1]) > 2:
                 notes.append(show(paths[x][:1], lambda node: "/".join(node)))
                 path = paths[x][0][1]
+                preserved = set(left)
                 for (w, a), (z, b) in itertools.pairwise(path):
                     lhs, rhs = self.mem.pair(w, z)[1:]
+                    preserved.intersection_update(rhs[b])
                     for k in sorted(lhs[a].keys() & rhs[b].keys()):
                         notes.append(f"  {describe(lhs[a][k])} ↔ {describe(rhs[b][k])}")
+                notes.append(
+                    "  Shared across every hop — " + ", ".join(sorted(preserved))
+                    if preserved
+                    else "  Relation changes along this route. No feature survives every hop."
+                )
             notes.extend(
                 f"  {describe(left[k])} ↔ {describe(r[k])}" for k in sorted(shared)
             )
@@ -390,16 +397,26 @@ class Session:
             if not self.last:
                 return "Compare recorded worlds first."
             src, dst, left, rows = self.last
-            if not rows or len(rows) > 1 and rows[0][0] == rows[1][0]:
-                return "Resolve the comparison first."
-            _, winner, right = rows[0]
+            if not rows:
+                return "No candidates."
+            tied = {x: r for s, x, r in rows if abs(s - rows[0][0]) < 1e-8}
+            if self.choice and self.choice.kind == "role":
+                tied = self.choice.items
+            if len(tied) > 1:
+                duties = missing_duties(left, tied)
+                if not duties:
+                    return "No shared gap to propose. Try /ask."
+                return (
+                    "Unrecorded for all tied roles · "
+                    + ", ".join(describe(left[k]) for k in duties)
+                    + ". Try /ask."
+                )
+            winner, right = next(iter(tied.items()))
             if not (left.keys() & right.keys()):
                 return "Only an indirect link. Check the duties with /why before transferring a claim."
             proposals = []
-            for k in sorted(left.keys() - right.keys()):
+            for k in missing_duties(left, tied):
                 a, v, b = left[k]
-                if k.startswith("receives ") or "→" in k:
-                    continue
                 hint = "something"
                 if b:
                     _, objects = self.mem.rank(src, b, dst)
@@ -424,7 +441,7 @@ class Session:
             tied = {x: r for s, x, r in rows if abs(s - rows[0][0]) < 1e-8}
             if len(tied) == 1:
                 return "One leading role. Try /gaps to explore missing evidence."
-            self.choice = Choice("role", tied)
+            self.choice = Choice("role", tied, left)
             return self.choice.ask()
         if t.startswith("/"):
             return "Unknown command. Try /help."

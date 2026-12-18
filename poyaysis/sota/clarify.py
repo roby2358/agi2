@@ -5,8 +5,20 @@ from ex50.questions import split, attachments
 from constructions import MODEL, JOINS
 
 
+def missing_duties(source, candidates):
+    observed = set().union(*(row.keys() for row in candidates.values()))
+    if not all(source.keys() & row.keys() for row in candidates.values()):
+        return []
+    return [
+        key
+        for key in sorted(source.keys() - observed)
+        if not key.startswith("receives ") and "→" not in key
+    ]
+
+
 class Choice:
-    def __init__(self, kind, items):
+    def __init__(self, kind, items, source=None):
+        self.source = source or {}
         self.kind = kind
         self.items = items
         self.history = []
@@ -17,7 +29,14 @@ class Choice:
         if self.kind == "role":
             result = split(self.items)
             if not result:
-                return None
+                duties = missing_duties(self.source, self.items)
+                if not duties:
+                    return None
+                duty = " ".join(self.source[duties[0]]).strip()
+                return (
+                    f"Source duty · {duty}. Which role, if any, would you associate with that duty? Selection only.",
+                    {name: name for name in self.items},
+                )
             key, group, _ = result
             return (
                 f"Do you mean a role in the recorded “{key}” group ({', '.join(sorted(group))})?",
