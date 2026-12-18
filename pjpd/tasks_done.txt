@@ -278,6 +278,14 @@ jack jane primer task, 3000 word vocabularly, 1 megabyte
 ----
 Priority:   60
 Status: Done
+ID: corpus06-vbvr
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T07:25:42Z
+
+Build corpus06.txt: Biology & Life Sciences content
+----
+Priority:   60
+Status: Done
 ID: corpus05-a3p9
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T07:24:15Z
