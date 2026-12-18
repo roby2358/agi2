@@ -8,14 +8,6 @@ agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for
 ----
 Priority:   57
 Status: ToDo
-ID: script-merge-gfst
-Created: 2026-12-18T06:54:01Z
-Updated: 2026-12-18T06:54:53Z
-
-Combine the agi2_* scripts into a single script with a command parameter
-----
-Priority:   57
-Status: ToDo
 ID: lora-train-hhgd
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z

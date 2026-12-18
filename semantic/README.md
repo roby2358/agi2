@@ -183,3 +183,12 @@ uv run mypy src/               # Type check
 ## License
 
 MIT
+
+### Single command entry point
+
+From the semantic directory, run `python agi2.py --help`. Use
+`python agi2.py train resources/small_model.toml` to train or
+`python agi2.py generate resources/small_model.toml "Once upon a time"`
+to generate. Replace `generate` with `beam` for beam search or use
+`interactive` with the config alone. Put `--rwkv` before the command
+for RWKV models. The original scripts remain available.

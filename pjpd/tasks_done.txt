@@ -447,6 +447,14 @@ agi2/semantic: dataset-level boundary handling. TextDataset (src/dataset.py) sli
 ----
 Priority:   57
 Status: Done
+ID: script-merge-gfst
+Created: 2026-12-18T06:54:01Z
+Updated: 2026-12-18T07:32:22Z
+
+Combine the agi2_* scripts into a single script with a command parameter
+----
+Priority:   57
+Status: Done
 ID: lr-sched-v8mw
 Created: 2026-09-05T18:45:00Z
 Updated: 2026-12-18T07:32:20Z
