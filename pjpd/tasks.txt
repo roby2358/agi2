@@ -1,155 +1,293 @@
+Priority:   90
+Status: ToDo
+ID: contenders-6u29
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T06:54:02Z
+
+Ex16 — Maintain and rank competing analogies
+
+Run poyaysis/ex16/EXPERIMENT.md. Extend ex15 to retain competing maps, track support, denials, coverage and margins, and ask questions that distinguish candidates. Demonstrate a lead reversal and recovery after retraction. Compare incremental updates with exhaustive replay, questions with random selection, and geometric scores with matched-edge counts on held-out facts. Check that duplicated evidence cannot inflate scores.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
 Priority:   87
 Status: ToDo
-ID: primer-39nj
+ID: selfcompile-8q2d
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T06:54:53Z
 
-jack jane primer task, 3000 word vocabularly, 1 megabyte
+Self-compilation — Reuse discovered maps as persistent attention heads
+
+Persist ex15’s compiled kingdom-to-pack map. Disable graph search and verify a paraphrase uses the installed heads. Compose with a pack-to-fleet map, compile the result and compare against independent kingdom-to-fleet discovery. Measure searches avoided, accuracy, compilation cost, parameter growth and the effects of consolidating heads.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
-Priority:   85
+Priority:   84
 Status: ToDo
-ID: script-merge-gfst
+ID: livelearning-ayrr
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T06:54:53Z
 
-Combine the agi2_* scripts into a single script with a command parameter
+Compiled learning on the fly — Revise installed heads as evidence changes
+
+Introduce a rival leader into a running conversational model and then add decisive evidence. Track affected maps and dependent compositions. Compare replacement, additive correction heads and retirement without gradient updates. Retract the evidence and test recovery, unrelated answers, latency and memory growth.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
-Priority:   80
+Priority:   81
 Status: ToDo
-ID: corpus-f8d8
+ID: abstraction-h5sf
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T06:54:53Z
 
-build a synthetic training set in corpus.txt
+Abstraction by analogy — Extract reusable shared relationships
+
+Compare maps among kingdoms, corporations, hospitals and packs. Extract connected patterns that survive across worlds and identify where each correspondence fails. In an unseen world predict a withheld relationship or select a useful question. Compare coverage, specificity and predictive success against the best individual donor.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
-Priority:   76
+Priority:   78
+Status: ToDo
+ID: consequences-5g5t
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T06:54:53Z
+
+Reasoning by analogy — Transfer relationships and event consequences
+
+First predict a missing reporting relationship. Then transport a succession event across aligned fictional organizations and compare the predicted state with a withheld outcome. Include elections and vacant positions. Measure accuracy and appropriate abstention while keeping proposals separate from assertions.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
+Priority:   75
+Status: ToDo
+ID: langmaps-cm65
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T06:54:53Z
+
+Compiled language analogies — Discover grammatical transformations
+
+Use ex04 CCG structures and paired active and passive sentences to discover and compile a role-preserving transformation. Withhold the passive of a test verb. Check transfer, subject/object reversals and negation. If successful, test learning which arguments a conversational follow-up retains or changes.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
+Priority:   72
+Status: ToDo
+ID: mapsofmap-vm9s
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T06:54:53Z
+
+Analogies between analogies — Compare maps across four worlds
+
+Fit F from kingdom to corporation and G from fleet to hospital. Align their sources with U and targets with V. Test whether VF and GU agree on shared roles and help recover a withheld correspondence in G. Exclude the pair from every route, trace shared evidence and compare against fitting G from its own evidence alone.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
+Priority:   69
+Status: ToDo
+ID: beam-stop-bmj4
+Created: 2026-09-03T19:36:33Z
+Updated: 2026-12-18T06:54:53Z
+
+agi2/semantic: fix beam-search stop semantics in src/generation.py generate_with_beam_search. Current behavior: the loop breaks only when ALL beams have a stop token as their final token on the SAME step, and beams that hit a stop token keep being extended with more tokens on later steps — so a beam that finished cleanly gets junk appended unless every other beam finishes simultaneously, which almost never happens; in practice beam search runs to max_length and returns beams with text after their end markers. Standard fix: when a beam's last token is a stop token, freeze it (keep it as a completed candidate, do not extend it further; carry it forward in the beam list with its score, optionally length-normalized), keep expanding only unfinished beams, and stop when all beam_width beams are frozen or max_length is reached. Return completed beams truncated at their stop token. Update tests/test_generation.py with a case where one beam finishes before the others.
+----
+Priority:   66
 Status: ToDo
 ID: freeze-emb-t3kq
 Created: 2026-09-05T18:45:00Z
-Updated: 2026-09-05T18:45:00Z
+Updated: 2026-12-18T06:54:53Z
 
 agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for the first time. The 2026-09-05 CE-vs-InfoNCE control established that embeddings were never actually frozen (AdamW receives model.parameters() in full and gradients flow into the embedding matrix through the InfoNCE logits), so both arms trained learned embeddings and the frozen-random-codebook design has never been run. Add a freeze_embeddings TOML flag (default false): when true, set token_embeddings.embedding.weight.requires_grad_(False) and exclude it from the optimizer param group. Run as a third arm vs the existing two: lilwill_rwkv config, objective = "infonce", ~30-50 epochs with val early stop (~50 min). Compare best val perplexity vs learned-embedding InfoNCE (165.0 @ epoch 32) and CE (155.8 @ epoch 30). Outcome updates SPEC_SIMILARITY_TRAINING.md either way: frozen within noise of learned = thesis holds (transformer does all the geometric work); frozen clearly worse = learned embeddings were quietly load-bearing.
 ----
-Priority:   75
+Priority:   63
+Status: ToDo
+ID: primer-39nj
+Created: 2026-12-18T06:54:01Z
+Updated: 2026-12-18T06:54:53Z
+
+jack jane primer task, 3000 word vocabularly, 1 megabyte
+----
+Priority:   60
+Status: ToDo
+ID: corpus-f8d8
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
+
+build a synthetic training set in corpus.txt
+----
+Priority:   60
 Status: ToDo
 ID: corpus02-az57
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus02.txt: Critical Thinking & Fallacy Detection content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus03-hv8d
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus03.txt: Problem Decomposition & Pattern Recognition content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus04-kjk5
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus04.txt: Physics & Physical Sciences content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus05-a3p9
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus05.txt: Chemistry & Materials Science content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus06-vbvr
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus06.txt: Biology & Life Sciences content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus07-4wmx
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus07.txt: Earth & Space Sciences content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus08-3uvj
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus08.txt: Creative Writing & Storytelling content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus09-eb3h
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus09.txt: Humor & Wit content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus10-deqv
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus10.txt: Programming & Computer Science content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus11-vixv
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus11.txt: Mathematics & Engineering content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus12-nmxj
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus12.txt: System Design & Architecture content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus13-qxsv
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus13.txt: Cognitive Psychology & Decision Making content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus14-ufr8
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus14.txt: Social Psychology & Human Dynamics content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus15-i2hp
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus15.txt: Rhetoric & Persuasion content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus16-s64p
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus16.txt: Language & Linguistics content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus17-mfcd
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus17.txt: Ethics & Moral Philosophy content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus18-p69u
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus18.txt: Philosophy & Existential Questions content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus19-twvr
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus19.txt: Reasoning Exercise Drills content
 ----
-Priority:   75
+Priority:   60
 Status: ToDo
 ID: corpus20-hsh8
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Build corpus20.txt: Rhetorical Melee Drills content
 A free-flowing, dynamic exchange of arguments and counter-arguments
 ----
-Priority:   72
+Priority:   57
 Status: ToDo
 ID: lr-sched-v8mw
 Created: 2026-09-05T18:45:00Z
-Updated: 2026-09-05T18:45:00Z
+Updated: 2026-12-18T06:54:53Z
 
 agi2/semantic: learning-rate schedule. train_model runs flat AdamW lr with no warmup or decay — the crudest choice, and it likely both raises and hastens the overfitting minimum (both 2026-09-05 arms bottomed at epoch ~30). Add warmup (~2-5% of steps, linear from 0) + cosine decay to ~lr/10 over the scheduled epochs, via torch.optim.lr_scheduler (SequentialLR of LinearLR + CosineAnnealingLR or a small lambda). TOML: lr_schedule = "cosine" | "constant" (default constant for backward compat), lr_warmup_epochs. Step per epoch is sufficient at this scale. Log the current lr in the epoch banner and history metrics. Note resume caveat: optimizer state is not restored on resume, so the schedule restarts too — document it. Update tests/test_training.py.
 ----
-Priority:   70
+Priority:   57
+Status: ToDo
+ID: script-merge-gfst
+Created: 2026-12-18T06:54:01Z
+Updated: 2026-12-18T06:54:53Z
+
+Combine the agi2_* scripts into a single script with a command parameter
+----
+Priority:   57
 Status: ToDo
 ID: lora-train-hhgd
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Train a LoRA for more consistent conversation
 
@@ -159,52 +297,58 @@ Implementation requirements:
 - LoRA-specific training configuration
 - Merge functionality to combine LoRA weights with base model
 ----
-Priority:   60
+Priority:   54
 Status: ToDo
 ID: api-zbgu
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Implement HTTP API server for model inference and training management
 ----
-Priority:   58
+Priority:   54
 Status: ToDo
 ID: mcp-cn3h
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Implement MCP wrapper/server for model integration with MCP clients
 ----
-Priority:   50
+Priority:   51
 Status: ToDo
 ID: ngram-tok-pei4
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Implement an n-gram encoding tokenizer
 ----
-Priority:   50
-Status: ToDo
-ID: beam-stop-bmj4
-Created: 2026-09-03T19:36:33Z
-Updated: 2026-09-03T19:36:33Z
-
-agi2/semantic: fix beam-search stop semantics in src/generation.py generate_with_beam_search. Current behavior: the loop breaks only when ALL beams have a stop token as their final token on the SAME step, and beams that hit a stop token keep being extended with more tokens on later steps — so a beam that finished cleanly gets junk appended unless every other beam finishes simultaneously, which almost never happens; in practice beam search runs to max_length and returns beams with text after their end markers. Standard fix: when a beam's last token is a stop token, freeze it (keep it as a completed candidate, do not extend it further; carry it forward in the beam list with its score, optionally length-normalized), keep expanding only unfinished beams, and stop when all beam_width beams are frozen or max_length is reached. Return completed beams truncated at their stop token. Update tests/test_generation.py with a case where one beam finishes before the others.
-----
-Priority:   46
+Priority:   51
 Status: ToDo
 ID: quant-ptq-zaqs
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Implement post-training quantization (PTQ) for inference - convert FP32/FP16 to INT8/INT4 for 2-8x memory savings and faster computation on integer hardware. Add quantize_model method to model.py with torch.quantization.quantize_dynamic for Linear and LSTM layers.
 ----
-Priority:   44
+Priority:   51
 Status: ToDo
 ID: quant-qat-gyx4
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Implement quantization-aware training (QAT) - add quantization layers during training with QuantStub/DeQuantStub in transformer blocks. This enables better accuracy by training with quantization in mind rather than applying it post-training.
 ----
-Priority:   42
+Priority:   51
 Status: ToDo
 ID: quant-amp-ywnh
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Integrate mixed precision training with PyTorch AMP - use autocast and GradScaler for FP16 training to reduce memory usage and potentially speed up training while maintaining numerical stability.
 ----
-Priority:   40
+Priority:   51
 Status: ToDo
 ID: ui-ugvz
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T06:54:53Z
 
 Implement interactive prompted UI for text generation with real-time input/output
