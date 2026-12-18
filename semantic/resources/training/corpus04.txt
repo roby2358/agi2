@@ -1,0 +1,167 @@
+# Physics & Physical Sciences
+
+A cart on a level track
+
+Give a cart a push and let go. In an ideal model with zero horizontal net force, the velocity remains constant. A real cart slows. Put resistance into the model and test the revised prediction against measured positions.
+
+“Is the force zero at the highest point of a toss?” The vertical velocity is momentarily zero there. Gravity still acts downward. Velocity describes motion at an instant. Acceleration describes its rate of change.
+
+A student reports an acceleration of six meters per second. What did the units reveal? They describe speed. Acceleration needs one more division by time.
+
+Energy accounting
+
+An ideal spring stores energy when compressed. On release it can do work on the cart. Include the track and wheels in the system and some energy can also appear as thermal energy. Record the system boundary before comparing totals.
+
+Two bulbs in a model circuit
+
+Two identical resistors in parallel see the same voltage. Each branch draws its own current. Under a fixed ideal supply the combined current is twice that of one resistor. In series the resistances add and the current through both is the same.
+
+Prediction and observation
+
+A beam passes through two narrow openings. Alternating bright and dark bands call for a model that permits cancellation. Adding two strictly positive intensity patterns alone cannot produce a dark band where either alone is bright.
+
+What would count as a fair test? Change one separation while keeping wavelength and screen distance fixed. Measure several spacings together and divide by their number. State the precision of the ruler.
+
+A 2 kg cart starts from rest. A constant net force of 2 N acts for 1 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 1 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 3 N acts for 8 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 8 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 4 N acts for 4 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 4 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 5 N acts for 11 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 11 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 6 N acts for 7 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 7 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 7 N acts for 3 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 3 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 8 N acts for 10 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 10 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 9 N acts for 6 s. Find the speed. Divide force by mass to get 1 m/s². Multiply by elapsed time to obtain 6 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 4 N acts for 2 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 4 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 6 N acts for 9 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 18 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 8 N acts for 5 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 10 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 10 N acts for 1 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 2 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 12 N acts for 8 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 16 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 14 N acts for 4 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 8 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 16 N acts for 11 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 22 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 18 N acts for 7 s. Find the speed. Divide force by mass to get 2 m/s². Multiply by elapsed time to obtain 14 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 6 N acts for 3 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 9 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 9 N acts for 10 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 30 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 12 N acts for 6 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 18 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 15 N acts for 2 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 6 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 18 N acts for 9 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 27 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 21 N acts for 5 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 15 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 24 N acts for 1 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 3 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 27 N acts for 8 s. Find the speed. Divide force by mass to get 3 m/s². Multiply by elapsed time to obtain 24 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 8 N acts for 4 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 16 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 12 N acts for 11 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 44 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 16 N acts for 7 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 28 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 20 N acts for 3 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 12 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 24 N acts for 10 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 40 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 28 N acts for 6 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 24 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 32 N acts for 2 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 8 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 36 N acts for 9 s. Find the speed. Divide force by mass to get 4 m/s². Multiply by elapsed time to obtain 36 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 10 N acts for 5 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 25 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 15 N acts for 1 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 5 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 20 N acts for 8 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 40 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 25 N acts for 4 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 20 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 30 N acts for 11 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 55 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 35 N acts for 7 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 35 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 40 N acts for 3 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 15 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 45 N acts for 10 s. Find the speed. Divide force by mass to get 5 m/s². Multiply by elapsed time to obtain 50 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 12 N acts for 6 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 36 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 18 N acts for 2 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 12 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 24 N acts for 9 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 54 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 30 N acts for 5 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 30 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 36 N acts for 1 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 6 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 42 N acts for 8 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 48 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 48 N acts for 4 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 24 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 54 N acts for 11 s. Find the speed. Divide force by mass to get 6 m/s². Multiply by elapsed time to obtain 66 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 14 N acts for 7 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 49 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 21 N acts for 3 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 21 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 28 N acts for 10 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 70 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 35 N acts for 6 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 42 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 42 N acts for 2 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 14 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 49 N acts for 9 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 63 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 56 N acts for 5 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 35 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 63 N acts for 1 s. Find the speed. Divide force by mass to get 7 m/s². Multiply by elapsed time to obtain 7 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 16 N acts for 8 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 64 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 24 N acts for 4 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 32 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 32 N acts for 11 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 88 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 40 N acts for 7 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 56 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 48 N acts for 3 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 24 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 56 N acts for 10 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 80 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 64 N acts for 6 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 48 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 72 N acts for 2 s. Find the speed. Divide force by mass to get 8 m/s². Multiply by elapsed time to obtain 16 m/s. The direction follows the force.
+
+A 2 kg cart starts from rest. A constant net force of 18 N acts for 9 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 81 m/s. The direction follows the force.
+
+A 3 kg cart starts from rest. A constant net force of 27 N acts for 5 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 45 m/s. The direction follows the force.
+
+A 4 kg cart starts from rest. A constant net force of 36 N acts for 1 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 9 m/s. The direction follows the force.
+
+A 5 kg cart starts from rest. A constant net force of 45 N acts for 8 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 72 m/s. The direction follows the force.
+
+A 6 kg cart starts from rest. A constant net force of 54 N acts for 4 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 36 m/s. The direction follows the force.
+
+A 7 kg cart starts from rest. A constant net force of 63 N acts for 11 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 99 m/s. The direction follows the force.
+
+A 8 kg cart starts from rest. A constant net force of 72 N acts for 7 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 63 m/s. The direction follows the force.
+
+A 9 kg cart starts from rest. A constant net force of 81 N acts for 3 s. Find the speed. Divide force by mass to get 9 m/s². Multiply by elapsed time to obtain 27 m/s. The direction follows the force.
