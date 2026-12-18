@@ -1,15 +1,3 @@
-Priority:   66
-Status: ToDo
-ID: askbetter-m4v2
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex34 — Choose questions that improve final decisions
-
-Compare margin, expected elimination, disagreement, first missing and random selection with the same question budget. Include unknown replies and conflicting evidence. Measure exact winner sets, confident errors and remaining ambiguity. Compile a question selection policy and compare it with exhaustive branch evaluation.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   63
 Status: ToDo
 ID: limits-uqs9

@@ -388,6 +388,18 @@ Updated: 2026-12-18T07:19:37Z
 
 agi2/semantic: fix beam-search stop semantics in src/generation.py generate_with_beam_search. Current behavior: the loop breaks only when ALL beams have a stop token as their final token on the SAME step, and beams that hit a stop token keep being extended with more tokens on later steps — so a beam that finished cleanly gets junk appended unless every other beam finishes simultaneously, which almost never happens; in practice beam search runs to max_length and returns beams with text after their end markers. Standard fix: when a beam's last token is a stop token, freeze it (keep it as a completed candidate, do not extend it further; carry it forward in the beam list with its score, optionally length-normalized), keep expanding only unfinished beams, and stop when all beam_width beams are frozen or max_length is reached. Return completed beams truncated at their stop token. Update tests/test_generation.py with a case where one beam finishes before the others.
 ----
+Priority:   66
+Status: Done
+ID: askbetter-m4v2
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:32:53Z
+
+Ex34 — Choose questions that improve final decisions
+
+Compare margin, expected elimination, disagreement, first missing and random selection with the same question budget. Include unknown replies and conflicting evidence. Measure exact winner sets, confident errors and remaining ambiguity. Compile a question selection policy and compare it with exhaustive branch evaluation.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
 Priority:   65
 Status: Done
 ID: train-log-m3xa
