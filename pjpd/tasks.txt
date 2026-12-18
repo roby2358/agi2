@@ -1,3 +1,47 @@
+Priority:   90
+Status: ToDo
+ID: geo-probe-jxa9
+Created: 2026-12-18T09:14:46Z
+Updated: 2026-12-18T09:14:46Z
+
+Ex38 — Follow up the most informative open question from poyaysis/ex37 on the 3,000-word geometry. Choose a falsifiable comparison, compile without training, run controls and document results in NOTES.md before scaling.
+----
+Priority:   85
+Status: ToDo
+ID: geo-probe-2nrd
+Created: 2026-12-18T09:14:46Z
+Updated: 2026-12-18T09:14:46Z
+
+Ex39 — Follow up the most informative open question from poyaysis/ex38 on the 3,000-word geometry. Choose a falsifiable comparison, compile without training, run controls and document results in NOTES.md before scaling.
+----
+Priority:   80
+Status: ToDo
+ID: geo-probe-iihu
+Created: 2026-12-18T09:14:46Z
+Updated: 2026-12-18T09:14:46Z
+
+Ex40 — Follow up the most informative open question from poyaysis/ex39 on the 3,000-word geometry. Choose a falsifiable comparison, compile without training, run controls and document results in NOTES.md before scaling.
+----
+Priority:   75
+Status: ToDo
+ID: geo-scale-azss
+Created: 2026-12-18T09:13:12Z
+Updated: 2026-12-18T09:14:46Z
+
+Ex41 — Scale compiled semantic geometry from 3,000 to 10,000 words
+
+In poyaysis/ex38, apply the best-supported representation from poyaysis/ex37–40 to all 10,000 words in poyaysis/sota/stories.json.gz with zero gradient updates. Hold the corpus, tokenization, dimension, construction method and original held-out probes fixed. Prevent test leakage at both sizes. Evaluate new vocabulary separately by evidence density.
+
+Do additional relational constraints improve the geometry, or does sparse evidence introduce noise? Compare neighborhood retrieval, one- and two-hop traversal, analogy, intertwining residuals and withheld correspondence prediction against the 3,000-word results and the same baselines and controls. Report accuracy, coverage, memory, latency and worked examples of gains and failures. Export compiled artifacts, verify fresh-process replay and document procedures and observations in NOTES.md.
+----
+Priority:   70
+Status: ToDo
+ID: geo-repl-t3qi
+Created: 2026-12-18T09:14:46Z
+Updated: 2026-12-18T09:14:46Z
+
+Ex42 — Integrate demonstrated geometry capabilities from poyaysis/ex37–41 into poyaysis/sota. Provide REPL help, examples and regression tests. Keep hypotheses distinct from recorded evidence.
+----
 Priority:   51
 Status: ToDo
 ID: freeze-emb-t3kq

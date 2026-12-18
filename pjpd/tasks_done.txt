@@ -1,5 +1,19 @@
 Priority:   95
 Status: Done
+ID: semantic-geo-c25y
+Created: 2026-12-18T09:07:23Z
+Updated: 2026-12-18T09:16:11Z
+
+Ex37 — Compile a navigable 3,000-word geometric semantic space
+
+In poyaysis/ex37, restrict poyaysis/sota/stories.json.gz to its original 3,000 words and relations within that vocabulary. Deterministically compile semantic vectors and directed relation operators with zero gradient updates. Compare word tokenization with ex27-style phrase grouping on held-out sentences. Document any need for sentence data beyond aggregate counts.
+
+Test neighborhood retrieval, one- and two-hop traversal, and cross-world analogy in a shared computation. Include king helps pilot, pilot helps princess as a two-hop path, keeping the direct claim unasserted. Test whether F T_A ≈ T_B F survives compression and predicts withheld correspondences. Compare several dimensions against sparse full-context similarity, exact graph traversal and direct matching. Include shuffled and collapsed-map controls. Keep test evidence out of construction.
+
+Report accuracy, coverage, failure cases, memory and latency. Export compiled operators, vocabulary, evaluation splits and configuration for reuse at larger scale. Verify replay in a fresh process and record reproducible steps, worked examples and observations in NOTES.md.
+----
+Priority:   95
+Status: Done
 ID: ex04-markov-chc4
 Created: 2026-12-10T15:32:39Z
 Updated: 2026-12-10T15:35:40Z
