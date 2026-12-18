@@ -12,6 +12,30 @@ class Tests(unittest.TestCase):
         self.s = Session()
         self.ask = self.s.respond
 
+    def test_questions(self):
+        self.ask(
+            "yard | A dog barks. A dog barks at a cat. A dog belongs to a pack. A mason built a wall. A mason designed a tower. A lord chooses a chief."
+        )
+        for question in [
+            "Does a dog bark?",
+            "Does a dog bark at a cat?",
+            "Does a dog belong to a pack?",
+            "Did a mason build a wall?",
+            "Did a mason design a tower?",
+            "Does a lord choose a chief?",
+        ]:
+            self.assertIn("Yes, in yard", self.ask(question))
+        self.assertIn("Unknown", self.ask("Does a dog bark at a mouse?"))
+        self.assertIn("Unknown", self.ask("Does a mason design a tower?"))
+
+    def test_usage_and_trace(self):
+        for cmd in ["/export", "/facts", "/search", "/story"]:
+            self.assertIn(cmd + " ", self.ask(cmd))
+        self.ask("/read the king helps the pilot")
+        self.assertIn("king helps pilot", self.ask("/why"))
+        self.ask("/facts absent")
+        self.assertNotIn("absent", self.s.mem.db)
+
     def test_sample(self):
         answers = [
             self.ask(line)

@@ -4,19 +4,19 @@
 import json
 import re
 import sys
-from collections import defaultdict
+
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-for n in [14, 15, 23, 28, 29]:
-    sys.path.insert(0, str(ROOT / f"ex{n}"))
-from cases import worlds
-from compiler import compile_maps
-from events import read
-from replay import load as frozen
-from updates import resolve
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from ex15.cases import worlds
+from ex14.compiler import compile_maps
+from ex28.events import read
+from ex23.replay import load as frozen
+from ex29.updates import resolve
 
 
 def artifact(path):
@@ -134,7 +134,7 @@ class Memory:
         self.heads = frozen()
         with np.load(ROOT / "ex31/adapter.npz") as z:
             self.heads[PATCH["head"]].adapter = z["A"], z["B"]
-        self.db = defaultdict(list)
+        self.db = {}
         self.history = []
         self.cache = {}
         self.patched = False
@@ -187,12 +187,15 @@ class Memory:
         j = left.src.index(role)
         return right.dst[m[:, j].argmax()], left.query(role)
 
-    def rank(self, src, role, dst):
+    def pair(self, src, dst):
         key = src, dst
         if key not in self.cache:
             source, target = roles(self.db[src]), roles(self.db[dst])
             self.cache[key] = (compile_pair(source, target), source, target)
-        head, source, target = self.cache[key]
+        return self.cache[key]
+
+    def rank(self, src, role, dst):
+        head, source, target = self.pair(src, dst)
         if head is None:
             return source[role], []
         n = len(head.w["payload"])

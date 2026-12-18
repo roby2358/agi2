@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ex14"))
-from compiler import Frozen
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ex14.compiler import Frozen
 
 
 def query(path, src, dst, role):

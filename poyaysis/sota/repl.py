@@ -182,7 +182,7 @@ class Session:
                 notes.append(show(paths[x][:1], lambda node: "/".join(node)))
                 path = paths[x][0][1]
                 for (w, a), (z, b) in itertools.pairwise(path):
-                    lhs, rhs = self.mem.cache[w, z][1:]
+                    lhs, rhs = self.mem.pair(w, z)[1:]
                     for k in sorted(lhs[a].keys() & rhs[b].keys()):
                         notes.append(f"  {describe(lhs[a][k])} ↔ {describe(rhs[b][k])}")
             notes.extend(
@@ -224,6 +224,14 @@ class Session:
         if t == "/help":
             return HELP
         command, _, args = t.partition(" ")
+        usage = {
+            "/facts": "world",
+            "/export": "maps.npz",
+            "/search": "word [to word]",
+            "/story": "word",
+        }
+        if command in usage and not args:
+            return f"Try {command} {usage[command]}"
         if command == "/ccg":
             self.clear()
             edge, steps = ccg_parse(args)
@@ -270,7 +278,8 @@ class Session:
                 return (
                     "Reading only\n" + self.choice.describe() + "\n" + self.choice.ask()
                 )
-            return "Reading only\n" + "\n".join(map(describe, understand(args)))
+            self.trace = "Reading only\n" + "\n".join(map(describe, understand(args)))
+            return self.trace
         if command == "/say":
             return say(args)
         if command == "/teach":
@@ -319,8 +328,8 @@ class Session:
                 ", ".join(f"{w} ({len(es)})" for w, es in db.items())
                 + " · fleet (frozen route unless taught)"
             )
-        if t.startswith("/facts "):
-            return "\n".join(map(describe, db.get(t[7:], []))) or "No recorded facts."
+        if command == "/facts":
+            return "\n".join(map(describe, db.get(args, []))) or "No recorded facts."
         if t == "/vocabulary":
             return (
                 "\n".join(
@@ -333,29 +342,29 @@ class Session:
                 + ", ".join(sorted(VERBS))
                 + ", choose, is appointed by. New nouns are welcome."
             )
-        if t.startswith("/export "):
+        if command == "/export":
             path = raw.split(" ", 1)[1]
             if not path.endswith(".npz"):
                 return "Choose a new .npz filename."
             return f"Saved {self.mem.export(path)} compiled pair(s) in {path}."
-        if t.split()[0] == "/walk":
+        if command == "/walk":
             self.clear()
             self.paths = walk(db, t[5:].strip())
             self.trace = self.paths
             return self.paths
-        if t.split()[0] == "/suggest":
+        if command == "/suggest":
             self.clear()
             result, self.story_rows, self.trace = suggest(t.split()[1:])
             return result
-        if t.startswith("/story "):
-            return stories().evidence(t[7:])
+        if command == "/story":
+            return stories().evidence(args)
         if t == "/index":
             return stories().stats
         if t == "/paths":
             return self.paths or "No routes to show."
-        if t.startswith("/search "):
+        if command == "/search":
             self.clear()
-            word, _, target = t[8:].partition(" to ")
+            word, _, target = args.partition(" to ")
             graph = stories()
             results = graph.search(word, target or None)
             self.story_rows = "\n".join(
@@ -436,16 +445,26 @@ class Session:
                 if self.common
                 else "No common pattern established."
             )
-        if t.startswith("does "):
-            self.choice = None
+        if t.startswith(("does ", "did ")):
             self.clear()
-            for verb in VERBS + sorted(VERB_FORMS.difference(VERBS)):
-                stem = verb.removesuffix("s") if verb != "belongs to" else "belong to"
-                if stem == "choose":
-                    continue
-                if m := re.fullmatch(rf"does (.+?) {stem} (.+)", t):
-                    a, b = noun(m[1]), noun(m[2])
+            aux, query = t.split(" ", 1)
+            forms = {
+                "barks at": "bark at",
+                "belongs to": "belong to",
+                "designed": "design",
+                "built": "build",
+            }
+            past = {"designed", "built"}
+            verbs = past if aux == "did" else (set(VERBS) | VERB_FORMS) - past
+            for verb in sorted(verbs, key=lambda v: (-len(v), v)):
+                stem = forms.get(verb, verb.removesuffix("s"))
+                suffix = "" if verb == "barks" else " (.+)"
+                if m := re.fullmatch(rf"(.+?) {re.escape(stem)}" + suffix, query):
+                    a = noun(m[1])
+                    b = noun(m[2]) if suffix else ""
                     self.topic = a
+                    if verb == "chooses":
+                        a, verb, b = b, "chosen by", a
                     found = [w for w, es in db.items() if (a, verb, b) in es]
                     if found:
                         return "Yes, in " + ", ".join(found) + "."
@@ -458,7 +477,7 @@ class Session:
                     return "Unknown." + (
                         " Recorded instead — " + ", ".join(related) if related else ""
                     )
-            return "Try Does a governor issue medical protocols?"
+            return "Try Does a governor issue medical protocols? or Did a builder build a house?"
         if m := re.fullmatch(r"what is (.+)", t):
             role = noun(m[1])
             self.clear()
