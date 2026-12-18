@@ -182,6 +182,18 @@ Introduce a rival leader into a running conversational model and then add decisi
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   81
+Status: Done
+ID: abstraction-h5sf
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T07:16:38Z
+
+Abstraction by analogy — Extract reusable shared relationships
+
+Compare maps among kingdoms, corporations, hospitals and packs. Extract connected patterns that survive across worlds and identify where each correspondence fails. In an unseen world predict a withheld relationship or select a useful question. Compare coverage, specificity and predictive success against the best individual donor.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
 Priority:   70
 Status: Done
 ID: wkv-chunked-un6i
