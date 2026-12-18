@@ -1,0 +1,7 @@
+# Ex17 — Reusing a discovery
+
+Run `sh poyaysis/ex17/run.sh`. We supplied three four-node graphs and verb families from ex15. Search used just the whole organizations as anchors. Acquiring kingdom → pack and pack → fleet took about 1.3 ms together on the first run, excluding imports. Then we disabled search. Two forms of the question about a king in a pack both read alpha from the same installed heads. Neither needed a new search.
+
+We multiplied the two installed output-value maps in the shared sorted pack basis and compiled the product. A separate bank ran a direct kingdom → fleet search as a control. All four answers agreed, including king → admiral, despite a Frobenius difference of 9.56e-5 from ridge shrinkage. Saving the weights and vocabularies and loading a fresh bank also recovered admiral with zero searches. Routing and parsing remain explicit.
+
+Each installation cost two width-two heads and 220 stored scalars including lookup tables. Packing the routes into one gated model preserved 12/12 answers but grew 660 scalars to 793. Forcing every route to reuse the first matrix in the existing bases gave only 6/12. Rolling that matrix's rows corrupted all four of its answers. Compiling the product saves a search for a new pair, but the quality still depends on the installed routes. This checks exact small graphs with a common intermediate basis. It leaves partial overlap and learned routing open.

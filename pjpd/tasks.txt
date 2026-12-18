@@ -1,15 +1,3 @@
-Priority:   87
-Status: ToDo
-ID: selfcompile-8q2d
-Created: 2026-12-18T06:52:10Z
-Updated: 2026-12-18T06:54:53Z
-
-Self-compilation — Reuse discovered maps as persistent attention heads
-
-Persist ex15’s compiled kingdom-to-pack map. Disable graph search and verify a paraphrase uses the installed heads. Compose with a pack-to-fleet map, compile the result and compare against independent kingdom-to-fleet discovery. Measure searches avoided, accuracy, compilation cost, parameter growth and the effects of consolidating heads.
-
-See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
-----
 Priority:   84
 Status: ToDo
 ID: livelearning-ayrr
