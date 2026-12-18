@@ -6,11 +6,32 @@
 
 In small, controlled worlds we can [compare competing interpretations](ex16/NOTES.md), [reuse compiled analogies](ex17/NOTES.md) and [revise a known map with a LoRA](ex23/NOTES.md) without gradient updates. We can also [learn a grammatical transformation](ex21/NOTES.md) once someone supplies the sentence structure. The open question is how to find the right correspondences when nobody tells us which worlds to compare.
 
-## Top priority — general search through a large collection of interconnected semantic spaces
+[Ex24](ex24/NOTES.md) searched 3,000 synthetic roles in under 100 ms at the 95th percentile on the test machine. Three contenders per space preserved 88.6% of valid reference answers on small slices. Direct comparison beat the default multi-hop method. In the language trial, just 58 words occurred as endpoints in four extracted passage types.
 
-[Ex24](ex24/EXPERIMENT.md) starts with 1,000 words and targets 3,000. Give the machine a question about an unfamiliar organization without naming a source of advice. Can it find the right experience several analogies away, keep a credible alternative alive and tell us where the comparison fails?
+## Next experiments
 
-The [first sizing probe](ex24/pilot.json) searched three hops in about 2 ms at the median for 3,000 synthetic nodes. It reached only about a third of the spaces. The challenge is to recover useful distant answers while keeping search interactive. Measure what gets missed, then add ambiguity, exceptions and live corrections. Compile the paths worth reusing.
+**Ex25 · Give the words relationships.** Start with 1,000 words, then 3,000. How many have enough independent evidence to support a new question? Track word forms, senses, roles and disconnected components separately. Compile the index and test it on passages withheld from discovery.
+
+**Ex26 · Find the right evidence without exploring every path.** Test pruning on graphs with different relation dictionaries. Keep direct comparison as a control. Aim to recover 95% of valid reference answers while keeping the 95th percentile below one second. Save the first point where each lost answer was discarded.
+
+### PJPD queue
+
+Favor compiled artifacts that run after restart. Give each experiment a short reproducible CPU run, an example and a failure test. Reserve long training runs for a separate decision.
+
+| Priority | Experiment | Ticket |
+|---:|---|---|
+| 93 | Ex25 · Relational vocabulary | `groundwords-8ffz` |
+| 90 | Ex26 · Search pruning | `searchprune-zdvg` |
+| 87 | Ex27 · Phrase discovery | `phrase-yk6r` |
+| 84 | Ex28 · Event roles | `whodidwhat-u9vb` |
+| 81 | Ex29 · Follow-up questions | `followups-8kqa` |
+| 78 | Ex30 · A complete compiled exchange | `exchange-mh2y` |
+| 75 | Ex31 · Automatic adapter installation | `writeadapter-9zcs` |
+| 72 | Ex32 · Shared adapter basis | `sharedbasis-sbns` |
+| 69 | Ex33 · Geometric scoring | `geoscores-a9qg` |
+| 66 | Ex34 · Question selection | `askbetter-m4v2` |
+| 63 | Ex35 · Limits of abstractions | `limits-uqs9` |
+| 60 | Ex36 · Discovering analogies between analogies | `findsquares-q4jh` |
 
 ## Language discovery — can the machine discover a noun phrase?
 

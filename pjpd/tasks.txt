@@ -1,7 +1,151 @@
+Priority:   93
+Status: ToDo
+ID: groundwords-8ffz
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex25 — Ground the working vocabulary in relational passages
+
+Ex24 found only 58 connected words in four primer frames. Build a graded collection of passages with reusable directed relationships for 1,000 then 3,000 words. Count distinct forms, roles, manually checked senses, isolated terms and components separately. Exclude spelling-only evidence. Hold out passages, test questions against a hand-labelled subset and compile a searchable relation index.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   90
+Status: ToDo
+ID: searchprune-zdvg
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex26 — Recover distant answers without expanding every role
+
+Use ex24's 3,000-node graphs, where width three preserved 132/149 valid slice answers. Compare visited-set-aware pruning, wider beams and direct matching under shared and mismatched relation dictionaries. Recheck the 95% recall and one-second p95 gates on fresh seeds. Save compiled route selectors, misses and cost curves.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   87
+Status: ToDo
+ID: phrase-yk6r
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex27 — Discover interchangeable phrases without grammatical labels
+
+With only word and sentence boundaries, induce replaceable spans from repeated contexts including chief physician, chief engineer and physician. Hold out verbs and participants. Compare frequencies, immediate neighbors and fixed positions. Remove articles and rename roles. Use ex04 CCG only for evaluation. Compile useful groupings and test on new phrases.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   84
+Status: ToDo
+ID: whodidwhat-u9vb
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex28 — Discover event roles across active and passive sentences
+
+Starting from paired descriptions, leave argument slots hidden. Distinguish an active/passive paraphrase from swapped participants and negated events. Test unseen verbs, longer phrases and new word orders separately, then remove pairing hints. Compile the discovered transformation and compare with ex21's supplied-slot control.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   81
+Status: ToDo
+ID: followups-8kqa
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex29 — Infer what a conversational follow-up carries forward
+
+Pair full questions with shortened exchanges such as Who runs the theater? And the gallery? Change the verb to designed and introduce two plausible antecedents. Withhold an entire topic. Score reconstructed meanings, clarification and stale context after reset. Compile the learned context update and test it in a fresh process.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   78
+Status: ToDo
+ID: exchange-mh2y
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex30 — Compile a complete conversational exchange
+
+Run a new utterance through discovered phrase boundaries, event roles and an analogy answer. Export the accepted operators, weights and vocabulary. Restart with search and discovery disabled. Trace every stage, check parity against direct reasoning including wrong answers, and identify all handwritten routing decisions.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   75
+Status: ToDo
+ID: writeadapter-9zcs
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex31 — Decide when and where to install a compiled LoRA
+
+Start with competing interpretations and ask for evidence separating them. Infer the affected projection and decide whether to retain, retire or revise the mapping. Detect unrepresentable corrections and compare ranks. Check entire vectors, unrelated conversations, dependency invalidation and rollback against fresh search. Export the chosen adapter and provenance.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   72
+Status: ToDo
+ID: sharedbasis-sbns
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex32 — Share a compact basis across reversible updates
+
+Collect compiled adapters from several conversations, extract common matrix directions, and encode a withheld update. Compare accuracy, memory and latency with separate adapters at equal storage cost. Retract a fact used by only some maps and measure interference. Ship a loadable shared bank and rollback test.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   69
+Status: ToDo
+ID: geoscores-a9qg
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex33 — Test geometric scoring against exact discrete matching
+
+On incomplete and unequal graphs compare normalized intertwining residuals, exact endpoint sets and simple overlap. Separate discovery, validation and unseen assertions. Report paired accuracy by strength, coverage and margin, including collapsed maps and missing evidence. Compile and replay the preferred scoring operation.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
 Priority:   66
+Status: ToDo
+ID: askbetter-m4v2
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex34 — Choose questions that improve final decisions
+
+Compare margin, expected elimination, disagreement, first missing and random selection with the same question budget. Include unknown replies and conflicting evidence. Measure exact winner sets, confident errors and remaining ambiguity. Compile a question selection policy and compare it with exhaustive branch evaluation.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   63
+Status: ToDo
+ID: limits-uqs9
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex35 — Discover the limits of a shared abstraction
+
+Give fictional organizations similar leadership and different appointment and succession procedures. Withhold a procedure and event outcomes. Discover which observation separates candidate consequences and test abstention. Compile only the supported part. Replay the navigator and pathfinder exchange from the roadmap and test what survives in a new conversation.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   60
+Status: ToDo
+ID: findsquares-q4jh
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:16:25Z
+
+Ex36 — Discover analogies between analogies without supplying the square
+
+Search a collection of partial noisy maps for compatible four-world configurations. Exclude the hidden correspondence from every leg and compare against direct search. Add duplicate and cyclic evidence and ill-conditioned maps. Compile one discovered shortcut and verify replay and rejection controls.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   51
 Status: ToDo
 ID: freeze-emb-t3kq
 Created: 2026-09-05T18:45:00Z
-Updated: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T08:16:25Z
 
 agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for the first time. The 2026-09-05 CE-vs-InfoNCE control established that embeddings were never actually frozen (AdamW receives model.parameters() in full and gradients flow into the embedding matrix through the InfoNCE logits), so both arms trained learned embeddings and the frozen-random-codebook design has never been run. Add a freeze_embeddings TOML flag (default false): when true, set token_embeddings.embedding.weight.requires_grad_(False) and exclude it from the optimizer param group. Run as a third arm vs the existing two: lilwill_rwkv config, objective = "infonce", ~30-50 epochs with val early stop (~50 min). Compare best val perplexity vs learned-embedding InfoNCE (165.0 @ epoch 32) and CE (155.8 @ epoch 30). Outcome updates SPEC_SIMILARITY_TRAINING.md either way: frozen within noise of learned = thesis holds (transformer does all the geometric work); frozen clearly worse = learned embeddings were quietly load-bearing.
