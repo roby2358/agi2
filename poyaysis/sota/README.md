@@ -62,3 +62,25 @@ Use /index for coverage, /search dog for ten candidates, /search dog to tiger fo
 Both searches allow five hops and two expansions per node. Live search expands up to ten roles per world and 160 states overall. Story search follows up to sixteen outgoing neighbors per word and expands 180 states for discovery or 2,500 for a named destination. Pruning can miss routes.
 
 To rebuild stories.json.gz, run python build_index.py here with NumPy, SciPy and samples/data00.json available at the repository root. It reads stories 2,000 through 99,999. Rank additional words by relation occurrence counts and require shared context. Compute cosine similarity over directed contexts with log counts and inverse document frequency across words. Adjacent words (before) receive one quarter weight. Low counts shrink scores by a factor of sqrt(count / (count + 5)) at each endpoint. Runtime uses the saved graph.
+
+## Follow evidence and explore hypotheses
+
+Paste these into the REPL.
+
+```text
+court | A king helps a pilot. A pilot helps a princess.
+/walk court | king | helps | helps
+/facts court
+/walk @story | barber | in | in
+/suggest dog on
+/why
+/contenders
+```
+
+The first walk displays king → pilot → princess. The two original facts remain in court. A walk takes a world, a starting noun and one or two exact forward predicates separated by pipes. Use the wording from /facts, including multiword names. Each reachable destination gets one witness, with at most ten displayed. Use /paths to repeat them. The special @story source follows extracted relations across the index. A route can cross passages and does not establish that the events happened together.
+
+The suggestion command accepts a single indexed word followed by in, on, is, with or modifies. Each of its 16 closest positive sparse cosine neighbors votes once for each destination it has for that predicate. Previously observed destinations and the query word are excluded. Votes sum similarities. The separate popularity line counts distinct sources for each eligible destination. Use /why for voters and passage counts behind the first three candidates and /contenders for up to ten. Nothing is taught by either command.
+
+For dog on, neighbors favor ground, hill, floor. Popularity favors ground, floor, table. These are hypotheses about possible text fragments. Some extractions end in adjectives or function words. The ex41 new-word sample favored popularity at ten in every evidence band.
+
+The included votes.npz uses ex37's unshrunk sparse cosine. The existing /search graph keeps its reliability adjustment. After replacing stories.json.gz, rebuild votes.npz from poyaysis with `ex37/run.sh ../sota/build_votes.py`. SciPy is only needed during compilation. Run the tests from the repository root with `.venv/bin/python -m unittest discover -s poyaysis/sota`.

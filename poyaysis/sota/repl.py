@@ -6,6 +6,7 @@ import re
 import sys
 
 from engine import VERBS, Memory, followup, noun, roles
+from geometry import suggest, walk
 from routes import live, show, stories
 
 HELP = """Teach with world | sentence. For ambiguous names use kingdom/king. Multiple sentences can share a turn.
@@ -50,6 +51,11 @@ Ask about events and carry a question forward.
 /paths                  Inspect competing routes for the last comparison
 /search dog             Find similar words in the 10,000-word story graph
 /search dog to tiger    Trace a bounded route between two words
+/suggest dog on         Hypotheses by neighbor vote · /why and /contenders
+                        Try in, on, is, with or modifies
+/walk @story | barber | in | in    Follow one or two story edges
+  court | A king helps a pilot. A pilot helps a princess.
+/walk court | king | helps | helps   Follow recorded edges in a world
 /index                  Show story coverage
 /story dog              Look up noisy story evidence
 /adapter                Inspect the frozen fleet route
@@ -229,6 +235,15 @@ class Session:
             if not path.endswith(".npz"):
                 return "Choose a new .npz filename."
             return f"Saved {self.mem.export(path)} compiled pair(s) in {path}."
+        if t.split()[0] == "/walk":
+            self.clear()
+            self.paths = walk(db, t[5:].strip())
+            self.trace = self.paths
+            return self.paths
+        if t.split()[0] == "/suggest":
+            self.clear()
+            result, self.story_rows, self.trace = suggest(t.split()[1:])
+            return result
         if t.startswith("/story "):
             return stories().evidence(t[7:])
         if t == "/index":

@@ -398,6 +398,14 @@ See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control r
 ----
 Priority:   70
 Status: Done
+ID: geo-repl-t3qi
+Created: 2026-12-18T09:14:46Z
+Updated: 2026-12-18T09:21:01Z
+
+Ex42 — Integrate demonstrated geometry capabilities from poyaysis/ex37–41 into poyaysis/sota. Provide REPL help, examples and regression tests. Keep hypotheses distinct from recorded evidence.
+----
+Priority:   70
+Status: Done
 ID: wkv-chunked-un6i
 Created: 2026-09-02T06:38:54Z
 Updated: 2026-09-04T15:40:00Z

@@ -125,3 +125,49 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.ask("/search xzydoesnotexist")
         self.assertIn("No routes", self.ask("/paths"))
+
+    def test_walk(self):
+        self.ask(
+            "court | A king helps a pilot. A pilot helps a princess. A pilot helps a guard."
+        )
+        before = self.ask("/facts court")
+        answer = self.ask("/walk court | king | helps | helps")
+        self.assertIn("king —helps→ pilot —helps→ princess", answer)
+        self.assertIn("pilot —helps→ guard", answer)
+        self.assertEqual(answer, self.ask("/paths"))
+        self.assertEqual(before, self.ask("/facts court"))
+        self.assertNotIn("king helps princess", before)
+        self.assertIn("No matching", self.ask("/walk court | princess | helps"))
+        self.ask("/undo")
+        with self.assertRaises(ValueError):
+            self.ask("/walk court | king | helps")
+        self.assertIn("town —in→ distance", self.ask("/walk @story | barber | in | in"))
+
+    def test_suggestions(self):
+        from routes import stories
+
+        g = stories()
+        dog = g.ids["dog"]
+        before = dict(g.relations[dog])
+        result = self.ask("/suggest dog on")
+        self.assertIn("hypotheses", result)
+        self.assertIn("Popularity", result)
+        self.assertIn("dog on ground", result)
+        self.assertIn("For ground", self.ask("/why"))
+        rows = self.ask("/contenders").splitlines()
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            b = g.ids[row.split()[3]]
+            self.assertNotEqual(b, dog)
+            self.assertNotIn(("on", b), before)
+        self.assertEqual(before, g.relations[dog])
+        self.assertIn("No routes", self.ask("/paths"))
+        for bad in [
+            "/suggest",
+            "/suggest dog helps",
+            "/suggest nonexistentword on",
+            "/walk court",
+            "/walk @story | dog | in | in | in",
+        ]:
+            with self.assertRaises(ValueError):
+                self.ask(bad)

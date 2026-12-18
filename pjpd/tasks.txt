@@ -1,11 +1,3 @@
-Priority:   70
-Status: ToDo
-ID: geo-repl-t3qi
-Created: 2026-12-18T09:14:46Z
-Updated: 2026-12-18T09:14:46Z
-
-Ex42 — Integrate demonstrated geometry capabilities from poyaysis/ex37–41 into poyaysis/sota. Provide REPL help, examples and regression tests. Keep hypotheses distinct from recorded evidence.
-----
 Priority:   51
 Status: ToDo
 ID: freeze-emb-t3kq
