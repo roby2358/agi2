@@ -303,6 +303,10 @@ def generate_with_beam_search(
             new_beams: list[tuple[torch.Tensor, float]] = []
 
             for beam_seq, beam_score in beams:
+                # Only generated stops complete a beam. A prompt may end in EOS.
+                if beam_seq.size(1) > input_ids.size(1) and beam_seq[0, -1].item() in stop_ids:
+                    new_beams.append((beam_seq, beam_score))
+                    continue
                 scores = _hidden_to_scores(model, beam_seq, temperature, scoring)
                 if allowed_mask is not None:
                     scores = scores.masked_fill(~allowed_mask, -float("inf"))

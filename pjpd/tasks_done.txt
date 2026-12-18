@@ -252,6 +252,14 @@ ROOT CAUSE FOUND (2026-09-04): nvidia-smi during training showed 24,058/24,564 M
 
 CONFIRMED (2026-09-05): with per-chunk gradient checkpointing (commit f9efb16), epoch 48 (seq=244) ran in 39.43s vs 294.74s spill-bound and 353.02s on the original loop — 7.5x / 9x at the same epoch; epoch 100 (seq=512) took 52.57s. Full 100-epoch lilwill_rwkv run now completes in under an hour.
 ----
+Priority:   69
+Status: Done
+ID: beam-stop-bmj4
+Created: 2026-09-03T19:36:33Z
+Updated: 2026-12-18T07:19:37Z
+
+agi2/semantic: fix beam-search stop semantics in src/generation.py generate_with_beam_search. Current behavior: the loop breaks only when ALL beams have a stop token as their final token on the SAME step, and beams that hit a stop token keep being extended with more tokens on later steps — so a beam that finished cleanly gets junk appended unless every other beam finishes simultaneously, which almost never happens; in practice beam search runs to max_length and returns beams with text after their end markers. Standard fix: when a beam's last token is a stop token, freeze it (keep it as a completed candidate, do not extend it further; carry it forward in the beam list with its score, optionally length-normalized), keep expanding only unfinished beams, and stop when all beam_width beams are frozen or max_length is reached. Return completed beams truncated at their stop token. Update tests/test_generation.py with a case where one beam finishes before the others.
+----
 Priority:   65
 Status: Done
 ID: train-log-m3xa

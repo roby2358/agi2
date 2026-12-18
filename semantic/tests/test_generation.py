@@ -250,3 +250,29 @@ class TestApplyTopK:
         assert filtered[1] == pytest.approx(0.5)
         assert filtered[0] == -float("inf")
         assert filtered[2] == -float("inf")
+
+
+def test_staggered_beam_stops(monkeypatch):
+    from src import generation
+
+    class Tokens:
+        vocab = {"<EOS>": 0}
+
+        def encode(self, prompt):
+            return [0]
+
+        def decode(self, ids):
+            return "".join(map(str, ids))
+
+    seen = []
+
+    def next_scores(model, seq, *args):
+        seen.append(seq.tolist()[0])
+        return torch.tensor([0., -1.] if len(seen) == 1 else [0., -10.])
+
+    monkeypatch.setattr(generation, "_hidden_to_scores", next_scores)
+    result = generation.generate_with_beam_search(
+        torch.nn.Identity(), "", 6, 2, 1., Tokens(), "cpu"
+    )
+    assert seen == [[0], [0, 1]]
+    assert result == ["", "1"]
