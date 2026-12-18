@@ -1,0 +1,23 @@
+# Problem Decomposition & Pattern Recognition
+
+An afternoon at the repair desk
+
+The clock runs, the bell rings, and yet everyone misses the train. Break the complaint into observations. Does the clock show local time? Does the bell track the hands? Does the timetable agree with the station? A working part can faithfully transmit the wrong input.
+
+Asha compared the clock with a reference at noon and again at six. Both readings were seven minutes slow. A fixed offset would explain both. A slow mechanism alone would normally increase the gap. Take another reading tomorrow before changing a gear.
+
+Transfer the idea to a map. Every landmark appears three squares east of its true position. Test translation by subtracting three from each horizontal coordinate. If the error grows with distance from the origin, investigate scale too.
+
+General rule. Look at how the error changes as the input changes. A constant difference suggests an offset. A constant ratio away from zero suggests a multiplier. Neither pattern proves a particular cause.
+
+Partition a job
+
+We have a list of returns, a list of sales and a request for net sales by week. First agree on units, time zone and which week owns a return. Then validate records, associate returns with sales, aggregate and reconcile the totals.
+
+A duplicate sale and a missing sale have equal prices. Would a matching total expose them? No. Check identifiers too. Totals test conservation. Identifiers test membership.
+
+Classifying by structure
+
+A family tree, a folder hierarchy and a knockout tournament all look like branching diagrams. Which way do the arrows point? Can one item have two parents? Can a branch rejoin another? Answer those before borrowing a traversal.
+
+Sequence challenge. The terms begin 2, 4, 8. Doubling predicts 16. Adding successive even numbers starting with two predicts 14. A fourth observation can distinguish these rules, though it cannot rule out every possible continuation.
