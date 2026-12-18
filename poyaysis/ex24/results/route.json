@@ -1,0 +1,371 @@
+{
+  "seed": 0,
+  "size": 3000,
+  "case": 3,
+  "query": "mixed",
+  "slots": [
+    "box",
+    "ended",
+    "floppy",
+    "other",
+    "snow",
+    "treats"
+  ],
+  "actions": [
+    "rotate",
+    "appoint",
+    "vacate",
+    "inherit",
+    "elect",
+    "draw lots"
+  ],
+  "question": "Does ended supply independent support for appoint?",
+  "changed": "ended",
+  "dependencies": {
+    "ended": [
+      {
+        "source": "mixed",
+        "target": "climb",
+        "worlds": [
+          0,
+          7
+        ],
+        "support": [
+          13,
+          18,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "mixed/13",
+          "mixed/18",
+          "mixed/24",
+          "mixed/27",
+          "mixed/31",
+          "climb/13",
+          "climb/18",
+          "climb/24",
+          "climb/27",
+          "climb/31"
+        ]
+      },
+      {
+        "source": "climb",
+        "target": "envelope",
+        "worlds": [
+          7,
+          8
+        ],
+        "support": [
+          13,
+          18,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "climb/13",
+          "climb/18",
+          "climb/24",
+          "climb/27",
+          "climb/31",
+          "envelope/13",
+          "envelope/18",
+          "envelope/24",
+          "envelope/27",
+          "envelope/31"
+        ]
+      },
+      {
+        "source": "envelope",
+        "target": "cows",
+        "worlds": [
+          8,
+          120
+        ],
+        "support": [
+          13,
+          18,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "envelope/13",
+          "envelope/18",
+          "envelope/24",
+          "envelope/27",
+          "envelope/31",
+          "cows/13",
+          "cows/18",
+          "cows/24",
+          "cows/27",
+          "cows/31"
+        ]
+      },
+      {
+        "source": "cows",
+        "target": "robot",
+        "worlds": [
+          120,
+          117
+        ],
+        "support": [
+          13,
+          18,
+          20,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "cows/13",
+          "cows/18",
+          "cows/20",
+          "cows/24",
+          "cows/27",
+          "cows/31",
+          "robot/13",
+          "robot/18",
+          "robot/20",
+          "robot/24",
+          "robot/27",
+          "robot/31"
+        ]
+      },
+      {
+        "source": "robot",
+        "target": "bracelet",
+        "worlds": [
+          117,
+          118
+        ],
+        "support": [
+          13,
+          18,
+          20,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "robot/13",
+          "robot/18",
+          "robot/20",
+          "robot/24",
+          "robot/27",
+          "robot/31",
+          "bracelet/13",
+          "bracelet/18",
+          "bracelet/20",
+          "bracelet/24",
+          "bracelet/27",
+          "bracelet/31"
+        ]
+      },
+      {
+        "source": "bracelet",
+        "target": "ended",
+        "worlds": [
+          118,
+          36
+        ],
+        "support": [
+          13,
+          20,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "bracelet/13",
+          "bracelet/20",
+          "bracelet/24",
+          "bracelet/27",
+          "bracelet/31",
+          "ended/13",
+          "ended/20",
+          "ended/24",
+          "ended/27",
+          "ended/31"
+        ]
+      }
+    ],
+    "other": [
+      {
+        "source": "mixed",
+        "target": "climb",
+        "worlds": [
+          0,
+          7
+        ],
+        "support": [
+          13,
+          18,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "mixed/13",
+          "mixed/18",
+          "mixed/24",
+          "mixed/27",
+          "mixed/31",
+          "climb/13",
+          "climb/18",
+          "climb/24",
+          "climb/27",
+          "climb/31"
+        ]
+      },
+      {
+        "source": "climb",
+        "target": "envelope",
+        "worlds": [
+          7,
+          8
+        ],
+        "support": [
+          13,
+          18,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "climb/13",
+          "climb/18",
+          "climb/24",
+          "climb/27",
+          "climb/31",
+          "envelope/13",
+          "envelope/18",
+          "envelope/24",
+          "envelope/27",
+          "envelope/31"
+        ]
+      },
+      {
+        "source": "envelope",
+        "target": "other",
+        "worlds": [
+          8,
+          9
+        ],
+        "support": [
+          13,
+          24,
+          27,
+          31
+        ],
+        "ids": [
+          "envelope/13",
+          "envelope/24",
+          "envelope/27",
+          "envelope/31",
+          "other/13",
+          "other/24",
+          "other/27",
+          "other/31"
+        ]
+      }
+    ]
+  },
+  "manifest": {
+    "d": 16,
+    "width": 2,
+    "addresses": 2,
+    "margin": 20,
+    "heads": [
+      {
+        "group": 0,
+        "components": [
+          0,
+          2
+        ],
+        "rank": 2
+      }
+    ],
+    "blocks": {
+      "source": [
+        0,
+        6
+      ],
+      "target": [
+        6,
+        12
+      ],
+      "keys": [
+        12,
+        14
+      ],
+      "queries": [
+        14,
+        16
+      ]
+    },
+    "parameters": 384
+  },
+  "compile_ms": 0.40939298924058676,
+  "checks": [
+    {
+      "event": "initial",
+      "input": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.48225308641975323,
+        0.0,
+        0.462962962962963,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "event": "deny",
+      "input": [
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        -0.48225308641975323,
+        0.0,
+        0.462962962962963,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "event": "retract",
+      "input": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.48225308641975323,
+        0.0,
+        0.462962962962963,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

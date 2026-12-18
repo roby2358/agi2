@@ -1,0 +1,143 @@
+{
+  "local": {
+    "counts": {
+      "map": {
+        "queries": 205,
+        "correct": 205,
+        "ambiguous": 0,
+        "no_match": 0
+      },
+      "bag": {
+        "queries": 273,
+        "correct": 0,
+        "ambiguous": 273,
+        "no_match": 0
+      },
+      "path": {
+        "queries": 237,
+        "correct": 237,
+        "ambiguous": 0,
+        "no_match": 0
+      },
+      "drawing": {
+        "queries": 213,
+        "correct": 213,
+        "ambiguous": 0,
+        "no_match": 0
+      }
+    },
+    "traces": {
+      "map": {
+        "query": 928,
+        "source": 3,
+        "answer": "field",
+        "transfer": [
+          "pond"
+        ],
+        "expected": "pond",
+        "similarity": 1.0
+      },
+      "bag": {
+        "query": 930,
+        "source": 13,
+        "answer": "blue",
+        "transfer": [
+          "yellow",
+          "red"
+        ],
+        "expected": "red",
+        "similarity": 1.0
+      },
+      "path": {
+        "query": 931,
+        "source": 29,
+        "answer": "jack",
+        "transfer": [
+          "jane"
+        ],
+        "expected": "jane",
+        "similarity": 1.0
+      },
+      "drawing": {
+        "query": 932,
+        "source": 37,
+        "answer": "gold",
+        "transfer": [
+          "silver"
+        ],
+        "expected": "silver",
+        "similarity": 1.0
+      }
+    }
+  },
+  "neighbor": {
+    "counts": {
+      "map": {
+        "queries": 205,
+        "correct": 205,
+        "ambiguous": 0,
+        "no_match": 0
+      },
+      "bag": {
+        "queries": 273,
+        "correct": 273,
+        "ambiguous": 0,
+        "no_match": 0
+      },
+      "path": {
+        "queries": 237,
+        "correct": 237,
+        "ambiguous": 0,
+        "no_match": 0
+      },
+      "drawing": {
+        "queries": 213,
+        "correct": 213,
+        "ambiguous": 0,
+        "no_match": 0
+      }
+    },
+    "traces": {
+      "map": {
+        "query": 928,
+        "source": 3,
+        "answer": "field",
+        "transfer": [
+          "pond"
+        ],
+        "expected": "pond",
+        "similarity": 1.0
+      },
+      "bag": {
+        "query": 930,
+        "source": 13,
+        "answer": "blue",
+        "transfer": [
+          "red"
+        ],
+        "expected": "red",
+        "similarity": 1.0
+      },
+      "path": {
+        "query": 931,
+        "source": 29,
+        "answer": "jack",
+        "transfer": [
+          "jane"
+        ],
+        "expected": "jane",
+        "similarity": 1.0
+      },
+      "drawing": {
+        "query": 932,
+        "source": 37,
+        "answer": "gold",
+        "transfer": [
+          "silver"
+        ],
+        "expected": "silver",
+        "similarity": 1.0
+      }
+    }
+  }
+}

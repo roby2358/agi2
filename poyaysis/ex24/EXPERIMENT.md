@@ -1,6 +1,6 @@
 # Ex24 — General search through a large collection of interconnected semantic spaces
 
-**Priority 90 · searchscale-kfm3 · Proposed, with a sizing pilot.**
+**Priority 90 · searchscale-kfm3 · Completed. See [results and limitations](NOTES.md).**
 
 A user describes a new expedition. Its leader has left, and nobody has said how a replacement is chosen. Which other worlds are relevant? A fleet resembles the expedition in command structure. An elected council resembles it in how vacancies are filled. Can the machine find both, explain their disagreement and ask which procedure applies?
 

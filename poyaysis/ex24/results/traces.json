@@ -1,0 +1,249 @@
+{
+  "hit": {
+    "seed": 0,
+    "case": {
+      "kind": "far",
+      "facts": {
+        "jim": "vacate",
+        "stir": "elect",
+        "piano": "appoint",
+        "seat": "inherit",
+        "refused": "draw lots"
+      },
+      "truth": [
+        "vacate"
+      ],
+      "valid": [
+        "jim"
+      ],
+      "distance": 6
+    },
+    "ranked": [
+      [
+        0.3858024691358025,
+        "vacate",
+        [
+          "mixed",
+          "climb",
+          "stuck",
+          "page",
+          "tremble",
+          "snail",
+          "jim"
+        ],
+        [
+          "jim"
+        ]
+      ]
+    ],
+    "evidence": [
+      [
+        {
+          "source": "mixed",
+          "target": "climb",
+          "worlds": [
+            0,
+            7
+          ],
+          "support": [
+            13,
+            18,
+            24,
+            27,
+            31
+          ],
+          "ids": [
+            "mixed/13",
+            "mixed/18",
+            "mixed/24",
+            "mixed/27",
+            "mixed/31",
+            "climb/13",
+            "climb/18",
+            "climb/24",
+            "climb/27",
+            "climb/31"
+          ]
+        },
+        {
+          "source": "climb",
+          "target": "stuck",
+          "worlds": [
+            7,
+            114
+          ],
+          "support": [
+            13,
+            18,
+            24,
+            27,
+            31
+          ],
+          "ids": [
+            "climb/13",
+            "climb/18",
+            "climb/24",
+            "climb/27",
+            "climb/31",
+            "stuck/13",
+            "stuck/18",
+            "stuck/24",
+            "stuck/27",
+            "stuck/31"
+          ]
+        },
+        {
+          "source": "stuck",
+          "target": "page",
+          "worlds": [
+            114,
+            113
+          ],
+          "support": [
+            13,
+            18,
+            20,
+            24,
+            27,
+            31
+          ],
+          "ids": [
+            "stuck/13",
+            "stuck/18",
+            "stuck/20",
+            "stuck/24",
+            "stuck/27",
+            "stuck/31",
+            "page/13",
+            "page/18",
+            "page/20",
+            "page/24",
+            "page/27",
+            "page/31"
+          ]
+        },
+        {
+          "source": "page",
+          "target": "tremble",
+          "worlds": [
+            113,
+            31
+          ],
+          "support": [
+            13,
+            18,
+            20,
+            24,
+            27,
+            31
+          ],
+          "ids": [
+            "page/13",
+            "page/18",
+            "page/20",
+            "page/24",
+            "page/27",
+            "page/31",
+            "tremble/13",
+            "tremble/18",
+            "tremble/20",
+            "tremble/24",
+            "tremble/27",
+            "tremble/31"
+          ]
+        },
+        {
+          "source": "tremble",
+          "target": "snail",
+          "worlds": [
+            31,
+            132
+          ],
+          "support": [
+            13,
+            18,
+            24,
+            27,
+            31
+          ],
+          "ids": [
+            "tremble/13",
+            "tremble/18",
+            "tremble/24",
+            "tremble/27",
+            "tremble/31",
+            "snail/13",
+            "snail/18",
+            "snail/24",
+            "snail/27",
+            "snail/31"
+          ]
+        },
+        {
+          "source": "snail",
+          "target": "jim",
+          "worlds": [
+            132,
+            131
+          ],
+          "support": [
+            13,
+            18,
+            24,
+            31
+          ],
+          "ids": [
+            "snail/13",
+            "snail/18",
+            "snail/24",
+            "snail/31",
+            "jim/13",
+            "jim/18",
+            "jim/24",
+            "jim/31"
+          ]
+        }
+      ]
+    ],
+    "fit": [
+      0.999874092522485
+    ],
+    "pruned": {
+      "jim": [
+        6,
+        131,
+        "repeat"
+      ]
+    }
+  },
+  "miss": {
+    "seed": 3,
+    "case": {
+      "kind": "far",
+      "facts": {
+        "turkey": "inherit",
+        "smell": "draw lots",
+        "taxi": "appoint",
+        "stadium": "elect",
+        "ducks": "rotate"
+      },
+      "truth": [
+        "inherit"
+      ],
+      "valid": [
+        "turkey"
+      ],
+      "distance": 6
+    },
+    "ranked": [],
+    "evidence": [],
+    "fit": [],
+    "pruned": {
+      "turkey": [
+        6,
+        25,
+        "beam"
+      ]
+    }
+  }
+}

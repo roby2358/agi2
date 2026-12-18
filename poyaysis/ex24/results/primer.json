@@ -1,0 +1,580 @@
+{
+  "audit": {
+    "map": [
+      "map",
+      [
+        [
+          "beach",
+          "next",
+          "school"
+        ],
+        [
+          "school",
+          "next",
+          "kitchen"
+        ]
+      ],
+      [
+        "previous",
+        "kitchen"
+      ],
+      "school",
+      "school"
+    ],
+    "path": [
+      "path",
+      [
+        [
+          "kitchen",
+          "via",
+          "stream"
+        ],
+        [
+          "jane",
+          "reaches",
+          "shop"
+        ]
+      ],
+      [
+        "reaches",
+        "shop"
+      ],
+      "jane",
+      "jane"
+    ],
+    "bag": [
+      "bag",
+      [
+        [
+          "stones",
+          "stored",
+          "purple"
+        ],
+        [
+          "balls",
+          "stored",
+          "gray"
+        ]
+      ],
+      [
+        "stored",
+        "balls"
+      ],
+      "gray",
+      "gray"
+    ],
+    "drawing": [
+      "drawing",
+      [
+        [
+          "orange",
+          "above",
+          "green"
+        ],
+        [
+          "green",
+          "above",
+          "yellow"
+        ]
+      ],
+      [
+        "middle",
+        "yellow"
+      ],
+      "green",
+      "green"
+    ]
+  },
+  "report": {
+    "1000": {
+      "by_frame": {
+        "map": {
+          "answered": 440,
+          "right": 440
+        },
+        "path": {
+          "answered": 457,
+          "right": 457
+        },
+        "bag": {
+          "answered": 569,
+          "right": 569
+        },
+        "drawing": {
+          "answered": 390,
+          "right": 390
+        }
+      },
+      "connected_words": 58,
+      "multiple_relation_types": 30,
+      "roles": {
+        "apples": [
+          "stored"
+        ],
+        "bags": [
+          "stored"
+        ],
+        "balls": [
+          "stored"
+        ],
+        "barn": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "baskets": [
+          "stored"
+        ],
+        "beach": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "beads": [
+          "stored"
+        ],
+        "bells": [
+          "stored"
+        ],
+        "black": [
+          "above",
+          "stored"
+        ],
+        "blocks": [
+          "stored"
+        ],
+        "blue": [
+          "above",
+          "stored"
+        ],
+        "boats": [
+          "stored"
+        ],
+        "books": [
+          "stored"
+        ],
+        "bridge": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "brown": [
+          "above",
+          "stored"
+        ],
+        "buttons": [
+          "stored"
+        ],
+        "cards": [
+          "stored"
+        ],
+        "cups": [
+          "stored"
+        ],
+        "farm": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "field": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "flags": [
+          "stored"
+        ],
+        "flowers": [
+          "stored"
+        ],
+        "garden": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "gold": [
+          "above",
+          "stored"
+        ],
+        "gray": [
+          "above",
+          "stored"
+        ],
+        "green": [
+          "above",
+          "stored"
+        ],
+        "hats": [
+          "stored"
+        ],
+        "jack": [
+          "reaches"
+        ],
+        "jane": [
+          "reaches"
+        ],
+        "kitchen": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "lake": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "leaves": [
+          "stored"
+        ],
+        "library": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "market": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "orange": [
+          "above",
+          "stored"
+        ],
+        "park": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "pears": [
+          "stored"
+        ],
+        "pencils": [
+          "stored"
+        ],
+        "pink": [
+          "above",
+          "stored"
+        ],
+        "plums": [
+          "stored"
+        ],
+        "pond": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "purple": [
+          "above",
+          "stored"
+        ],
+        "red": [
+          "above",
+          "stored"
+        ],
+        "school": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "seeds": [
+          "stored"
+        ],
+        "shed": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "shells": [
+          "stored"
+        ],
+        "shop": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "silver": [
+          "above",
+          "stored"
+        ],
+        "socks": [
+          "stored"
+        ],
+        "spoons": [
+          "stored"
+        ],
+        "station": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "sticks": [
+          "stored"
+        ],
+        "stones": [
+          "stored"
+        ],
+        "stream": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "towels": [
+          "stored"
+        ],
+        "white": [
+          "above",
+          "stored"
+        ],
+        "yellow": [
+          "above",
+          "stored"
+        ]
+      }
+    },
+    "3000": {
+      "by_frame": {
+        "map": {
+          "answered": 440,
+          "right": 440
+        },
+        "path": {
+          "answered": 457,
+          "right": 457
+        },
+        "bag": {
+          "answered": 569,
+          "right": 569
+        },
+        "drawing": {
+          "answered": 390,
+          "right": 390
+        }
+      },
+      "connected_words": 58,
+      "multiple_relation_types": 30,
+      "roles": {
+        "apples": [
+          "stored"
+        ],
+        "bags": [
+          "stored"
+        ],
+        "balls": [
+          "stored"
+        ],
+        "barn": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "baskets": [
+          "stored"
+        ],
+        "beach": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "beads": [
+          "stored"
+        ],
+        "bells": [
+          "stored"
+        ],
+        "black": [
+          "above",
+          "stored"
+        ],
+        "blocks": [
+          "stored"
+        ],
+        "blue": [
+          "above",
+          "stored"
+        ],
+        "boats": [
+          "stored"
+        ],
+        "books": [
+          "stored"
+        ],
+        "bridge": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "brown": [
+          "above",
+          "stored"
+        ],
+        "buttons": [
+          "stored"
+        ],
+        "cards": [
+          "stored"
+        ],
+        "cups": [
+          "stored"
+        ],
+        "farm": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "field": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "flags": [
+          "stored"
+        ],
+        "flowers": [
+          "stored"
+        ],
+        "garden": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "gold": [
+          "above",
+          "stored"
+        ],
+        "gray": [
+          "above",
+          "stored"
+        ],
+        "green": [
+          "above",
+          "stored"
+        ],
+        "hats": [
+          "stored"
+        ],
+        "jack": [
+          "reaches"
+        ],
+        "jane": [
+          "reaches"
+        ],
+        "kitchen": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "lake": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "leaves": [
+          "stored"
+        ],
+        "library": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "market": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "orange": [
+          "above",
+          "stored"
+        ],
+        "park": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "pears": [
+          "stored"
+        ],
+        "pencils": [
+          "stored"
+        ],
+        "pink": [
+          "above",
+          "stored"
+        ],
+        "plums": [
+          "stored"
+        ],
+        "pond": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "purple": [
+          "above",
+          "stored"
+        ],
+        "red": [
+          "above",
+          "stored"
+        ],
+        "school": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "seeds": [
+          "stored"
+        ],
+        "shed": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "shells": [
+          "stored"
+        ],
+        "shop": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "silver": [
+          "above",
+          "stored"
+        ],
+        "socks": [
+          "stored"
+        ],
+        "spoons": [
+          "stored"
+        ],
+        "station": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "sticks": [
+          "stored"
+        ],
+        "stones": [
+          "stored"
+        ],
+        "stream": [
+          "next",
+          "reaches",
+          "via"
+        ],
+        "towels": [
+          "stored"
+        ],
+        "white": [
+          "above",
+          "stored"
+        ],
+        "yellow": [
+          "above",
+          "stored"
+        ]
+      }
+    }
+  }
+}

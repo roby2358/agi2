@@ -1,0 +1,126 @@
+{
+  "peak_bytes": 10226200,
+  "median_ms": 77.74510000000001,
+  "p95_ms": 97.7808,
+  "mean_stages_ms": [
+    20.35075,
+    79.13066333333333,
+    0.04718,
+    0.6400333333333333
+  ],
+  "base": {
+    "six": {
+      "exact": 80,
+      "hit3": 110,
+      "abstain": 7,
+      "tie": 6
+    },
+    "nearest": {
+      "exact": 28,
+      "hit3": 28,
+      "abstain": 84
+    },
+    "three": {
+      "exact": 53,
+      "hit3": 81,
+      "abstain": 34
+    },
+    "narrow": {
+      "exact": 72,
+      "hit3": 97,
+      "abstain": 19,
+      "tie": 5
+    },
+    "wide": {
+      "exact": 79,
+      "hit3": 113,
+      "abstain": 4,
+      "tie": 5
+    },
+    "weak": {
+      "exact": 87,
+      "hit3": 111,
+      "abstain": 7,
+      "tie": 22
+    },
+    "adaptive": {
+      "exact": 76,
+      "hit3": 108,
+      "abstain": 4
+    },
+    "random": {
+      "wrong_strong": 93,
+      "hit3": 76,
+      "exact": 16
+    },
+    "oracle": {
+      "exact": 120,
+      "hit3": 120,
+      "tie": 30
+    }
+  },
+  "smaller": {
+    "six": {
+      "exact": 76,
+      "hit3": 108,
+      "tie": 4,
+      "abstain": 1
+    }
+  },
+  "partial": {
+    "six": {
+      "exact": 66,
+      "hit3": 97,
+      "abstain": 14,
+      "tie": 3
+    }
+  },
+  "noisy": {
+    "six": {
+      "exact": 39,
+      "hit3": 66,
+      "abstain": 31
+    }
+  },
+  "ring": {
+    "six": {
+      "exact": 75,
+      "hit3": 106,
+      "abstain": 12
+    }
+  },
+  "twins": {
+    "six": {
+      "hit3": 115,
+      "wrong_strong": 29,
+      "tie": 43,
+      "exact": 28
+    }
+  },
+  "distances": {
+    "1": [
+      28,
+      30
+    ],
+    "2": [
+      0,
+      0
+    ],
+    "3": [
+      25,
+      30
+    ],
+    "4": [
+      0,
+      0
+    ],
+    "5": [
+      6,
+      6
+    ],
+    "6": [
+      16,
+      24
+    ]
+  }
+}

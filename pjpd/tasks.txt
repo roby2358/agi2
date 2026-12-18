@@ -1,13 +1,3 @@
-Priority:   90
-Status: ToDo
-ID: searchscale-kfm3
-Created: 2026-12-18T08:05:17Z
-Updated: 2026-12-18T08:05:17Z
-
-Ex24 — General search through a large collection of interconnected semantic spaces
-
-Run poyaysis/ex24/EXPERIMENT.md. Scale ex16 from local contests to 1,000 and 3,000 distinct words with overlapping domains. Benchmark sparse candidate retrieval and multi-hop search against exhaustive small cases and direct matching. Measure latency, memory, held-out transfer, ambiguity, evidence reuse and recovery from corrections. Treat synthetic capacity tests separately from meaningful vocabulary grounded in text. Save reproducible results and NOTES.md.
-----
 Priority:   66
 Status: ToDo
 ID: freeze-emb-t3kq
