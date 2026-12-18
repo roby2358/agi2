@@ -132,6 +132,18 @@ agi2/semantic: InfoNCE objective — cross-entropy over cosine logits. The curre
 ----
 Priority:   90
 Status: Done
+ID: contenders-6u29
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T07:14:10Z
+
+Ex16 — Maintain and rank competing analogies
+
+Run poyaysis/ex16/EXPERIMENT.md. Extend ex15 to retain competing maps, track support, denials, coverage and margins, and ask questions that distinguish candidates. Demonstrate a lead reversal and recovery after retraction. Compare incremental updates with exhaustive replay, questions with random selection, and geometric scores with matched-edge counts on held-out facts. Check that duplicated evidence cannot inflate scores.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
+Priority:   90
+Status: Done
 ID: ce-control-p8vn
 Created: 2026-09-04T18:05:00Z
 Updated: 2026-09-05T18:30:00Z

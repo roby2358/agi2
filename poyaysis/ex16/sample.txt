@@ -1,0 +1,12 @@
+expedition | A captain directs an expedition.
+expedition | A scientist directs an expedition.
+expedition | A captain appoints a coordinator.
+Who in an expedition is like a king?
+expedition | A scientist commands a watch.
+What would change your mind?
+No
+/contenders
+Why is the captain a contender?
+/undo
+/undo
+/contenders
