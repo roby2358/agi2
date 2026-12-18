@@ -174,15 +174,22 @@ def _step_standard(
     dense_targets: bool = True,
 ) -> tuple:
     """Forward + backward without AMP."""
-    loss, metrics = _compute_batch_loss(
-        model,
-        prompt_ids,
-        prompt_mask,
-        target_ids,
-        loss_fn,
-        dense_targets,
-    )
-    loss.backward()
+    # Bound CPU activations while preserving the effective batch and one Adam step.
+    micro = 4 if prompt_ids.device.type == "cpu" and not model.token_embeddings.embedding.weight.requires_grad else len(prompt_ids)
+    total = prompt_mask.sum().item() if dense_targets else len(prompt_ids)
+    metrics = {}
+    loss = prompt_ids.new_zeros((), dtype=torch.float32)
+    for start in range(0, len(prompt_ids), micro):
+        sl = slice(start, start + micro)
+        mask = prompt_mask[sl]
+        weight = (mask.sum().item() if dense_targets else len(mask)) / total
+        part, stats = _compute_batch_loss(
+            model, prompt_ids[sl], mask, target_ids[sl], loss_fn, dense_targets
+        )
+        (part * weight).backward()
+        loss += part.detach() * weight
+        for key, value in stats.items():
+            metrics[key] = metrics.get(key, 0.) + weight * value
     if clip_grad_norm > 0:
         torch.nn.utils.clip_grad_norm_(model.parameters(), clip_grad_norm)
     optimizer.step()
@@ -337,6 +344,7 @@ def train_model(
     nce_temperature: float = 0.07,
     seq_len_ramp_epochs: int = 0,
     val_fraction: float = 0.0,
+    freeze_embeddings: bool = False,
 ) -> Dict[str, Any]:
     """
     Train the AGI2 model using pairwise cosine similarity loss.
@@ -397,7 +405,9 @@ def train_model(
         ]
         print(f"Validation: {len(windows)} windows in {len(val_batches)} batches")
 
-    optimizer = optim.AdamW(model.parameters(), lr=learning_rate)
+    if freeze_embeddings:
+        model.token_embeddings.embedding.weight.requires_grad_(False)
+    optimizer = optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=learning_rate)
     if objective == "infonce":
         loss_fn: PairwiseCosineLoss = InfoNCELoss(
             geometric_ratio, sigmoid_scale_start, nce_temperature

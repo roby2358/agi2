@@ -334,6 +334,13 @@ class TestCEObjectiveAndValidation:
             f.write("test text for training " * 100)
         return corpus_path
 
+    def test_frozen_embedding_bank(self):
+        original = self.model.token_embeddings.embedding.weight.detach().clone()
+        self._train(self._corpus(), objective="infonce", freeze_embeddings=True)
+        current = self.model.token_embeddings.embedding.weight
+        assert not current.requires_grad and current.grad is None
+        assert torch.equal(current, original)
+
     def test_ce_objective_trains(self) -> None:
         corpus_path = self._corpus()
         try:

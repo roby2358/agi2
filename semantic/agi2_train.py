@@ -201,6 +201,7 @@ def main(model_cls=AGI2Model):
             epochs=epochs,
             batch_size=batch_size,
             learning_rate=learning_rate,
+            freeze_embeddings=get_config_value(config, "freeze_embeddings", False),
             seq_len_start=seq_len_start,
             seq_len_end=seq_len_end,
             device=device,
