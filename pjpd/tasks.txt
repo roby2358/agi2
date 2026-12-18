@@ -1,11 +1,3 @@
-Priority:   90
-Status: ToDo
-ID: geo-probe-jxa9
-Created: 2026-12-18T09:14:46Z
-Updated: 2026-12-18T09:14:46Z
-
-Ex38 — Follow up the most informative open question from poyaysis/ex37 on the 3,000-word geometry. Choose a falsifiable comparison, compile without training, run controls and document results in NOTES.md before scaling.
-----
 Priority:   85
 Status: ToDo
 ID: geo-probe-2nrd
