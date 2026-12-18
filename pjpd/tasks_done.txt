@@ -206,6 +206,18 @@ First predict a missing reporting relationship. Then transport a succession even
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   75
+Status: Done
+ID: langmaps-cm65
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T07:18:18Z
+
+Compiled language analogies — Discover grammatical transformations
+
+Use ex04 CCG structures and paired active and passive sentences to discover and compile a role-preserving transformation. Withhold the passive of a test verb. Check transfer, subject/object reversals and negation. If successful, test learning which arguments a conversational follow-up retains or changes.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
 Priority:   70
 Status: Done
 ID: wkv-chunked-un6i

@@ -1,0 +1,361 @@
+{
+  "train": [
+    [
+      [
+        907,
+        919,
+        3910,
+        0
+      ],
+      [
+        3910,
+        919,
+        907,
+        0
+      ]
+    ],
+    [
+      [
+        585,
+        3799,
+        907,
+        0
+      ],
+      [
+        907,
+        3799,
+        585,
+        0
+      ]
+    ]
+  ],
+  "pairs": [
+    [
+      "Ishmael knows Starbuck.",
+      "Starbuck is known by Ishmael."
+    ],
+    [
+      "Starbuck follow Ahab.",
+      "Ahab is followed by Starbuck."
+    ]
+  ],
+  "compiled": {
+    "permutation": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "manifest": {
+      "d": 10,
+      "width": 2,
+      "addresses": 1,
+      "margin": 20,
+      "heads": [
+        {
+          "group": 0,
+          "components": [
+            0,
+            2
+          ],
+          "rank": 2
+        },
+        {
+          "group": 0,
+          "components": [
+            2,
+            4
+          ],
+          "rank": 2
+        }
+      ],
+      "blocks": {
+        "source": [
+          0,
+          4
+        ],
+        "target": [
+          4,
+          8
+        ],
+        "keys": [
+          8,
+          9
+        ],
+        "queries": [
+          9,
+          10
+        ]
+      },
+      "parameters": 220
+    }
+  },
+  "tests": [
+    [
+      "Ishmael is commanded by Starbuck.",
+      [
+        "Starbuck",
+        "command",
+        "Ishmael",
+        0
+      ]
+    ],
+    [
+      "Ishmael is not commanded by Starbuck.",
+      [
+        "Starbuck",
+        "command",
+        "Ishmael",
+        1
+      ]
+    ],
+    [
+      "Ishmael is commanded by Ahab.",
+      [
+        "Ahab",
+        "command",
+        "Ishmael",
+        0
+      ]
+    ],
+    [
+      "Ishmael is not commanded by Ahab.",
+      [
+        "Ahab",
+        "command",
+        "Ishmael",
+        1
+      ]
+    ],
+    [
+      "Starbuck is commanded by Ishmael.",
+      [
+        "Ishmael",
+        "command",
+        "Starbuck",
+        0
+      ]
+    ],
+    [
+      "Starbuck is not commanded by Ishmael.",
+      [
+        "Ishmael",
+        "command",
+        "Starbuck",
+        1
+      ]
+    ],
+    [
+      "Starbuck is commanded by Ahab.",
+      [
+        "Ahab",
+        "command",
+        "Starbuck",
+        0
+      ]
+    ],
+    [
+      "Starbuck is not commanded by Ahab.",
+      [
+        "Ahab",
+        "command",
+        "Starbuck",
+        1
+      ]
+    ],
+    [
+      "Ahab is commanded by Ishmael.",
+      [
+        "Ishmael",
+        "command",
+        "Ahab",
+        0
+      ]
+    ],
+    [
+      "Ahab is not commanded by Ishmael.",
+      [
+        "Ishmael",
+        "command",
+        "Ahab",
+        1
+      ]
+    ],
+    [
+      "Ahab is commanded by Starbuck.",
+      [
+        "Starbuck",
+        "command",
+        "Ahab",
+        0
+      ]
+    ],
+    [
+      "Ahab is not commanded by Starbuck.",
+      [
+        "Starbuck",
+        "command",
+        "Ahab",
+        1
+      ]
+    ],
+    [
+      "Ishmael is seen by Starbuck.",
+      [
+        "Starbuck",
+        "see",
+        "Ishmael",
+        0
+      ]
+    ],
+    [
+      "Ishmael is not seen by Starbuck.",
+      [
+        "Starbuck",
+        "see",
+        "Ishmael",
+        1
+      ]
+    ],
+    [
+      "Ishmael is seen by Ahab.",
+      [
+        "Ahab",
+        "see",
+        "Ishmael",
+        0
+      ]
+    ],
+    [
+      "Ishmael is not seen by Ahab.",
+      [
+        "Ahab",
+        "see",
+        "Ishmael",
+        1
+      ]
+    ],
+    [
+      "Starbuck is seen by Ishmael.",
+      [
+        "Ishmael",
+        "see",
+        "Starbuck",
+        0
+      ]
+    ],
+    [
+      "Starbuck is not seen by Ishmael.",
+      [
+        "Ishmael",
+        "see",
+        "Starbuck",
+        1
+      ]
+    ],
+    [
+      "Starbuck is seen by Ahab.",
+      [
+        "Ahab",
+        "see",
+        "Starbuck",
+        0
+      ]
+    ],
+    [
+      "Starbuck is not seen by Ahab.",
+      [
+        "Ahab",
+        "see",
+        "Starbuck",
+        1
+      ]
+    ],
+    [
+      "Ahab is seen by Ishmael.",
+      [
+        "Ishmael",
+        "see",
+        "Ahab",
+        0
+      ]
+    ],
+    [
+      "Ahab is not seen by Ishmael.",
+      [
+        "Ishmael",
+        "see",
+        "Ahab",
+        1
+      ]
+    ],
+    [
+      "Ahab is seen by Starbuck.",
+      [
+        "Starbuck",
+        "see",
+        "Ahab",
+        0
+      ]
+    ],
+    [
+      "Ahab is not seen by Starbuck.",
+      [
+        "Starbuck",
+        "see",
+        "Ahab",
+        1
+      ]
+    ]
+  ],
+  "context": {
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "manifest": {
+      "d": 8,
+      "width": 2,
+      "addresses": 1,
+      "margin": 20,
+      "heads": [
+        {
+          "group": 0,
+          "components": [
+            0,
+            2
+          ],
+          "rank": 2
+        },
+        {
+          "group": 0,
+          "components": [
+            2,
+            3
+          ],
+          "rank": 1
+        }
+      ],
+      "blocks": {
+        "source": [
+          0,
+          3
+        ],
+        "target": [
+          3,
+          6
+        ],
+        "keys": [
+          6,
+          7
+        ],
+        "queries": [
+          7,
+          8
+        ]
+      },
+      "parameters": 160
+    }
+  }
+}
