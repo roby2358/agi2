@@ -1,15 +1,3 @@
-Priority:   84
-Status: ToDo
-ID: whodidwhat-u9vb
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex28 — Discover event roles across active and passive sentences
-
-Starting from paired descriptions, leave argument slots hidden. Distinguish an active/passive paraphrase from swapped participants and negated events. Test unseen verbs, longer phrases and new word orders separately, then remove pairing hints. Compile the discovered transformation and compare with ex21's supplied-slot control.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   81
 Status: ToDo
 ID: followups-8kqa
