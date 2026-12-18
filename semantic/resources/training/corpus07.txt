@@ -1,0 +1,93 @@
+# Earth & Space Sciences
+
+The notebook at the cliff
+
+A dark seam cuts through four pale rock layers. Which came first? If the seam formed when molten material entered a crack, the layers already existed when it arrived. Cross-cutting gives an order without a calendar date.
+
+A second outcrop has old rock on top of young rock. Has time reversed? Folding or fault movement can change the order. Look for signs of original orientation before using depth as an age indicator.
+
+A weather diary
+
+One winter morning the pond froze. A neighbor announced the end of warming. One observation describes that pond on that morning. A climate comparison needs distributions over long intervals and a defined region.
+
+Why can sea level rise when an ice sheet on land melts? Water formerly stored on land reaches the ocean. Warming also changes the volume of seawater. A block of ice already floating has displaced water before it melts.
+
+Night school
+
+A crescent moon appears above the roof. Is Earth's shadow covering the rest? Usually we are seeing part of the Moon's sunlit half. A lunar eclipse requires Earth to pass between the Sun and the Moon in the appropriate alignment.
+
+A star can appear faint because it radiates little light, because it is distant, or because material intervenes. An independent distance estimate helps separate those possibilities.
+
+Distance exercise. In empty space the same light spreads over spherical surfaces whose areas grow with the square of distance. Compare the light received by identical detectors facing the source.
+
+Move the detector from 1 units to 2 units away. How does the flux change? The distance factor is 2. Divide the old flux by 4.
+
+Move the detector from 1 units to 3 units away. How does the flux change? The distance factor is 3. Divide the old flux by 9.
+
+Move the detector from 1 units to 4 units away. How does the flux change? The distance factor is 4. Divide the old flux by 16.
+
+Move the detector from 1 units to 5 units away. How does the flux change? The distance factor is 5. Divide the old flux by 25.
+
+Move the detector from 1 units to 6 units away. How does the flux change? The distance factor is 6. Divide the old flux by 36.
+
+Move the detector from 1 units to 7 units away. How does the flux change? The distance factor is 7. Divide the old flux by 49.
+
+Move the detector from 2 units to 4 units away. How does the flux change? The distance factor is 2. Divide the old flux by 4.
+
+Move the detector from 2 units to 6 units away. How does the flux change? The distance factor is 3. Divide the old flux by 9.
+
+Move the detector from 2 units to 8 units away. How does the flux change? The distance factor is 4. Divide the old flux by 16.
+
+Move the detector from 2 units to 10 units away. How does the flux change? The distance factor is 5. Divide the old flux by 25.
+
+Move the detector from 2 units to 12 units away. How does the flux change? The distance factor is 6. Divide the old flux by 36.
+
+Move the detector from 2 units to 14 units away. How does the flux change? The distance factor is 7. Divide the old flux by 49.
+
+Move the detector from 3 units to 6 units away. How does the flux change? The distance factor is 2. Divide the old flux by 4.
+
+Move the detector from 3 units to 9 units away. How does the flux change? The distance factor is 3. Divide the old flux by 9.
+
+Move the detector from 3 units to 12 units away. How does the flux change? The distance factor is 4. Divide the old flux by 16.
+
+Move the detector from 3 units to 15 units away. How does the flux change? The distance factor is 5. Divide the old flux by 25.
+
+Move the detector from 3 units to 18 units away. How does the flux change? The distance factor is 6. Divide the old flux by 36.
+
+Move the detector from 3 units to 21 units away. How does the flux change? The distance factor is 7. Divide the old flux by 49.
+
+Move the detector from 4 units to 8 units away. How does the flux change? The distance factor is 2. Divide the old flux by 4.
+
+Move the detector from 4 units to 12 units away. How does the flux change? The distance factor is 3. Divide the old flux by 9.
+
+Move the detector from 4 units to 16 units away. How does the flux change? The distance factor is 4. Divide the old flux by 16.
+
+Move the detector from 4 units to 20 units away. How does the flux change? The distance factor is 5. Divide the old flux by 25.
+
+Move the detector from 4 units to 24 units away. How does the flux change? The distance factor is 6. Divide the old flux by 36.
+
+Move the detector from 4 units to 28 units away. How does the flux change? The distance factor is 7. Divide the old flux by 49.
+
+Move the detector from 5 units to 10 units away. How does the flux change? The distance factor is 2. Divide the old flux by 4.
+
+Move the detector from 5 units to 15 units away. How does the flux change? The distance factor is 3. Divide the old flux by 9.
+
+Move the detector from 5 units to 20 units away. How does the flux change? The distance factor is 4. Divide the old flux by 16.
+
+Move the detector from 5 units to 25 units away. How does the flux change? The distance factor is 5. Divide the old flux by 25.
+
+Move the detector from 5 units to 30 units away. How does the flux change? The distance factor is 6. Divide the old flux by 36.
+
+Move the detector from 5 units to 35 units away. How does the flux change? The distance factor is 7. Divide the old flux by 49.
+
+Move the detector from 6 units to 12 units away. How does the flux change? The distance factor is 2. Divide the old flux by 4.
+
+Move the detector from 6 units to 18 units away. How does the flux change? The distance factor is 3. Divide the old flux by 9.
+
+Move the detector from 6 units to 24 units away. How does the flux change? The distance factor is 4. Divide the old flux by 16.
+
+Move the detector from 6 units to 30 units away. How does the flux change? The distance factor is 5. Divide the old flux by 25.
+
+Move the detector from 6 units to 36 units away. How does the flux change? The distance factor is 6. Divide the old flux by 36.
+
+Move the detector from 6 units to 42 units away. How does the flux change? The distance factor is 7. Divide the old flux by 49.

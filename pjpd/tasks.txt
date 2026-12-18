@@ -16,14 +16,6 @@ build a synthetic training set in corpus.txt
 ----
 Priority:   60
 Status: ToDo
-ID: corpus07-4wmx
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Build corpus07.txt: Earth & Space Sciences content
-----
-Priority:   60
-Status: ToDo
 ID: corpus08-3uvj
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z
