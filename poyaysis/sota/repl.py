@@ -7,11 +7,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from constructions import VERB_FORMS, say, understand, vocabulary
+from constructions import say, vocabulary
 
-from clarify import Choice, reading, demo, missing_duties
-from ex50.ccg import parse as ccg_parse
-from engine import VERBS, Memory, followup, noun, roles
+from clarify import Choice, demo, missing_duties
+from readings import PAST, STEMS, interpret, statements
+from engine import Memory, followup, noun, roles
 from geometry import suggest, walk
 from routes import live, show, stories
 
@@ -59,6 +59,9 @@ Inspect an ambiguity. Optionally teach the selected reading.
   /answer pilot
   /teach court | /selected
   /ccg Ishmael reports to Starbuck
+  sea | Ishmael reports to Starbuck.
+  Does Ishmael report to Starbuck?
+  Did a mason build a wall?
   /probe
   /answer ahab
   /answer report
@@ -247,11 +250,6 @@ class Session:
         }
         if command in usage and not args:
             return f"Try {command} {usage[command]}"
-        if command == "/ccg":
-            self.clear()
-            edge, steps = ccg_parse(args)
-            self.trace = "\n".join(steps)
-            return self.trace + "\nReading only · " + " / ".join(edge)
         if command == "/probe":
             self.clear()
             self.choice = demo()
@@ -285,22 +283,27 @@ class Session:
                 )
         if command == "/grammar":
             return vocabulary(args)
-        if command == "/read":
+        if command in ("/read", "/ccg"):
             self.clear()
-            self.choice = reading(args)
+            result = interpret(args, ccg=command == "/ccg")
+            self.choice = result.choice
             if self.choice:
                 self.trace = "The final clause can join the main or relative clause. No facts recorded."
                 return (
                     "Reading only\n" + self.choice.describe() + "\n" + self.choice.ask()
                 )
-            self.trace = "Reading only\n" + "\n".join(map(describe, understand(args)))
+            self.trace = (
+                result.trace
+                if command == "/ccg"
+                else "Reading only\n" + "\n".join(map(describe, result.edges))
+            )
             return self.trace
         if command == "/say":
             return say(args)
-        if command == "/teach":
-            if raw.endswith("?"):
+        if command == "/teach" or ("|" in raw and not command.startswith("/")):
+            if "?" in raw:
                 raise ValueError("Teach a statement, or use /read to inspect it.")
-            world, sep, sentence = args.partition("|")
+            world, sep, sentence = (args if command == "/teach" else t).partition("|")
             if not sep:
                 raise ValueError("Try /teach court | the king helps the pilot")
             world = world.strip()
@@ -314,9 +317,12 @@ class Session:
                 graph = next(iter(self.choice.items.values()))
                 facts = [(a, v + "s", b) for a, v, b in graph]
             else:
-                facts = understand(sentence.strip())
+                facts = statements(sentence)
             added = self.mem.add_facts(world, facts)
+            previous = self.topic
             self.clear()
+            if command != "/teach":
+                self.topic = previous
             return (
                 "Recorded in " + world + " — " + ", ".join(map(describe, added))
                 if added
@@ -370,7 +376,7 @@ class Session:
                     for w, es in db.items()
                 )
                 + "\nVerbs — "
-                + ", ".join(sorted(VERBS))
+                + ", ".join(sorted(STEMS))
                 + ", choose, is appointed by. New nouns are welcome."
             )
         if command == "/export":
@@ -469,17 +475,6 @@ class Session:
             return self.choice.ask()
         if t.startswith("/"):
             return "Unknown command. Try /help."
-        if "|" in raw:
-            w, s = map(str.strip, raw.split("|", 1))
-            new = self.mem.add(w.lower(), s)
-            previous = self.topic
-            self.clear()
-            self.topic = previous
-            return (
-                "Recorded in " + w + " — " + ", ".join(map(describe, new))
-                if new
-                else "Already recorded."
-            )
         if t == "what do they all have in common":
             return (
                 "Shared — " + ", ".join(sorted(self.common))
@@ -489,16 +484,9 @@ class Session:
         if t.startswith(("does ", "did ")):
             self.clear()
             aux, query = t.split(" ", 1)
-            forms = {
-                "barks at": "bark at",
-                "belongs to": "belong to",
-                "designed": "design",
-                "built": "build",
-            }
-            past = {"designed", "built"}
-            verbs = past if aux == "did" else (set(VERBS) | VERB_FORMS) - past
+            verbs = set(PAST) if aux == "did" else STEMS.keys() - PAST.keys()
             for verb in sorted(verbs, key=lambda v: (-len(v), v)):
-                stem = forms.get(verb, verb.removesuffix("s"))
+                stem = STEMS[verb]
                 suffix = "" if verb == "barks" else " (.+)"
                 if m := re.fullmatch(rf"(.+?) {re.escape(stem)}" + suffix, query):
                     a = noun(m[1])
@@ -545,7 +533,7 @@ class Session:
             if len(options) != 1:
                 return "Please repeat the full question."
             t = options[0]
-        if m := re.fullmatch(r"who (\w+) (.+)", t):
+        if m := re.fullmatch(r"who (reports to|belongs to|barks at|\w+) (.+)", t):
             v, b = m[1], noun(m[2])
             hits = [(w, e) for w, es in db.items() for e in es if e[1:] == (v, b)]
             self.clear()

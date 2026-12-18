@@ -20,10 +20,14 @@ def vocabulary(prefix):
     )
 
 
+class NoReading(ValueError):
+    pass
+
+
 def understand(text):
     answers = read(MODEL, JOINS, text)
     if not answers:
-        raise ValueError(
+        raise NoReading(
             "No grounded reading. Try /grammar or /read the king helps the pilot."
         )
     if len(answers) > 1:

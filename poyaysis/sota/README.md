@@ -19,6 +19,36 @@ Start from the repository root with `./poyaysis/sota/run.sh`. Type `/help` or pa
 
 Use `/facts expedition` to see what survived. Each teaching line is atomic. Facts last until reset or exit. A world can hold 64 distinct facts. Give a source explicitly if names overlap, as in “Who in a hospital is like kingdom/king?”
 
+## Ask about a missing duty
+
+After the undo above, the king still appoints a governor. The expedition records say only that both candidates direct it.
+
+```text
+/gaps
+/ask
+/answer unknown
+/contenders
+/answer captain
+/why
+/facts expedition
+Who in expedition is like a king?
+```
+
+When recorded features cannot separate the candidates, the reader looks for an outgoing source duty missing from every remaining candidate. It asks about the first eligible duty in alphabetical order. The answer selects a role for this conversation. It leaves scores and facts alone, so the final comparison ties again. Teach a statement to supply lasting evidence within the session.
+
+## Override a live projection
+
+```text
+/install kingdom/king -> expedition/scientist
+Who in expedition is like a king?
+/why
+/adapter
+/rollback kingdom -> expedition
+/undo
+```
+
+A live override replaces one source column with a one-hot target by adding a rank-one correction to the compiled weights. Other source columns stay intact. Each directed pair supports one active override. Installing another replaces it. Choose existing roles in worlds with at least some shared structure. The override follows role names across edits. It affects route scores and exported weights. Facts stay intact. Rollback restores the base projection and the final undo reinstalls the override. Bare `/install` and `/rollback` still address the frozen fleet route.
+
 ## Try a partial analogy
 
 ```text
@@ -46,8 +76,8 @@ Run `../../.venv/bin/python play.py maps.npz kingdom hospital governor`. The exp
 ## What runs
 
 - Ex15 seeds four worlds. Expedition starts tied. The controlled grammar accepts new names, listed predicates and selected ex27–30 passive and follow-up patterns. The ex35 group vocabulary supports appointment comparisons.
-- Each role has incoming and outgoing predicate labels, a few synonym families and a two-step containment feature. Jaccard overlap follows the binary scoring result in ex33. Each feature counts once. Scores describe shared structure and have no probability calibration. Equal scores stay tied. `/ask` chooses the most balanced split of the tied leaders by recorded target features. If none separates them, it requests more evidence.
-- Ex14 compiles the entire score matrix into attention heads on demand. Teaching invalidates cached pairs. /undo restores previous facts or adapter state. Each hop uses local evidence and can confuse roles with identical signatures. It does not solve a global assignment or certify an unobserved correspondence.
+- Each role has incoming and outgoing predicate labels, a few synonym families and a two-step containment feature. Jaccard overlap follows the binary scoring result in ex33. Each feature counts once. Scores describe shared structure and have no probability calibration. Equal scores stay tied. `/ask` chooses the most balanced split of the tied leaders by recorded target features. If none separates them, it looks for an unrecorded source duty to ask about.
+- Ex14 compiles the entire score matrix into attention heads on demand. Teaching clears the export list and invalidates base weights for the edited world. For indirect routes, /why shows which features survive every hop or flags a change of relation. /undo restores previous facts or adapter state. Each hop uses local evidence and can confuse roles with identical signatures. It does not solve a global assignment or certify an unobserved correspondence.
 - The built-in fleet example composes two frozen ex23 projections. /install applies the saved ex31 rank-one update to the second leg. Ask “Who in a fleet is like a king?” before and after, then /rollback. Teaching a fleet world selects live comparison instead. A taught pack is independent of the frozen intermediate.
 - The expanded story index uses ex25 extraction patterns. The larger search benchmarks, exhaustive question planner, shared adapter bank and square discovery remain separate experiments. This prototype uses their findings selectively.
 
@@ -105,7 +135,19 @@ With **who**, the queen guards the pilot. With **and**, she guards the king. The
 > The king helps the pilot who guards the princess.
 > The princess is guarded by the pilot who is helped by the king.
 
-Only `/teach` saves a reading from this grammar. One undo removes all new facts from that turn. You can use the resulting facts for ordinary questions, walks and comparisons. The original `world | sentence` interface still uses its own parser and accepts new names. Use the explicit grammar commands for joined clauses.
+Use `/read` to preview a statement. Both `world | sentence` and `/teach world | sentence` use the same readers and save the resulting edges. One undo removes all new facts from that turn. If any sentence fails or needs clarification, the whole turn stays out of memory.
+
+```text
+/read Ishmael reports to Starbuck
+sea | Ishmael reports to Starbuck. A dog barks at a cat. King helps pilot who warns queen.
+Does Ishmael report to Starbuck?
+Does a dog bark at a cat?
+Who warns queen?
+/facts sea
+/undo
+```
+
+Use `Does a dog bark?` for a recorded intransitive bark. Ask about past facts with `Did a mason build a wall?` or `Did a mason design a tower?`. Present and past records stay distinct.
 
 The [ex45 dictionary and templates](../ex45/NOTES.md) were compiled from 1,000 surface forms in controlled examples. The names are arbitrary labels, including story words that make odd participants. Use `/grammar` with a prefix to find names and see all 18 regular verb stems. Use bare names or put “the” before both participants. The [ex46 bindings](../ex46/NOTES.md) support up to six clauses with repeated “who” or repeated “and”. For one mixed pattern, use the clarification below. Negation and unknown names remain unsupported. The separate 10,000-word story index does not expand it.
 
@@ -149,7 +191,7 @@ Both candidates guard something. Here the question asks whether you mean a membe
 /why
 ```
 
-`/ccg` shows category reductions and the resulting triple. It uses [ex48's attention heads](../ex48/NOTES.md), a symbolic matcher and a small active fragment of the ex04 lexicon. Use two single-word names and an exact lexical form such as knows, follow, command or reports to. This is a separate reader from `/read`. It never teaches a fact.
+`/ccg` shows category reductions and the resulting triple. It uses [ex48's attention heads](../ex48/NOTES.md), a symbolic matcher and a small active fragment of the ex04 lexicon. Use two single-word names and an exact lexical form such as knows, follow, command or reports to. `/ccg` selects that reader explicitly and only previews the result. The shared reader also recognizes these forms automatically and normalizes predicates for the fact store, for example report to becomes reports to.
 
 `/probe` starts [ex49's experimental language](../ex49/NOTES.md). The marker on “to” can change a name or an action. Choose what you intend the result to be. Answering Starbuck on the first question resolves the choice immediately. Ahab leads to a second question. These are simulated conventions. They have no effect on ordinary English or session facts.
 

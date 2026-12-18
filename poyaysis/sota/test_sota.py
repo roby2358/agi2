@@ -86,6 +86,36 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.ask("/install kingdom/king -> expedition/missing")
 
+    def test_shared_grammar(self):
+        self.assertIn("dog barks at cat", self.ask("/read a dog barks at a cat"))
+        self.assertIn(
+            "ishmael reports to starbuck", self.ask("/read Ishmael reports to Starbuck")
+        )
+        self.assertNotIn("sea", self.s.mem.db)
+        self.ask(
+            "sea | Ishmael reports to Starbuck. king helps pilot who warns queen. A dog barks."
+        )
+        self.assertEqual(self.ask("Who reports to Starbuck?"), "Ishmael.")
+        self.assertIn("Yes, in sea", self.ask("Does Ishmael report to Starbuck?"))
+        self.assertIn(
+            "pilot —warns→ queen", self.ask("/walk sea | king | helps | warns")
+        )
+        self.ask("/undo")
+        self.assertNotIn("sea", self.s.mem.db)
+        self.ask("/teach sea | Ishmael knows Ahab. Ahab saw Pip.")
+        self.assertIn("Yes, in sea", self.ask("Does Ishmael know Ahab?"))
+        self.assertIn("Yes, in sea", self.ask("Did Ahab see Pip?"))
+        self.ask("ship | Pip knows Starbuck.")
+        self.assertIn("Pip.", self.ask("Who in ship is like Ishmael?"))
+        for bad in [
+            "A dog barks. king helps pilot who calls queen and guards princess",
+            "A dog barks. king helps pilot who visits xyzzy",
+            "Does a dog bark?",
+        ]:
+            with self.assertRaises(ValueError):
+                self.ask("yard | " + bad)
+            self.assertNotIn("yard", self.s.mem.db)
+
     def test_sample(self):
         answers = [
             self.ask(line)
