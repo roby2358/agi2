@@ -304,6 +304,14 @@ Compare maps among kingdoms, corporations, hospitals and packs. Extract connecte
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   80
+Status: Done
+ID: geo-probe-iihu
+Created: 2026-12-18T09:14:46Z
+Updated: 2026-12-18T09:17:56Z
+
+Ex40 — Test whether vote concentration or agreement with popularity identifies higher-yield suggestions on untouched validation pairs, reporting coverage. Run controls and document observations in poyaysis/ex40/NOTES.md.
+----
 Priority:   78
 Status: Done
 ID: exchange-mh2y
