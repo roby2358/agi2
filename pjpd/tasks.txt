@@ -14,15 +14,6 @@ Updated: 2026-12-18T06:54:53Z
 
 build a synthetic training set in corpus.txt
 ----
-Priority:   60
-Status: ToDo
-ID: corpus20-hsh8
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Build corpus20.txt: Rhetorical Melee Drills content
-A free-flowing, dynamic exchange of arguments and counter-arguments
-----
 Priority:   57
 Status: ToDo
 ID: lr-sched-v8mw
