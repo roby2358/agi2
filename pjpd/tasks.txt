@@ -16,14 +16,6 @@ build a synthetic training set in corpus.txt
 ----
 Priority:   60
 Status: ToDo
-ID: corpus17-mfcd
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Build corpus17.txt: Ethics & Moral Philosophy content
-----
-Priority:   60
-Status: ToDo
 ID: corpus18-p69u
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z
