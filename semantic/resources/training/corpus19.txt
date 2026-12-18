@@ -1,0 +1,283 @@
+# Reasoning Exercise Drills
+
+The missing ticket
+
+One of Ana, Bo and Cy took the ticket. Ana says Bo took it. Bo says Cy took it. Cy says Bo is mistaken. Exactly one statement is true. Who can we eliminate?
+
+Bo and Cy contradict each other, so exactly one of them is right regardless of who took the ticket. Ana must be wrong. Eliminate Bo. Either Ana or Cy could still have taken it.
+
+Add a witness who reliably places Ana outside throughout the theft. If only someone inside could take the ticket, Cy remains. Notice which extra premise gives the witness evidential force.
+
+An induction drill
+
+The first three odd numbers sum to nine. Guess that the first n sum to n squared. To extend a square of side n, add a border of n cells on two sides and one corner. This adds exactly the next odd number. The one-cell square starts the argument.
+
+A pattern with a trap
+
+A machine accepts 2, 4 and 8. Ask whether it accepts 6 to distinguish the rule “even” from “positive power of two.” A yes still leaves many other possibilities. A discriminating question needs rival hypotheses.
+
+Remainder drill. Divide the objects into equal groups. To check your answer, multiply the number of full groups by their size and add the remainder. A valid remainder is smaller than a group.
+
+Fit 13 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 6 and the remainder is 1. Check that 2 × 6 + 1 = 13.
+
+Fit 14 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 4 and the remainder is 2. Check that 3 × 4 + 2 = 14.
+
+Fit 15 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 3 and the remainder is 3. Check that 4 × 3 + 3 = 15.
+
+Fit 16 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 3 and the remainder is 1. Check that 5 × 3 + 1 = 16.
+
+Fit 17 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 2 and the remainder is 5. Check that 6 × 2 + 5 = 17.
+
+Fit 18 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 2 and the remainder is 4. Check that 7 × 2 + 4 = 18.
+
+Fit 19 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 2 and the remainder is 3. Check that 8 × 2 + 3 = 19.
+
+Fit 20 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 2 and the remainder is 2. Check that 9 × 2 + 2 = 20.
+
+Fit 21 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 2 and the remainder is 1. Check that 10 × 2 + 1 = 21.
+
+Fit 22 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 2 and the remainder is 0. Check that 11 × 2 + 0 = 22.
+
+Fit 23 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 1 and the remainder is 11. Check that 12 × 1 + 11 = 23.
+
+Fit 24 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 2 × 12 + 0 = 24.
+
+Fit 25 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 8 and the remainder is 1. Check that 3 × 8 + 1 = 25.
+
+Fit 26 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 6 and the remainder is 2. Check that 4 × 6 + 2 = 26.
+
+Fit 27 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 5 and the remainder is 2. Check that 5 × 5 + 2 = 27.
+
+Fit 28 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 4 and the remainder is 4. Check that 6 × 4 + 4 = 28.
+
+Fit 29 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 4 and the remainder is 1. Check that 7 × 4 + 1 = 29.
+
+Fit 30 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 3 and the remainder is 6. Check that 8 × 3 + 6 = 30.
+
+Fit 31 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 3 and the remainder is 4. Check that 9 × 3 + 4 = 31.
+
+Fit 32 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 3 and the remainder is 2. Check that 10 × 3 + 2 = 32.
+
+Fit 33 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 3 and the remainder is 0. Check that 11 × 3 + 0 = 33.
+
+Fit 34 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 2 and the remainder is 10. Check that 12 × 2 + 10 = 34.
+
+Fit 35 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 17 and the remainder is 1. Check that 2 × 17 + 1 = 35.
+
+Fit 36 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 3 × 12 + 0 = 36.
+
+Fit 37 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 9 and the remainder is 1. Check that 4 × 9 + 1 = 37.
+
+Fit 38 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 7 and the remainder is 3. Check that 5 × 7 + 3 = 38.
+
+Fit 39 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 6 and the remainder is 3. Check that 6 × 6 + 3 = 39.
+
+Fit 40 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 5 and the remainder is 5. Check that 7 × 5 + 5 = 40.
+
+Fit 41 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 5 and the remainder is 1. Check that 8 × 5 + 1 = 41.
+
+Fit 42 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 4 and the remainder is 6. Check that 9 × 4 + 6 = 42.
+
+Fit 43 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 4 and the remainder is 3. Check that 10 × 4 + 3 = 43.
+
+Fit 44 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 4 and the remainder is 0. Check that 11 × 4 + 0 = 44.
+
+Fit 45 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 3 and the remainder is 9. Check that 12 × 3 + 9 = 45.
+
+Fit 46 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 23 and the remainder is 0. Check that 2 × 23 + 0 = 46.
+
+Fit 47 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 15 and the remainder is 2. Check that 3 × 15 + 2 = 47.
+
+Fit 48 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 4 × 12 + 0 = 48.
+
+Fit 49 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 9 and the remainder is 4. Check that 5 × 9 + 4 = 49.
+
+Fit 50 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 8 and the remainder is 2. Check that 6 × 8 + 2 = 50.
+
+Fit 51 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 7 and the remainder is 2. Check that 7 × 7 + 2 = 51.
+
+Fit 52 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 6 and the remainder is 4. Check that 8 × 6 + 4 = 52.
+
+Fit 53 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 5 and the remainder is 8. Check that 9 × 5 + 8 = 53.
+
+Fit 54 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 5 and the remainder is 4. Check that 10 × 5 + 4 = 54.
+
+Fit 55 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 5 and the remainder is 0. Check that 11 × 5 + 0 = 55.
+
+Fit 56 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 4 and the remainder is 8. Check that 12 × 4 + 8 = 56.
+
+Fit 57 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 28 and the remainder is 1. Check that 2 × 28 + 1 = 57.
+
+Fit 58 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 19 and the remainder is 1. Check that 3 × 19 + 1 = 58.
+
+Fit 59 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 14 and the remainder is 3. Check that 4 × 14 + 3 = 59.
+
+Fit 60 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 5 × 12 + 0 = 60.
+
+Fit 61 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 10 and the remainder is 1. Check that 6 × 10 + 1 = 61.
+
+Fit 62 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 8 and the remainder is 6. Check that 7 × 8 + 6 = 62.
+
+Fit 63 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 7 and the remainder is 7. Check that 8 × 7 + 7 = 63.
+
+Fit 64 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 7 and the remainder is 1. Check that 9 × 7 + 1 = 64.
+
+Fit 65 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 6 and the remainder is 5. Check that 10 × 6 + 5 = 65.
+
+Fit 66 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 6 and the remainder is 0. Check that 11 × 6 + 0 = 66.
+
+Fit 67 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 5 and the remainder is 7. Check that 12 × 5 + 7 = 67.
+
+Fit 68 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 34 and the remainder is 0. Check that 2 × 34 + 0 = 68.
+
+Fit 69 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 23 and the remainder is 0. Check that 3 × 23 + 0 = 69.
+
+Fit 70 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 17 and the remainder is 2. Check that 4 × 17 + 2 = 70.
+
+Fit 71 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 14 and the remainder is 1. Check that 5 × 14 + 1 = 71.
+
+Fit 72 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 6 × 12 + 0 = 72.
+
+Fit 73 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 10 and the remainder is 3. Check that 7 × 10 + 3 = 73.
+
+Fit 74 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 9 and the remainder is 2. Check that 8 × 9 + 2 = 74.
+
+Fit 75 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 8 and the remainder is 3. Check that 9 × 8 + 3 = 75.
+
+Fit 76 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 7 and the remainder is 6. Check that 10 × 7 + 6 = 76.
+
+Fit 77 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 7 and the remainder is 0. Check that 11 × 7 + 0 = 77.
+
+Fit 78 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 6 and the remainder is 6. Check that 12 × 6 + 6 = 78.
+
+Fit 79 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 39 and the remainder is 1. Check that 2 × 39 + 1 = 79.
+
+Fit 80 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 26 and the remainder is 2. Check that 3 × 26 + 2 = 80.
+
+Fit 81 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 20 and the remainder is 1. Check that 4 × 20 + 1 = 81.
+
+Fit 82 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 16 and the remainder is 2. Check that 5 × 16 + 2 = 82.
+
+Fit 83 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 13 and the remainder is 5. Check that 6 × 13 + 5 = 83.
+
+Fit 84 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 7 × 12 + 0 = 84.
+
+Fit 85 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 10 and the remainder is 5. Check that 8 × 10 + 5 = 85.
+
+Fit 86 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 9 and the remainder is 5. Check that 9 × 9 + 5 = 86.
+
+Fit 87 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 8 and the remainder is 7. Check that 10 × 8 + 7 = 87.
+
+Fit 88 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 8 and the remainder is 0. Check that 11 × 8 + 0 = 88.
+
+Fit 89 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 7 and the remainder is 5. Check that 12 × 7 + 5 = 89.
+
+Fit 90 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 45 and the remainder is 0. Check that 2 × 45 + 0 = 90.
+
+Fit 91 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 30 and the remainder is 1. Check that 3 × 30 + 1 = 91.
+
+Fit 92 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 23 and the remainder is 0. Check that 4 × 23 + 0 = 92.
+
+Fit 93 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 18 and the remainder is 3. Check that 5 × 18 + 3 = 93.
+
+Fit 94 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 15 and the remainder is 4. Check that 6 × 15 + 4 = 94.
+
+Fit 95 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 13 and the remainder is 4. Check that 7 × 13 + 4 = 95.
+
+Fit 96 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 8 × 12 + 0 = 96.
+
+Fit 97 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 10 and the remainder is 7. Check that 9 × 10 + 7 = 97.
+
+Fit 98 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 9 and the remainder is 8. Check that 10 × 9 + 8 = 98.
+
+Fit 99 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 9 and the remainder is 0. Check that 11 × 9 + 0 = 99.
+
+Fit 100 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 8 and the remainder is 4. Check that 12 × 8 + 4 = 100.
+
+Fit 101 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 50 and the remainder is 1. Check that 2 × 50 + 1 = 101.
+
+Fit 102 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 34 and the remainder is 0. Check that 3 × 34 + 0 = 102.
+
+Fit 103 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 25 and the remainder is 3. Check that 4 × 25 + 3 = 103.
+
+Fit 104 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 20 and the remainder is 4. Check that 5 × 20 + 4 = 104.
+
+Fit 105 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 17 and the remainder is 3. Check that 6 × 17 + 3 = 105.
+
+Fit 106 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 15 and the remainder is 1. Check that 7 × 15 + 1 = 106.
+
+Fit 107 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 13 and the remainder is 3. Check that 8 × 13 + 3 = 107.
+
+Fit 108 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 9 × 12 + 0 = 108.
+
+Fit 109 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 10 and the remainder is 9. Check that 10 × 10 + 9 = 109.
+
+Fit 110 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 10 and the remainder is 0. Check that 11 × 10 + 0 = 110.
+
+Fit 111 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 9 and the remainder is 3. Check that 12 × 9 + 3 = 111.
+
+Fit 112 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 56 and the remainder is 0. Check that 2 × 56 + 0 = 112.
+
+Fit 113 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 37 and the remainder is 2. Check that 3 × 37 + 2 = 113.
+
+Fit 114 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 28 and the remainder is 2. Check that 4 × 28 + 2 = 114.
+
+Fit 115 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 23 and the remainder is 0. Check that 5 × 23 + 0 = 115.
+
+Fit 116 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 19 and the remainder is 2. Check that 6 × 19 + 2 = 116.
+
+Fit 117 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 16 and the remainder is 5. Check that 7 × 16 + 5 = 117.
+
+Fit 118 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 14 and the remainder is 6. Check that 8 × 14 + 6 = 118.
+
+Fit 119 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 13 and the remainder is 2. Check that 9 × 13 + 2 = 119.
+
+Fit 120 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 10 × 12 + 0 = 120.
+
+Fit 121 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 11 and the remainder is 0. Check that 11 × 11 + 0 = 121.
+
+Fit 122 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 10 and the remainder is 2. Check that 12 × 10 + 2 = 122.
+
+Fit 123 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 61 and the remainder is 1. Check that 2 × 61 + 1 = 123.
+
+Fit 124 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 41 and the remainder is 1. Check that 3 × 41 + 1 = 124.
+
+Fit 125 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 31 and the remainder is 1. Check that 4 × 31 + 1 = 125.
+
+Fit 126 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 25 and the remainder is 1. Check that 5 × 25 + 1 = 126.
+
+Fit 127 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 21 and the remainder is 1. Check that 6 × 21 + 1 = 127.
+
+Fit 128 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 18 and the remainder is 2. Check that 7 × 18 + 2 = 128.
+
+Fit 129 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 16 and the remainder is 1. Check that 8 × 16 + 1 = 129.
+
+Fit 130 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 14 and the remainder is 4. Check that 9 × 14 + 4 = 130.
+
+Fit 131 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 13 and the remainder is 1. Check that 10 × 13 + 1 = 131.
+
+Fit 132 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 11 × 12 + 0 = 132.
+
+Fit 133 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 11 and the remainder is 1. Check that 12 × 11 + 1 = 133.
+
+Fit 134 tiles into rows of 2. How many complete rows and loose tiles? The quotient is 67 and the remainder is 0. Check that 2 × 67 + 0 = 134.
+
+Fit 135 tiles into rows of 3. How many complete rows and loose tiles? The quotient is 45 and the remainder is 0. Check that 3 × 45 + 0 = 135.
+
+Fit 136 tiles into rows of 4. How many complete rows and loose tiles? The quotient is 34 and the remainder is 0. Check that 4 × 34 + 0 = 136.
+
+Fit 137 tiles into rows of 5. How many complete rows and loose tiles? The quotient is 27 and the remainder is 2. Check that 5 × 27 + 2 = 137.
+
+Fit 138 tiles into rows of 6. How many complete rows and loose tiles? The quotient is 23 and the remainder is 0. Check that 6 × 23 + 0 = 138.
+
+Fit 139 tiles into rows of 7. How many complete rows and loose tiles? The quotient is 19 and the remainder is 6. Check that 7 × 19 + 6 = 139.
+
+Fit 140 tiles into rows of 8. How many complete rows and loose tiles? The quotient is 17 and the remainder is 4. Check that 8 × 17 + 4 = 140.
+
+Fit 141 tiles into rows of 9. How many complete rows and loose tiles? The quotient is 15 and the remainder is 6. Check that 9 × 15 + 6 = 141.
+
+Fit 142 tiles into rows of 10. How many complete rows and loose tiles? The quotient is 14 and the remainder is 2. Check that 10 × 14 + 2 = 142.
+
+Fit 143 tiles into rows of 11. How many complete rows and loose tiles? The quotient is 13 and the remainder is 0. Check that 11 × 13 + 0 = 143.
+
+Fit 144 tiles into rows of 12. How many complete rows and loose tiles? The quotient is 12 and the remainder is 0. Check that 12 × 12 + 0 = 144.
