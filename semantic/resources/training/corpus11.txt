@@ -1,0 +1,257 @@
+# Mathematics & Engineering
+
+The shortest fence
+
+A designer has a fixed perimeter and wants the largest rectangular garden. Let the two sides be m plus d and m minus d. Their sum stays at twice m. The product is m squared minus d squared. Every nonzero deviation reduces the area. A square wins if the site allows it.
+
+What happens when one side lies along a wall and needs no fence? The constraint changes. With two equal widths and one length to pay for, spending half the available fence on the length leaves a quarter for each width.
+
+Measuring change
+
+A tank contains ten liters at noon and sixteen at two. The mean rate of increase is three liters per hour. The flow may have varied or even stopped between measurements. An instantaneous rate needs more information.
+
+Averages
+
+Three orders take one, two and twenty-seven days. The mean is ten days, while the median is two. Which number should we publish? Show both, include the range and tell the reader there were only three orders.
+
+Design review. A solution can satisfy an equation while violating a constraint. Check positivity, available space, units and whether a count must be an integer. A negative length is a useful signal to revisit the model.
+
+A rectangle measures 1 m by 5 m. With the same 12 m perimeter, how much area could a square gain? The original covers 5 square meters. A side of 3 m gives 9 square meters, a gain of 4.
+
+A rectangle measures 2 m by 4 m. With the same 12 m perimeter, how much area could a square gain? The original covers 8 square meters. A side of 3 m gives 9 square meters, a gain of 1.
+
+A rectangle measures 3 m by 3 m. With the same 12 m perimeter, how much area could a square gain? The original covers 9 square meters. A side of 3 m gives 9 square meters, a gain of 0.
+
+A rectangle measures 4 m by 2 m. With the same 12 m perimeter, how much area could a square gain? The original covers 8 square meters. A side of 3 m gives 9 square meters, a gain of 1.
+
+A rectangle measures 5 m by 1 m. With the same 12 m perimeter, how much area could a square gain? The original covers 5 square meters. A side of 3 m gives 9 square meters, a gain of 4.
+
+A rectangle measures 2 m by 6 m. With the same 16 m perimeter, how much area could a square gain? The original covers 12 square meters. A side of 4 m gives 16 square meters, a gain of 4.
+
+A rectangle measures 3 m by 5 m. With the same 16 m perimeter, how much area could a square gain? The original covers 15 square meters. A side of 4 m gives 16 square meters, a gain of 1.
+
+A rectangle measures 4 m by 4 m. With the same 16 m perimeter, how much area could a square gain? The original covers 16 square meters. A side of 4 m gives 16 square meters, a gain of 0.
+
+A rectangle measures 5 m by 3 m. With the same 16 m perimeter, how much area could a square gain? The original covers 15 square meters. A side of 4 m gives 16 square meters, a gain of 1.
+
+A rectangle measures 6 m by 2 m. With the same 16 m perimeter, how much area could a square gain? The original covers 12 square meters. A side of 4 m gives 16 square meters, a gain of 4.
+
+A rectangle measures 3 m by 7 m. With the same 20 m perimeter, how much area could a square gain? The original covers 21 square meters. A side of 5 m gives 25 square meters, a gain of 4.
+
+A rectangle measures 4 m by 6 m. With the same 20 m perimeter, how much area could a square gain? The original covers 24 square meters. A side of 5 m gives 25 square meters, a gain of 1.
+
+A rectangle measures 5 m by 5 m. With the same 20 m perimeter, how much area could a square gain? The original covers 25 square meters. A side of 5 m gives 25 square meters, a gain of 0.
+
+A rectangle measures 6 m by 4 m. With the same 20 m perimeter, how much area could a square gain? The original covers 24 square meters. A side of 5 m gives 25 square meters, a gain of 1.
+
+A rectangle measures 7 m by 3 m. With the same 20 m perimeter, how much area could a square gain? The original covers 21 square meters. A side of 5 m gives 25 square meters, a gain of 4.
+
+A rectangle measures 4 m by 8 m. With the same 24 m perimeter, how much area could a square gain? The original covers 32 square meters. A side of 6 m gives 36 square meters, a gain of 4.
+
+A rectangle measures 5 m by 7 m. With the same 24 m perimeter, how much area could a square gain? The original covers 35 square meters. A side of 6 m gives 36 square meters, a gain of 1.
+
+A rectangle measures 6 m by 6 m. With the same 24 m perimeter, how much area could a square gain? The original covers 36 square meters. A side of 6 m gives 36 square meters, a gain of 0.
+
+A rectangle measures 7 m by 5 m. With the same 24 m perimeter, how much area could a square gain? The original covers 35 square meters. A side of 6 m gives 36 square meters, a gain of 1.
+
+A rectangle measures 8 m by 4 m. With the same 24 m perimeter, how much area could a square gain? The original covers 32 square meters. A side of 6 m gives 36 square meters, a gain of 4.
+
+A rectangle measures 5 m by 9 m. With the same 28 m perimeter, how much area could a square gain? The original covers 45 square meters. A side of 7 m gives 49 square meters, a gain of 4.
+
+A rectangle measures 6 m by 8 m. With the same 28 m perimeter, how much area could a square gain? The original covers 48 square meters. A side of 7 m gives 49 square meters, a gain of 1.
+
+A rectangle measures 7 m by 7 m. With the same 28 m perimeter, how much area could a square gain? The original covers 49 square meters. A side of 7 m gives 49 square meters, a gain of 0.
+
+A rectangle measures 8 m by 6 m. With the same 28 m perimeter, how much area could a square gain? The original covers 48 square meters. A side of 7 m gives 49 square meters, a gain of 1.
+
+A rectangle measures 9 m by 5 m. With the same 28 m perimeter, how much area could a square gain? The original covers 45 square meters. A side of 7 m gives 49 square meters, a gain of 4.
+
+A rectangle measures 6 m by 10 m. With the same 32 m perimeter, how much area could a square gain? The original covers 60 square meters. A side of 8 m gives 64 square meters, a gain of 4.
+
+A rectangle measures 7 m by 9 m. With the same 32 m perimeter, how much area could a square gain? The original covers 63 square meters. A side of 8 m gives 64 square meters, a gain of 1.
+
+A rectangle measures 8 m by 8 m. With the same 32 m perimeter, how much area could a square gain? The original covers 64 square meters. A side of 8 m gives 64 square meters, a gain of 0.
+
+A rectangle measures 9 m by 7 m. With the same 32 m perimeter, how much area could a square gain? The original covers 63 square meters. A side of 8 m gives 64 square meters, a gain of 1.
+
+A rectangle measures 10 m by 6 m. With the same 32 m perimeter, how much area could a square gain? The original covers 60 square meters. A side of 8 m gives 64 square meters, a gain of 4.
+
+A rectangle measures 7 m by 11 m. With the same 36 m perimeter, how much area could a square gain? The original covers 77 square meters. A side of 9 m gives 81 square meters, a gain of 4.
+
+A rectangle measures 8 m by 10 m. With the same 36 m perimeter, how much area could a square gain? The original covers 80 square meters. A side of 9 m gives 81 square meters, a gain of 1.
+
+A rectangle measures 9 m by 9 m. With the same 36 m perimeter, how much area could a square gain? The original covers 81 square meters. A side of 9 m gives 81 square meters, a gain of 0.
+
+A rectangle measures 10 m by 8 m. With the same 36 m perimeter, how much area could a square gain? The original covers 80 square meters. A side of 9 m gives 81 square meters, a gain of 1.
+
+A rectangle measures 11 m by 7 m. With the same 36 m perimeter, how much area could a square gain? The original covers 77 square meters. A side of 9 m gives 81 square meters, a gain of 4.
+
+A rectangle measures 8 m by 12 m. With the same 40 m perimeter, how much area could a square gain? The original covers 96 square meters. A side of 10 m gives 100 square meters, a gain of 4.
+
+A rectangle measures 9 m by 11 m. With the same 40 m perimeter, how much area could a square gain? The original covers 99 square meters. A side of 10 m gives 100 square meters, a gain of 1.
+
+A rectangle measures 10 m by 10 m. With the same 40 m perimeter, how much area could a square gain? The original covers 100 square meters. A side of 10 m gives 100 square meters, a gain of 0.
+
+A rectangle measures 11 m by 9 m. With the same 40 m perimeter, how much area could a square gain? The original covers 99 square meters. A side of 10 m gives 100 square meters, a gain of 1.
+
+A rectangle measures 12 m by 8 m. With the same 40 m perimeter, how much area could a square gain? The original covers 96 square meters. A side of 10 m gives 100 square meters, a gain of 4.
+
+A rectangle measures 9 m by 13 m. With the same 44 m perimeter, how much area could a square gain? The original covers 117 square meters. A side of 11 m gives 121 square meters, a gain of 4.
+
+A rectangle measures 10 m by 12 m. With the same 44 m perimeter, how much area could a square gain? The original covers 120 square meters. A side of 11 m gives 121 square meters, a gain of 1.
+
+A rectangle measures 11 m by 11 m. With the same 44 m perimeter, how much area could a square gain? The original covers 121 square meters. A side of 11 m gives 121 square meters, a gain of 0.
+
+A rectangle measures 12 m by 10 m. With the same 44 m perimeter, how much area could a square gain? The original covers 120 square meters. A side of 11 m gives 121 square meters, a gain of 1.
+
+A rectangle measures 13 m by 9 m. With the same 44 m perimeter, how much area could a square gain? The original covers 117 square meters. A side of 11 m gives 121 square meters, a gain of 4.
+
+A rectangle measures 10 m by 14 m. With the same 48 m perimeter, how much area could a square gain? The original covers 140 square meters. A side of 12 m gives 144 square meters, a gain of 4.
+
+A rectangle measures 11 m by 13 m. With the same 48 m perimeter, how much area could a square gain? The original covers 143 square meters. A side of 12 m gives 144 square meters, a gain of 1.
+
+A rectangle measures 12 m by 12 m. With the same 48 m perimeter, how much area could a square gain? The original covers 144 square meters. A side of 12 m gives 144 square meters, a gain of 0.
+
+A rectangle measures 13 m by 11 m. With the same 48 m perimeter, how much area could a square gain? The original covers 143 square meters. A side of 12 m gives 144 square meters, a gain of 1.
+
+A rectangle measures 14 m by 10 m. With the same 48 m perimeter, how much area could a square gain? The original covers 140 square meters. A side of 12 m gives 144 square meters, a gain of 4.
+
+A rectangle measures 11 m by 15 m. With the same 52 m perimeter, how much area could a square gain? The original covers 165 square meters. A side of 13 m gives 169 square meters, a gain of 4.
+
+A rectangle measures 12 m by 14 m. With the same 52 m perimeter, how much area could a square gain? The original covers 168 square meters. A side of 13 m gives 169 square meters, a gain of 1.
+
+A rectangle measures 13 m by 13 m. With the same 52 m perimeter, how much area could a square gain? The original covers 169 square meters. A side of 13 m gives 169 square meters, a gain of 0.
+
+A rectangle measures 14 m by 12 m. With the same 52 m perimeter, how much area could a square gain? The original covers 168 square meters. A side of 13 m gives 169 square meters, a gain of 1.
+
+A rectangle measures 15 m by 11 m. With the same 52 m perimeter, how much area could a square gain? The original covers 165 square meters. A side of 13 m gives 169 square meters, a gain of 4.
+
+A rectangle measures 12 m by 16 m. With the same 56 m perimeter, how much area could a square gain? The original covers 192 square meters. A side of 14 m gives 196 square meters, a gain of 4.
+
+A rectangle measures 13 m by 15 m. With the same 56 m perimeter, how much area could a square gain? The original covers 195 square meters. A side of 14 m gives 196 square meters, a gain of 1.
+
+A rectangle measures 14 m by 14 m. With the same 56 m perimeter, how much area could a square gain? The original covers 196 square meters. A side of 14 m gives 196 square meters, a gain of 0.
+
+A rectangle measures 15 m by 13 m. With the same 56 m perimeter, how much area could a square gain? The original covers 195 square meters. A side of 14 m gives 196 square meters, a gain of 1.
+
+A rectangle measures 16 m by 12 m. With the same 56 m perimeter, how much area could a square gain? The original covers 192 square meters. A side of 14 m gives 196 square meters, a gain of 4.
+
+A rectangle measures 13 m by 17 m. With the same 60 m perimeter, how much area could a square gain? The original covers 221 square meters. A side of 15 m gives 225 square meters, a gain of 4.
+
+A rectangle measures 14 m by 16 m. With the same 60 m perimeter, how much area could a square gain? The original covers 224 square meters. A side of 15 m gives 225 square meters, a gain of 1.
+
+A rectangle measures 15 m by 15 m. With the same 60 m perimeter, how much area could a square gain? The original covers 225 square meters. A side of 15 m gives 225 square meters, a gain of 0.
+
+A rectangle measures 16 m by 14 m. With the same 60 m perimeter, how much area could a square gain? The original covers 224 square meters. A side of 15 m gives 225 square meters, a gain of 1.
+
+A rectangle measures 17 m by 13 m. With the same 60 m perimeter, how much area could a square gain? The original covers 221 square meters. A side of 15 m gives 225 square meters, a gain of 4.
+
+A rectangle measures 14 m by 18 m. With the same 64 m perimeter, how much area could a square gain? The original covers 252 square meters. A side of 16 m gives 256 square meters, a gain of 4.
+
+A rectangle measures 15 m by 17 m. With the same 64 m perimeter, how much area could a square gain? The original covers 255 square meters. A side of 16 m gives 256 square meters, a gain of 1.
+
+A rectangle measures 16 m by 16 m. With the same 64 m perimeter, how much area could a square gain? The original covers 256 square meters. A side of 16 m gives 256 square meters, a gain of 0.
+
+A rectangle measures 17 m by 15 m. With the same 64 m perimeter, how much area could a square gain? The original covers 255 square meters. A side of 16 m gives 256 square meters, a gain of 1.
+
+A rectangle measures 18 m by 14 m. With the same 64 m perimeter, how much area could a square gain? The original covers 252 square meters. A side of 16 m gives 256 square meters, a gain of 4.
+
+A rectangle measures 15 m by 19 m. With the same 68 m perimeter, how much area could a square gain? The original covers 285 square meters. A side of 17 m gives 289 square meters, a gain of 4.
+
+A rectangle measures 16 m by 18 m. With the same 68 m perimeter, how much area could a square gain? The original covers 288 square meters. A side of 17 m gives 289 square meters, a gain of 1.
+
+A rectangle measures 17 m by 17 m. With the same 68 m perimeter, how much area could a square gain? The original covers 289 square meters. A side of 17 m gives 289 square meters, a gain of 0.
+
+A rectangle measures 18 m by 16 m. With the same 68 m perimeter, how much area could a square gain? The original covers 288 square meters. A side of 17 m gives 289 square meters, a gain of 1.
+
+A rectangle measures 19 m by 15 m. With the same 68 m perimeter, how much area could a square gain? The original covers 285 square meters. A side of 17 m gives 289 square meters, a gain of 4.
+
+A rectangle measures 16 m by 20 m. With the same 72 m perimeter, how much area could a square gain? The original covers 320 square meters. A side of 18 m gives 324 square meters, a gain of 4.
+
+A rectangle measures 17 m by 19 m. With the same 72 m perimeter, how much area could a square gain? The original covers 323 square meters. A side of 18 m gives 324 square meters, a gain of 1.
+
+A rectangle measures 18 m by 18 m. With the same 72 m perimeter, how much area could a square gain? The original covers 324 square meters. A side of 18 m gives 324 square meters, a gain of 0.
+
+A rectangle measures 19 m by 17 m. With the same 72 m perimeter, how much area could a square gain? The original covers 323 square meters. A side of 18 m gives 324 square meters, a gain of 1.
+
+A rectangle measures 20 m by 16 m. With the same 72 m perimeter, how much area could a square gain? The original covers 320 square meters. A side of 18 m gives 324 square meters, a gain of 4.
+
+A rectangle measures 17 m by 21 m. With the same 76 m perimeter, how much area could a square gain? The original covers 357 square meters. A side of 19 m gives 361 square meters, a gain of 4.
+
+A rectangle measures 18 m by 20 m. With the same 76 m perimeter, how much area could a square gain? The original covers 360 square meters. A side of 19 m gives 361 square meters, a gain of 1.
+
+A rectangle measures 19 m by 19 m. With the same 76 m perimeter, how much area could a square gain? The original covers 361 square meters. A side of 19 m gives 361 square meters, a gain of 0.
+
+A rectangle measures 20 m by 18 m. With the same 76 m perimeter, how much area could a square gain? The original covers 360 square meters. A side of 19 m gives 361 square meters, a gain of 1.
+
+A rectangle measures 21 m by 17 m. With the same 76 m perimeter, how much area could a square gain? The original covers 357 square meters. A side of 19 m gives 361 square meters, a gain of 4.
+
+A rectangle measures 18 m by 22 m. With the same 80 m perimeter, how much area could a square gain? The original covers 396 square meters. A side of 20 m gives 400 square meters, a gain of 4.
+
+A rectangle measures 19 m by 21 m. With the same 80 m perimeter, how much area could a square gain? The original covers 399 square meters. A side of 20 m gives 400 square meters, a gain of 1.
+
+A rectangle measures 20 m by 20 m. With the same 80 m perimeter, how much area could a square gain? The original covers 400 square meters. A side of 20 m gives 400 square meters, a gain of 0.
+
+A rectangle measures 21 m by 19 m. With the same 80 m perimeter, how much area could a square gain? The original covers 399 square meters. A side of 20 m gives 400 square meters, a gain of 1.
+
+A rectangle measures 22 m by 18 m. With the same 80 m perimeter, how much area could a square gain? The original covers 396 square meters. A side of 20 m gives 400 square meters, a gain of 4.
+
+A rectangle measures 19 m by 23 m. With the same 84 m perimeter, how much area could a square gain? The original covers 437 square meters. A side of 21 m gives 441 square meters, a gain of 4.
+
+A rectangle measures 20 m by 22 m. With the same 84 m perimeter, how much area could a square gain? The original covers 440 square meters. A side of 21 m gives 441 square meters, a gain of 1.
+
+A rectangle measures 21 m by 21 m. With the same 84 m perimeter, how much area could a square gain? The original covers 441 square meters. A side of 21 m gives 441 square meters, a gain of 0.
+
+A rectangle measures 22 m by 20 m. With the same 84 m perimeter, how much area could a square gain? The original covers 440 square meters. A side of 21 m gives 441 square meters, a gain of 1.
+
+A rectangle measures 23 m by 19 m. With the same 84 m perimeter, how much area could a square gain? The original covers 437 square meters. A side of 21 m gives 441 square meters, a gain of 4.
+
+A rectangle measures 20 m by 24 m. With the same 88 m perimeter, how much area could a square gain? The original covers 480 square meters. A side of 22 m gives 484 square meters, a gain of 4.
+
+A rectangle measures 21 m by 23 m. With the same 88 m perimeter, how much area could a square gain? The original covers 483 square meters. A side of 22 m gives 484 square meters, a gain of 1.
+
+A rectangle measures 22 m by 22 m. With the same 88 m perimeter, how much area could a square gain? The original covers 484 square meters. A side of 22 m gives 484 square meters, a gain of 0.
+
+A rectangle measures 23 m by 21 m. With the same 88 m perimeter, how much area could a square gain? The original covers 483 square meters. A side of 22 m gives 484 square meters, a gain of 1.
+
+A rectangle measures 24 m by 20 m. With the same 88 m perimeter, how much area could a square gain? The original covers 480 square meters. A side of 22 m gives 484 square meters, a gain of 4.
+
+A rectangle measures 21 m by 25 m. With the same 92 m perimeter, how much area could a square gain? The original covers 525 square meters. A side of 23 m gives 529 square meters, a gain of 4.
+
+A rectangle measures 22 m by 24 m. With the same 92 m perimeter, how much area could a square gain? The original covers 528 square meters. A side of 23 m gives 529 square meters, a gain of 1.
+
+A rectangle measures 23 m by 23 m. With the same 92 m perimeter, how much area could a square gain? The original covers 529 square meters. A side of 23 m gives 529 square meters, a gain of 0.
+
+A rectangle measures 24 m by 22 m. With the same 92 m perimeter, how much area could a square gain? The original covers 528 square meters. A side of 23 m gives 529 square meters, a gain of 1.
+
+A rectangle measures 25 m by 21 m. With the same 92 m perimeter, how much area could a square gain? The original covers 525 square meters. A side of 23 m gives 529 square meters, a gain of 4.
+
+A rectangle measures 22 m by 26 m. With the same 96 m perimeter, how much area could a square gain? The original covers 572 square meters. A side of 24 m gives 576 square meters, a gain of 4.
+
+A rectangle measures 23 m by 25 m. With the same 96 m perimeter, how much area could a square gain? The original covers 575 square meters. A side of 24 m gives 576 square meters, a gain of 1.
+
+A rectangle measures 24 m by 24 m. With the same 96 m perimeter, how much area could a square gain? The original covers 576 square meters. A side of 24 m gives 576 square meters, a gain of 0.
+
+A rectangle measures 25 m by 23 m. With the same 96 m perimeter, how much area could a square gain? The original covers 575 square meters. A side of 24 m gives 576 square meters, a gain of 1.
+
+A rectangle measures 26 m by 22 m. With the same 96 m perimeter, how much area could a square gain? The original covers 572 square meters. A side of 24 m gives 576 square meters, a gain of 4.
+
+A rectangle measures 23 m by 27 m. With the same 100 m perimeter, how much area could a square gain? The original covers 621 square meters. A side of 25 m gives 625 square meters, a gain of 4.
+
+A rectangle measures 24 m by 26 m. With the same 100 m perimeter, how much area could a square gain? The original covers 624 square meters. A side of 25 m gives 625 square meters, a gain of 1.
+
+A rectangle measures 25 m by 25 m. With the same 100 m perimeter, how much area could a square gain? The original covers 625 square meters. A side of 25 m gives 625 square meters, a gain of 0.
+
+A rectangle measures 26 m by 24 m. With the same 100 m perimeter, how much area could a square gain? The original covers 624 square meters. A side of 25 m gives 625 square meters, a gain of 1.
+
+A rectangle measures 27 m by 23 m. With the same 100 m perimeter, how much area could a square gain? The original covers 621 square meters. A side of 25 m gives 625 square meters, a gain of 4.
+
+A rectangle measures 24 m by 28 m. With the same 104 m perimeter, how much area could a square gain? The original covers 672 square meters. A side of 26 m gives 676 square meters, a gain of 4.
+
+A rectangle measures 25 m by 27 m. With the same 104 m perimeter, how much area could a square gain? The original covers 675 square meters. A side of 26 m gives 676 square meters, a gain of 1.
+
+A rectangle measures 26 m by 26 m. With the same 104 m perimeter, how much area could a square gain? The original covers 676 square meters. A side of 26 m gives 676 square meters, a gain of 0.
+
+A rectangle measures 27 m by 25 m. With the same 104 m perimeter, how much area could a square gain? The original covers 675 square meters. A side of 26 m gives 676 square meters, a gain of 1.
+
+A rectangle measures 28 m by 24 m. With the same 104 m perimeter, how much area could a square gain? The original covers 672 square meters. A side of 26 m gives 676 square meters, a gain of 4.
