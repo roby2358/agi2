@@ -248,6 +248,14 @@ Persist ex15’s compiled kingdom-to-pack map. Disable graph search and verify a
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   85
+Status: Done
+ID: geo-probe-2nrd
+Created: 2026-12-18T09:14:46Z
+Updated: 2026-12-18T09:17:24Z
+
+Ex39 — Hide story pairs in both directions and test whether semantic neighbor votes recover missing links beyond predicate popularity and shuffled controls. Run controls and document observations in poyaysis/ex39/NOTES.md.
+----
 Priority:   84
 Status: Done
 ID: whodidwhat-u9vb

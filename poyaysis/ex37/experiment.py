@@ -19,12 +19,14 @@ def normalize(x):
     return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
 
 
-def compile_space(size):
+def compile_space(size, excluded=frozenset()):
     data = json.load(gzip.open(HERE.parent / "sota/stories.json.gz"))
     words = data["words"][:size]
     verbs = sorted({v for _, v, _, _ in data["rows"]})
     rows = [
-        (a, verbs.index(v), b, n) for a, v, b, n in data["rows"] if max(a, b) < size
+        (a, verbs.index(v), b, n)
+        for a, v, b, n in data["rows"]
+        if max(a, b) < size and (min(a, b), max(a, b)) not in excluded
     ]
     a, v, b, n = np.array(rows, dtype=np.int32).T
     i = np.r_[a, b]
