@@ -1,5 +1,13 @@
 Priority:   95
 Status: Done
+ID: gram-43-ysv4
+Created: 2026-12-18T09:30:56Z
+Updated: 2026-12-18T09:31:55Z
+
+Ex43 — Induce reversible constructions from 1,000-word grounded utterances. Evaluate withheld parsing, generation and ex04 agreement without training. Document procedures and findings in poyaysis/ex43/NOTES.md.
+----
+Priority:   95
+Status: Done
 ID: semantic-geo-c25y
 Created: 2026-12-18T09:07:23Z
 Updated: 2026-12-18T09:16:11Z
