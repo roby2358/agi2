@@ -1,15 +1,3 @@
-Priority:   69
-Status: ToDo
-ID: geoscores-a9qg
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex33 — Test geometric scoring against exact discrete matching
-
-On incomplete and unequal graphs compare normalized intertwining residuals, exact endpoint sets and simple overlap. Separate discovery, validation and unseen assertions. Report paired accuracy by strength, coverage and margin, including collapsed maps and missing evidence. Compile and replay the preferred scoring operation.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   66
 Status: ToDo
 ID: askbetter-m4v2
