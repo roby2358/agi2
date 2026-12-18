@@ -1,5 +1,13 @@
 Priority:   95
 Status: Done
+ID: ask-grammar-jekx
+Created: 2026-12-18T09:44:08Z
+Updated: 2026-12-18T09:46:08Z
+
+Ex49 — Generate separating questions for the surviving ex48 semantic interpretations, test active selection, abstention and transfer, and record results in poyaysis/ex49/NOTES.md.
+----
+Priority:   95
+Status: Done
 ID: ccg-map-hmd7
 Created: 2026-12-18T09:38:58Z
 Updated: 2026-12-18T09:42:17Z
