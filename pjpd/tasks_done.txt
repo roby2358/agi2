@@ -410,6 +410,18 @@ agi2/semantic: persist training runs. train_model only prints to stdout, so a ru
 ----
 Priority:   63
 Status: Done
+ID: limits-uqs9
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:33:25Z
+
+Ex35 — Discover the limits of a shared abstraction
+
+Give fictional organizations similar leadership and different appointment and succession procedures. Withhold a procedure and event outcomes. Discover which observation separates candidate consequences and test abstention. Compile only the supported part. Replay the navigator and pathfinder exchange from the roadmap and test what survives in a new conversation.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   63
+Status: Done
 ID: primer-39nj
 Created: 2026-12-18T06:54:01Z
 Updated: 2026-12-18T07:22:37Z

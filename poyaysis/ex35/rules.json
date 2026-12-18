@@ -1,0 +1,1 @@
+{"question": 3, "succession": {"vote": "election", "inherit": "heir", "deputize": "deputy"}, "forms": [["the {} is appointed by the {}", "role", "body"], ["the {} choose the {}", "body", "role"]], "groups": ["council", "elders", "board"]}
