@@ -170,6 +170,18 @@ Persist ex15’s compiled kingdom-to-pack map. Disable graph search and verify a
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   84
+Status: Done
+ID: livelearning-ayrr
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T07:16:04Z
+
+Compiled learning on the fly — Revise installed heads as evidence changes
+
+Introduce a rival leader into a running conversational model and then add decisive evidence. Track affected maps and dependent compositions. Compare replacement, additive correction heads and retirement without gradient updates. Retract the evidence and test recovery, unrelated answers, latency and memory growth.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
 Priority:   70
 Status: Done
 ID: wkv-chunked-un6i
