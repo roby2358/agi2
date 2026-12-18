@@ -1,0 +1,211 @@
+# Programming & Computer Science
+
+The lost first item
+
+A function should return the index of the first matching title. The test for an absent title passes. The test for a title in the middle passes. The first book is never found. What input would you try next? A one-book shelf containing the target.
+
+The search returned zero and its caller treated zero as false. Use a distinct marker such as None for absence and test it explicitly. A valid index and a missing item need different representations.
+
+Algorithm choice
+
+Scanning an unsorted list takes at most one comparison per item for a single search. Building a dictionary costs time and space up front. Repeated lookups can repay the cost. For duplicate titles store a list of locations or deliberately preserve only the first.
+
+A queue serves the oldest pending job first. A stack serves the newest. A browser's back button resembles a stack. A line at a bakery resembles a queue. A priority queue needs a separate rule for equal priorities.
+
+What is a loop invariant? A claim that holds at the start of every iteration. For a running maximum, the stored value is the greatest element of the processed prefix. Initialization and the update rule must preserve that claim even if every number is negative.
+
+A model evaluation trap
+
+An image collection includes several crops of each photograph. Split by original photograph before creating training and test examples. Otherwise a system could recognize the source picture and look far better than it would on a new scene.
+
+Trace a zero-based first-match search for 20 in [-10, -8, -7, -10]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -8 in [-9, -8, -2, -9]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 3 in [-8, -8, 3, -8]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-7, -8, -3, -7]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -6 in [-6, -8, 2, -6]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -8 in [-5, -8, -4, -5]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-4, -8, 1, -4]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -10 in [-10, -7, -5, -10]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -9 in [-9, -7, 0, -9]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-8, -7, -6, -8]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -1 in [-7, -7, -1, -7]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for -6 in [-6, -7, -7, -6]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-5, -7, -2, -5]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -7 in [-4, -7, 3, -4]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for -3 in [-10, -6, -3, -10]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-9, -6, 2, -9]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -8 in [-8, -6, -4, -8]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -6 in [-7, -6, 1, -7]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-6, -6, -5, -6]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -5 in [-5, -6, 0, -5]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -4 in [-4, -6, -6, -4]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-10, -5, -1, -10]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -7 in [-9, -5, -7, -9]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for -8 in [-8, -5, -2, -8]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-7, -5, 3, -7]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -5 in [-6, -5, -3, -6]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 2 in [-5, -5, 2, -5]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-4, -5, -4, -4]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -10 in [-10, -4, 1, -10]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -4 in [-9, -4, -5, -9]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-8, -4, 0, -8]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -7 in [-7, -4, -6, -7]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -6 in [-6, -4, -1, -6]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-5, -4, -7, -5]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -2 in [-4, -4, -2, -4]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for -10 in [-10, -3, 3, -10]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-9, -3, -3, -9]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -3 in [-8, -3, 2, -8]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for -4 in [-7, -3, -4, -7]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-6, -3, 1, -6]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -5 in [-5, -3, -5, -5]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -3 in [-4, -3, 0, -4]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-10, -2, -6, -10]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -9 in [-9, -2, -1, -9]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -8 in [-8, -2, -7, -8]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-7, -2, -2, -7]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for 3 in [-6, -2, 3, -6]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for -5 in [-5, -2, -3, -5]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-4, -2, 2, -4]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -1 in [-10, -1, -4, -10]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 1 in [-9, -1, 1, -9]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-8, -1, -5, -8]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -7 in [-7, -1, 0, -7]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -1 in [-6, -1, -6, -6]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-5, -1, -1, -5]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -4 in [-4, -1, -7, -4]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -10 in [-10, 0, -2, -10]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-9, 0, 3, -9]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -3 in [-8, 0, -3, -8]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for -7 in [-7, 0, 2, -7]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-6, 0, -4, -6]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for 0 in [-5, 0, 1, -5]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for -5 in [-4, 0, -5, -4]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-10, 1, 0, -10]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -9 in [-9, 1, -6, -9]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 1 in [-8, 1, -1, -8]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-7, 1, -7, -7]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -6 in [-6, 1, -2, -6]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -5 in [-5, 1, 3, -5]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-4, 1, -3, -4]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for 2 in [-10, 2, 2, -10]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for -9 in [-9, 2, -4, -9]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-8, 2, 1, -8]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for 2 in [-7, 2, -5, -7]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 0 in [-6, 2, 0, -6]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-5, 2, -6, -5]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -4 in [-4, 2, -1, -4]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 3 in [-10, 3, -7, -10]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-9, 3, -2, -9]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -8 in [-8, 3, 3, -8]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -7 in [-7, 3, -3, -7]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-6, 3, 2, -6]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -4 in [-5, 3, -4, -5]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for -4 in [-4, 3, 1, -4]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-10, 4, -5, -10]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for 4 in [-9, 4, 0, -9]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for -6 in [-8, 4, -6, -8]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for 20 in [-7, 4, -1, -7]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -6 in [-6, 4, -7, -6]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 4 in [-5, 4, -2, -5]. It examines 2 entries and returns 1.
+
+Trace a zero-based first-match search for 20 in [-4, 4, 3, -4]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for -10 in [-10, 5, -3, -10]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for -9 in [-9, 5, 2, -9]. It examines 1 entries and returns 0.
+
+Trace a zero-based first-match search for 20 in [-8, 5, -4, -8]. It examines 4 entries and returns None.
+
+Trace a zero-based first-match search for 1 in [-7, 5, 1, -7]. It examines 3 entries and returns 2.
+
+Trace a zero-based first-match search for -6 in [-6, 5, -5, -6]. It examines 1 entries and returns 0.

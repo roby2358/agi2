@@ -16,14 +16,6 @@ build a synthetic training set in corpus.txt
 ----
 Priority:   60
 Status: ToDo
-ID: corpus10-deqv
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Build corpus10.txt: Programming & Computer Science content
-----
-Priority:   60
-Status: ToDo
 ID: corpus11-vixv
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z
