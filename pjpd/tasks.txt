@@ -1,11 +1,3 @@
-Priority:   95
-Status: ToDo
-ID: sota-ask-8bk3
-Created: 2026-12-18T09:48:13Z
-Updated: 2026-12-18T09:48:13Z
-
-Ex50 — Test ex49 information gain on live analogy and attachment questions and replay ex48 compiled rules. Integrate in SOTA and refresh highlights.
-----
 Priority:   51
 Status: ToDo
 ID: freeze-emb-t3kq

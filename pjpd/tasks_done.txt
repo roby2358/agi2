@@ -1,5 +1,13 @@
 Priority:   95
 Status: Done
+ID: sota-ask-8bk3
+Created: 2026-12-18T09:48:13Z
+Updated: 2026-12-18T09:51:55Z
+
+Ex50 — Test ex49 information gain on live analogy and attachment questions and replay ex48 compiled rules. Integrate in SOTA and refresh highlights.
+----
+Priority:   95
+Status: Done
 ID: ask-grammar-jekx
 Created: 2026-12-18T09:44:08Z
 Updated: 2026-12-18T09:46:08Z

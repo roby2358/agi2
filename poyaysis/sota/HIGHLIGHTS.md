@@ -2,12 +2,13 @@
 
 **We can discover a correspondence, compile it into attention weights, use it in a new conversation and revise it when the evidence changes.** The hardest question is how far the correspondence carries. A king and an alpha can both lead a group. When the alpha dies, who takes over?
 
-That question ties together 42 experiments. Four results stand out.
+That question ties together 50 experiments. Five results stand out.
 
 - A reusable operation crossed domains with just two instructions. It answered all 21 questions that required a second hop in unfamiliar reporting hierarchies. [Ex01](../ex01/two-hop-linear-attention.md)
 - A rank-one update changed the answer reached through two analogies. Removing it restored the original answers across the whole map. [Ex31](../ex31/NOTES.md)
 - A search found the right configuration of maps in 60 out of 60 trials. A change invisible to the available evidence fooled it in all 60. [Ex36](../ex36/NOTES.md)
 - Following recorded edges recovered all 281 two-step paths in a controlled test. A dense operator recovered 11. That difference shaped how SOTA answers questions. [Ex38](../ex38/NOTES.md)
+- Three grammatical interpretations agreed on 29 sentences. The machine found a question that separated all three in a controlled language. [Ex49](../ex49/NOTES.md)
 
 ## What can travel from one world to another?
 
@@ -48,6 +49,31 @@ In a controlled dialogue the machine could agree on the person while remaining u
 
 Later experiments recovered phrase groupings, aligned active and passive descriptions, and inferred what a shortened question carries forward. The passive rule handled an unseen verb. Moving “by guard” to the front broke all five positive cases. After restart, the compiled exchange reproduced all eleven reference outputs, including a mistaken identification of “chief king” with “king.” **Replay can preserve a mistake perfectly.** [Ex27](../ex27/NOTES.md) · [Ex28](../ex28/NOTES.md) · [Ex29](../ex29/NOTES.md) · [Ex30](../ex30/NOTES.md)
 
+## Can grammar emerge from analogies?
+
+Consider “the king helps the pilot” and “the pilot is helped by the king.” Both describe the same directed edge. If we can discover which parts move together and which parts trade places, we can read the event in either direction and generate both sentences from one graph.
+
+We started with 1,000 distinct surface forms in controlled sentences. Four reusable patterns emerged. One snag was that *the pilot* could be a name in its own right. A second description of the same event often resolved the ambiguity, but unrestricted suffix matching also invented a verb *i* from *is*. [Ex43](../ex43/NOTES.md) · [Ex44](../ex44/NOTES.md)
+
+Then we replaced every name and relation in the graphs with an opaque number. Across repeated examples with different partners, the learner recovered **1,001 participant labels and 18 verb stems**. The labels included compound names built from the same words. All 4,004 held-out descriptions mapped back to the correct graph. We supplied directed triples, clean repeated contexts and assumptions about how names and verb stems appear. [Ex45](../ex45/NOTES.md)
+
+One word can change which participant carries forward.
+
+> The king helps the pilot **who** is guarded by the queen.
+> The king helps the pilot **and** is guarded by the queen.
+
+In the first sentence the queen guards the pilot. In the second she guards the king. Two examples were enough to learn which participant each connector carries forward. With an iteration procedure supplied, the bindings worked on 1,200 controlled sentences containing two, three or five edges. The REPL uses them in `/read` and `/say`. [Ex46](../ex46/NOTES.md) · [Ex47](../ex47/NOTES.md)
+
+## What did the grammar leave undecided?
+
+We gave the learner 96 successful reductions from the earlier CCG parser. Given category trees grouped by shape, it discovered which positions must agree and which subtrees make up the result. We compiled forward application, backward application and forward composition into three attention heads. A symbolic matcher chooses the operation. [Ex48](../ex48/NOTES.md)
+
+On a disjoint set of categories the reader recovered 96 of 144 valid reductions and rejected all 1,152 invalid pairs. The missing 48 required the original parser's convention that N and NP can match. Adding that convention recovered all 48. The heads also reproduced all 1,620 deeper positive examples.
+
+The surprise came when we asked what the operations *mean*. **Three different interpretations agreed on every one of 29 held-out sentences.** In “Ishmael reports to Starbuck,” our interpretation of *to* simply passed its input through. That made the order of operations invisible.
+
+We gave *to* an experimental meaning that could change *report* to *warn* and *Starbuck* to *Ahab*. The three interpretations now predicted three different events. Ishmael could warn Starbuck, report to Ahab or warn Ahab. The learner found 24 interventions among 126 that separated all three interpretations. It also recognized that none of the 29 ordinary sentences could help. We supplied the possible edits and simulated the speaker. The learner chose the question. [Ex49](../ex49/NOTES.md)
+
 ## Which question is worth asking?
 
 A captain and a scientist both direct an expedition. Appointment puts the captain ahead. Command of the watch brings the scientist level. A denial can reverse the lead, and retracting evidence restores the previous ranking. Keeping the contenders lets us ask which observation would actually separate them. [Ex16](../ex16/NOTES.md)
@@ -61,7 +87,9 @@ Sometimes two competing interpretations lead to the same final answer. Spending 
 | Best immediate gain | 3,193 | 339 |
 | Plan both questions | 3,266 | 275 |
 
-Planning raised accuracy from 65.2% to 81.7% over first missing, while confident errors also rose. The planner knew the simulated reply probabilities. The REPL's `/ask` uses a simpler heuristic that looks for a duty dividing the contenders.
+Planning raised accuracy from 65.2% to 81.7% over first missing, while confident errors also rose. The planner knew the simulated reply probabilities. In live comparisons, `/ask` uses a simpler model. It treats tied leaders equally and asks about the recorded feature that most evenly divides them.
+
+Suppose six candidates all guard something. Guarding alone tells us nothing about which one you mean. Their other duties can still separate them. Across 240 simulated choices with truthful replies and distinct duties, asking about the first available distinction took 678 questions. Choosing by information gain took 642. Both found every intended role. Identical records still require new evidence. [Ex50](../ex50/NOTES.md)
 
 ## Can a word vector tell us where a path leads?
 
@@ -110,7 +138,7 @@ Then we reflected one map across the plane containing the calibration examples. 
 
 **An analogy can suggest a hypothesis beyond its grounding. It cannot, on its own, establish that hypothesis as true.** The kingdom gives us a reason to ask whether the deputy takes over when the alpha dies. To answer, we need evidence about how this pack chooses its next leader.
 
-That gives us a concrete goal for the next round of analogical reasoning. When two explanations agree on everything we've seen, can the machine identify an observation on which they would disagree?
+We now have a partial answer to the next question. When explanations agree on everything we have seen, the machine can search a supplied set of observations for one that would separate them. Finding such an observation in unrestricted conversation remains open.
 
 ## Try it in SOTA
 
@@ -139,5 +167,16 @@ court | A king helps a pilot. A pilot helps a princess.
 ```
 
 The walk shows king → pilot → princess. The court still has exactly two facts. The story neighbors suggest *ground*, *hill* and *floor*. Popularity puts *floor* second and *table* third. Use `/why` to see which neighbors backed each suggestion. None of those guesses enters memory.
+
+Try a sentence with two plausible readings. [Ex50](../ex50/NOTES.md)
+
+```text
+/read king helps pilot who calls queen and guards princess
+/answer pilot
+/teach court | /selected
+Who guards the princess?
+```
+
+The reader asks who guards the princess. Your answer selects the pilot. Only the teaching turn records that choice. Try `/ccg Ishmael reports to Starbuck` to see the compiled reductions and `/probe` to try the experimental language.
 
 For a reversible edit, ask “Who in a fleet is like a king?” Repeat after `/install` and again after `/rollback`. To explore the story graph, try `/search dog to tiger` and `/why`. The [REPL guide](README.md) describes the supported language and search limits.
