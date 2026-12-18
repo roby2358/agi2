@@ -8,14 +8,6 @@ agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for
 ----
 Priority:   54
 Status: ToDo
-ID: api-zbgu
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Implement HTTP API server for model inference and training management
-----
-Priority:   54
-Status: ToDo
 ID: mcp-cn3h
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z

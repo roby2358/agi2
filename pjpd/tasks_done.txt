@@ -483,6 +483,14 @@ Updated: 2026-09-03T08:23:57Z
 
 Implement byte-pair encoding tokenizer for text processing
 ----
+Priority:   54
+Status: Done
+ID: api-zbgu
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T07:35:02Z
+
+Implement HTTP API server for model inference and training management
+----
 Priority:   50
 Status: Done
 ID: freq-penalty-k9b2
