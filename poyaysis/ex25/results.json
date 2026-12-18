@@ -1,0 +1,259 @@
+{
+  "metrics": {
+    "1000": {
+      "forms": 1000,
+      "connected": 933,
+      "isolated": 67,
+      "components": [
+        933
+      ],
+      "passages": 9974,
+      "distinct_triples": 17043,
+      "roles": 4364,
+      "repeated": 907,
+      "top3": 9,
+      "prior3": 4,
+      "local": 14,
+      "checked": 22
+    },
+    "3000": {
+      "forms": 3000,
+      "connected": 2714,
+      "isolated": 286,
+      "components": [
+        2714
+      ],
+      "passages": 10000,
+      "distinct_triples": 32634,
+      "roles": 10817,
+      "repeated": 2538,
+      "top3": 10,
+      "prior3": 4,
+      "local": 17,
+      "checked": 22
+    }
+  },
+  "queries": [
+    [
+      0,
+      "play",
+      "in",
+      "park",
+      [
+        "park"
+      ]
+    ],
+    [
+      0,
+      "tree",
+      "with",
+      "swing",
+      [
+        "swing"
+      ]
+    ],
+    [
+      1,
+      "girl",
+      "named",
+      "lily",
+      [
+        "lily"
+      ]
+    ],
+    [
+      2,
+      "big",
+      "modifies",
+      "tower",
+      []
+    ],
+    [
+      3,
+      "puppy",
+      "named",
+      "max",
+      [
+        "max"
+      ]
+    ],
+    [
+      4,
+      "cat",
+      "named",
+      "tom",
+      [
+        "tom"
+      ]
+    ],
+    [
+      5,
+      "girl",
+      "named",
+      "clara",
+      []
+    ],
+    [
+      6,
+      "cheap",
+      "modifies",
+      "whistle",
+      [
+        "whistle"
+      ]
+    ],
+    [
+      7,
+      "timmy",
+      "wants",
+      "dream",
+      [
+        "dream",
+        "improve"
+      ]
+    ],
+    [
+      8,
+      "lived",
+      "in",
+      "tree",
+      [
+        "tree"
+      ]
+    ],
+    [
+      9,
+      "boy",
+      "named",
+      "tim",
+      [
+        "tim"
+      ]
+    ],
+    [
+      10,
+      "little",
+      "modifies",
+      "mouse",
+      [
+        "mouse"
+      ]
+    ],
+    [
+      11,
+      "bin",
+      "is",
+      "empty",
+      [
+        "empty"
+      ]
+    ],
+    [
+      12,
+      "bunny",
+      "named",
+      "benny",
+      [
+        "benny"
+      ]
+    ],
+    [
+      13,
+      "go",
+      "to",
+      "library",
+      []
+    ],
+    [
+      14,
+      "boy",
+      "named",
+      "tim",
+      [
+        "tim"
+      ]
+    ],
+    [
+      15,
+      "went",
+      "to",
+      "park",
+      []
+    ],
+    [
+      16,
+      "pink",
+      "modifies",
+      "dress",
+      [
+        "dress"
+      ]
+    ],
+    [
+      17,
+      "dog",
+      "named",
+      "bobo",
+      [
+        "bobo"
+      ]
+    ],
+    [
+      18,
+      "beetle",
+      "named",
+      "betsy",
+      [
+        "betsy"
+      ]
+    ],
+    [
+      19,
+      "sam",
+      "friend",
+      "meg",
+      []
+    ],
+    [
+      20,
+      "duck",
+      "named",
+      "daisy",
+      [
+        "daisy"
+      ]
+    ]
+  ],
+  "senses": {
+    "park": [
+      [
+        0,
+        "recreation area"
+      ],
+      [
+        908,
+        "leave a vehicle"
+      ]
+    ],
+    "watch": [
+      [
+        1868,
+        "timepiece"
+      ],
+      [
+        9,
+        "observe"
+      ]
+    ],
+    "swing": [
+      [
+        0,
+        "play equipment"
+      ],
+      [
+        0,
+        "move back and forth"
+      ]
+    ]
+  }
+}

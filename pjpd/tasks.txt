@@ -1,15 +1,3 @@
-Priority:   93
-Status: ToDo
-ID: groundwords-8ffz
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex25 — Ground the working vocabulary in relational passages
-
-Ex24 found only 58 connected words in four primer frames. Build a graded collection of passages with reusable directed relationships for 1,000 then 3,000 words. Count distinct forms, roles, manually checked senses, isolated terms and components separately. Exclude spelling-only evidence. Hold out passages, test questions against a hand-labelled subset and compile a searchable relation index.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   90
 Status: ToDo
 ID: searchprune-zdvg
