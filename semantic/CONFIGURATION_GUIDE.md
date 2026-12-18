@@ -342,3 +342,15 @@ point multiply and may be slower. Both calls return separate eval copies.
 The two-block test state dictionaries measured 296,298 bytes in float,
 106,978 in INT8 and 71,558 in INT4. The test bounds mean logit error on
 one synthetic prompt. Evaluate task accuracy separately before deployment.
+
+### Quantization-aware training
+
+Use `from src.qat import prepare, convert`. Start with
+`trial = prepare(model)` and create the optimizer over trial.parameters().
+Run training batches through trial to update both the fake quantizers and
+weights, then call `quantized = convert(trial)` for CPU inference.
+The default backend is x86. Attention and FFN projections in each AGI2
+block have their own quantize/dequantize boundaries. Residual arithmetic,
+attention scores, embeddings and normalization remain floating point.
+Validate the converted model on your target corpus. The unit test covers
+training and conversion, with no claim of better accuracy than PTQ.

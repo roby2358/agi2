@@ -501,6 +501,14 @@ Implement HTTP API server for model inference and training management
 ----
 Priority:   51
 Status: Done
+ID: quant-qat-gyx4
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T07:37:37Z
+
+Implement quantization-aware training (QAT) - add quantization layers during training with QuantStub/DeQuantStub in transformer blocks. This enables better accuracy by training with quantization in mind rather than applying it post-training.
+----
+Priority:   51
+Status: Done
 ID: quant-ptq-zaqs
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T07:37:09Z
