@@ -52,6 +52,40 @@ class Tests(unittest.TestCase):
         self.ask("expedition | A captain appoints a deputy.")
         self.assertIn("Captain.", self.ask(q))
 
+    def test_live_override(self):
+        import numpy as np
+        from unittest.mock import patch
+
+        q = "Who in expedition is like a king?"
+        pair = "kingdom", "expedition"
+        self.assertIn("Tied", self.ask(q))
+        base, left, right = self.s.mem.pair(*pair)
+        with patch("numpy.linalg.svd", side_effect=AssertionError):
+            self.ask("/install kingdom/king -> expedition/scientist")
+            edited = self.s.mem.pair(*pair)[0]
+            delta = (edited.ov().sum(0) - base.ov().sum(0)).round(10)
+            self.assertEqual(np.linalg.matrix_rank(delta), 1)
+            self.assertEqual(
+                np.flatnonzero(delta.any(axis=0)).tolist(), [list(left).index("king")]
+            )
+        self.assertIn("Scientist.", self.ask(q))
+        self.assertIn("Manual override", self.ask("/why"))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "edit.npz"
+            self.s.mem.export(path)
+            self.assertEqual(query(path, *pair, "king"), [(1.0, "scientist")])
+        self.ask("/rollback kingdom -> expedition")
+        self.assertIs(self.s.mem.pair(*pair)[0], base)
+        self.assertIn("Tied", self.ask(q))
+        self.ask("/undo")
+        self.ask("expedition | An ace helps a chief.")
+        self.assertIn("Scientist.", self.ask(q))
+        self.ask("/undo")
+        self.ask("/undo")
+        self.assertIn("Tied", self.ask(q))
+        with self.assertRaises(ValueError):
+            self.ask("/install kingdom/king -> expedition/missing")
+
     def test_sample(self):
         answers = [
             self.ask(line)

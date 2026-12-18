@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from ex15.cases import worlds
-from ex14.compiler import compile_maps
+from ex14.compiler import Frozen, compile_maps
 from ex28.events import read
 from ex23.replay import load as frozen
 from ex29.updates import resolve
@@ -129,6 +129,29 @@ def compile_pair(source, target):
     return head
 
 
+def override(head, col, row):
+    """Append one head implementing (e_row - M[:, col]) e_col^T."""
+    w = head.w.copy()
+    n = len(w["payload"])
+    delta = -head.ov().sum(0)[:, col]
+    delta[row] += 1
+    for key in "QKVO":
+        extra = w[key][:1].copy()
+        if key == "V":
+            extra.fill(0)
+            extra[0, 0, col] = 1
+        if key == "O":
+            extra.fill(0)
+            extra[0, n : 2 * n, 0] = delta
+        w[key] = np.concatenate([w[key], extra])
+    info = dict(
+        head.info,
+        heads=[*head.info["heads"], dict(group=0, rank=1, override=[col, row])],
+        parameters=sum(a.size for a in w.values()),
+    )
+    return Frozen(w, info, [])
+
+
 class Memory:
     def __init__(self):
         self.heads = frozen()
@@ -137,6 +160,8 @@ class Memory:
         self.db = {}
         self.history = []
         self.cache = {}
+        self.bases = {}
+        self.overrides = {}
         self.patched = False
         for name, s in SEEDS.items():
             self.add(name, s)
@@ -158,8 +183,44 @@ class Memory:
         if new:
             self.history.append((name, old))
             self.db[name] = old + new
-            self.cache.clear()
+            self.invalidate(name)
         return new
+
+    def invalidate(self, name):
+        self.cache.clear()
+        for key in list(self.bases):
+            if name in key:
+                self.bases.pop(key)
+
+    def adapt(self, src, dst, selection):
+        key = src, dst
+        if src == dst or src not in self.db or dst not in self.db:
+            raise ValueError("Choose two different recorded worlds.")
+        if selection:
+            head, left, right = self.pair(src, dst)
+            if head is None or selection[0] not in left or selection[1] not in right:
+                raise ValueError(
+                    "Choose existing roles in a pair with some shared structure."
+                )
+        old = self.overrides.get(key)
+        if selection != old:
+            self.history.append((key, old))
+            self.set_override(key, selection)
+
+    def set_override(self, key, selection):
+        if selection:
+            self.overrides[key] = selection
+        else:
+            self.overrides.pop(key, None)
+        if key in self.bases:
+            self.cache[key] = self.project(key)
+
+    def project(self, key):
+        head, left, right = self.bases[key]
+        if key in self.overrides:
+            a, b = self.overrides[key]
+            head = override(head, list(left).index(a), list(right).index(b))
+        return head, left, right
 
     def toggle(self):
         self.history.append((None, self.patched))
@@ -169,13 +230,16 @@ class Memory:
         if not self.history:
             return "Nothing to undo."
         name, old = self.history.pop()
+        if isinstance(name, tuple):
+            self.set_override(name, old)
+            return "Restored projection " + " → ".join(name) + "."
         if name is None:
             self.patched = old
         elif old:
             self.db[name] = old
         else:
             del self.db[name]
-        self.cache.clear()
+        self.invalidate(name)
         return "Restored " + (name or "the fleet projection") + "."
 
     def fleet(self, role):
@@ -189,9 +253,11 @@ class Memory:
 
     def pair(self, src, dst):
         key = src, dst
-        if key not in self.cache:
+        if key not in self.bases:
             source, target = roles(self.db[src]), roles(self.db[dst])
-            self.cache[key] = (compile_pair(source, target), source, target)
+            self.bases[key] = (compile_pair(source, target), source, target)
+        if key not in self.cache:
+            self.cache[key] = self.project(key)
         return self.cache[key]
 
     def rank(self, src, role, dst):

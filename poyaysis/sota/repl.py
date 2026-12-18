@@ -87,6 +87,8 @@ Inspect an ambiguity. Optionally teach the selected reading.
 /adapter                Inspect the frozen fleet route
 /install                Apply the ex31 rank-one correction
 /rollback               Remove that correction
+/install kingdom/king -> expedition/scientist   Override one live column
+/rollback kingdom -> expedition                 Restore live scores
 /undo                   Reverse the last teaching or adapter turn
 /reset                  Start over with the original worlds
 /help                   Show this guide
@@ -178,6 +180,9 @@ class Session:
         for s, x, r in rows[:6]:
             shared = left.keys() & r.keys()
             notes.append(f"{x} ({s:.3f})")
+            for (w, a), (z, b) in itertools.pairwise(paths[x][0][1]):
+                if self.mem.overrides.get((w, z)) == (a, b):
+                    notes.append(f"  Manual override · {w}/{a} → {z}/{b}")
             if len(paths[x][0][1]) > 2:
                 notes.append(show(paths[x][:1], lambda node: "/".join(node)))
                 path = paths[x][0][1]
@@ -206,6 +211,9 @@ class Session:
             self.common = None
             return "Tied — " + " or ".join(sorted(best)) + ". Try /ask."
         keys = left.keys() & rows[0][2].keys()
+        if self.mem.overrides.get((src, target)) == (role, best[0]):
+            self.common = None
+            return display(best[0]) + ". Manual override. Try /why."
         if not keys:
             self.common = None
             return (
@@ -320,10 +328,26 @@ class Session:
         if t == "/undo":
             self.clear()
             return self.mem.undo()
+        if args and command in ("/install", "/rollback"):
+            left, sep, right = args.partition(" -> ")
+            if not sep:
+                return "Try /install kingdom/king -> expedition/scientist or /rollback kingdom -> expedition"
+            if command == "/install":
+                src, _, a = left.partition("/")
+                dst, _, b = right.partition("/")
+                self.mem.adapt(src, dst, (a, b))
+            else:
+                self.mem.adapt(left, right, None)
+            self.clear()
+            return self.respond("/adapter")
         if t == "/adapter":
             return (
                 self.status()
-                + " /install assumes alpha maps to officer. Only the frozen fleet route changes."
+                + " Bare /install changes only the frozen fleet route."
+                + "".join(
+                    f"\nLive override · {src}/{a} → {dst}/{b}"
+                    for (src, dst), (a, b) in self.mem.overrides.items()
+                )
             )
         if t in ("/install", "/rollback"):
             if self.mem.patched != (t == "/install"):
