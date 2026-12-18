@@ -1,0 +1,25 @@
+# Cognitive Psychology & Decision Making
+
+The forecast club
+
+Before the contest, Lina wrote down what she expected and why. After the results came in, the winning entry seemed obvious to everybody. Her notebook showed that only one person had backed it in advance. A dated forecast helps distinguish hindsight from foresight.
+
+A memory experiment
+
+Read a paragraph twice and it may feel familiar. Close the page and try to explain it. The two tasks give different evidence. Recognition can lean on cues that recall must supply. Compare both groups on the same delayed test before deciding which study method helped.
+
+The first number
+
+Two groups estimate the number of chairs in a photograph. One first sees a guess of forty and the other a guess of four hundred. If their estimates differ, ask how people were assigned. Random assignment helps distinguish anchoring from preexisting differences in experience.
+
+A decision can be good even if the result is disappointing. A gardener who protected seedlings on a credible frost forecast may wake to a warm morning. Judge the decision using the risks and costs known the previous evening.
+
+A base rate puzzle
+
+Of a hundred parts, ten are faulty. A flag catches nine faulty parts but also selects nine good ones. Among flagged parts, what fraction are faulty? Nine of eighteen, or half. The nine out of ten figure answers a different question.
+
+Changing the reference class
+
+If the incoming parts change, the fraction of flags that indicate faults can change even with the same inspection process. Ask how often defects occur in the batch actually being inspected.
+
+A useful question before a vote is “What observation would reverse your choice?” An answer names a possible test. If nothing could matter, discuss whether the disagreement concerns values rather than predictions.

@@ -16,14 +16,6 @@ build a synthetic training set in corpus.txt
 ----
 Priority:   60
 Status: ToDo
-ID: corpus13-qxsv
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Build corpus13.txt: Cognitive Psychology & Decision Making content
-----
-Priority:   60
-Status: ToDo
 ID: corpus14-ufr8
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z
