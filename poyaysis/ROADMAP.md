@@ -1,85 +1,94 @@
 # Poyaysis research roadmap
 
-**Can a machine discover a useful analogy, work out where it holds, and compile what it learns into machinery it can use again?**
+**Can a machine find a useful analogy anywhere in a large collection of interconnected semantic spaces, explain why it chose that analogy, and compile what it learns?**
 
-We keep coming back to the intertwining equation
+## Where we stand
 
-$$
-F T_A \approx T_B F.
-$$
+In small, controlled worlds we can [compare competing interpretations](ex16/NOTES.md), [reuse compiled analogies](ex17/NOTES.md) and [revise a known map with a LoRA](ex23/NOTES.md) without gradient updates. We can also [learn a grammatical transformation](ex21/NOTES.md) once someone supplies the sentence structure. The open question is how to find the right correspondences when nobody tells us which worlds to compare.
 
-Here F carries a representation from one space to another. The two T operators describe corresponding actions in those spaces. We can act first and then cross, or cross first and then act. Where do the two routes agree? When they disagree, what did we learn about the limits of the analogy?
+## Top priority — general search through a large collection of interconnected semantic spaces
 
-## What we have tried
+[Ex24](ex24/EXPERIMENT.md) starts with 1,000 words and targets 3,000. Give the machine a question about an unfamiliar organization without naming a source of advice. Can it find the right experience several analogies away, keep a credible alternative alive and tell us where the comparison fails?
 
-| Experiment | What we learned |
+The [first sizing probe](ex24/pilot.json) searched three hops in about 2 ms at the median for 3,000 synthetic nodes. It reached only about a third of the spaces. The challenge is to recover useful distant answers while keeping search interactive. Measure what gets missed, then add ambiguity, exceptions and live corrections. Compile the paths worth reusing.
+
+## Language discovery — can the machine discover a noun phrase?
+
+Give it a collection of utterances like these, one at a time.
+
+> The governor appoints the treasurer.\
+> The captain appoints the officer.\
+> The chief physician appoints the director.\
+> The director consults the chief physician.
+
+Where does the machine think one interchangeable unit ends and another begins? Can it discover that *chief physician* moves together and occupies positions also open to *captain*? What happens when it encounters *chief engineer* and *the physician*?
+
+Start with word boundaries and sentence boundaries. Withhold grammatical labels, phrase boundaries and semantic roles. Use [ex04's CCG grammar](ex04/README.md) as one independent check after discovery.
+
+1. Find spans that can replace one another across several contexts. Keep competing boundaries when the evidence is weak.
+2. Hold out entire combinations of verbs and participants. Predict which spans can fill each gap, including phrases that have appeared only on the other side of a verb.
+3. Compare against word frequency, immediate neighbors and fixed sentence positions. Repeat with invented names and without articles.
+4. Ask where the pattern breaks. A captain can appoint an officer. A province fits the same grammatical slot in “the province borders the coast.” Can the machine separate grammatical interchangeability from plausible actions?
+
+**What would count as progress?** A discovered grouping should predict substitutions in unfamiliar sentences better than the simple controls. If the gain disappears when we remove *the*, we have learned something useful about the cue the machine relied on. Try richer contexts before compiling the grouping.
+
+## From phrases to meaning
+
+### Can we discover who did what to whom?
+
+Give the machine paired descriptions of the same event. Start with “The captain follows the officer” and “The officer is followed by the captain.” Supply the pairing, leave the argument slots hidden, and let the machine propose what moved and what stayed fixed.
+
+Then introduce “The officer follows the captain” and “The officer is **not** followed by the captain.” The first reverses the participants. The second denies the event. A useful representation must distinguish both from the original, even when all the important nouns recur.
+
+Test new verbs, longer phrases and different word orders separately. Once the correspondence transfers, remove the pairing hints and see whether shared situations provide enough evidence to recover it.
+
+### Can a conversation teach the machine what to carry forward?
+
+> Who runs the theater?\
+> And the gallery?
+
+Now change the first question to “Who designed the theater?” The same fragment should request a different relationship. Try a third conversation in which two earlier questions could supply the missing verb.
+
+Learn from complete questions paired with abbreviated exchanges. Hold out a whole topic and test whether the machine can reconstruct the intended question, recognize ambiguity and ask for the one missing distinction. Record the reconstructed meaning before rendering a reply.
+
+## From discoveries to compiled artifacts
+
+### Compile one complete exchange
+
+Start with a sentence the machine can interpret using its discovered phrases and roles. Compile the accepted transformations into attention heads, save the weights and vocabulary, and load them in a fresh process with discovery disabled.
+
+Use a new sentence to check every stage. Which words were grouped? Which participant acted? Which analogy supplied the answer? Which operations still required handwritten code? Compare the compiled result with the original reasoning trace, including cases where the original was wrong.
+
+### Can the machine decide when to write a LoRA?
+
+Introduce evidence that puts two interpretations in contention. Ask which observation would separate them. Let the user answer, then have the machine choose whether to keep both candidates, install an update or retire a mapping.
+
+Vary the adapter rank. Check the winning answer, the full output vector and unrelated conversations. Retract the evidence and replay every dependent question. A convincing demonstration would show the machine discovering **which projection needs to change**, detecting when that projection cannot express the change, and restoring the previous behavior on withdrawal.
+
+### Can many discoveries share a small amount of machinery?
+
+Collect updates from different conversations. Look for recurring directions in their matrices and try expressing new updates in a shared basis. Compare against separate adapters at the same storage budget. Measure how much survives when one fact is corrected and only some of the shared operations should change.
+
+## When should we trust an analogy?
+
+These questions can run alongside the language experiments. Their answers should guide what we allow the machine to compile.
+
+| Open question | Experiment that could change our minds |
 |---|---|
-| [Ex08 · Recovering analogies](ex08/NOTES.md) | Preserving relations recovered nearly every held-out match on exact graph copies. Rewiring just 5% of destinations erased that advantage in the reported comparison. |
-| [Ex09 · Finding gaps](ex09/NOTES.md) and [ex10 · Internal training examples](ex10/NOTES.md) | Repeated structures within one graph can expose missing roles. In a small example, neighboring regions supplied a prototype for a missing treasurer and predicted both of its relationships. |
-| [Ex11 · Propagation](ex11/NOTES.md) and [ex12 · Exceptions](ex12/NOTES.md) | Filling a gap can enable another analogy. Permissive rules also propagated errors. An exception without an observable marker could look exactly like a gap. |
-| [Ex13 · Trained transformers](ex13/NOTES.md) | The small models memorized training translations and missed every clean held-out translation. Whether intertwiners emerge at greater scale or with more training remains open. |
-| [Ex14 · Compiled attention](ex14/NOTES.md) | Frozen heads executed a fitted map faithfully, including its mistakes. |
-| [Ex15 · Conversation](ex15/NOTES.md) | A machine with a supplied grammar and explicit graph search learned a spaceship from three sentences. Swapping the captain's and officer's duties changed its answer. |
+| Does geometry tell us more than counting relationships? | Compare residuals with exact endpoint matching on incomplete, unequal graphs. Score unseen facts by strength, coverage and margin. |
+| Which question is worth asking? | Give competing strategies the same question budget. Measure final accuracy, unresolved cases and confident errors, including when the user answers “I don't know.” |
+| Can we discover an abstraction's limits? | Give several organizations the same leadership structure and different succession procedures. Hide the next event. See whether the machine discovers which missing fact matters before predicting a successor. |
+| Can the machine find analogies between analogies? | Give it a collection of partial maps without identifying which four belong together. Hide a correspondence from every route. Compare recovery with direct search and repeat after duplicating a source of evidence. |
 
-## Next experiment — competing correspondences
+## The conversation we are aiming for
 
-[Ex16](ex16/EXPERIMENT.md) is proposed. Its starting point is a puzzle from ex15. Three maps agreed on the steward. They disagreed about whether the bay corresponded to a province or a decree. How much can we infer when we know who fills a role but remain unsure what that role entails?
+> **Human** The chief navigator is appointed by the council.\
+> **Human** On the island, the elders choose the pathfinder.\
+> **Human** Who is like the chief navigator?\
+> **Machine** The pathfinder is a candidate. Both are chosen by a group. I don't know whether their duties match.\
+> **Human** What would help you decide?\
+> **Machine** What does the chief navigator do?\
+> **Human** The chief navigator plans sea routes. The pathfinder settles disputes.\
+> **Machine** The appointment analogy still holds. I would drop the comparison of their duties.
 
-Keep a leading answer and its contenders. Track support, counterevidence, coverage and the margin between answers. Ask a question that could change the ranking. Then withdraw the decisive fact and see whether the earlier contenders recover.
-
-The test is whether these scores predict successful transfers on unseen facts. Until we measure that, a score of 0.9 is a structural comparison. Its probabilistic meaning remains untested.
-
-## Where we could go next
-
-These directions are open. The order below suggests dependencies and leaves room for surprises.
-
-### Self-compilation — can a discovery become a reusable operation?
-
-Ex15 fits and compiles a map for each resolved query. Keep the heads it built for kingdom → pack. Ask a paraphrase with graph search disabled and trace which heads answered. Then learn pack → fleet and compile the composition
-
-$$
-F_{\text{kingdom} \to \text{fleet}}
-= F_{\text{pack} \to \text{fleet}} F_{\text{kingdom} \to \text{pack}}.
-$$
-
-Compare that shortcut with an independent kingdom → fleet search. Count searches avoided, errors inherited, parameters added and time spent compiling. Check whether consolidation preserves the behavior of distinct maps.
-
-### Compiled learning on the fly — can the machine change its mind safely?
-
-Once heads persist, introduce a second plausible leader and then a fact that breaks the tie. Which installed computations now depend on stale evidence? Trace the effects through composed maps.
-
-Compare replacing a map, adding heads for a correction ΔF, and retiring the old heads until the ambiguity clears. Retract the new evidence and check that the old behavior returns. Measure update cost, memory growth and interference with unrelated conversations. Keep the test free of gradient updates so we can identify exactly what changed.
-
-### Compiled language analogies — can the machine discover a piece of grammar?
-
-Return to [ex04's CCG parser](ex04/README.md) and [ex15's language questions](ex15/EXPERIMENT.md). Compare “The governor administers the province” with “The province is administered by the governor.” The grammatical subject changes. The semantic roles stay put.
-
-Discover the correspondence from paired utterances, compile it, and try a verb whose passive construction was withheld. Test “The province administers the governor” as a deliberate reversal. If that works, try learning what to retain and what to replace in “And in a hospital?”
-
-### Abstraction by analogy — what survives across many worlds?
-
-Take maps as far as the evidence permits. Compare where they break across kingdoms, corporations, hospitals and packs. Extract the connected relationships that survive. A shared pattern might describe someone administering a subdivision while leaving succession and punishment unspecified.
-
-Give the abstraction a new world and ask it to predict a withheld relationship or identify a useful question. Compare against the best single donor. Track both coverage and specificity so a pattern gets little credit for applying everywhere while predicting almost nothing.
-
-### Reasoning by analogy — can we transfer consequences?
-
-Start with a missing relationship, such as who reports to whom. Then move from a static graph to an event. Show a succession in one fictional organization. Establish the corresponding roles in another and hide what happens when its leader leaves.
-
-Transport the observed change through F and compare the predicted state with the withheld outcome. Include a world that elects a replacement and one that leaves the position vacant. Can the machine recognize when it lacks enough evidence to choose? Keep proposals separate from assertions so a conjecture cannot become its own support.
-
-### Analogies between analogies — can we learn how maps relate?
-
-Composition follows two maps in sequence. Here we want to compare two maps side by side. Suppose F maps a kingdom to a corporation and G maps a fleet to a hospital. Let U align the two sources and V align the two targets. On shared roles, ask whether
-
-$$
-V F \approx G U.
-$$
-
-Hide one correspondence in G. Can the other three maps help recover it? Compare against fitting G from its own evidence alone. Hold the hidden pair out of every route and track shared evidence so a circular explanation cannot masquerade as a discovery.
-
-## What to carry forward
-
-For each experiment, save a small conversation or worked example, the evidence available at each step, a control that could defeat the proposed explanation, and a reproducible run. Record what failed in NOTES.md alongside what worked.
-
-The most useful question to keep asking is **what would change the machine's mind?** That question connects a rival interpretation in ex16 to the lifetime of a compiled head, the scope of an abstraction and the credibility of a prediction.
+The test comes in the **next** conversation. Can the machine reuse what it learned about language and appointment, leave the unsupported duties behind, and show us exactly what it kept?

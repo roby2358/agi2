@@ -1,0 +1,29 @@
+{
+  "python": "3.11.2",
+  "runs": [
+    {
+      "words": 1000,
+      "spaces": 50,
+      "edges": 4000,
+      "links": 100,
+      "queries": 100,
+      "median_ms": 1.5113895,
+      "p95_ms": 2.342688,
+      "mean_spaces_reached": 31.97,
+      "mean_comparisons": 2301.6,
+      "peak_traced_bytes": 808321
+    },
+    {
+      "words": 3000,
+      "spaces": 150,
+      "edges": 12000,
+      "links": 300,
+      "queries": 100,
+      "median_ms": 1.975715,
+      "p95_ms": 3.176153,
+      "mean_spaces_reached": 47.68,
+      "mean_comparisons": 2990.6,
+      "peak_traced_bytes": 1586467
+    }
+  ]
+}
