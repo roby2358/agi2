@@ -1,5 +1,13 @@
 Priority:   95
 Status: Done
+ID: ccg-map-hmd7
+Created: 2026-12-18T09:38:58Z
+Updated: 2026-12-18T09:42:17Z
+
+Ex48 — Recover CCG combinators from ex04 reductions, compile routing maps, test disjoint categories, semantic interpretation and limits in poyaysis/ex48.
+----
+Priority:   95
+Status: Done
 ID: gram-43-ysv4
 Created: 2026-12-18T09:30:56Z
 Updated: 2026-12-18T09:31:55Z
