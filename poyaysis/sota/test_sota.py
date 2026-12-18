@@ -171,3 +171,50 @@ class Tests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 self.ask(bad)
+
+    def test_compiled_reading(self):
+        self.assertIn("chief navigator", self.ask("/grammar chief n"))
+        base = "the king helps the pilot "
+        self.assertIn(
+            "queen guards pilot",
+            self.ask("/read " + base + "who is guarded by the queen"),
+        )
+        self.assertIn(
+            "queen guards king",
+            self.ask("/read " + base + "and is guarded by the queen"),
+        )
+        self.assertIn(
+            "chief navigator helps pilot",
+            self.ask("/read the pilot is helped by the chief navigator"),
+        )
+        self.assertNotIn("court", self.s.mem.db)
+        self.assertIn("No recorded", self.ask("Who guards the pilot?"))
+
+    def test_compiled_generation(self):
+        text = self.ask("/say king | help | pilot | guard | princess")
+        self.assertEqual(len(text.splitlines()), 2)
+        for sentence in text.splitlines():
+            rows = self.ask("/read " + sentence).splitlines()[1:]
+            self.assertCountEqual(rows, ["king helps pilot", "pilot guards princess"])
+        for args in ["king | help", "king | invent | princess", "xyzzy | help | pilot"]:
+            with self.assertRaises(ValueError):
+                self.ask("/say " + args)
+
+    def test_compiled_teaching(self):
+        self.ask("/teach court | the king helps the pilot who warns the princess")
+        self.assertIn(
+            "pilot —warns→ princess", self.ask("/walk court | king | helps | warns")
+        )
+        self.assertEqual(self.ask("Who warns the princess?"), "Pilot.")
+        self.assertIn("Yes, in court", self.ask("Does the pilot warn the princess?"))
+        for sentence in [
+            "king helps pilot who warns queen and calls princess",
+            "pilot is not helped by king",
+            "king helps pilot?",
+            "king helps pilot who visits xyzzy",
+        ]:
+            with self.assertRaises(ValueError):
+                self.ask("/teach court | " + sentence)
+        self.assertEqual(len(self.s.mem.db["court"]), 2)
+        self.ask("/undo")
+        self.assertNotIn("court", self.s.mem.db)

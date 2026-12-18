@@ -370,6 +370,14 @@ See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control r
 ----
 Priority:   75
 Status: Done
+ID: gram-47-f6p4
+Created: 2026-12-18T09:34:14Z
+Updated: 2026-12-18T09:35:41Z
+
+Ex47 — Integrate the compiled grounded grammar into SOTA with reversible examples, explicit teaching and regression tests. Document procedures and findings in poyaysis/ex47/NOTES.md.
+----
+Priority:   75
+Status: Done
 ID: geo-scale-azss
 Created: 2026-12-18T09:13:12Z
 Updated: 2026-12-18T09:19:20Z

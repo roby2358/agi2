@@ -84,3 +84,27 @@ The suggestion command accepts a single indexed word followed by in, on, is, wit
 For dog on, neighbors favor ground, hill, floor. Popularity favors ground, floor, table. These are hypotheses about possible text fragments. Some extractions end in adjectives or function words. The ex41 new-word sample favored popularity at ten in every evidence band.
 
 The included votes.npz uses ex37's unshrunk sparse cosine. The existing /search graph keeps its reliability adjustment. After replacing stories.json.gz, rebuild votes.npz from poyaysis with `ex37/run.sh ../sota/build_votes.py`. SciPy is only needed during compilation. Run the tests from the repository root with `.venv/bin/python -m unittest discover -s poyaysis/sota`.
+
+## Read and generate with the compiled grammar
+
+Try changing one word between the first two sentences.
+
+```text
+/read the king helps the pilot who is guarded by the queen
+/read the king helps the pilot and is guarded by the queen
+/grammar chief n
+/say king | help | pilot | guard | princess
+/teach court | the king helps the pilot who guards the princess
+/walk court | king | helps | guards
+Who guards the princess?
+/undo
+```
+
+With **who**, the queen guards the pilot. With **and**, she guards the king. The reader shows the directed facts without changing memory. The generator takes an alternating path of names and verb stems. It can describe the same path from either end.
+
+> The king helps the pilot who guards the princess.
+> The princess is guarded by the pilot who is helped by the king.
+
+Only `/teach` saves a reading from this grammar. One undo removes all new facts from that turn. You can use the resulting facts for ordinary questions, walks and comparisons. The original `world | sentence` interface still uses its own parser and accepts new names. Use the explicit grammar commands for joined clauses.
+
+The [ex45 dictionary and templates](../ex45/NOTES.md) were compiled from 1,000 surface forms in controlled examples. The names are arbitrary labels, including story words that make odd participants. Use `/grammar` with a prefix to find names and see all 18 regular verb stems. Use bare names or put “the” before both participants. The [ex46 bindings](../ex46/NOTES.md) support up to six clauses with repeated “who” or repeated “and”. Mixed connectors, negation and unknown names fall outside this grammar. The separate 10,000-word story index does not expand it.

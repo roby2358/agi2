@@ -4,6 +4,10 @@
 import itertools
 import re
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from constructions import VERB_FORMS, say, understand, vocabulary
 
 from engine import VERBS, Memory, followup, noun, roles
 from geometry import suggest, walk
@@ -39,6 +43,14 @@ Ask about events and carry a question forward.
   Who helps the guard?
   And chief navigator?
   And in a fleet?
+
+Explore the compiled grammar. Only /teach records these readings.
+  /grammar chief n
+  /read the king helps the pilot who is guarded by the queen
+  /read the king helps the pilot and is guarded by the queen
+  /say king | help | pilot | guard | princess
+  /teach court | the king helps the pilot who guards the princess
+  /walk court | king | helps | guards
 
 /worlds                 List worlds and fact counts
 /facts kingdom          Show recorded facts
@@ -195,6 +207,27 @@ class Session:
             return ""
         if t == "/help":
             return HELP
+        command, _, args = t.partition(" ")
+        if command == "/grammar":
+            return vocabulary(args)
+        if command == "/read":
+            return "Reading only\n" + "\n".join(map(describe, understand(args)))
+        if command == "/say":
+            return say(args)
+        if command == "/teach":
+            if raw.endswith("?"):
+                raise ValueError("Teach a statement, or use /read to inspect it.")
+            world, sep, sentence = args.partition("|")
+            if not sep:
+                raise ValueError("Try /teach court | the king helps the pilot")
+            world = world.strip()
+            added = self.mem.add_facts(world, understand(sentence.strip()))
+            self.clear()
+            return (
+                "Recorded in " + world + " — " + ", ".join(map(describe, added))
+                if added
+                else "Already recorded."
+            )
         if t == "/reset":
             self.__init__()
             return "Fresh session."
@@ -338,7 +371,7 @@ class Session:
             )
         if t.startswith("does "):
             self.clear()
-            for verb in VERBS:
+            for verb in VERBS + sorted(VERB_FORMS.difference(VERBS)):
                 stem = verb.removesuffix("s") if verb != "belongs to" else "belong to"
                 if stem == "choose":
                     continue

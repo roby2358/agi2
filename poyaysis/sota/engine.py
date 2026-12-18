@@ -143,9 +143,12 @@ class Memory:
         self.history.clear()
 
     def add(self, name, s):
+        return self.add_facts(name, [parse(x) for x in s.split(".") if x.strip()])
+
+    def add_facts(self, name, edges):
         if not re.fullmatch(r"[a-z][a-z -]*", name):
             raise ValueError("Use a plain world name.")
-        facts = list(dict.fromkeys(parse(x) for x in s.split(".") if x.strip()))
+        facts = list(dict.fromkeys(edges))
         if not facts:
             raise ValueError("Supply a sentence.")
         old = self.db.get(name, [])
