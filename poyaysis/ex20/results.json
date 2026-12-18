@@ -1,0 +1,165 @@
+{
+  "source": [
+    "governor",
+    "king",
+    "kingdom",
+    "province"
+  ],
+  "target": [
+    "alpha",
+    "beta",
+    "group",
+    "pack"
+  ],
+  "F": [
+    [
+      0.0,
+      0.9999550021248996,
+      0.0,
+      0.0
+    ],
+    [
+      0.9999450026998715,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.999950002424885
+    ],
+    [
+      0.0,
+      0.0,
+      0.9999600018999103,
+      0.0
+    ]
+  ],
+  "proposal": [
+    "beta",
+    "reports",
+    "alpha"
+  ],
+  "remove": [
+    [
+      "alpha",
+      "leads",
+      "pack"
+    ]
+  ],
+  "add": [
+    [
+      "beta",
+      "leads",
+      "pack"
+    ]
+  ],
+  "trials": [
+    {
+      "actual": "deputy",
+      "observed": [
+        [
+          "deputy",
+          "procedure",
+          "pack"
+        ]
+      ],
+      "expected": [
+        "beta"
+      ],
+      "always": [
+        "beta"
+      ],
+      "guarded": [
+        "beta"
+      ]
+    },
+    {
+      "actual": "deputy",
+      "observed": [],
+      "expected": [
+        "beta"
+      ],
+      "always": [
+        "beta"
+      ],
+      "guarded": null
+    },
+    {
+      "actual": "election",
+      "observed": [
+        [
+          "election",
+          "procedure",
+          "pack"
+        ]
+      ],
+      "expected": [
+        "delegate"
+      ],
+      "always": [
+        "beta"
+      ],
+      "guarded": null
+    },
+    {
+      "actual": "election",
+      "observed": [],
+      "expected": [
+        "delegate"
+      ],
+      "always": [
+        "beta"
+      ],
+      "guarded": null
+    },
+    {
+      "actual": "vacancy",
+      "observed": [
+        [
+          "vacancy",
+          "procedure",
+          "pack"
+        ]
+      ],
+      "expected": [],
+      "always": [
+        "beta"
+      ],
+      "guarded": null
+    },
+    {
+      "actual": "vacancy",
+      "observed": [],
+      "expected": [],
+      "always": [
+        "beta"
+      ],
+      "guarded": null
+    }
+  ],
+  "conflict": {
+    "actual": "deputy",
+    "observed": [
+      [
+        "beta",
+        "ineligible",
+        "pack"
+      ],
+      [
+        "deputy",
+        "procedure",
+        "pack"
+      ]
+    ],
+    "expected": [
+      "beta"
+    ],
+    "always": [
+      "beta"
+    ],
+    "guarded": null
+  }
+}

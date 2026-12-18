@@ -194,6 +194,18 @@ Compare maps among kingdoms, corporations, hospitals and packs. Extract connecte
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   78
+Status: Done
+ID: consequences-5g5t
+Created: 2026-12-18T06:52:10Z
+Updated: 2026-12-18T07:17:07Z
+
+Reasoning by analogy — Transfer relationships and event consequences
+
+First predict a missing reporting relationship. Then transport a succession event across aligned fictional organizations and compare the predicted state with a withheld outcome. Include elections and vacant positions. Measure accuracy and appropriate abstention while keeping proposals separate from assertions.
+
+See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
+----
 Priority:   70
 Status: Done
 ID: wkv-chunked-un6i
