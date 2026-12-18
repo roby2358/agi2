@@ -1,6 +1,6 @@
 # ex14 — Compile intertwiners into attention heads
 
-**Status** — Proposed experiment.
+**Status** — Completed. See [methods and results](NOTES.md).
 
 Given one or more maps F satisfying an intertwining equation, can we produce frozen transformer weights that execute the requested map on the requested entity with zero gradient updates?
 

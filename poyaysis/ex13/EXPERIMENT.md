@@ -1,6 +1,6 @@
 # ex13 — Do small trained transformers learn intertwiners?
 
-**Status** — Proposed experiment.
+**Status** — Run completed. See [NOTES.md](NOTES.md) for results, limitations and deviations from this plan.
 
 Can ordinary next-token training produce an attention head that carries a relational structure from one representation to another? If we find such a head, does the model actually use it to answer analogy questions?
 

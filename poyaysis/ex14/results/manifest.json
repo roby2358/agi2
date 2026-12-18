@@ -1,0 +1,91 @@
+{
+  "d": 83,
+  "width": 8,
+  "addresses": 6,
+  "margin": 20,
+  "heads": [
+    {
+      "group": 0,
+      "components": [
+        0,
+        8
+      ],
+      "rank": 8
+    },
+    {
+      "group": 0,
+      "components": [
+        8,
+        16
+      ],
+      "rank": 8
+    },
+    {
+      "group": 0,
+      "components": [
+        16,
+        24
+      ],
+      "rank": 8
+    },
+    {
+      "group": 0,
+      "components": [
+        24,
+        32
+      ],
+      "rank": 8
+    },
+    {
+      "group": 1,
+      "components": [
+        0,
+        8
+      ],
+      "rank": 8
+    },
+    {
+      "group": 1,
+      "components": [
+        8,
+        16
+      ],
+      "rank": 8
+    },
+    {
+      "group": 1,
+      "components": [
+        16,
+        24
+      ],
+      "rank": 8
+    },
+    {
+      "group": 1,
+      "components": [
+        24,
+        32
+      ],
+      "rank": 8
+    }
+  ],
+  "blocks": {
+    "source": [
+      0,
+      32
+    ],
+    "target": [
+      32,
+      64
+    ],
+    "keys": [
+      64,
+      71
+    ],
+    "queries": [
+      71,
+      83
+    ]
+  },
+  "parameters": 26809
+}

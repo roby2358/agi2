@@ -1,0 +1,101 @@
+[
+  {
+    "width": 32,
+    "mode": "known",
+    "head_error": 6.439177321060191e-16,
+    "group_error": 6.439177321060191e-16,
+    "probe": [
+      1.0,
+      1.0
+    ],
+    "retrieval": 1.0,
+    "routing": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "width": 32,
+    "mode": "pca31",
+    "head_error": 7.439157327144274e-16,
+    "group_error": 7.439157327144274e-16,
+    "probe": [
+      0.125,
+      0.125
+    ],
+    "retrieval": 1.0,
+    "routing": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "width": 32,
+    "mode": "pca8",
+    "head_error": 0.5758246970603687,
+    "group_error": 0.5758246970603687,
+    "probe": [
+      0.125,
+      0.125
+    ],
+    "retrieval": 0.375,
+    "routing": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "width": 8,
+    "mode": "known",
+    "head_error": 0.6122791252041928,
+    "group_error": 6.404064818033196e-16,
+    "probe": [
+      1.0,
+      1.0
+    ],
+    "retrieval": 1.0,
+    "routing": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "width": 8,
+    "mode": "pca31",
+    "head_error": 0.6099689499620189,
+    "group_error": 7.310900494747336e-16,
+    "probe": [
+      0.125,
+      0.125
+    ],
+    "retrieval": 1.0,
+    "routing": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "width": 8,
+    "mode": "pca8",
+    "head_error": 0.6740438175537178,
+    "group_error": 0.5758246970603687,
+    "probe": [
+      0.125,
+      0.125
+    ],
+    "retrieval": 0.375,
+    "routing": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "mode": "fourier8",
+    "group_error": 3.430567982234455e-16,
+    "probe": [
+      1.0,
+      1.0
+    ],
+    "retrieval": 1.0
+  }
+]
