@@ -1,0 +1,13 @@
+What is a governor?
+Who would that be in a corporation?
+And in a hospital?
+What do they all have in common?
+Does a governor issue medical protocols?
+spaceship | A captain commands a spaceship. An officer administers a section. A section belongs to a spaceship.
+Who on the spaceship is like a governor?
+Why?
+spaceship | A cadet administers a section.
+Who on the spaceship is like a governor?
+spaceship | An officer issues an order.
+Who on the spaceship is like a governor?
+Why?

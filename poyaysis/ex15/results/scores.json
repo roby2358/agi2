@@ -1,0 +1,662 @@
+{
+  "hard": {
+    "correct": 34,
+    "count": 34,
+    "full": 9,
+    "dialogs": 9,
+    "failures": []
+  },
+  "blind": {
+    "correct": 31,
+    "count": 34,
+    "full": 8,
+    "dialogs": 9,
+    "failures": [
+      [
+        "gap",
+        "What do they all have in common?",
+        "inspects",
+        "administers"
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "unknown",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "unknown",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ]
+    ]
+  },
+  "soft": {
+    "correct": 34,
+    "count": 34,
+    "full": 9,
+    "dialogs": 9,
+    "failures": []
+  },
+  "direct": {
+    "correct": 34,
+    "count": 34,
+    "full": 9,
+    "dialogs": 9,
+    "failures": []
+  },
+  "lookup": {
+    "correct": 8,
+    "count": 34,
+    "full": 1,
+    "dialogs": 9,
+    "failures": [
+      [
+        "live",
+        "Who would that be in a corporation?",
+        "unknown",
+        "manager"
+      ],
+      [
+        "live",
+        "And in a hospital?",
+        "unknown",
+        "chief physician"
+      ],
+      [
+        "live",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "live",
+        "Who on the spaceship is analogous to a governor?",
+        "unknown",
+        "officer"
+      ],
+      [
+        "live",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "swap",
+        "Who on the spaceship is analogous to a governor?",
+        "unknown",
+        "captain"
+      ],
+      [
+        "swap",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "rename",
+        "Who in a haven is analogous to a governor?",
+        "unknown",
+        "steward"
+      ],
+      [
+        "rename",
+        "And in a school?",
+        "unknown",
+        "department head"
+      ],
+      [
+        "topic",
+        "Who in a hospital is analogous to a manager?",
+        "unknown",
+        "chief physician"
+      ],
+      [
+        "topic",
+        "And in a school?",
+        "unknown",
+        "principal"
+      ],
+      [
+        "topic",
+        "Who in a kingdom is analogous to a department head?",
+        "unknown",
+        "governor"
+      ],
+      [
+        "twins",
+        "Who on the spaceship is analogous to a governor?",
+        "unknown",
+        "ambiguous"
+      ],
+      [
+        "twins",
+        "Who on the spaceship is analogous to a governor?",
+        "unknown",
+        "officer"
+      ],
+      [
+        "twins",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "denial",
+        "What is the corporate equivalent of a governor?",
+        "unknown",
+        "manager"
+      ],
+      [
+        "denial",
+        "What is the corporate equivalent of a governor?",
+        "unknown",
+        "manager"
+      ],
+      [
+        "gap",
+        "Who in a haven is analogous to a governor?",
+        "unknown",
+        "steward"
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "administers"
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "Who in a haven is analogous to a governor?",
+        "unknown",
+        "steward"
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "paraphrase",
+        "What is the corporate equivalent of a governor?",
+        "unknown",
+        "manager"
+      ],
+      [
+        "paraphrase",
+        "Who in a corporation is analogous to a governor?",
+        "unknown",
+        "manager"
+      ],
+      [
+        "paraphrase",
+        "And in a corporation?",
+        "unknown",
+        "manager"
+      ]
+    ]
+  },
+  "oracle": {
+    "correct": 34,
+    "count": 34,
+    "full": 9,
+    "dialogs": 9,
+    "failures": []
+  },
+  "wrong": {
+    "correct": 9,
+    "count": 34,
+    "full": 1,
+    "dialogs": 9,
+    "failures": [
+      [
+        "live",
+        "Who would that be in a corporation?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "live",
+        "And in a hospital?",
+        "director",
+        "chief physician"
+      ],
+      [
+        "live",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "live",
+        "Who on the spaceship is analogous to a governor?",
+        "captain",
+        "officer"
+      ],
+      [
+        "live",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "swap",
+        "Who on the spaceship is analogous to a governor?",
+        "officer",
+        "captain"
+      ],
+      [
+        "swap",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "rename",
+        "Who in a haven is analogous to a governor?",
+        "pilot",
+        "steward"
+      ],
+      [
+        "rename",
+        "And in a school?",
+        "principal",
+        "department head"
+      ],
+      [
+        "topic",
+        "Who in a hospital is analogous to a manager?",
+        "director",
+        "chief physician"
+      ],
+      [
+        "topic",
+        "And in a school?",
+        "school",
+        "principal"
+      ],
+      [
+        "topic",
+        "Who in a kingdom is analogous to a department head?",
+        "decree",
+        "governor"
+      ],
+      [
+        "twins",
+        "Who on the spaceship is analogous to a governor?",
+        "captain",
+        "officer"
+      ],
+      [
+        "twins",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "denial",
+        "What is the corporate equivalent of a governor?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "denial",
+        "What is the corporate equivalent of a governor?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "gap",
+        "Who in a haven is analogous to a governor?",
+        "pilot",
+        "steward"
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "administers"
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "Who in a haven is analogous to a governor?",
+        "pilot",
+        "steward"
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "paraphrase",
+        "What is the corporate equivalent of a governor?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "paraphrase",
+        "Who in a corporation is analogous to a governor?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "paraphrase",
+        "And in a corporation?",
+        "ceo",
+        "manager"
+      ]
+    ]
+  },
+  "shuffle": {
+    "correct": 9,
+    "count": 34,
+    "full": 1,
+    "dialogs": 9,
+    "failures": [
+      [
+        "live",
+        "Who would that be in a corporation?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "live",
+        "And in a hospital?",
+        "director",
+        "chief physician"
+      ],
+      [
+        "live",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "live",
+        "Who on the spaceship is analogous to a governor?",
+        "section",
+        "officer"
+      ],
+      [
+        "live",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "swap",
+        "Who on the spaceship is analogous to a governor?",
+        "officer",
+        "captain"
+      ],
+      [
+        "swap",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "rename",
+        "Who in a haven is analogous to a governor?",
+        "unknown",
+        "steward"
+      ],
+      [
+        "rename",
+        "And in a school?",
+        "policy",
+        "department head"
+      ],
+      [
+        "topic",
+        "Who in a hospital is analogous to a manager?",
+        "director",
+        "chief physician"
+      ],
+      [
+        "topic",
+        "And in a school?",
+        "school",
+        "principal"
+      ],
+      [
+        "topic",
+        "Who in a kingdom is analogous to a department head?",
+        "king",
+        "governor"
+      ],
+      [
+        "twins",
+        "Who on the spaceship is analogous to a governor?",
+        "order",
+        "officer"
+      ],
+      [
+        "twins",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "denial",
+        "What is the corporate equivalent of a governor?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "denial",
+        "What is the corporate equivalent of a governor?",
+        "unknown",
+        "manager"
+      ],
+      [
+        "gap",
+        "Who in a haven is analogous to a governor?",
+        "unknown",
+        "steward"
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "administers"
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "Who in a haven is analogous to a governor?",
+        "unknown",
+        "steward"
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "paraphrase",
+        "What is the corporate equivalent of a governor?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "paraphrase",
+        "Who in a corporation is analogous to a governor?",
+        "ceo",
+        "manager"
+      ],
+      [
+        "paraphrase",
+        "And in a corporation?",
+        "ceo",
+        "manager"
+      ]
+    ]
+  },
+  "reset": {
+    "correct": 21,
+    "count": 34,
+    "full": 2,
+    "dialogs": 9,
+    "failures": [
+      [
+        "live",
+        "Who would that be in a corporation?",
+        "clarify",
+        "manager"
+      ],
+      [
+        "live",
+        "And in a hospital?",
+        "clarify",
+        "chief physician"
+      ],
+      [
+        "live",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "live",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "swap",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "rename",
+        "And in a school?",
+        "clarify",
+        "department head"
+      ],
+      [
+        "topic",
+        "And in a school?",
+        "clarify",
+        "principal"
+      ],
+      [
+        "twins",
+        "Why?",
+        "clarify",
+        "explained"
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "administers"
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "What might be missing?",
+        "clarify",
+        [
+          "bay",
+          "belongs to",
+          "haven"
+        ]
+      ],
+      [
+        "gap",
+        "What do they all have in common?",
+        "clarify",
+        "subdivision"
+      ],
+      [
+        "paraphrase",
+        "And in a corporation?",
+        "clarify",
+        "manager"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "True-True": [
+    {
+      "nodes": {
+        "kingdom": "corporation",
+        "governor": "manager",
+        "province": "division",
+        "king": "ceo"
+      },
+      "verbs": {
+        "administers": "oversees",
+        "rules": "runs",
+        "belongs to": "belongs to"
+      },
+      "pairs": [
+        [
+          [
+            "governor",
+            "administers",
+            "province"
+          ],
+          [
+            "manager",
+            "oversees",
+            "division"
+          ]
+        ],
+        [
+          [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          [
+            "ceo",
+            "runs",
+            "corporation"
+          ]
+        ],
+        [
+          [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          [
+            "division",
+            "belongs to",
+            "corporation"
+          ]
+        ]
+      ],
+      "result": "manager",
+      "fit": {
+        "source": [
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.9999550021248996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999600018999103,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.999950002424885
+          ],
+          [
+            0.9999450026998715,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 1.7319613226033613e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 12,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              4
+            ],
+            "target": [
+              4,
+              8
+            ],
+            "keys": [
+              8,
+              10
+            ],
+            "queries": [
+              10,
+              12
+            ]
+          },
+          "parameters": 336
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.9999450026998715
+        ],
+        "hard": {
+          "error": 1.1102230246251565e-16,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999450026998714
+          ]
+        },
+        "soft": {
+          "error": 4.6086355807685295e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061060866408966e-09,
+            0.0,
+            0.0,
+            0.9999449985777907
+          ]
+        },
+        "wrong": {
+          "error": 1.4141428551242812,
+          "mass": 0.0,
+          "vector": [
+            0.9999550021248996,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      }
+    }
+  ],
+  "True-False": [
+    {
+      "nodes": {
+        "governor": "manager",
+        "province": "division",
+        "king": "ceo",
+        "kingdom": "corporation"
+      },
+      "verbs": {
+        "administers": "oversees",
+        "rules": "runs",
+        "belongs to": "belongs to"
+      },
+      "pairs": [
+        [
+          [
+            "governor",
+            "administers",
+            "province"
+          ],
+          [
+            "manager",
+            "oversees",
+            "division"
+          ]
+        ],
+        [
+          [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          [
+            "ceo",
+            "runs",
+            "corporation"
+          ]
+        ],
+        [
+          [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          [
+            "division",
+            "belongs to",
+            "corporation"
+          ]
+        ]
+      ],
+      "result": null,
+      "fit": {
+        "source": [
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 0.0,
+        "anchor": {}
+      }
+    }
+  ],
+  "False-True": [
+    {
+      "nodes": {
+        "kingdom": "corporation",
+        "governor": "manager",
+        "province": "division",
+        "king": "ceo"
+      },
+      "verbs": {
+        "administers": "oversees",
+        "rules": "runs",
+        "belongs to": "belongs to"
+      },
+      "pairs": [
+        [
+          [
+            "governor",
+            "administers",
+            "province"
+          ],
+          [
+            "manager",
+            "oversees",
+            "division"
+          ]
+        ],
+        [
+          [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          [
+            "ceo",
+            "runs",
+            "corporation"
+          ]
+        ],
+        [
+          [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          [
+            "division",
+            "belongs to",
+            "corporation"
+          ]
+        ]
+      ],
+      "result": "manager",
+      "fit": {
+        "source": [
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.9999550021248996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999600018999103,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.999950002424885
+          ],
+          [
+            0.9999450026998715,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 1.7319613226033613e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 12,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              4
+            ],
+            "target": [
+              4,
+              8
+            ],
+            "keys": [
+              8,
+              10
+            ],
+            "queries": [
+              10,
+              12
+            ]
+          },
+          "parameters": 336
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.9999450026998715
+        ],
+        "hard": {
+          "error": 1.1102230246251565e-16,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999450026998714
+          ]
+        },
+        "soft": {
+          "error": 4.6086355807685295e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061060866408966e-09,
+            0.0,
+            0.0,
+            0.9999449985777907
+          ]
+        },
+        "wrong": {
+          "error": 1.4141428551242812,
+          "mass": 0.0,
+          "vector": [
+            0.9999550021248996,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      }
+    }
+  ],
+  "False-False": [
+    {
+      "nodes": {
+        "governor": "manager",
+        "province": "division",
+        "king": "ceo",
+        "kingdom": "corporation"
+      },
+      "verbs": {
+        "administers": "oversees",
+        "rules": "runs",
+        "belongs to": "belongs to"
+      },
+      "pairs": [
+        [
+          [
+            "governor",
+            "administers",
+            "province"
+          ],
+          [
+            "manager",
+            "oversees",
+            "division"
+          ]
+        ],
+        [
+          [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          [
+            "ceo",
+            "runs",
+            "corporation"
+          ]
+        ],
+        [
+          [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          [
+            "division",
+            "belongs to",
+            "corporation"
+          ]
+        ]
+      ],
+      "result": null,
+      "fit": {
+        "source": [
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 0.0,
+        "anchor": {}
+      }
+    }
+  ]
+}

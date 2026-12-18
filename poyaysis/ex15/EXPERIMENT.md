@@ -1,6 +1,6 @@
 # ex15 — A conversational machine built from analogies
 
-**Status — Proposed.** Can a machine learn about a new world during a conversation, work out how its parts correspond to a familiar world, and answer a question nobody supplied an answer to?
+**Status — Completed. See [procedures and results](NOTES.md).** Can a machine learn about a new world during a conversation, work out how its parts correspond to a familiar world, and answer a question nobody supplied an answer to?
 
 Start with controlled English. Give the machine a grammar and a way to fit and execute analogies. Withhold the particular correspondences we want it to discover. Allow new facts, new maps and newly compiled weights during the conversation. Use no gradient updates.
 

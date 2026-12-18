@@ -1,0 +1,8634 @@
+{
+  "live": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "text": "What is a governor?",
+      "operation": [
+        "define",
+        "governor"
+      ],
+      "answer": [
+        "governor",
+        "administers",
+        "province"
+      ],
+      "reply": "A governor administers a province.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": []
+    },
+    {
+      "turn": 6,
+      "text": "Who would that be in a corporation?",
+      "operation": [
+        "map",
+        null,
+        "corporation"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "corporation"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "directive",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ],
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9999250051246575
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250051246575
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494973e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061040257758169e-09,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250010026592
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783116,
+          "mass": 0.0,
+          "vector": [
+            0.9999450035247671,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      },
+      "answer": "manager",
+      "reply": "A manager.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation"
+      ]
+    },
+    {
+      "turn": 7,
+      "text": "And in a hospital?",
+      "operation": [
+        "map",
+        null,
+        "hospital"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "hospital"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "hospital",
+            "governor": "chief physician",
+            "province": "ward",
+            "decree": "medical protocols",
+            "king": "director"
+          },
+          "verbs": {
+            "administers": "administers",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "chief physician",
+                "administers",
+                "ward"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "chief physician",
+                "issues",
+                "medical protocols"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "director",
+                "runs",
+                "hospital"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "ward",
+                "belongs to",
+                "hospital"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "chief physician",
+          "director",
+          "hospital",
+          "medical protocols",
+          "ward"
+        ],
+        "F": [
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "hospital"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.9999250051246575,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494974e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.9999250010026592,
+            2.061040257758169e-09,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783116,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.999945003524767,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "chief physician",
+          "hard": "chief physician",
+          "soft": "chief physician",
+          "wrong": "director"
+        }
+      },
+      "answer": "chief physician",
+      "reply": "A chief physician.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation",
+        "hospital"
+      ]
+    },
+    {
+      "turn": 8,
+      "text": "What do they all have in common?",
+      "operation": [
+        "shared"
+      ],
+      "patterns": [
+        [
+          "administers"
+        ],
+        [
+          "administers",
+          "belongs to"
+        ],
+        [
+          "issues"
+        ]
+      ],
+      "answer": "subdivision",
+      "reply": "Each administers a subdivision of a larger organization.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation",
+        "hospital"
+      ]
+    },
+    {
+      "turn": 9,
+      "text": "Does a governor issue medical protocols?",
+      "operation": [
+        "check",
+        "governor",
+        "issues",
+        "medical protocols"
+      ],
+      "related": [
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ],
+      "answer": "unknown",
+      "reply": "I know that a chief physician issues medical protocols. I have no evidence that a governor does.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation",
+        "hospital"
+      ]
+    },
+    {
+      "turn": 10,
+      "world": "spaceship",
+      "speaker": "human",
+      "text": "A captain commands a spaceship. An officer administers a section. A section belongs to a spaceship.",
+      "added": [
+        {
+          "turn": 10,
+          "sentence": "A captain commands a spaceship.",
+          "speaker": "human",
+          "edge": [
+            "captain",
+            "commands",
+            "spaceship"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        },
+        {
+          "turn": 10,
+          "sentence": "An officer administers a section.",
+          "speaker": "human",
+          "edge": [
+            "officer",
+            "administers",
+            "section"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        },
+        {
+          "turn": 10,
+          "sentence": "A section belongs to a spaceship.",
+          "speaker": "human",
+          "edge": [
+            "section",
+            "belongs to",
+            "spaceship"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "text": "Who on the spaceship is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "spaceship"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "spaceship"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "officer",
+            "province": "section",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "officer",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "captain",
+          "officer",
+          "section",
+          "spaceship"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999550021248996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999450026998715,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.999950002424885
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999600018999103,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 1.7319613226033613e-05,
+        "anchor": {
+          "kingdom": "spaceship"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 420
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.9999450026998715,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hard": {
+          "error": 1.1102230246251565e-16,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.9999450026998714,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.6086355807685295e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061060866408966e-09,
+            0.9999449985777907,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141428551242812,
+          "mass": 0.0,
+          "vector": [
+            0.9999550021248996,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "officer",
+          "hard": "officer",
+          "soft": "officer",
+          "wrong": "captain"
+        }
+      },
+      "answer": "officer",
+      "reply": "An officer.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "spaceship"
+      ]
+    },
+    {
+      "turn": 12,
+      "text": "Why?",
+      "operation": [
+        "why"
+      ],
+      "evidence": [
+        [
+          {
+            "turn": 1,
+            "sentence": "A governor administers a province.",
+            "speaker": "seed",
+            "edge": [
+              "governor",
+              "administers",
+              "province"
+            ],
+            "negative": false,
+            "world": "kingdom"
+          },
+          {
+            "turn": 10,
+            "sentence": "An officer administers a section.",
+            "speaker": "human",
+            "edge": [
+              "officer",
+              "administers",
+              "section"
+            ],
+            "negative": false,
+            "world": "spaceship"
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "sentence": "A province belongs to a kingdom.",
+            "speaker": "seed",
+            "edge": [
+              "province",
+              "belongs to",
+              "kingdom"
+            ],
+            "negative": false,
+            "world": "kingdom"
+          },
+          {
+            "turn": 10,
+            "sentence": "A section belongs to a spaceship.",
+            "speaker": "human",
+            "edge": [
+              "section",
+              "belongs to",
+              "spaceship"
+            ],
+            "negative": false,
+            "world": "spaceship"
+          }
+        ]
+      ],
+      "missing_verb": {
+        "captain": "administers"
+      },
+      "answer": "explained",
+      "reply": "An officer administers a section which belongs to a spaceship as a governor administers a province which belongs to a kingdom. I have no evidence that a captain administers anything.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "spaceship"
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "world": "spaceship",
+      "speaker": "human",
+      "text": "A captain administers a section. A section belongs to a spaceship. An officer commands a spaceship.",
+      "added": [
+        {
+          "turn": 5,
+          "sentence": "A captain administers a section.",
+          "speaker": "human",
+          "edge": [
+            "captain",
+            "administers",
+            "section"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        },
+        {
+          "turn": 5,
+          "sentence": "A section belongs to a spaceship.",
+          "speaker": "human",
+          "edge": [
+            "section",
+            "belongs to",
+            "spaceship"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        },
+        {
+          "turn": 5,
+          "sentence": "An officer commands a spaceship.",
+          "speaker": "human",
+          "edge": [
+            "officer",
+            "commands",
+            "spaceship"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "text": "Who on the spaceship is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "spaceship"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "spaceship"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "captain",
+            "province": "section",
+            "king": "officer"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "captain",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "officer",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "captain",
+          "officer",
+          "section",
+          "spaceship"
+        ],
+        "F": [
+          [
+            0.0,
+            0.9999450026998715,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999550021248996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.999950002424885
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999600018999103,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 1.7319613226033613e-05,
+        "anchor": {
+          "kingdom": "spaceship"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 420
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.9999450026998715,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hard": {
+          "error": 1.1102230246251565e-16,
+          "mass": 1.0,
+          "vector": [
+            0.9999450026998714,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.6086355807685295e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.9999449985777907,
+            2.061060866408966e-09,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141428551242812,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.9999550021248996,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "captain",
+          "hard": "captain",
+          "soft": "captain",
+          "wrong": "officer"
+        }
+      },
+      "answer": "captain",
+      "reply": "A captain.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "spaceship"
+      ]
+    },
+    {
+      "turn": 7,
+      "text": "Why?",
+      "operation": [
+        "why"
+      ],
+      "evidence": [
+        [
+          {
+            "turn": 1,
+            "sentence": "A governor administers a province.",
+            "speaker": "seed",
+            "edge": [
+              "governor",
+              "administers",
+              "province"
+            ],
+            "negative": false,
+            "world": "kingdom"
+          },
+          {
+            "turn": 5,
+            "sentence": "A captain administers a section.",
+            "speaker": "human",
+            "edge": [
+              "captain",
+              "administers",
+              "section"
+            ],
+            "negative": false,
+            "world": "spaceship"
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "sentence": "A province belongs to a kingdom.",
+            "speaker": "seed",
+            "edge": [
+              "province",
+              "belongs to",
+              "kingdom"
+            ],
+            "negative": false,
+            "world": "kingdom"
+          },
+          {
+            "turn": 5,
+            "sentence": "A section belongs to a spaceship.",
+            "speaker": "human",
+            "edge": [
+              "section",
+              "belongs to",
+              "spaceship"
+            ],
+            "negative": false,
+            "world": "spaceship"
+          }
+        ]
+      ],
+      "missing_verb": {
+        "officer": "administers"
+      },
+      "answer": "explained",
+      "reply": "A captain administers a section which belongs to a spaceship as a governor administers a province which belongs to a kingdom. I have no evidence that an officer administers anything.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "spaceship"
+      ]
+    }
+  ],
+  "rename": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "world": "haven",
+      "speaker": "human",
+      "text": "A bay belongs to a haven. A steward oversees a bay. A pilot commands a haven.",
+      "added": [
+        {
+          "turn": 5,
+          "sentence": "A bay belongs to a haven.",
+          "speaker": "human",
+          "edge": [
+            "bay",
+            "belongs to",
+            "haven"
+          ],
+          "negative": false,
+          "world": "haven"
+        },
+        {
+          "turn": 5,
+          "sentence": "A steward oversees a bay.",
+          "speaker": "human",
+          "edge": [
+            "steward",
+            "oversees",
+            "bay"
+          ],
+          "negative": false,
+          "world": "haven"
+        },
+        {
+          "turn": 5,
+          "sentence": "A pilot commands a haven.",
+          "speaker": "human",
+          "edge": [
+            "pilot",
+            "commands",
+            "haven"
+          ],
+          "negative": false,
+          "world": "haven"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "text": "Who in a haven is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "haven"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "haven"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "province": "bay",
+            "king": "pilot"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "bay",
+                "belongs to",
+                "haven"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "bay",
+          "haven",
+          "pilot",
+          "steward"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.999950002424885
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999600018999103,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999550021248996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999450026998715,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 1.7319613226033613e-05,
+        "anchor": {
+          "kingdom": "haven"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 420
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.9999450026998715,
+          0.0
+        ],
+        "hard": {
+          "error": 2.220446049250313e-16,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999450026998713,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.608635680069699e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.0,
+            0.0,
+            2.061060866408966e-09,
+            0.9999449985777906,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141428551242812,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.9999550021248996,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "steward",
+          "hard": "steward",
+          "soft": "steward",
+          "wrong": "pilot"
+        }
+      },
+      "answer": "steward",
+      "reply": "A steward.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven"
+      ]
+    },
+    {
+      "turn": 7,
+      "text": "And in a school?",
+      "operation": [
+        "map",
+        null,
+        "school"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "school"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "school",
+            "governor": "department head",
+            "province": "department",
+            "decree": "policy",
+            "king": "principal"
+          },
+          "verbs": {
+            "administers": "manages",
+            "issues": "issues",
+            "rules": "leads",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "department head",
+                "manages",
+                "department"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "department head",
+                "issues",
+                "policy"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "principal",
+                "leads",
+                "school"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "department",
+                "belongs to",
+                "school"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "department",
+          "department head",
+          "policy",
+          "principal",
+          "school"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ],
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "school"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.9999250051246575,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494974e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.0,
+            0.9999250010026592,
+            0.0,
+            2.061040257758169e-09,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783116,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.999945003524767,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "department head",
+          "hard": "department head",
+          "soft": "department head",
+          "wrong": "principal"
+        }
+      },
+      "answer": "department head",
+      "reply": "A department head.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven",
+        "school"
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "text": "Who in a hospital is analogous to a manager?",
+      "operation": [
+        "map",
+        "manager",
+        "hospital"
+      ],
+      "resolved": [
+        "corporation",
+        "manager",
+        "hospital"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "corporation": "hospital",
+            "ceo": "director",
+            "division": "ward",
+            "manager": "chief physician",
+            "directive": "medical protocols"
+          },
+          "verbs": {
+            "runs": "runs",
+            "belongs to": "belongs to",
+            "issues": "issues",
+            "oversees": "administers"
+          },
+          "pairs": [
+            [
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ],
+              [
+                "director",
+                "runs",
+                "hospital"
+              ]
+            ],
+            [
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ],
+              [
+                "ward",
+                "belongs to",
+                "hospital"
+              ]
+            ],
+            [
+              [
+                "manager",
+                "issues",
+                "directive"
+              ],
+              [
+                "chief physician",
+                "issues",
+                "medical protocols"
+              ]
+            ],
+            [
+              [
+                "manager",
+                "oversees",
+                "division"
+              ],
+              [
+                "chief physician",
+                "administers",
+                "ward"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "ceo",
+          "corporation",
+          "directive",
+          "division",
+          "manager"
+        ],
+        "target": [
+          "chief physician",
+          "director",
+          "hospital",
+          "medical protocols",
+          "ward"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250051246567
+          ],
+          [
+            0.9999450035247669,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999500032497844,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999200055246291,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497098,
+            0.0
+          ]
+        ],
+        "residual": 2.7384110567950443e-05,
+        "anchor": {
+          "corporation": "hospital"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "manager",
+        "distractor": "ceo",
+        "direct": [
+          0.9999250051246567,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hard": {
+          "error": 5.438823860736426e-16,
+          "mass": 1.0,
+          "vector": [
+            0.9999250051246562,
+            -2.2202795271756422e-16,
+            0.0,
+            -2.2202795271756424e-16,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.6085528814033725e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.9999250010026579,
+            2.0610400357302164e-09,
+            0.0,
+            -2.2202795180229676e-16,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783107,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.9999450035247668,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "chief physician",
+          "hard": "chief physician",
+          "soft": "chief physician",
+          "wrong": "director"
+        }
+      },
+      "answer": "chief physician",
+      "reply": "A chief physician.",
+      "topic": [
+        "corporation",
+        "manager"
+      ],
+      "comparison": [
+        "hospital"
+      ]
+    },
+    {
+      "turn": 6,
+      "text": "What is a king?",
+      "operation": [
+        "define",
+        "king"
+      ],
+      "answer": [
+        "king",
+        "rules",
+        "kingdom"
+      ],
+      "reply": "A king rules a kingdom.",
+      "topic": [
+        "kingdom",
+        "king"
+      ],
+      "comparison": []
+    },
+    {
+      "turn": 7,
+      "text": "And in a school?",
+      "operation": [
+        "map",
+        null,
+        "school"
+      ],
+      "resolved": [
+        "kingdom",
+        "king",
+        "school"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "school",
+            "governor": "department head",
+            "province": "department",
+            "decree": "policy",
+            "king": "principal"
+          },
+          "verbs": {
+            "administers": "manages",
+            "issues": "issues",
+            "rules": "leads",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "department head",
+                "manages",
+                "department"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "department head",
+                "issues",
+                "policy"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "principal",
+                "leads",
+                "school"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "department",
+                "belongs to",
+                "school"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "department",
+          "department head",
+          "policy",
+          "principal",
+          "school"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ],
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "school"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "king",
+        "distractor": "kingdom",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.9999450035247671,
+          0.0
+        ],
+        "hard": {
+          "error": 1.1102230246251565e-16,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.999945003524767,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.608630972898427e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999449994026863,
+            2.0610505629594575e-09
+          ]
+        },
+        "wrong": {
+          "error": 1.414139320955821,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497846
+          ]
+        },
+        "answers": {
+          "direct": "principal",
+          "hard": "principal",
+          "soft": "principal",
+          "wrong": "school"
+        }
+      },
+      "answer": "principal",
+      "reply": "A principal.",
+      "topic": [
+        "kingdom",
+        "king"
+      ],
+      "comparison": [
+        "school"
+      ]
+    },
+    {
+      "turn": 8,
+      "text": "Who in a kingdom is analogous to a department head?",
+      "operation": [
+        "map",
+        "department head",
+        "kingdom"
+      ],
+      "resolved": [
+        "school",
+        "department head",
+        "kingdom"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "school": "kingdom",
+            "department": "province",
+            "department head": "governor",
+            "policy": "decree",
+            "principal": "king"
+          },
+          "verbs": {
+            "belongs to": "belongs to",
+            "issues": "issues",
+            "manages": "administers",
+            "leads": "rules"
+          },
+          "pairs": [
+            [
+              [
+                "department",
+                "belongs to",
+                "school"
+              ],
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ]
+            ],
+            [
+              [
+                "department head",
+                "issues",
+                "policy"
+              ],
+              [
+                "governor",
+                "issues",
+                "decree"
+              ]
+            ],
+            [
+              [
+                "department head",
+                "manages",
+                "department"
+              ],
+              [
+                "governor",
+                "administers",
+                "province"
+              ]
+            ],
+            [
+              [
+                "principal",
+                "leads",
+                "school"
+              ],
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "department",
+          "department head",
+          "policy",
+          "principal",
+          "school"
+        ],
+        "target": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999200055246276,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999250051246553,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999450035247653,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.999950003249783
+          ],
+          [
+            0.9999350043497083,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056803152e-05,
+        "anchor": {
+          "school": "kingdom"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "department head",
+        "distractor": "policy",
+        "direct": [
+          0.0,
+          0.9999250051246553,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.9999250051246553,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.6085295408031725e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.06098873303984e-09,
+            0.999925001002657,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141039683566103,
+          "mass": 0.0,
+          "vector": [
+            0.9999200055246276,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "governor",
+          "hard": "governor",
+          "soft": "governor",
+          "wrong": "decree"
+        }
+      },
+      "answer": "governor",
+      "reply": "A governor.",
+      "topic": [
+        "school",
+        "department head"
+      ],
+      "comparison": [
+        "kingdom"
+      ]
+    }
+  ],
+  "fresh": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "text": "And in a hospital?",
+      "operation": [
+        "map",
+        null,
+        "hospital"
+      ],
+      "answer": "clarify",
+      "reply": "Which role or comparison do you mean?",
+      "topic": null,
+      "comparison": []
+    },
+    {
+      "turn": 6,
+      "text": "Why?",
+      "operation": [
+        "why"
+      ],
+      "answer": "clarify",
+      "reply": "Which role or comparison do you mean?",
+      "topic": null,
+      "comparison": []
+    },
+    {
+      "turn": 7,
+      "text": "What do they all have in common?",
+      "operation": [
+        "shared"
+      ],
+      "answer": "clarify",
+      "reply": "Which role or comparison do you mean?",
+      "topic": null,
+      "comparison": []
+    }
+  ],
+  "twins": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "world": "spaceship",
+      "speaker": "human",
+      "text": "A captain commands a spaceship. An officer administers a section. A section belongs to a spaceship. A cadet administers a section.",
+      "added": [
+        {
+          "turn": 5,
+          "sentence": "A captain commands a spaceship.",
+          "speaker": "human",
+          "edge": [
+            "captain",
+            "commands",
+            "spaceship"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        },
+        {
+          "turn": 5,
+          "sentence": "An officer administers a section.",
+          "speaker": "human",
+          "edge": [
+            "officer",
+            "administers",
+            "section"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        },
+        {
+          "turn": 5,
+          "sentence": "A section belongs to a spaceship.",
+          "speaker": "human",
+          "edge": [
+            "section",
+            "belongs to",
+            "spaceship"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        },
+        {
+          "turn": 5,
+          "sentence": "A cadet administers a section.",
+          "speaker": "human",
+          "edge": [
+            "cadet",
+            "administers",
+            "section"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "text": "Who on the spaceship is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "spaceship"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "spaceship"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "cadet",
+            "province": "section",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "cadet",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        },
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "officer",
+            "province": "section",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "officer",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ],
+      "answer": "ambiguous",
+      "reply": "Which do you mean, cadet or officer?",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": []
+    },
+    {
+      "turn": 7,
+      "world": "spaceship",
+      "speaker": "human",
+      "text": "An officer issues an order.",
+      "added": [
+        {
+          "turn": 7,
+          "sentence": "An officer issues an order.",
+          "speaker": "human",
+          "edge": [
+            "officer",
+            "issues",
+            "order"
+          ],
+          "negative": false,
+          "world": "spaceship"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "text": "Who on the spaceship is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "spaceship"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "spaceship"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "officer",
+            "province": "section",
+            "decree": "order",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "issues": "issues",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "officer",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "officer",
+                "issues",
+                "order"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "cadet",
+          "captain",
+          "officer",
+          "order",
+          "section",
+          "spaceship"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999450035247665,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999250051246568,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.9999200055246291,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497096,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497841,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.7384110567666667e-05,
+        "anchor": {
+          "kingdom": "spaceship"
+        },
+        "manifest": {
+          "d": 16,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              6
+            ],
+            "target": [
+              6,
+              12
+            ],
+            "keys": [
+              12,
+              14
+            ],
+            "queries": [
+              14,
+              16
+            ]
+          },
+          "parameters": 640
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.9999250051246568,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.9999250051246568,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494973e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.0,
+            2.0610402577581673e-09,
+            0.9999250010026585,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783107,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.9999450035247663,
+            -2.220323932544158e-16,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "officer",
+          "hard": "officer",
+          "soft": "officer",
+          "wrong": "captain"
+        }
+      },
+      "answer": "officer",
+      "reply": "An officer.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "spaceship"
+      ]
+    },
+    {
+      "turn": 9,
+      "text": "Why?",
+      "operation": [
+        "why"
+      ],
+      "evidence": [
+        [
+          {
+            "turn": 1,
+            "sentence": "A governor administers a province.",
+            "speaker": "seed",
+            "edge": [
+              "governor",
+              "administers",
+              "province"
+            ],
+            "negative": false,
+            "world": "kingdom"
+          },
+          {
+            "turn": 5,
+            "sentence": "An officer administers a section.",
+            "speaker": "human",
+            "edge": [
+              "officer",
+              "administers",
+              "section"
+            ],
+            "negative": false,
+            "world": "spaceship"
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "sentence": "A province belongs to a kingdom.",
+            "speaker": "seed",
+            "edge": [
+              "province",
+              "belongs to",
+              "kingdom"
+            ],
+            "negative": false,
+            "world": "kingdom"
+          },
+          {
+            "turn": 5,
+            "sentence": "A section belongs to a spaceship.",
+            "speaker": "human",
+            "edge": [
+              "section",
+              "belongs to",
+              "spaceship"
+            ],
+            "negative": false,
+            "world": "spaceship"
+          }
+        ],
+        [
+          {
+            "turn": 1,
+            "sentence": "A governor issues a decree.",
+            "speaker": "seed",
+            "edge": [
+              "governor",
+              "issues",
+              "decree"
+            ],
+            "negative": false,
+            "world": "kingdom"
+          },
+          {
+            "turn": 7,
+            "sentence": "An officer issues an order.",
+            "speaker": "human",
+            "edge": [
+              "officer",
+              "issues",
+              "order"
+            ],
+            "negative": false,
+            "world": "spaceship"
+          }
+        ]
+      ],
+      "missing_verb": {
+        "captain": "administers",
+        "cadet": "issues"
+      },
+      "answer": "explained",
+      "reply": "An officer administers a section which belongs to a spaceship as a governor administers a province which belongs to a kingdom. Also, an officer issues an order as a governor issues a decree. I have no evidence that a captain administers anything. I have no evidence that a cadet issues anything.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "spaceship"
+      ]
+    }
+  ],
+  "denial": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "text": "What is the corporate equivalent of a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "corporation"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "corporation"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "directive",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ],
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9999250051246575
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250051246575
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494973e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061040257758169e-09,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250010026592
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783116,
+          "mass": 0.0,
+          "vector": [
+            0.9999450035247671,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      },
+      "answer": "manager",
+      "reply": "A manager.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation"
+      ]
+    },
+    {
+      "turn": 6,
+      "text": "Does a governor issue medical protocols?",
+      "operation": [
+        "check",
+        "governor",
+        "issues",
+        "medical protocols"
+      ],
+      "related": [
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ],
+      "answer": "unknown",
+      "reply": "I know that a chief physician issues medical protocols. I have no evidence that a governor does.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation"
+      ]
+    },
+    {
+      "turn": 7,
+      "world": "kingdom",
+      "speaker": "human",
+      "text": "A governor does not issue medical protocols.",
+      "added": [
+        {
+          "turn": 7,
+          "sentence": "A governor does not issue medical protocols.",
+          "speaker": "human",
+          "edge": [
+            "governor",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": true,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "text": "Does a governor issue medical protocols?",
+      "operation": [
+        "check",
+        "governor",
+        "issues",
+        "medical protocols"
+      ],
+      "answer": "no",
+      "reply": "No. A governor does not issue medical protocols.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": []
+    },
+    {
+      "turn": 9,
+      "text": "What is the corporate equivalent of a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "corporation"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "corporation"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "medical protocols",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "directive",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999450035247665,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497841,
+            0.0,
+            0.0
+          ],
+          [
+            0.9999200055246291,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497096
+          ],
+          [
+            0.0,
+            0.9999250051246568,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.7384110567666667e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 16,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              6
+            ],
+            "target": [
+              6,
+              12
+            ],
+            "keys": [
+              12,
+              14
+            ],
+            "queries": [
+              14,
+              16
+            ]
+          },
+          "parameters": 640
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9999250051246568,
+          0.0
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250051246568,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494973e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.0610402577581673e-09,
+            0.0,
+            -4.57642869768497e-25,
+            0.0,
+            0.9999250010026585,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783105,
+          "mass": 0.0,
+          "vector": [
+            0.9999450035247663,
+            0.0,
+            -2.220323932544158e-16,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      },
+      "answer": "manager",
+      "reply": "A manager.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation"
+      ]
+    }
+  ],
+  "gap": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "world": "haven",
+      "speaker": "human",
+      "text": "A pilot commands a haven. A steward oversees a bay. A steward inspects a haven.",
+      "added": [
+        {
+          "turn": 5,
+          "sentence": "A pilot commands a haven.",
+          "speaker": "human",
+          "edge": [
+            "pilot",
+            "commands",
+            "haven"
+          ],
+          "negative": false,
+          "world": "haven"
+        },
+        {
+          "turn": 5,
+          "sentence": "A steward oversees a bay.",
+          "speaker": "human",
+          "edge": [
+            "steward",
+            "oversees",
+            "bay"
+          ],
+          "negative": false,
+          "world": "haven"
+        },
+        {
+          "turn": 5,
+          "sentence": "A steward inspects a haven.",
+          "speaker": "human",
+          "edge": [
+            "steward",
+            "inspects",
+            "haven"
+          ],
+          "negative": false,
+          "world": "haven"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "world": "kingdom",
+      "speaker": "human",
+      "text": "A governor inspects a kingdom.",
+      "added": [
+        {
+          "turn": 6,
+          "sentence": "A governor inspects a kingdom.",
+          "speaker": "human",
+          "edge": [
+            "governor",
+            "inspects",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "text": "Who in a haven is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "haven"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "haven"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "province": "bay",
+            "king": "pilot"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "inspects": "inspects",
+            "rules": "commands"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "inspects",
+                "kingdom"
+              ],
+              [
+                "steward",
+                "inspects",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "bay",
+          "haven",
+          "pilot",
+          "steward"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999450026998702
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999600018999093,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999550021248987,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999500024248837,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 1.7319613226290003e-05,
+        "anchor": {
+          "kingdom": "haven"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 420
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.9999500024248837,
+          0.0
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500024248837,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.608653951493921e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.0,
+            0.0,
+            2.0610608664089644e-09,
+            0.9999499983027824,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141463904504834,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.9999550021248987,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "steward",
+          "hard": "steward",
+          "soft": "steward",
+          "wrong": "pilot"
+        }
+      },
+      "answer": "steward",
+      "reply": "A steward.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven"
+      ]
+    },
+    {
+      "turn": 8,
+      "text": "What do they all have in common?",
+      "operation": [
+        "shared"
+      ],
+      "patterns": [
+        [
+          "administers"
+        ],
+        [
+          "inspects"
+        ]
+      ],
+      "answer": "administers",
+      "reply": "Each administers something.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven"
+      ]
+    },
+    {
+      "turn": 9,
+      "text": "What might be missing?",
+      "operation": [
+        "gap"
+      ],
+      "hypothesis": [
+        "bay",
+        "belongs to",
+        "haven"
+      ],
+      "basis": {
+        "turn": 1,
+        "sentence": "A province belongs to a kingdom.",
+        "speaker": "seed",
+        "edge": [
+          "province",
+          "belongs to",
+          "kingdom"
+        ],
+        "negative": false,
+        "world": "kingdom"
+      },
+      "answer": [
+        "bay",
+        "belongs to",
+        "haven"
+      ],
+      "reply": "Perhaps a bay belongs to a haven, by analogy with the fact that a province belongs to a kingdom.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven"
+      ]
+    },
+    {
+      "turn": 10,
+      "text": "What might be missing?",
+      "operation": [
+        "gap"
+      ],
+      "hypothesis": [
+        "bay",
+        "belongs to",
+        "haven"
+      ],
+      "basis": {
+        "turn": 1,
+        "sentence": "A province belongs to a kingdom.",
+        "speaker": "seed",
+        "edge": [
+          "province",
+          "belongs to",
+          "kingdom"
+        ],
+        "negative": false,
+        "world": "kingdom"
+      },
+      "answer": [
+        "bay",
+        "belongs to",
+        "haven"
+      ],
+      "reply": "Perhaps a bay belongs to a haven, by analogy with the fact that a province belongs to a kingdom.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven"
+      ]
+    },
+    {
+      "turn": 11,
+      "world": "haven",
+      "speaker": "human",
+      "text": "A bay belongs to a haven.",
+      "added": [
+        {
+          "turn": 11,
+          "sentence": "A bay belongs to a haven.",
+          "speaker": "human",
+          "edge": [
+            "bay",
+            "belongs to",
+            "haven"
+          ],
+          "negative": false,
+          "world": "haven"
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "text": "Who in a haven is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "haven"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "haven"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "province": "bay",
+            "king": "pilot"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "inspects": "inspects",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "inspects",
+                "kingdom"
+              ],
+              [
+                "steward",
+                "inspects",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "bay",
+                "belongs to",
+                "haven"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "bay",
+          "haven",
+          "pilot",
+          "steward"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999550019749155
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.999960001749925,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999550019749153,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999550019749153,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 1.2246897602508523e-05,
+        "anchor": {
+          "kingdom": "haven"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 420
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.9999550019749153,
+          0.0
+        ],
+        "hard": {
+          "error": 1.1102230246251565e-16,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999550019749154,
+            0.0
+          ]
+        },
+        "soft": {
+          "error": 4.60867232209937e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            0.0,
+            0.0,
+            2.061060866099826e-09,
+            0.9999549978527934,
+            0.0
+          ]
+        },
+        "wrong": {
+          "error": 1.4141499255557404,
+          "mass": 0.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.9999550019749154,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "steward",
+          "hard": "steward",
+          "soft": "steward",
+          "wrong": "pilot"
+        }
+      },
+      "answer": "steward",
+      "reply": "A steward.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven"
+      ]
+    },
+    {
+      "turn": 13,
+      "text": "What do they all have in common?",
+      "operation": [
+        "shared"
+      ],
+      "patterns": [
+        [
+          "administers"
+        ],
+        [
+          "administers",
+          "belongs to"
+        ],
+        [
+          "inspects"
+        ]
+      ],
+      "answer": "subdivision",
+      "reply": "Each administers a subdivision of a larger organization.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "haven"
+      ]
+    }
+  ],
+  "paraphrase": [
+    {
+      "turn": 1,
+      "world": "kingdom",
+      "speaker": "seed",
+      "text": "A king rules a kingdom. A governor administers a province. A province belongs to a kingdom. A governor issues a decree.",
+      "added": [
+        {
+          "turn": 1,
+          "sentence": "A king rules a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "king",
+            "rules",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor administers a province.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "administers",
+            "province"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A province belongs to a kingdom.",
+          "speaker": "seed",
+          "edge": [
+            "province",
+            "belongs to",
+            "kingdom"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        },
+        {
+          "turn": 1,
+          "sentence": "A governor issues a decree.",
+          "speaker": "seed",
+          "edge": [
+            "governor",
+            "issues",
+            "decree"
+          ],
+          "negative": false,
+          "world": "kingdom"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "world": "corporation",
+      "speaker": "seed",
+      "text": "A CEO runs a corporation. A manager oversees a division. A division belongs to a corporation. A manager issues a directive.",
+      "added": [
+        {
+          "turn": 2,
+          "sentence": "A CEO runs a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "ceo",
+            "runs",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager oversees a division.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "oversees",
+            "division"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A division belongs to a corporation.",
+          "speaker": "seed",
+          "edge": [
+            "division",
+            "belongs to",
+            "corporation"
+          ],
+          "negative": false,
+          "world": "corporation"
+        },
+        {
+          "turn": 2,
+          "sentence": "A manager issues a directive.",
+          "speaker": "seed",
+          "edge": [
+            "manager",
+            "issues",
+            "directive"
+          ],
+          "negative": false,
+          "world": "corporation"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "world": "school",
+      "speaker": "seed",
+      "text": "A principal leads a school. A department head manages a department. A department belongs to a school. A department head issues a policy.",
+      "added": [
+        {
+          "turn": 3,
+          "sentence": "A principal leads a school.",
+          "speaker": "seed",
+          "edge": [
+            "principal",
+            "leads",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head manages a department.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "manages",
+            "department"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department belongs to a school.",
+          "speaker": "seed",
+          "edge": [
+            "department",
+            "belongs to",
+            "school"
+          ],
+          "negative": false,
+          "world": "school"
+        },
+        {
+          "turn": 3,
+          "sentence": "A department head issues a policy.",
+          "speaker": "seed",
+          "edge": [
+            "department head",
+            "issues",
+            "policy"
+          ],
+          "negative": false,
+          "world": "school"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "world": "hospital",
+      "speaker": "seed",
+      "text": "A director runs a hospital. A chief physician administers a ward. A ward belongs to a hospital. A chief physician issues medical protocols. A director inspects a ward.",
+      "added": [
+        {
+          "turn": 4,
+          "sentence": "A director runs a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "runs",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician administers a ward.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "administers",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A ward belongs to a hospital.",
+          "speaker": "seed",
+          "edge": [
+            "ward",
+            "belongs to",
+            "hospital"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A chief physician issues medical protocols.",
+          "speaker": "seed",
+          "edge": [
+            "chief physician",
+            "issues",
+            "medical protocols"
+          ],
+          "negative": false,
+          "world": "hospital"
+        },
+        {
+          "turn": 4,
+          "sentence": "A director inspects a ward.",
+          "speaker": "seed",
+          "edge": [
+            "director",
+            "inspects",
+            "ward"
+          ],
+          "negative": false,
+          "world": "hospital"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "text": "What is the corporate equivalent of a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "corporation"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "corporation"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "directive",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ],
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9999250051246575
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250051246575
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494973e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061040257758169e-09,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250010026592
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783116,
+          "mass": 0.0,
+          "vector": [
+            0.9999450035247671,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      },
+      "answer": "manager",
+      "reply": "A manager.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation"
+      ]
+    },
+    {
+      "turn": 6,
+      "text": "Who in a corporation is analogous to a governor?",
+      "operation": [
+        "map",
+        "governor",
+        "corporation"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "corporation"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "directive",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ],
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9999250051246575
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250051246575
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494973e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061040257758169e-09,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250010026592
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783116,
+          "mass": 0.0,
+          "vector": [
+            0.9999450035247671,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      },
+      "answer": "manager",
+      "reply": "A manager.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation"
+      ]
+    },
+    {
+      "turn": 7,
+      "text": "And in a corporation?",
+      "operation": [
+        "map",
+        null,
+        "corporation"
+      ],
+      "resolved": [
+        "kingdom",
+        "governor",
+        "corporation"
+      ],
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ],
+      "compiled": {
+        "source": [
+          "decree",
+          "governor",
+          "king",
+          "kingdom",
+          "province"
+        ],
+        "target": [
+          "ceo",
+          "corporation",
+          "directive",
+          "division",
+          "manager"
+        ],
+        "F": [
+          [
+            0.0,
+            0.0,
+            0.9999450035247671,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.9999500032497847,
+            0.0
+          ],
+          [
+            0.9999200055246299,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999350043497104
+          ],
+          [
+            0.0,
+            0.9999250051246575,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "residual": 2.738411056738289e-05,
+        "anchor": {
+          "kingdom": "corporation"
+        },
+        "manifest": {
+          "d": 14,
+          "width": 2,
+          "addresses": 2,
+          "margin": 20,
+          "heads": [
+            {
+              "group": 0,
+              "components": [
+                0,
+                2
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                2,
+                4
+              ],
+              "rank": 2
+            },
+            {
+              "group": 0,
+              "components": [
+                4,
+                5
+              ],
+              "rank": 1
+            }
+          ],
+          "blocks": {
+            "source": [
+              0,
+              5
+            ],
+            "target": [
+              5,
+              10
+            ],
+            "keys": [
+              10,
+              12
+            ],
+            "queries": [
+              12,
+              14
+            ]
+          },
+          "parameters": 532
+        },
+        "role": "governor",
+        "distractor": "king",
+        "direct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9999250051246575
+        ],
+        "hard": {
+          "error": 0.0,
+          "mass": 1.0,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250051246575
+          ]
+        },
+        "soft": {
+          "error": 4.608552583494973e-09,
+          "mass": 0.9999999958776926,
+          "vector": [
+            2.061040257758169e-09,
+            0.0,
+            0.0,
+            0.0,
+            0.9999250010026592
+          ]
+        },
+        "wrong": {
+          "error": 1.4141216446783116,
+          "mass": 0.0,
+          "vector": [
+            0.9999450035247671,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "answers": {
+          "direct": "manager",
+          "hard": "manager",
+          "soft": "manager",
+          "wrong": "ceo"
+        }
+      },
+      "answer": "manager",
+      "reply": "A manager.",
+      "topic": [
+        "kingdom",
+        "governor"
+      ],
+      "comparison": [
+        "corporation"
+      ]
+    }
+  ],
+  "blind-live": [
+    {
+      "turn": 6,
+      "answer": "manager",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "answer": "chief physician",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "hospital",
+            "governor": "chief physician",
+            "province": "ward",
+            "decree": "medical protocols",
+            "king": "director"
+          },
+          "verbs": {
+            "administers": "administers",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "chief physician",
+                "administers",
+                "ward"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "chief physician",
+                "issues",
+                "medical protocols"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "director",
+                "runs",
+                "hospital"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "ward",
+                "belongs to",
+                "hospital"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "answer": "officer",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "officer",
+            "province": "section",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "officer",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blind-swap": [
+    {
+      "turn": 6,
+      "answer": "captain",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "captain",
+            "province": "section",
+            "king": "officer"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "captain",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "officer",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blind-rename": [
+    {
+      "turn": 6,
+      "answer": "steward",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "province": "bay",
+            "king": "pilot"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "bay",
+                "belongs to",
+                "haven"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "answer": "department head",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "school",
+            "governor": "department head",
+            "province": "department",
+            "decree": "policy",
+            "king": "principal"
+          },
+          "verbs": {
+            "administers": "manages",
+            "issues": "issues",
+            "rules": "leads",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "department head",
+                "manages",
+                "department"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "department head",
+                "issues",
+                "policy"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "principal",
+                "leads",
+                "school"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "department",
+                "belongs to",
+                "school"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blind-topic": [
+    {
+      "turn": 5,
+      "answer": "chief physician",
+      "candidates": [
+        {
+          "nodes": {
+            "corporation": "hospital",
+            "ceo": "director",
+            "division": "ward",
+            "manager": "chief physician",
+            "directive": "medical protocols"
+          },
+          "verbs": {
+            "runs": "runs",
+            "belongs to": "belongs to",
+            "issues": "issues",
+            "oversees": "administers"
+          },
+          "pairs": [
+            [
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ],
+              [
+                "director",
+                "runs",
+                "hospital"
+              ]
+            ],
+            [
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ],
+              [
+                "ward",
+                "belongs to",
+                "hospital"
+              ]
+            ],
+            [
+              [
+                "manager",
+                "issues",
+                "directive"
+              ],
+              [
+                "chief physician",
+                "issues",
+                "medical protocols"
+              ]
+            ],
+            [
+              [
+                "manager",
+                "oversees",
+                "division"
+              ],
+              [
+                "chief physician",
+                "administers",
+                "ward"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "answer": "principal",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "school",
+            "governor": "department head",
+            "province": "department",
+            "decree": "policy",
+            "king": "principal"
+          },
+          "verbs": {
+            "administers": "manages",
+            "issues": "issues",
+            "rules": "leads",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "department head",
+                "manages",
+                "department"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "department head",
+                "issues",
+                "policy"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "principal",
+                "leads",
+                "school"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "department",
+                "belongs to",
+                "school"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "answer": "governor",
+      "candidates": [
+        {
+          "nodes": {
+            "school": "kingdom",
+            "department": "province",
+            "department head": "governor",
+            "policy": "decree",
+            "principal": "king"
+          },
+          "verbs": {
+            "belongs to": "belongs to",
+            "issues": "issues",
+            "manages": "administers",
+            "leads": "rules"
+          },
+          "pairs": [
+            [
+              [
+                "department",
+                "belongs to",
+                "school"
+              ],
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ]
+            ],
+            [
+              [
+                "department head",
+                "issues",
+                "policy"
+              ],
+              [
+                "governor",
+                "issues",
+                "decree"
+              ]
+            ],
+            [
+              [
+                "department head",
+                "manages",
+                "department"
+              ],
+              [
+                "governor",
+                "administers",
+                "province"
+              ]
+            ],
+            [
+              [
+                "principal",
+                "leads",
+                "school"
+              ],
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blind-fresh": [],
+  "blind-twins": [
+    {
+      "turn": 6,
+      "answer": "ambiguous",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "cadet",
+            "province": "section",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "cadet",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        },
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "officer",
+            "province": "section",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "officer",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "answer": "officer",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "spaceship",
+            "governor": "officer",
+            "province": "section",
+            "decree": "order",
+            "king": "captain"
+          },
+          "verbs": {
+            "administers": "administers",
+            "issues": "issues",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "officer",
+                "administers",
+                "section"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "officer",
+                "issues",
+                "order"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "captain",
+                "commands",
+                "spaceship"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "section",
+                "belongs to",
+                "spaceship"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blind-denial": [
+    {
+      "turn": 5,
+      "answer": "manager",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "answer": "manager",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blind-gap": [
+    {
+      "turn": 7,
+      "answer": "steward",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "province": "bay",
+            "king": "pilot"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "inspects": "inspects",
+            "rules": "commands"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "inspects",
+                "kingdom"
+              ],
+              [
+                "steward",
+                "inspects",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ]
+          ]
+        },
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "decree": "bay",
+            "king": "pilot"
+          },
+          "verbs": {
+            "inspects": "inspects",
+            "issues": "oversees",
+            "rules": "commands"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "inspects",
+                "kingdom"
+              ],
+              [
+                "steward",
+                "inspects",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ]
+          ]
+        },
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "decree": "bay",
+            "province": "pilot"
+          },
+          "verbs": {
+            "inspects": "inspects",
+            "issues": "oversees",
+            "belongs to": "commands"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "inspects",
+                "kingdom"
+              ],
+              [
+                "steward",
+                "inspects",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "answer": "steward",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "haven",
+            "governor": "steward",
+            "province": "bay",
+            "king": "pilot"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "inspects": "inspects",
+            "rules": "commands",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "steward",
+                "oversees",
+                "bay"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "inspects",
+                "kingdom"
+              ],
+              [
+                "steward",
+                "inspects",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "pilot",
+                "commands",
+                "haven"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "bay",
+                "belongs to",
+                "haven"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blind-paraphrase": [
+    {
+      "turn": 5,
+      "answer": "manager",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "answer": "manager",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "answer": "manager",
+      "candidates": [
+        {
+          "nodes": {
+            "kingdom": "corporation",
+            "governor": "manager",
+            "province": "division",
+            "decree": "directive",
+            "king": "ceo"
+          },
+          "verbs": {
+            "administers": "oversees",
+            "issues": "issues",
+            "rules": "runs",
+            "belongs to": "belongs to"
+          },
+          "pairs": [
+            [
+              [
+                "governor",
+                "administers",
+                "province"
+              ],
+              [
+                "manager",
+                "oversees",
+                "division"
+              ]
+            ],
+            [
+              [
+                "governor",
+                "issues",
+                "decree"
+              ],
+              [
+                "manager",
+                "issues",
+                "directive"
+              ]
+            ],
+            [
+              [
+                "king",
+                "rules",
+                "kingdom"
+              ],
+              [
+                "ceo",
+                "runs",
+                "corporation"
+              ]
+            ],
+            [
+              [
+                "province",
+                "belongs to",
+                "kingdom"
+              ],
+              [
+                "division",
+                "belongs to",
+                "corporation"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
