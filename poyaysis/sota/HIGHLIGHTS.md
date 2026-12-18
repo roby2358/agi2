@@ -2,11 +2,12 @@
 
 **We can discover a correspondence, compile it into attention weights, use it in a new conversation and revise it when the evidence changes.** The hardest question is how far the correspondence carries. A king and an alpha can both lead a group. When the alpha dies, who takes over?
 
-That question ties together 36 experiments. Three results stand out.
+That question ties together 42 experiments. Four results stand out.
 
 - A reusable operation crossed domains with just two instructions. It answered all 21 questions that required a second hop in unfamiliar reporting hierarchies. [Ex01](../ex01/two-hop-linear-attention.md)
 - A rank-one update changed the answer reached through two analogies. Removing it restored the original answers across the whole map. [Ex31](../ex31/NOTES.md)
 - A search found the right configuration of maps in 60 out of 60 trials. A change invisible to the available evidence fooled it in all 60. [Ex36](../ex36/NOTES.md)
+- Following recorded edges recovered all 281 two-step paths in a controlled test. A dense operator recovered 11. That difference shaped how SOTA answers questions. [Ex38](../ex38/NOTES.md)
 
 ## What can travel from one world to another?
 
@@ -62,15 +63,42 @@ Sometimes two competing interpretations lead to the same final answer. Spending 
 
 Planning raised accuracy from 65.2% to 81.7% over first missing, while confident errors also rose. The planner knew the simulated reply probabilities. The REPL's `/ask` uses a simpler heuristic that looks for a duty dividing the contenders.
 
+## Can a word vector tell us where a path leads?
+
+Start with two facts. A king helps a pilot. The pilot helps a princess. We can reach the princess in two steps. We still have no evidence that the king helps her directly.
+
+In a small test, we paired the starting roles of two four-role chains and followed the same number of steps in each. That recovered **12 of 12 withheld correspondences** across four transfers. Each role had a unique position. Real story words can lead to many places. [Ex37](../ex37/NOTES.md)
+
+We tested 281 two-step paths where each step had a single destination. A 512-dimensional operator recovered 11 endpoints. Decoding the intermediate word and starting again recovered 13. Following the stored edges recovered all 281. The edges were available to all three methods. This measured how faithfully they preserved known paths. [Ex38](../ex38/NOTES.md)
+
+Branching exposed a subtler problem. We followed the recorded edges from *cart* exactly, combined the destination vectors and asked which word was closest. **Forest won, even though no eligible path reached it.** SOTA's `/walk` keeps each reachable destination separate and shows a path to it.
+
 ## What changes at 10,000 words?
 
 The current story index covers **10,000 surface forms from 98,000 stories**, including the original 3,000 primer entries. Every entry has a relation and at least one similarity link. The graph includes names, inflections and adjacent-word contexts. Two words can score well because stories often describe both as “big.” Use `/why` to see the evidence. [Index builder](build_index.py) · [Search](routes.py)
 
 Coverage, retrieval and choosing the right answer have behaved quite differently.
 
-- In the earlier 3,000-word story test, 2,714 words were connected. Only 10 of 22 hand-checked answers appeared in the top three. Reading the relevant passage recovered 17. Those figures belong to the earlier index. The expanded index has a coverage check and no comparable accuracy estimate yet. [Ex25](../ex25/NOTES.md)
+- In the earlier 3,000-word story test, 2,714 words were connected. Only 10 of 22 hand-checked answers appeared in the top three. Reading the relevant passage recovered 17. Those figures belong to the earlier index. The newer missing-link tests below ask a different question. [Ex25](../ex25/NOTES.md)
 - On synthetic 3,000-node graphs with shared labels, widening the search from three to ten candidates recovered 145 instead of 136 of 150 reference answers on small slices. Exact decisions on the full graphs fell from 81 to 76 out of 120. More routes brought more plausible rivals. [Ex26](../ex26/NOTES.md)
 - For binary relations and injective maps, normalized geometric error and simple overlap gave the same ordering. The two scores are monotone transformations of each other under those assumptions. This gives us a reason to use the cheaper overlap score in SOTA. [Ex33](../ex33/NOTES.md)
+
+At 10,000 words, storing the sparse context vectors took **8.4 MB**. The 512-dimensional vectors took **20.5 MB**. Both took about 0.6 ms per query in a batched retrieval test. We could afford to keep the individual contexts. [Ex41](../ex41/NOTES.md)
+
+## Can neighbors predict a missing link?
+
+We hid pairs of words in both directions across every relation before building the vectors. Then we asked the 16 nearest neighbors of each source word to vote for destinations they had seen with the requested relation. Each neighbor contributed its cosine similarity. For comparison, we also ranked destinations by how many distinct sources pointed to them. [Ex39](../ex39/NOTES.md)
+
+On the same 750 held-out questions, how often did the hidden word appear?
+
+| Vocabulary | First choice by vote | Top ten by vote | Top ten by popularity |
+|---|---:|---:|---:|
+| 3,000 | 111 | 267 | 191 |
+| 10,000 | 108 | 246 | 192 |
+
+Five answers entered the top ten as the vocabulary grew, while 26 fell out. *Drawings in journal* moved from 13th to 7th. *Arrived in forest* slipped from 3rd to 14th. On a separate sample of 1,500 questions about newly added words, **popularity beat neighbor voting in all three evidence bands**. These scores measure recovery of story fragments. Other completions can also make sense. [Ex41](../ex41/NOTES.md)
+
+Can we trust a winner with twice the runner-up's score? On a separate 750-question validation set, only 27 suggestions had that much of a lead. The winner matched 14 hidden words. Popularity alone matched 13 on those same questions. That's why `/suggest` shows the votes and the popularity ranking side by side and leaves the scores uncalibrated. [Ex40](../ex40/NOTES.md) · [Ex42](../ex42/NOTES.md)
 
 ## The experiment that most changed how we interpret agreement
 
@@ -98,5 +126,18 @@ Who in green is like a rover?
 ```
 
 The rover and scout share guarding. The scout and guide share helping. The route scores 0.5 × 0.85 × 0.5 = **0.2125**. The guide is an indirect candidate. We still have no evidence that the guide guards anything.
+
+Try the distinction between following evidence and proposing a hypothesis. [Ex42](../ex42/NOTES.md)
+
+```text
+court | A king helps a pilot. A pilot helps a princess.
+/walk court | king | helps | helps
+/facts court
+/suggest dog on
+/why
+/contenders
+```
+
+The walk shows king → pilot → princess. The court still has exactly two facts. The story neighbors suggest *ground*, *hill* and *floor*. Popularity puts *floor* second and *table* third. Use `/why` to see which neighbors backed each suggestion. None of those guesses enters memory.
 
 For a reversible edit, ask “Who in a fleet is like a king?” Repeat after `/install` and again after `/rollback`. To explore the story graph, try `/search dog to tiger` and `/why`. The [REPL guide](README.md) describes the supported language and search limits.
