@@ -10,6 +10,31 @@ That question ties together 50 experiments. Five results stand out.
 - Following recorded edges recovered all 281 two-step paths in a controlled test. A dense operator recovered 11. That difference shaped how SOTA answers questions. [Ex38](../ex38/NOTES.md)
 - Three grammatical interpretations agreed on 29 sentences. The machine found a question that separated all three in a controlled language. [Ex49](../ex49/NOTES.md)
 
+## How did SOTA learn to ask “Who guards the princess?”
+
+> The king helps the pilot who calls the queen and guards the princess.
+
+The king helps the pilot. The pilot calls the queen. Both readings agree so far. Only the last duty is disputed. **The reader can ask about that one edge while keeping everything else it understood.** Three lines of work came together in [Ex50](../ex50/NOTES.md).
+
+| What the reader needs | Experiments that led there |
+|---|---|
+| Keep several readings alive | [Ex15](../ex15/NOTES.md) found that competing maps could agree on one answer. [Ex16](../ex16/NOTES.md) tracked the contenders as evidence changed. That gave us a reason to keep both possible guards in play. |
+| Find the disputed participant | [Ex21](../ex21/NOTES.md) recovered who acted on whom when the sentence slots were supplied. [Ex27](../ex27/NOTES.md) and [Ex28](../ex28/NOTES.md) worked back toward the words. [Ex45](../ex45/NOTES.md) grounded the names and verbs, and [Ex46](../ex46/NOTES.md) learned which participant carries forward after *who* or *and*. |
+| Choose a useful question | [Ex34](../ex34/NOTES.md) measured the cost of asking about irrelevant differences. [Ex36](../ex36/NOTES.md) showed how agreement could hide a wrong prediction. [Ex49](../ex49/NOTES.md) compared the answers each interpretation would give before asking. |
+
+The crucial step in ex50 was to try attaching the final clause at **both** levels. We supplied those two alternatives. Across 120 combinations of names with two endings each, the reader recovered exactly the expected pair of graphs in **240/240 cases**. Change the ending to “and is guarded by the princess” and the question changes to *Whom does the princess guard?* The test checked whether the reader found the ambiguity. The speaker still supplies the intended meaning.
+
+### Which experiment powers each command?
+
+| Try in the REPL | How the capability developed |
+|---|---|
+| `/read`, `/say`, `/teach` | [Ex43](../ex43/NOTES.md) found reversible patterns. [Ex44](../ex44/NOTES.md) exposed false readings. [Ex45–47](../ex47/NOTES.md) turned grounded patterns into a reader and generator. [Ex50](../ex50/NOTES.md) added clarification for the mixed clause above. |
+| `/ccg Ishmael reports to Starbuck` | [Ex04](../ex04/README.md) supplied the reference parser. [Ex14](../ex14/NOTES.md) supplied the attention compiler. [Ex48](../ex48/NOTES.md) recovered three reductions. [Ex50](../ex50/NOTES.md) reproduced the reference triples on 36/36 active examples. This is a separate reader from `/read`. |
+| `/probe` | [Ex48](../ex48/NOTES.md) found three interpretations that ordinary examples could not distinguish. [Ex49](../ex49/NOTES.md) made the difference observable in a miniature language. Try answering Starbuck, then restart with `/probe` and answer Ahab. Only the second answer calls for another question. |
+| `/ask`, `/answer` | [Ex16](../ex16/NOTES.md) tracked ties. [Ex49](../ex49/NOTES.md) scored possible replies by information gain. [Ex50](../ex50/NOTES.md) applied that score to recorded duties in the target world. Selecting a role leaves the facts unchanged. |
+| `/walk`, `/suggest` | [Ex38](../ex38/NOTES.md) showed how decoding a vector could produce an unreachable destination. [Ex39](../ex39/NOTES.md) found a use for similarity in proposing missing links. [Ex41](../ex41/NOTES.md) tested scale and [Ex42](../ex42/NOTES.md) gave paths and hypotheses separate commands. |
+| `/install`, `/rollback` | [Ex18](../ex18/NOTES.md) tested changing and withdrawing evidence. [Ex23](../ex23/NOTES.md) compiled a rank-one correction. [Ex31](../ex31/NOTES.md) located the projection that changes the downstream fleet answer. |
+
 ## What can travel from one world to another?
 
 The first experiment searched examples of numerical and chronological order. The shortest successful program was **follow an edge, then follow another edge**. A fresh process loaded those two instructions and applied them to reporting relationships. Removing the program cost exactly the 21 indirect answers. The other 843 answers stayed the same. That control tells us precisely what transferred. [Ex01](../ex01/two-hop-linear-attention.md)
@@ -142,7 +167,7 @@ We now have a partial answer to the next question. When explanations agree on ev
 
 ## Try it in SOTA
 
-Run `./poyaysis/sota/run.sh` from the repository root. This example creates a chain of two partial analogies.
+Run `just chat` from `poyaysis/sota` or `./poyaysis/sota/run.sh` from the repository root. This example creates a chain of two partial analogies.
 
 ```text
 red | A rover guards a base.
