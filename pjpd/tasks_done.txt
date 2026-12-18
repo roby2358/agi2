@@ -252,6 +252,18 @@ See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control r
 ----
 Priority:   81
 Status: Done
+ID: followups-8kqa
+Created: 2026-12-18T08:16:25Z
+Updated: 2026-12-18T08:29:26Z
+
+Ex29 — Infer what a conversational follow-up carries forward
+
+Pair full questions with shortened exchanges such as Who runs the theater? And the gallery? Change the verb to designed and introduce two plausible antecedents. Withhold an entire topic. Score reconstructed meanings, clarification and stale context after reset. Compile the learned context update and test it in a fresh process.
+
+Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
+----
+Priority:   81
+Status: Done
 ID: abstraction-h5sf
 Created: 2026-12-18T06:52:10Z
 Updated: 2026-12-18T07:16:38Z
