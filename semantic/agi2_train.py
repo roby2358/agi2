@@ -133,6 +133,12 @@ def main(model_cls=AGI2Model):
         tokenizer.fit(corpus_texts)
         actual_vocab_size = tokenizer.vocab_size
         print(f"BPE vocabulary built from corpus: {actual_vocab_size} tokens")
+    elif tokenizer_type == "ngram":
+        from src.ngram_tokenizer import NGramTokenizer
+        tokenizer = NGramTokenizer(get_config_value(config, "ngram_order", 4),
+                                    get_config_value(config, "ngram_vocab_size", 4096))
+        tokenizer.fit(Path(source).read_text(encoding="utf8") for source in sources)
+        actual_vocab_size = tokenizer.vocab_size
     elif tokenizer_type == "char":
         print("Building character vocabulary from corpus...")
         with open(sources[0], "r", encoding="utf-8") as f:

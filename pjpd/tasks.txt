@@ -8,14 +8,6 @@ agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for
 ----
 Priority:   51
 Status: ToDo
-ID: ngram-tok-pei4
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-Implement an n-gram encoding tokenizer
-----
-Priority:   51
-Status: ToDo
 ID: quant-ptq-zaqs
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T06:54:53Z

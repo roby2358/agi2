@@ -325,3 +325,10 @@ second epoch. Set this to zero to start at full rate. Leave at least one
 epoch after warmup for decay. Each epoch logs its rate in the banner and
 metrics history. Resume restores weights without optimizer state, so the
 learning rate schedule restarts over the requested additional epochs.
+
+### Character n-grams
+
+Set `tokenizer = "ngram"`, `ngram_order = 4` and `ngram_vocab_size = 4096`
+to learn frequent overlapping character sequences across the configured
+sources. Encoding takes the longest available match. Reserve enough space
+for the full alphabet and six control tokens. Unseen characters map to UNK.
