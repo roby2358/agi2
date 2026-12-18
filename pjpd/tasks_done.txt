@@ -166,6 +166,14 @@ agi2/semantic: InfoNCE objective — cross-entropy over cosine logits. The curre
 ----
 Priority:   90
 Status: Done
+ID: gram-44-ms46
+Created: 2026-12-18T09:31:59Z
+Updated: 2026-12-18T09:32:29Z
+
+Ex44 — Resolve competing article spans and test unseen predicate recovery against invalid clauses and misleading suffixes. Document procedures and findings in poyaysis/ex44/NOTES.md.
+----
+Priority:   90
+Status: Done
 ID: geo-probe-jxa9
 Created: 2026-12-18T09:14:46Z
 Updated: 2026-12-18T09:16:46Z
