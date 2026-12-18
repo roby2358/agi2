@@ -1,0 +1,1 @@
+Royal Skousen's Analogical Modeling (set out in Analogical Modeling of Language, 1989) claims that speakers don't use rules at all. They store examples, and when they meet a new form they predict its behavior from the stored examples it resembles. What looks like a rule is just many examples agreeing.
