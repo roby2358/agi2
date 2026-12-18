@@ -132,6 +132,16 @@ agi2/semantic: InfoNCE objective — cross-entropy over cosine logits. The curre
 ----
 Priority:   90
 Status: Done
+ID: compilelora-b4hb
+Created: 2026-12-18T07:56:41Z
+Updated: 2026-12-18T07:58:48Z
+
+Ex23 — Compile an analogy revision into a LoRA without training
+
+Build a portable frozen attention bank from ex17, ex18 and ex21. Compile ex18's change of leader into low-rank updates on a fixed projection. Save the base, factors, manifests and replay script. Prove by reload, merge, rollback and controls what the adapter can and cannot do. Document in NOTES.md.
+----
+Priority:   90
+Status: Done
 ID: contenders-6u29
 Created: 2026-12-18T06:52:10Z
 Updated: 2026-12-18T07:14:10Z

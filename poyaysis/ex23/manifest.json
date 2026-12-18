@@ -1,0 +1,14 @@
+{
+  "target": "leadership",
+  "projection": "w_o",
+  "rank": 4,
+  "alpha": 4,
+  "singular_values": [
+    1.414179975968776,
+    4.999775010605935e-06,
+    2.499850007988028e-06,
+    4.9995896991549676e-11
+  ],
+  "base_sha256": "b5599c5d295b3dd5a208bf5f8ed26dab0334dedd7a34fbbdc849884a729ae5e1",
+  "adapter_sha256": "dda0cb5dc0c22e1c14c7d06a17bca405980a7f3fa1e16c877966b2e68f4557d2"
+}
