@@ -1,0 +1,6 @@
+seed = 22
+base_steps = 160
+steps = 500
+rank = 8
+alpha = 16
+learning_rate = 0.003

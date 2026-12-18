@@ -1,0 +1,258 @@
+{
+  "base": {
+    "outputs": {
+      "i am ada. name? ": "val",
+      "i am ben. name? ": "val",
+      "i am cal. name? ": "val",
+      "i am dan. name? ": "val",
+      "i am eve. name? ": "val",
+      "i am fay. name? ": "val",
+      "i am gus. name? ": "val",
+      "i am hal. name? ": "val",
+      "i am ivy. name? ": "val",
+      "i am jay. name? ": "val",
+      "i am kit. name? ": "val",
+      "i am leo. name? ": "val",
+      "i am max. name? ": "val",
+      "i am ned. name? ": "val",
+      "i am oli. name? ": "val",
+      "i am pam. name? ": "val",
+      "i am ray. name? ": "val",
+      "i am sam. name? ": "val",
+      "i am tom. name? ": "val",
+      "i am uma. name? ": "val",
+      "i am val. name? ": "val",
+      "i am wes. name? ": "val",
+      "i am yan. name? ": "val",
+      "i am zoe. name? ": "val",
+      "call me ada. name? ": "",
+      "call me ben. name? ": "",
+      "call me cal. name? ": "",
+      "call me dan. name? ": "",
+      "call me eve. name? ": "",
+      "call me fay. name? ": "",
+      "call me gus. name? ": "",
+      "call me hal. name? ": "",
+      "call me ivy. name? ": "",
+      "call me jay. name? ": "",
+      "call me kit. name? ": "",
+      "call me leo. name? ": "",
+      "call me max. name? ": "",
+      "call me ned. name? ": "",
+      "call me oli. name? ": "",
+      "call me pam. name? ": "",
+      "call me ray. name? ": "",
+      "call me sam. name? ": "",
+      "call me tom. name? ": "",
+      "call me uma. name? ": "",
+      "call me val. name? ": "",
+      "call me wes. name? ": "",
+      "call me yan. name? ": "",
+      "call me zoe. name? ": "",
+      "it is ada. name? ": "ay",
+      "it is ben. name? ": "ay",
+      "it is cal. name? ": "ay",
+      "it is dan. name? ": "ay",
+      "it is eve. name? ": "ay",
+      "it is fay. name? ": "ay",
+      "it is gus. name? ": "ay",
+      "it is hal. name? ": "ay",
+      "it is ivy. name? ": "ay",
+      "it is jay. name? ": "ay",
+      "it is kit. name? ": "ay",
+      "it is leo. name? ": "ay",
+      "it is max. name? ": "ay",
+      "it is ned. name? ": "ay",
+      "it is oli. name? ": "ay",
+      "it is pam. name? ": "ay",
+      "it is ray. name? ": "ay",
+      "it is sam. name? ": "ay",
+      "it is tom. name? ": "ay",
+      "it is uma. name? ": "ay",
+      "it is val. name? ": "ay",
+      "it is wes. name? ": "ay",
+      "it is yan. name? ": "ay",
+      "it is zoe. name? ": "ay"
+    },
+    "train": 1,
+    "test": 0
+  },
+  "tuned": {
+    "outputs": {
+      "i am ada. name? ": "yan",
+      "i am ben. name? ": "ben",
+      "i am cal. name? ": "hal",
+      "i am dan. name? ": "yan",
+      "i am eve. name? ": "eve",
+      "i am fay. name? ": "jay",
+      "i am gus. name? ": "uma",
+      "i am hal. name? ": "hal",
+      "i am ivy. name? ": "ivy",
+      "i am jay. name? ": "jay",
+      "i am kit. name? ": "kit",
+      "i am leo. name? ": "leo",
+      "i am max. name? ": "yan",
+      "i am ned. name? ": "ned",
+      "i am oli. name? ": "oli",
+      "i am pam. name? ": "yan",
+      "i am ray. name? ": "jay",
+      "i am sam. name? ": "sam",
+      "i am tom. name? ": "sam",
+      "i am uma. name? ": "uma",
+      "i am val. name? ": "val",
+      "i am wes. name? ": "oli",
+      "i am yan. name? ": "yan",
+      "i am zoe. name? ": "zoe",
+      "call me ada. name? ": "ada",
+      "call me ben. name? ": "wes",
+      "call me cal. name? ": "cal",
+      "call me dan. name? ": "dan",
+      "call me eve. name? ": "leo",
+      "call me fay. name? ": "jay",
+      "call me gus. name? ": "gus",
+      "call me hal. name? ": "cal",
+      "call me ivy. name? ": "ivy",
+      "call me jay. name? ": "jay",
+      "call me kit. name? ": "val",
+      "call me leo. name? ": "leo",
+      "call me max. name? ": "max",
+      "call me ned. name? ": "ol",
+      "call me oli. name? ": "oli",
+      "call me pam. name? ": "pam",
+      "call me ray. name? ": "jay",
+      "call me sam. name? ": "sam",
+      "call me tom. name? ": "tom",
+      "call me uma. name? ": "uma",
+      "call me val. name? ": "val",
+      "call me wes. name? ": "wes",
+      "call me yan. name? ": "ada",
+      "call me zoe. name? ": "zoe",
+      "it is ada. name? ": "ada",
+      "it is ben. name? ": "ben",
+      "it is cal. name? ": "hal",
+      "it is dan. name? ": "dan",
+      "it is eve. name? ": "eve",
+      "it is fay. name? ": "jay",
+      "it is gus. name? ": "gus",
+      "it is hal. name? ": "hal",
+      "it is ivy. name? ": "tom",
+      "it is jay. name? ": "jay",
+      "it is kit. name? ": "kit",
+      "it is leo. name? ": "led",
+      "it is max. name? ": "max",
+      "it is ned. name? ": "ned",
+      "it is oli. name? ": "ned",
+      "it is pam. name? ": "pam",
+      "it is ray. name? ": "jay",
+      "it is sam. name? ": "pam",
+      "it is tom. name? ": "tom",
+      "it is uma. name? ": "uma",
+      "it is val. name? ": "io",
+      "it is wes. name? ": "wes",
+      "it is yan. name? ": "yan",
+      "it is zoe. name? ": "eve"
+    },
+    "train": 43,
+    "test": 2
+  },
+  "held_out": [
+    [
+      "i am ada. name? ",
+      "ada"
+    ],
+    [
+      "i am dan. name? ",
+      "dan"
+    ],
+    [
+      "i am gus. name? ",
+      "gus"
+    ],
+    [
+      "i am jay. name? ",
+      "jay"
+    ],
+    [
+      "i am max. name? ",
+      "max"
+    ],
+    [
+      "i am pam. name? ",
+      "pam"
+    ],
+    [
+      "i am tom. name? ",
+      "tom"
+    ],
+    [
+      "i am wes. name? ",
+      "wes"
+    ],
+    [
+      "call me ben. name? ",
+      "ben"
+    ],
+    [
+      "call me eve. name? ",
+      "eve"
+    ],
+    [
+      "call me hal. name? ",
+      "hal"
+    ],
+    [
+      "call me kit. name? ",
+      "kit"
+    ],
+    [
+      "call me ned. name? ",
+      "ned"
+    ],
+    [
+      "call me ray. name? ",
+      "ray"
+    ],
+    [
+      "call me uma. name? ",
+      "uma"
+    ],
+    [
+      "call me yan. name? ",
+      "yan"
+    ],
+    [
+      "it is cal. name? ",
+      "cal"
+    ],
+    [
+      "it is fay. name? ",
+      "fay"
+    ],
+    [
+      "it is ivy. name? ",
+      "ivy"
+    ],
+    [
+      "it is leo. name? ",
+      "leo"
+    ],
+    [
+      "it is oli. name? ",
+      "oli"
+    ],
+    [
+      "it is sam. name? ",
+      "sam"
+    ],
+    [
+      "it is val. name? ",
+      "val"
+    ],
+    [
+      "it is zoe. name? ",
+      "zoe"
+    ]
+  ],
+  "parameters": 13824,
+  "merge_error": 1.823902130126953e-05
+}

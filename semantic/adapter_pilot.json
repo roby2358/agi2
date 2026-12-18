@@ -1,0 +1,78 @@
+{
+  "base": {
+    "outputs": {
+      "i am ada. name? ": "dan",
+      "i am ben. name? ": "dan",
+      "i am cal. name? ": "dan",
+      "i am dan. name? ": "dan",
+      "i am eve. name? ": "dan",
+      "i am fay. name? ": "dan",
+      "call me ada. name? ": "dan",
+      "call me ben. name? ": "dan",
+      "call me cal. name? ": "dan",
+      "call me dan. name? ": "dan",
+      "call me eve. name? ": "dan",
+      "call me fay. name? ": "dan",
+      "it is ada. name? ": "dan",
+      "it is ben. name? ": "dan",
+      "it is cal. name? ": "dan",
+      "it is dan. name? ": "dan",
+      "it is eve. name? ": "dan",
+      "it is fay. name? ": "dan"
+    },
+    "train": 2,
+    "test": 1
+  },
+  "tuned": {
+    "outputs": {
+      "i am ada. name? ": "cal",
+      "i am ben. name? ": "ben",
+      "i am cal. name? ": "cal",
+      "i am dan. name? ": "cal",
+      "i am eve. name? ": "ben",
+      "i am fay. name? ": "cal",
+      "call me ada. name? ": "ada",
+      "call me ben. name? ": "ada",
+      "call me cal. name? ": "cay",
+      "call me dan. name? ": "ada",
+      "call me eve. name? ": "ada",
+      "call me fay. name? ": "cay",
+      "it is ada. name? ": "ada",
+      "it is ben. name? ": "ben",
+      "it is cal. name? ": "dan",
+      "it is dan. name? ": "dan",
+      "it is eve. name? ": "eve",
+      "it is fay. name? ": "dan"
+    },
+    "train": 7,
+    "test": 0
+  },
+  "held_out": [
+    [
+      "i am ada. name? ",
+      "ada"
+    ],
+    [
+      "i am dan. name? ",
+      "dan"
+    ],
+    [
+      "call me ben. name? ",
+      "ben"
+    ],
+    [
+      "call me eve. name? ",
+      "eve"
+    ],
+    [
+      "it is cal. name? ",
+      "cal"
+    ],
+    [
+      "it is fay. name? ",
+      "fay"
+    ]
+  ],
+  "parameters": 6912,
+  "merge_error": 4.76837158203125e-06
+}
