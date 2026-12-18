@@ -37,3 +37,14 @@ Who in green is like a rover?
 /search dog
 /search dog to tiger
 /why
+/reset
+/ccg Ishmael reports to Starbuck
+/read king helps pilot who calls queen and guards princess
+/answer pilot
+/teach court | /selected
+Who guards the princess?
+/undo
+/probe
+/answer ahab
+/answer report
+/why

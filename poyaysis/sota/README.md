@@ -46,7 +46,7 @@ Run `../../.venv/bin/python play.py maps.npz kingdom hospital governor`. The exp
 ## What runs
 
 - Ex15 seeds four worlds. Expedition starts tied. The controlled grammar accepts new names, listed predicates and selected ex27–30 passive and follow-up patterns. The ex35 group vocabulary supports appointment comparisons.
-- Each role has incoming and outgoing predicate labels, a few synonym families and a two-step containment feature. Jaccard overlap follows the binary scoring result in ex33. Each feature counts once. Scores describe shared structure and have no probability calibration. Equal scores stay tied. /ask favors a feature that divides the contenders, with a request for another duty when needed.
+- Each role has incoming and outgoing predicate labels, a few synonym families and a two-step containment feature. Jaccard overlap follows the binary scoring result in ex33. Each feature counts once. Scores describe shared structure and have no probability calibration. Equal scores stay tied. `/ask` chooses the most balanced split of the tied leaders by recorded target features. If none separates them, it requests more evidence.
 - Ex14 compiles the entire score matrix into attention heads on demand. Teaching invalidates cached pairs. /undo restores previous facts or adapter state. Each hop uses local evidence and can confuse roles with identical signatures. It does not solve a global assignment or certify an unobserved correspondence.
 - The built-in fleet example composes two frozen ex23 projections. /install applies the saved ex31 rank-one update to the second leg. Ask “Who in a fleet is like a king?” before and after, then /rollback. Teaching a fleet world selects live comparison instead. A taught pack is independent of the frozen intermediate.
 - The expanded story index uses ex25 extraction patterns. The larger search benchmarks, exhaustive question planner, shared adapter bank and square discovery remain separate experiments. This prototype uses their findings selectively.
@@ -107,4 +107,50 @@ With **who**, the queen guards the pilot. With **and**, she guards the king. The
 
 Only `/teach` saves a reading from this grammar. One undo removes all new facts from that turn. You can use the resulting facts for ordinary questions, walks and comparisons. The original `world | sentence` interface still uses its own parser and accepts new names. Use the explicit grammar commands for joined clauses.
 
-The [ex45 dictionary and templates](../ex45/NOTES.md) were compiled from 1,000 surface forms in controlled examples. The names are arbitrary labels, including story words that make odd participants. Use `/grammar` with a prefix to find names and see all 18 regular verb stems. Use bare names or put “the” before both participants. The [ex46 bindings](../ex46/NOTES.md) support up to six clauses with repeated “who” or repeated “and”. Mixed connectors, negation and unknown names fall outside this grammar. The separate 10,000-word story index does not expand it.
+The [ex45 dictionary and templates](../ex45/NOTES.md) were compiled from 1,000 surface forms in controlled examples. The names are arbitrary labels, including story words that make odd participants. Use `/grammar` with a prefix to find names and see all 18 regular verb stems. Use bare names or put “the” before both participants. The [ex46 bindings](../ex46/NOTES.md) support up to six clauses with repeated “who” or repeated “and”. For one mixed pattern, use the clarification below. Negation and unknown names remain unsupported. The separate 10,000-word story index does not expand it.
+
+## Ask before choosing a reading
+
+```text
+/read king helps pilot who calls queen and guards princess
+/contenders
+/answer pilot
+/why
+/teach court | /selected
+Who guards the princess?
+/undo
+```
+
+The final clause can attach to the main clause or the relative clause. The reader asks who guards the princess. With “and is guarded by princess” it asks whom the princess guards. This extension covers one **who** followed by one **and**. Only an explicit teaching turn saves the resolved graph. Use `/answer unknown` to retain both readings or `/ask` to repeat the question.
+
+## Narrow a role tie
+
+```text
+red | A rover guards a base.
+blue | A scout guards a post. A scout helps a pilot. A guide guards a tower. A guide calls a captain.
+Who in blue is like a rover?
+/ask
+/answer no
+/contenders
+/why
+```
+
+Both candidates guard something. Here the question asks whether you mean a member of the recorded “calls” group. Answering no leaves scout. The session records no denial. Asking the original comparison again starts from the same evidence. Scores remain unchanged. The question selector assumes equal weight among tied leaders and chooses the highest information gain, asking again if useful. A group with identical features needs new evidence.
+
+## Inspect the grammar machinery
+
+```text
+/ccg Ishmael knows Starbuck
+/ccg Ishmael reports to Starbuck
+/why
+/probe
+/answer ahab
+/answer report
+/why
+```
+
+`/ccg` shows category reductions and the resulting triple. It uses [ex48's attention heads](../ex48/NOTES.md), a symbolic matcher and a small active fragment of the ex04 lexicon. Use two single-word names and an exact lexical form such as knows, follow, command or reports to. This is a separate reader from `/read`. It never teaches a fact.
+
+`/probe` starts [ex49's experimental language](../ex49/NOTES.md). The marker on “to” can change a name or an action. Choose what you intend the result to be. Answering Starbuck on the first question resolves the choice immediately. Ahab leads to a second question. These are simulated conventions. They have no effect on ordinary English or session facts.
+
+For reproduction and limitations see [ex50](../ex50/NOTES.md). All three examples run with the usual Python and NumPy launcher.

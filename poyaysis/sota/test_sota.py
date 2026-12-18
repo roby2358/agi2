@@ -218,3 +218,72 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(self.s.mem.db["court"]), 2)
         self.ask("/undo")
         self.assertNotIn("court", self.s.mem.db)
+
+    def test_ccg(self):
+        result = self.ask("/ccg Ishmael reports to Starbuck")
+        for phrase in [
+            "forward composition",
+            "forward application",
+            "backward application",
+            "ishmael / report / starbuck",
+        ]:
+            self.assertIn(phrase, result)
+        self.assertIn("forward composition", self.ask("/why"))
+        self.assertIn("ishmael / know / ahab", self.ask("/ccg Ishmael knows Ahab"))
+        for line in [
+            "/ccg king reports pilot",
+            "/ccg king helps pilot",
+            "/ccg king knows to pilot",
+        ]:
+            with self.assertRaises(ValueError):
+                self.ask(line)
+
+    def test_probe(self):
+        self.assertIn("Who receives", self.ask("/probe"))
+        self.assertIn("Kept", self.ask("/answer unknown"))
+        self.assertIn("Unrecognized", self.ask("/answer invalid"))
+        self.assertIn("Which action", self.ask("/answer Ahab"))
+        self.assertIn("left after right", self.ask("/answer report"))
+        self.assertIn("Ahab", self.ask("/why"))
+        with self.assertRaises(ValueError):
+            self.ask("/teach court | /selected")
+        self.ask("/probe")
+        self.assertIn("right applies", self.ask("/answer starbuck"))
+        self.ask("/reset")
+        self.assertIn("No active", self.ask("/answer report"))
+
+    def test_attachment(self):
+        text = "/read king helps pilot who calls queen and guards princess"
+        self.assertIn("Who guards princess?", self.ask(text))
+        with self.assertRaises(ValueError):
+            self.ask("/teach court | /selected")
+        self.assertIn("pilot guards princess", self.ask("/answer pilot"))
+        self.assertNotIn("court", self.s.mem.db)
+        self.ask("/teach court | /selected")
+        self.assertEqual(self.ask("Who guards princess?"), "Pilot.")
+        self.ask("/undo")
+        self.assertNotIn("court", self.s.mem.db)
+        self.assertIn(
+            "Whom does princess guard?",
+            self.ask(text.replace("guards", "is guarded by")),
+        )
+        self.assertIn("princess guards king", self.ask("/answer king"))
+        self.ask("/read king helps pilot")
+        with self.assertRaises(ValueError):
+            self.ask("/teach court | /selected")
+
+    def test_role_question(self):
+        self.ask("Who in an expedition is like a king?")
+        self.assertIn("No recorded feature", self.ask("/ask"))
+        self.ask("red | rover guards base.")
+        self.ask(
+            "blue | scout guards post. scout helps pilot. guide guards tower. guide calls captain."
+        )
+        question = "Who in blue is like a rover?"
+        self.assertIn("Tied", self.ask(question))
+        self.assertIn("calls", self.ask("/ask"))
+        self.assertIn("scout", self.ask("/answer no"))
+        self.assertNotIn("guide", self.ask("/contenders"))
+        self.assertIn("guide calls captain", self.ask("/facts blue"))
+        self.assertIn("Tied", self.ask(question))
+        self.assertIn("No active", self.ask("/answer yes"))

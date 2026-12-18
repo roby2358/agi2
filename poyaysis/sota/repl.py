@@ -9,6 +9,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from constructions import VERB_FORMS, say, understand, vocabulary
 
+from clarify import Choice, reading, demo
+from ex50.ccg import parse as ccg_parse
 from engine import VERBS, Memory, followup, noun, roles
 from geometry import suggest, walk
 from routes import live, show, stories
@@ -52,13 +54,25 @@ Explore the compiled grammar. Only /teach records these readings.
   /teach court | the king helps the pilot who guards the princess
   /walk court | king | helps | guards
 
+Inspect an ambiguity. Optionally teach the selected reading.
+  /read king helps pilot who calls queen and guards princess
+  /answer pilot
+  /teach court | /selected
+  /ccg Ishmael reports to Starbuck
+  /probe
+  /answer ahab
+  /answer report
+
 /worlds                 List worlds and fact counts
 /facts kingdom          Show recorded facts
 /vocabulary             List nouns and supported predicates
 /contenders             Show matches and overlap scores
 /why                    Explain shared and missing evidence
 /gaps                   Propose missing duties without asserting them
-/ask                    Suggest a distinguishing observation
+/ask                    Ask what distinguishes tied roles or readings
+/answer pilot           Narrow the current choice, or /answer unknown
+/ccg Ishmael knows Ahab Trace active CCG reductions with compiled heads
+/probe                  Start the ex49 experimental language demo
 /export maps.npz        Save current compiled world pairs to a new file
 /paths                  Inspect competing routes for the last comparison
 /search dog             Find similar words in the 10,000-word story graph
@@ -93,12 +107,14 @@ class Session:
         self.clear()
 
     def clear(self):
+        self.choice = None
         self.topic = self.question = self.last = None
         self.paths = self.story_rows = None
         self.common = None
         self.trace = "Try a comparison first."
 
     def compare(self, role, target):
+        self.choice = None
         source, _, role = role.rpartition("/")
         if role != self.topic or source:
             self.common = None
@@ -208,9 +224,52 @@ class Session:
         if t == "/help":
             return HELP
         command, _, args = t.partition(" ")
+        if command == "/ccg":
+            self.clear()
+            edge, steps = ccg_parse(args)
+            self.trace = "\n".join(steps)
+            return self.trace + "\nReading only · " + " / ".join(edge)
+        if command == "/probe":
+            self.clear()
+            self.choice = demo()
+            self.trace = "Ex49 · ordinary sentences leave three interpretations tied. The marker renames symbols where it acts."
+            return (
+                "Experimental language · the marker on ‘to’ can rename a verb or recipient. Choose the intended result.\n"
+                + self.choice.ask()
+            )
+        if command == "/answer":
+            if self.choice is None:
+                return "No active choice. Try /ask after a tie."
+            return self.choice.answer(args)
+        if self.choice is not None:
+            if t in ("/ask", "what would change your mind"):
+                return self.choice.ask()
+            if t == "/contenders":
+                if self.choice.kind == "role":
+                    return "\n".join(
+                        f"{s:.3f}  {x}"
+                        for s, x, _ in self.last[-1]
+                        if x in self.choice.items
+                    )
+                return self.choice.describe()
+            if t in ("/why", "why"):
+                return "\n".join(
+                    [
+                        self.trace,
+                        *self.choice.history,
+                        "Remaining · " + self.choice.describe(),
+                    ]
+                )
         if command == "/grammar":
             return vocabulary(args)
         if command == "/read":
+            self.clear()
+            self.choice = reading(args)
+            if self.choice:
+                self.trace = "The final clause can join the main or relative clause. No facts recorded."
+                return (
+                    "Reading only\n" + self.choice.describe() + "\n" + self.choice.ask()
+                )
             return "Reading only\n" + "\n".join(map(describe, understand(args)))
         if command == "/say":
             return say(args)
@@ -221,7 +280,18 @@ class Session:
             if not sep:
                 raise ValueError("Try /teach court | the king helps the pilot")
             world = world.strip()
-            added = self.mem.add_facts(world, understand(sentence.strip()))
+            if sentence.strip() == "/selected":
+                if (
+                    not self.choice
+                    or self.choice.kind != "reading"
+                    or len(self.choice.items) != 1
+                ):
+                    raise ValueError("Resolve a mixed-clause /read with /answer first.")
+                graph = next(iter(self.choice.items.values()))
+                facts = [(a, v + "s", b) for a, v, b in graph]
+            else:
+                facts = understand(sentence.strip())
+            added = self.mem.add_facts(world, facts)
             self.clear()
             return (
                 "Recorded in " + world + " — " + ", ".join(map(describe, added))
@@ -342,14 +412,11 @@ class Session:
                 )
             if not rows:
                 return "Which relation do these roles share?"
-            split = sorted(
-                left, key=lambda k: abs(sum(k in r for s, x, r in rows) * 2 - len(rows))
-            )
-            for k in split:
-                missing = [x for s, x, r in rows if k not in r]
-                if missing:
-                    return f"Which of {', '.join(missing)} also matches “{describe(left[k])}”? Teach me with {dst} | sentence."
-            return f"What else does {self.topic} do in {src}? Teach another duty with {src} | sentence."
+            tied = {x: r for s, x, r in rows if abs(s - rows[0][0]) < 1e-8}
+            if len(tied) == 1:
+                return "One leading role. Try /gaps to explore missing evidence."
+            self.choice = Choice("role", tied)
+            return self.choice.ask()
         if t.startswith("/"):
             return "Unknown command. Try /help."
         if "|" in raw:
@@ -370,6 +437,7 @@ class Session:
                 else "No common pattern established."
             )
         if t.startswith("does "):
+            self.choice = None
             self.clear()
             for verb in VERBS + sorted(VERB_FORMS.difference(VERBS)):
                 stem = verb.removesuffix("s") if verb != "belongs to" else "belong to"
