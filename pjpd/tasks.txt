@@ -1,15 +1,3 @@
-Priority:   72
-Status: ToDo
-ID: sharedbasis-sbns
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex32 — Share a compact basis across reversible updates
-
-Collect compiled adapters from several conversations, extract common matrix directions, and encode a withheld update. Compare accuracy, memory and latency with separate adapters at equal storage cost. Retract a fact used by only some maps and measure interference. Ship a loadable shared bank and rollback test.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   69
 Status: ToDo
 ID: geoscores-a9qg
