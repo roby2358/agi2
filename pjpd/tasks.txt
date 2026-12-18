@@ -1,15 +1,3 @@
-Priority:   90
-Status: ToDo
-ID: searchprune-zdvg
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex26 — Recover distant answers without expanding every role
-
-Use ex24's 3,000-node graphs, where width three preserved 132/149 valid slice answers. Compare visited-set-aware pruning, wider beams and direct matching under shared and mismatched relation dictionaries. Recheck the 95% recall and one-second p95 gates on fresh seeds. Save compiled route selectors, misses and cost curves.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   87
 Status: ToDo
 ID: phrase-yk6r
