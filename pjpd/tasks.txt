@@ -1,15 +1,3 @@
-Priority:   75
-Status: ToDo
-ID: writeadapter-9zcs
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex31 — Decide when and where to install a compiled LoRA
-
-Start with competing interpretations and ask for evidence separating them. Infer the affected projection and decide whether to retain, retire or revise the mapping. Detect unrepresentable corrections and compare ranks. Check entire vectors, unrelated conversations, dependency invalidation and rollback against fresh search. Export the chosen adapter and provenance.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   72
 Status: ToDo
 ID: sharedbasis-sbns
