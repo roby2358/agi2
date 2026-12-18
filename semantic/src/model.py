@@ -188,3 +188,22 @@ class AGI2Model(nn.Module):
         # This is a placeholder - actual generation logic will be in generation.py
         # For now, just return the prompt
         return prompt
+
+    def quantize_model(self, bits: int = 8):
+        """Return a CPU inference copy. INT4 packs linear weights only."""
+        from copy import deepcopy
+        from .packed import PackedLinear
+
+        copy = deepcopy(self).cpu().float().eval()
+        copy.clear_mask_cache()
+        if bits == 8:
+            return torch.ao.quantization.quantize_dynamic(
+                copy, {nn.Linear, nn.LSTM}, dtype=torch.qint8, inplace=True
+            )
+        if bits != 4:
+            raise ValueError("Choose 4 or 8 bits")
+        for parent in list(copy.modules()):
+            for name, child in list(parent.named_children()):
+                if isinstance(child, nn.Linear):
+                    setattr(parent, name, PackedLinear(child))
+        return copy

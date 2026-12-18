@@ -332,3 +332,13 @@ Set `tokenizer = "ngram"`, `ngram_order = 4` and `ngram_vocab_size = 4096`
 to learn frequent overlapping character sequences across the configured
 sources. Encoding takes the longest available match. Reserve enough space
 for the full alphabet and six control tokens. Unseen characters map to UNK.
+
+### CPU inference compression
+
+Call `model.quantize_model(8)` on an AGI2Model for dynamic INT8 linear
+and LSTM layers. Use `model.quantize_model(4)` to pack two signed linear
+weight codes per byte with per-row scales. INT4 unpacks for each floating
+point multiply and may be slower. Both calls return separate eval copies.
+The two-block test state dictionaries measured 296,298 bytes in float,
+106,978 in INT8 and 71,558 in INT4. The test bounds mean logit error on
+one synthetic prompt. Evaluate task accuracy separately before deployment.

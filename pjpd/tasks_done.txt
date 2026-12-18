@@ -501,6 +501,14 @@ Implement HTTP API server for model inference and training management
 ----
 Priority:   51
 Status: Done
+ID: quant-ptq-zaqs
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T07:37:09Z
+
+Implement post-training quantization (PTQ) for inference - convert FP32/FP16 to INT8/INT4 for 2-8x memory savings and faster computation on integer hardware. Add quantize_model method to model.py with torch.quantization.quantize_dynamic for Linear and LSTM layers.
+----
+Priority:   51
+Status: Done
 ID: ngram-tok-pei4
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T07:36:22Z
