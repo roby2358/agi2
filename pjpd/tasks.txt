@@ -1,15 +1,3 @@
-Priority:   87
-Status: ToDo
-ID: phrase-yk6r
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex27 — Discover interchangeable phrases without grammatical labels
-
-With only word and sentence boundaries, induce replaceable spans from repeated contexts including chief physician, chief engineer and physician. Hold out verbs and participants. Compare frequencies, immediate neighbors and fixed positions. Remove articles and rename roles. Use ex04 CCG only for evaluation. Compile useful groupings and test on new phrases.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   84
 Status: ToDo
 ID: whodidwhat-u9vb
