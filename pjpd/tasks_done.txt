@@ -278,6 +278,14 @@ jack jane primer task, 3000 word vocabularly, 1 megabyte
 ----
 Priority:   60
 Status: Done
+ID: corpus-f8d8
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T07:30:01Z
+
+build a synthetic training set in corpus.txt
+----
+Priority:   60
+Status: Done
 ID: corpus20-hsh8
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T07:29:02Z

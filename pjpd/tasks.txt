@@ -6,14 +6,6 @@ Updated: 2026-12-18T06:54:53Z
 
 agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for the first time. The 2026-09-05 CE-vs-InfoNCE control established that embeddings were never actually frozen (AdamW receives model.parameters() in full and gradients flow into the embedding matrix through the InfoNCE logits), so both arms trained learned embeddings and the frozen-random-codebook design has never been run. Add a freeze_embeddings TOML flag (default false): when true, set token_embeddings.embedding.weight.requires_grad_(False) and exclude it from the optimizer param group. Run as a third arm vs the existing two: lilwill_rwkv config, objective = "infonce", ~30-50 epochs with val early stop (~50 min). Compare best val perplexity vs learned-embedding InfoNCE (165.0 @ epoch 32) and CE (155.8 @ epoch 30). Outcome updates SPEC_SIMILARITY_TRAINING.md either way: frozen within noise of learned = thesis holds (transformer does all the geometric work); frozen clearly worse = learned embeddings were quietly load-bearing.
 ----
-Priority:   60
-Status: ToDo
-ID: corpus-f8d8
-Created: 2026-12-18T06:54:53Z
-Updated: 2026-12-18T06:54:53Z
-
-build a synthetic training set in corpus.txt
-----
 Priority:   57
 Status: ToDo
 ID: lr-sched-v8mw
