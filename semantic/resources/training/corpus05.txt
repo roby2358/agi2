@@ -1,0 +1,117 @@
+# Chemistry & Materials Science
+
+Three samples on the table
+
+One is a glass plate. One is copper foil. One is a strip of rubber. If each bends under a load, what should we measure after releasing it? The remaining deformation tells us how much of the change was permanent. A measurement made only under load misses that distinction.
+
+A student calls a stiff sample strong. Stiffness concerns deformation under a load. Strength concerns the stress a material tolerates before a specified failure. A stiff material can fracture with little warning.
+
+Counting atoms
+
+A formula tells a story at two scales. The lower index in a molecule counts atoms of one kind. A coefficient in front of a formula counts whole units. Changing a coefficient changes the number of units. Changing an index can change the substance.
+
+Why do equations balance? In ordinary chemical changes atoms are rearranged. An account that loses a carbon atom may have omitted a product or copied a formula incorrectly.
+
+Structure and properties
+
+Two solids can contain the same element and differ dramatically. In graphite, carbon atoms form sheets. In diamond, bonds extend through a three-dimensional network. The name of the element alone cannot encode that difference.
+
+A comparison problem
+
+An engineer has two equal masses and wants the smaller volume. At the same conditions choose the denser sample, since volume equals mass divided by density. This answer says nothing about cost or durability.
+
+A drawing shows 2 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 2 carbon and 8 hydrogen, or 10 atoms.
+
+A drawing shows 3 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 3 carbon and 12 hydrogen, or 15 atoms.
+
+A drawing shows 4 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 4 carbon and 16 hydrogen, or 20 atoms.
+
+A drawing shows 5 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 5 carbon and 20 hydrogen, or 25 atoms.
+
+A drawing shows 6 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 6 carbon and 24 hydrogen, or 30 atoms.
+
+A drawing shows 7 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 7 carbon and 28 hydrogen, or 35 atoms.
+
+A drawing shows 8 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 8 carbon and 32 hydrogen, or 40 atoms.
+
+A drawing shows 9 molecules with formula CH4. How many atoms does it represent? Each molecule contributes 1 carbon and 4 hydrogen atoms. The totals are 9 carbon and 36 hydrogen, or 45 atoms.
+
+A drawing shows 2 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 4 carbon and 12 hydrogen, or 16 atoms.
+
+A drawing shows 3 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 6 carbon and 18 hydrogen, or 24 atoms.
+
+A drawing shows 4 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 8 carbon and 24 hydrogen, or 32 atoms.
+
+A drawing shows 5 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 10 carbon and 30 hydrogen, or 40 atoms.
+
+A drawing shows 6 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 12 carbon and 36 hydrogen, or 48 atoms.
+
+A drawing shows 7 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 14 carbon and 42 hydrogen, or 56 atoms.
+
+A drawing shows 8 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 16 carbon and 48 hydrogen, or 64 atoms.
+
+A drawing shows 9 molecules with formula C2H6. How many atoms does it represent? Each molecule contributes 2 carbon and 6 hydrogen atoms. The totals are 18 carbon and 54 hydrogen, or 72 atoms.
+
+A drawing shows 2 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 6 carbon and 16 hydrogen, or 22 atoms.
+
+A drawing shows 3 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 9 carbon and 24 hydrogen, or 33 atoms.
+
+A drawing shows 4 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 12 carbon and 32 hydrogen, or 44 atoms.
+
+A drawing shows 5 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 15 carbon and 40 hydrogen, or 55 atoms.
+
+A drawing shows 6 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 18 carbon and 48 hydrogen, or 66 atoms.
+
+A drawing shows 7 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 21 carbon and 56 hydrogen, or 77 atoms.
+
+A drawing shows 8 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 24 carbon and 64 hydrogen, or 88 atoms.
+
+A drawing shows 9 molecules with formula C3H8. How many atoms does it represent? Each molecule contributes 3 carbon and 8 hydrogen atoms. The totals are 27 carbon and 72 hydrogen, or 99 atoms.
+
+A drawing shows 2 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 8 carbon and 20 hydrogen, or 28 atoms.
+
+A drawing shows 3 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 12 carbon and 30 hydrogen, or 42 atoms.
+
+A drawing shows 4 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 16 carbon and 40 hydrogen, or 56 atoms.
+
+A drawing shows 5 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 20 carbon and 50 hydrogen, or 70 atoms.
+
+A drawing shows 6 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 24 carbon and 60 hydrogen, or 84 atoms.
+
+A drawing shows 7 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 28 carbon and 70 hydrogen, or 98 atoms.
+
+A drawing shows 8 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 32 carbon and 80 hydrogen, or 112 atoms.
+
+A drawing shows 9 molecules with formula C4H10. How many atoms does it represent? Each molecule contributes 4 carbon and 10 hydrogen atoms. The totals are 36 carbon and 90 hydrogen, or 126 atoms.
+
+A drawing shows 2 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 10 carbon and 24 hydrogen, or 34 atoms.
+
+A drawing shows 3 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 15 carbon and 36 hydrogen, or 51 atoms.
+
+A drawing shows 4 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 20 carbon and 48 hydrogen, or 68 atoms.
+
+A drawing shows 5 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 25 carbon and 60 hydrogen, or 85 atoms.
+
+A drawing shows 6 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 30 carbon and 72 hydrogen, or 102 atoms.
+
+A drawing shows 7 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 35 carbon and 84 hydrogen, or 119 atoms.
+
+A drawing shows 8 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 40 carbon and 96 hydrogen, or 136 atoms.
+
+A drawing shows 9 molecules with formula C5H12. How many atoms does it represent? Each molecule contributes 5 carbon and 12 hydrogen atoms. The totals are 45 carbon and 108 hydrogen, or 153 atoms.
+
+A drawing shows 2 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 12 carbon and 28 hydrogen, or 40 atoms.
+
+A drawing shows 3 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 18 carbon and 42 hydrogen, or 60 atoms.
+
+A drawing shows 4 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 24 carbon and 56 hydrogen, or 80 atoms.
+
+A drawing shows 5 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 30 carbon and 70 hydrogen, or 100 atoms.
+
+A drawing shows 6 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 36 carbon and 84 hydrogen, or 120 atoms.
+
+A drawing shows 7 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 42 carbon and 98 hydrogen, or 140 atoms.
+
+A drawing shows 8 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 48 carbon and 112 hydrogen, or 160 atoms.
+
+A drawing shows 9 molecules with formula C6H14. How many atoms does it represent? Each molecule contributes 6 carbon and 14 hydrogen atoms. The totals are 54 carbon and 126 hydrogen, or 180 atoms.
