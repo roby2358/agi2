@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Interactive Poyaysis workbench."""
 
+import itertools
 import re
 import sys
 
-from engine import VERBS, Memory, evidence, followup, noun
+from engine import VERBS, Memory, followup, noun, roles
+from routes import live, show, stories
 
 HELP = """Teach with world | sentence. For ambiguous names use kingdom/king. Multiple sentences can share a turn.
   pack | An alpha rules a pack.
@@ -24,6 +26,13 @@ Try a tie, then add evidence and ask again.
   Who in an expedition is like a king?
   Why?
 
+Find a role through an intermediate world.
+  red | A rover guards a base.
+  blue | A scout guards a post. A scout helps a pilot.
+  green | A guide helps a hiker.
+  Who in green is like a rover?
+  /paths
+
 Ask about events and carry a question forward.
   harbor | The chief navigator is helped by a king. A pilot helps a guard.
   Who helps the guard?
@@ -38,6 +47,10 @@ Ask about events and carry a question forward.
 /gaps                   Propose missing duties without asserting them
 /ask                    Suggest a distinguishing observation
 /export maps.npz        Save current compiled world pairs to a new file
+/paths                  Inspect competing routes for the last comparison
+/search dog             Find similar words in the 10,000-word story graph
+/search dog to tiger    Trace a bounded route between two words
+/index                  Show story coverage
 /story dog              Look up noisy story evidence
 /adapter                Inspect the frozen fleet route
 /install                Apply the ex31 rank-one correction
@@ -63,6 +76,7 @@ class Session:
 
     def clear(self):
         self.topic = self.question = self.last = None
+        self.paths = self.story_rows = None
         self.common = None
         self.trace = "Try a comparison first."
 
@@ -73,6 +87,7 @@ class Session:
         self.topic = role
         self.question = None
         self.last = None
+        self.paths = self.story_rows = None
         self.trace = "No successful comparison yet."
         if (
             target == "fleet"
@@ -110,16 +125,32 @@ class Session:
         src = sources[0]
         if source:
             self.topic = source + "/" + role
-        left, rows = self.mem.rank(src, role, target)
+        left, _ = self.mem.rank(src, role, target)
+        paths = live(self.mem, src, role, target)
+        dest = roles(self.mem.db[target])
+        rows = sorted(
+            [(round(ps[0][0], 12), x, dest[x]) for x, ps in paths.items()],
+            key=lambda r: (-r[0], r[1]),
+        )
+        self.paths = "\n".join(
+            show(paths[x], lambda node: "/".join(node)) for _, x, _ in rows[:10]
+        )
         self.last = src, target, left, rows
         if not rows:
             self.common = None
             return "No shared relation found."
         best = [x for s, x, r in rows if abs(s - rows[0][0]) < 1e-8]
-        notes = [f"{src} → {target} · compiled overlap, not probability"]
+        notes = [f"{src} → {target} · strongest route · 0.85 per extra hop"]
         for s, x, r in rows[:6]:
             shared = left.keys() & r.keys()
-            notes.append(f"{x} ({s:.2f})")
+            notes.append(f"{x} ({s:.3f})")
+            if len(paths[x][0][1]) > 2:
+                notes.append(show(paths[x][:1], lambda node: "/".join(node)))
+                path = paths[x][0][1]
+                for (w, a), (z, b) in itertools.pairwise(path):
+                    lhs, rhs = self.mem.cache[w, z][1:]
+                    for k in sorted(lhs[a].keys() & rhs[b].keys()):
+                        notes.append(f"  {describe(lhs[a][k])} ↔ {describe(rhs[b][k])}")
             notes.extend(
                 f"  {describe(left[k])} ↔ {describe(r[k])}" for k in sorted(shared)
             )
@@ -134,6 +165,12 @@ class Session:
             self.common = None
             return "Tied — " + " or ".join(sorted(best)) + ". Try /ask."
         keys = left.keys() & rows[0][2].keys()
+        if not keys:
+            self.common = None
+            return (
+                display(best[0])
+                + f" is an indirect candidate ({rows[0][0]:.3f}). No direct overlap. Try /paths."
+            )
         self.common = keys if self.common is None else self.common & keys
         return display(best[0]) + f". Shared — {', '.join(sorted(keys))}."
 
@@ -193,7 +230,33 @@ class Session:
                 return "Choose a new .npz filename."
             return f"Saved {self.mem.export(path)} compiled pair(s) in {path}."
         if t.startswith("/story "):
-            return evidence(t[7:])
+            return stories().evidence(t[7:])
+        if t == "/index":
+            return stories().stats
+        if t == "/paths":
+            return self.paths or "No routes to show."
+        if t.startswith("/search "):
+            self.clear()
+            word, _, target = t[8:].partition(" to ")
+            graph = stories()
+            results = graph.search(word, target or None)
+            self.story_rows = "\n".join(
+                f"{ps[0][0]:.5g}  {x}" for x, ps in results.items()
+            )
+            if not results:
+                self.trace = "No path found within the search budget."
+                return self.trace
+            self.paths = "\n".join(
+                show(ps, graph.words.__getitem__) for ps in results.values()
+            )
+            best = next(iter(results.values()))
+            self.trace = graph.explain(best[0][1])
+            return (
+                self.paths
+                if target
+                else "Story similarities · /why for shared contexts · /paths for routes\n"
+                + self.story_rows
+            )
         if t in ("/why", "why"):
             return self.trace
         if t in ("/gaps", "what might be missing"):
@@ -203,6 +266,8 @@ class Session:
             if not rows or len(rows) > 1 and rows[0][0] == rows[1][0]:
                 return "Resolve the comparison first."
             _, winner, right = rows[0]
+            if not (left.keys() & right.keys()):
+                return "Only an indirect link. Check the duties with /why before transferring a claim."
             proposals = []
             for k in sorted(left.keys() - right.keys()):
                 a, v, b = left[k]
@@ -217,6 +282,8 @@ class Session:
                     f"Could {winner} have a duty like “{describe(left[k])}”? Candidate object — {hint}."
                 )
             return "\n".join(proposals) or "No unmatched outgoing duties."
+        if t == "/contenders" and self.story_rows is not None:
+            return self.story_rows or "No candidates."
         if t in ("/ask", "/contenders", "what would change your mind"):
             if not self.last:
                 return "Compare two recorded worlds first."

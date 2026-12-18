@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Relational memory, controlled language and compiled readers."""
 
-import gzip
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -128,21 +127,6 @@ def compile_pair(source, target):
     if not np.allclose(mat, head.ov().sum(0)):
         raise ArithmeticError("Compiled scores differ")
     return head
-
-
-def evidence(word):
-    with gzip.open(ROOT / "ex25/index.json.gz", "rt") as f:
-        data = json.load(f)
-    counts = Counter()
-    for a, v, b, ids in data["rows"]:
-        if word in (a, b):
-            counts[a, v, b] += len(ids)
-    return (
-        "Story matches (passage counts only)\n"
-        + "\n".join(f"{n}  {a} {v} {b}" for (a, v, b), n in counts.most_common(8))
-        if counts
-        else "No indexed relation."
-    )
 
 
 class Memory:

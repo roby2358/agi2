@@ -93,3 +93,35 @@ class Tests(unittest.TestCase):
         self.assertNotIn("issues", self.ask("/facts ship"))
         self.assertIn("Unknown", self.ask("Does a governor issue medical protocols?"))
         self.assertIn("Yes", self.ask("Does a governor issue a decree?"))
+
+    def test_routes(self):
+        self.ask("red | A rover guards a base.")
+        self.ask("green | A guide helps a hiker.")
+        q = "Who in green is like a rover?"
+        self.assertIn("No shared", self.ask(q))
+        self.ask("blue | A scout guards a post. A scout helps a pilot.")
+        self.assertIn("indirect", self.ask(q))
+        self.assertIn("0.2125", self.ask("/paths"))
+        self.assertIn("scout guards post", self.ask("/why"))
+        self.assertIn("indirect", self.ask("/gaps"))
+        self.ask("yellow | A ranger guards a gate. A ranger helps a guest.")
+        self.ask(q)
+        paths = self.ask("/paths")
+        self.assertIn("blue/scout", paths)
+        self.assertIn("yellow/ranger", paths)
+        self.assertEqual(paths.count("0.2125"), 2)
+        self.ask("/undo")
+        self.assertIn("No routes", self.ask("/paths"))
+        self.ask("/undo")
+        self.assertIn("No shared", self.ask(q))
+
+    def test_story_search(self):
+        self.assertIn("10,000 words", self.ask("/index"))
+        self.assertIn("cat", self.ask("/search dog"))
+        self.assertIn("tiger", self.ask("/search dog to tiger"))
+        self.assertIn("↔", self.ask("/why"))
+        self.assertIn("tiger", self.ask("/contenders"))
+        self.assertNotIn("tiger", self.ask("/facts kingdom"))
+        with self.assertRaises(ValueError):
+            self.ask("/search xzydoesnotexist")
+        self.assertIn("No routes", self.ask("/paths"))

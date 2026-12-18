@@ -47,8 +47,18 @@ Run `../../.venv/bin/python play.py maps.npz kingdom hospital governor`. The exp
 
 - Ex15 seeds four worlds. Expedition starts tied. The controlled grammar accepts new names, listed predicates and selected ex27–30 passive and follow-up patterns. The ex35 group vocabulary supports appointment comparisons.
 - Each role has incoming and outgoing predicate labels, a few synonym families and a two-step containment feature. Jaccard overlap follows the binary scoring result in ex33. Each feature counts once. Scores describe shared structure and have no probability calibration. Equal scores stay tied. /ask favors a feature that divides the contenders, with a request for another duty when needed.
-- Ex14 compiles the entire score matrix into attention heads on demand. Teaching invalidates cached pairs. /undo restores previous facts or adapter state. Live scoring is local and can confuse roles with identical signatures. It does not solve a global assignment or certify an unobserved correspondence.
+- Ex14 compiles the entire score matrix into attention heads on demand. Teaching invalidates cached pairs. /undo restores previous facts or adapter state. Each hop uses local evidence and can confuse roles with identical signatures. It does not solve a global assignment or certify an unobserved correspondence.
 - The built-in fleet example composes two frozen ex23 projections. /install applies the saved ex31 rank-one update to the second leg. Ask “Who in a fleet is like a king?” before and after, then /rollback. Teaching a fleet world selects live comparison instead. A taught pack is independent of the frozen intermediate.
-- Ex25 supplies /story. The larger search benchmarks, exhaustive question planner, shared adapter bank and square discovery remain separate experiments. This prototype uses their findings selectively.
+- The expanded story index uses ex25 extraction patterns. The larger search benchmarks, exhaustive question planner, shared adapter bank and square discovery remain separate experiments. This prototype uses their findings selectively.
 
 Run `../../.venv/bin/python -m unittest -v` here for regression checks.
+
+## Search across worlds and words
+
+Role comparisons automatically search taught worlds. Try the final example in sample.txt. The rover and scout both guard something, and the scout and guide both help someone. The guide is an indirect candidate. Use /paths to inspect alternatives, /contenders to see their best scores and /why to inspect evidence. A world can appear once per route. Each extra hop multiplies strength by 0.85 in addition to the local overlap. Two half-strength links yield 0.2125. Repeated paths never add votes. /export saves individual projections. Replay of an individual projection gives the direct scores.
+
+Use /index for coverage, /search dog for ten candidates, /search dog to tiger for up to three routes and /why for shared contexts on the strongest route. /story dog lists counts of distinct stories per relation. The vocabulary contains all 3,000 primer entries and 7,000 additional surface forms including names and inflections. The controlled sentence grammar uses /vocabulary. Story similarities can reflect common phrasing or extraction noise.
+
+Both searches allow five hops and two expansions per node. Live search expands up to ten roles per world and 160 states overall. Story search follows up to sixteen outgoing neighbors per word and expands 180 states for discovery or 2,500 for a named destination. Pruning can miss routes.
+
+To rebuild stories.json.gz, run python build_index.py here with NumPy, SciPy and samples/data00.json available at the repository root. It reads stories 2,000 through 99,999. Rank additional words by relation occurrence counts and require shared context. Compute cosine similarity over directed contexts with log counts and inverse document frequency across words. Adjacent words (before) receive one quarter weight. Low counts shrink scores by a factor of sqrt(count / (count + 5)) at each endpoint. Runtime uses the saved graph.

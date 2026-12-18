@@ -26,3 +26,14 @@ Why?
 /rollback
 Who in a fleet is like a king?
 /story dog
+/reset
+red | A rover guards a base.
+blue | A scout guards a post. A scout helps a pilot.
+green | A guide helps a hiker.
+Who in green is like a rover?
+/paths
+/why
+/index
+/search dog
+/search dog to tiger
+/why
