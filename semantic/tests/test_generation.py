@@ -276,3 +276,26 @@ def test_staggered_beam_stops(monkeypatch):
     )
     assert seen == [[0], [0, 1]]
     assert result == ["", "1"]
+
+
+def test_live_output_and_eof(monkeypatch, capsys):
+    from src import generation
+
+    tok = BasicTokenizer()
+    tok.fit(["abc"])
+    stream = iter([tok.vocab["b"], tok.vocab["c"], tok.vocab["<EOS>"]])
+    def scores(*args):
+        logits = torch.full((tok.vocab_size,), -1000.)
+        logits[next(stream)] = 0
+        return logits
+    def prompt(_):
+        if not hasattr(prompt, "sent"):
+            prompt.sent = True
+            return "a"
+        raise EOFError
+
+    monkeypatch.setattr(generation, "_hidden_to_scores", scores)
+    monkeypatch.setattr("builtins.input", prompt)
+    generation.generate_interactive(torch.nn.Identity(), tok, 5, 1., "cpu")
+    output = capsys.readouterr().out
+    assert "+ bc" in output and "Goodbye!" in output

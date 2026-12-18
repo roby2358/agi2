@@ -9,7 +9,7 @@ the cosine similarity training objective.
 """
 
 import os
-from typing import List, Optional, Set
+from typing import Callable, List, Optional, Set
 
 import torch
 import torch.nn.functional as F
@@ -192,6 +192,7 @@ def generate_text(
     repetition_penalty: float = 0.0,
     no_repeat_ngram_size: int = 0,
     scoring: str = "cosine",
+    on_text: Optional[Callable[[str], None]] = None,
 ) -> str:
     """
     Generate text from a prompt using cosine similarity scoring.
@@ -223,7 +224,10 @@ def generate_text(
 
     input_ids = tokenizer.encode(prompt)
     input_ids = torch.tensor([input_ids], dtype=torch.long, device=device)
+    if not input_ids.numel():
+        raise ValueError("Empty prompt")
     generated_ids = input_ids.clone()
+    emitted = ""
 
     stop_ids = _token_ids(tokenizer, STOP_TOKEN_NAMES)
     counts: Optional[torch.Tensor] = None
@@ -259,6 +263,18 @@ def generate_text(
 
             if sampled in stop_ids:
                 break
+            if on_text is not None:
+                suffix = generated_ids[0, input_ids.size(1):].tolist()
+                # Hold incomplete UTF-8 characters until the next token.
+                decoded = _decode_stripped(tokenizer, suffix).rstrip("\ufffd")
+                if decoded.startswith(emitted) and decoded != emitted:
+                    on_text(decoded[len(emitted):])
+                    emitted = decoded
+
+    if on_text is not None:
+        decoded = _decode_stripped(tokenizer, generated_ids[0, input_ids.size(1):].tolist())
+        if len(decoded) > len(emitted):
+            on_text(decoded[len(emitted):])
 
     return _decode_stripped(tokenizer, generated_ids[0].tolist())
 
@@ -360,17 +376,17 @@ def generate_interactive(
 
     while True:
         try:
-            prompt = input("\nEnter your prompt: ").strip()
+            prompt = input("> ")
 
-            if prompt.lower() in ["quit", "exit", "q"]:
+            if prompt.strip().lower() in ["quit", "exit", "q"]:
                 print("Goodbye!")
                 break
 
-            if not prompt:
+            if not prompt.strip():
                 continue
 
-            print("\nGenerating...")
-            generated_text = generate_text(
+            print("+ ", end="", flush=True)
+            generate_text(
                 model,
                 prompt,
                 max_length,
@@ -381,12 +397,13 @@ def generate_interactive(
                 device,
                 allowed_mask,
                 repetition_penalty=repetition_penalty,
+                on_text=lambda piece: print(piece, end="", flush=True),
                 no_repeat_ngram_size=no_repeat_ngram_size,
             )
 
-            print(f"\nGenerated text:\n{generated_text}")
+            print()
 
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print("\n\nGoodbye!")
             break
         except Exception as e:
