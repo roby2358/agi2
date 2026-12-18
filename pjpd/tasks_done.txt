@@ -485,6 +485,14 @@ Implement byte-pair encoding tokenizer for text processing
 ----
 Priority:   54
 Status: Done
+ID: mcp-cn3h
+Created: 2026-12-18T06:54:53Z
+Updated: 2026-12-18T07:35:33Z
+
+Implement MCP wrapper/server for model integration with MCP clients
+----
+Priority:   54
+Status: Done
 ID: api-zbgu
 Created: 2026-12-18T06:54:53Z
 Updated: 2026-12-18T07:35:02Z
