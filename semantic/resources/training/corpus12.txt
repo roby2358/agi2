@@ -1,0 +1,141 @@
+# System Design & Architecture
+
+The library reservation service
+
+The catalog says one copy is available. Two readers request it at once. Reading the count and later writing zero lets both readers celebrate. Make the transition from available to held conditional and atomic. Only the winning request may send a confirmation.
+
+What if the confirmation vanishes? Give each request a unique key and record the outcome together with the hold. A retry with that key can return the original result. Reusing a key for a different book should raise an error.
+
+The queue grows
+
+Requests arrive faster than workers can handle them. A queue buys time during a burst. If the imbalance continues, waiting times grow. Measure the age of the oldest request as well as the count. A short queue can hide one stranded item.
+
+Choosing a cache
+
+The catalog description changes infrequently. A cached description may be fine. A cached count cannot guarantee that the last copy is still available. Recheck the authoritative state when granting the hold.
+
+One more failure
+
+The mail service is offline when the transaction commits. Write a pending notification in the same transaction and let a worker retry delivery. The worker can crash after sending but before marking success. A stable message key helps a receiver recognize repeats.
+
+Practice an outage. Restore a backup into an isolated system, replay the later changes and check that a reservation still has exactly one owner. Being able to list backup files proves less than being able to restore them.
+
+With 1 workers each serving 2 jobs per minute and -1 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 2 per minute. Clamp the net backlog at zero to get 0.
+
+With 2 workers each serving 2 jobs per minute and 2 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 4 per minute. Clamp the net backlog at zero to get 0.
+
+With 3 workers each serving 2 jobs per minute and 5 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 6 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 2 jobs per minute and 8 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 8 per minute. Clamp the net backlog at zero to get 0.
+
+With 5 workers each serving 2 jobs per minute and 11 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 10 per minute. Clamp the net backlog at zero to get 10.
+
+With 1 workers each serving 3 jobs per minute and 5 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 3 per minute. Clamp the net backlog at zero to get 20.
+
+With 2 workers each serving 3 jobs per minute and 9 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 6 per minute. Clamp the net backlog at zero to get 30.
+
+With 3 workers each serving 3 jobs per minute and 6 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 9 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 3 jobs per minute and 10 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 12 per minute. Clamp the net backlog at zero to get 0.
+
+With 5 workers each serving 3 jobs per minute and 14 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 15 per minute. Clamp the net backlog at zero to get 0.
+
+With 1 workers each serving 4 jobs per minute and 4 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 4 per minute. Clamp the net backlog at zero to get 0.
+
+With 2 workers each serving 4 jobs per minute and 9 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 8 per minute. Clamp the net backlog at zero to get 10.
+
+With 3 workers each serving 4 jobs per minute and 14 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 12 per minute. Clamp the net backlog at zero to get 20.
+
+With 4 workers each serving 4 jobs per minute and 19 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 16 per minute. Clamp the net backlog at zero to get 30.
+
+With 5 workers each serving 4 jobs per minute and 17 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 20 per minute. Clamp the net backlog at zero to get 0.
+
+With 1 workers each serving 5 jobs per minute and 3 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 5 per minute. Clamp the net backlog at zero to get 0.
+
+With 2 workers each serving 5 jobs per minute and 9 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 10 per minute. Clamp the net backlog at zero to get 0.
+
+With 3 workers each serving 5 jobs per minute and 15 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 15 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 5 jobs per minute and 21 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 20 per minute. Clamp the net backlog at zero to get 10.
+
+With 5 workers each serving 5 jobs per minute and 27 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 25 per minute. Clamp the net backlog at zero to get 20.
+
+With 1 workers each serving 6 jobs per minute and 9 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 6 per minute. Clamp the net backlog at zero to get 30.
+
+With 2 workers each serving 6 jobs per minute and 9 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 12 per minute. Clamp the net backlog at zero to get 0.
+
+With 3 workers each serving 6 jobs per minute and 16 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 18 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 6 jobs per minute and 23 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 24 per minute. Clamp the net backlog at zero to get 0.
+
+With 5 workers each serving 6 jobs per minute and 30 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 30 per minute. Clamp the net backlog at zero to get 0.
+
+With 1 workers each serving 7 jobs per minute and 8 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 7 per minute. Clamp the net backlog at zero to get 10.
+
+With 2 workers each serving 7 jobs per minute and 16 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 14 per minute. Clamp the net backlog at zero to get 20.
+
+With 3 workers each serving 7 jobs per minute and 24 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 21 per minute. Clamp the net backlog at zero to get 30.
+
+With 4 workers each serving 7 jobs per minute and 25 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 28 per minute. Clamp the net backlog at zero to get 0.
+
+With 5 workers each serving 7 jobs per minute and 33 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 35 per minute. Clamp the net backlog at zero to get 0.
+
+With 1 workers each serving 8 jobs per minute and 7 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 8 per minute. Clamp the net backlog at zero to get 0.
+
+With 2 workers each serving 8 jobs per minute and 16 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 16 per minute. Clamp the net backlog at zero to get 0.
+
+With 3 workers each serving 8 jobs per minute and 25 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 24 per minute. Clamp the net backlog at zero to get 10.
+
+With 4 workers each serving 8 jobs per minute and 34 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 32 per minute. Clamp the net backlog at zero to get 20.
+
+With 5 workers each serving 8 jobs per minute and 43 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 40 per minute. Clamp the net backlog at zero to get 30.
+
+With 1 workers each serving 9 jobs per minute and 6 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 9 per minute. Clamp the net backlog at zero to get 0.
+
+With 2 workers each serving 9 jobs per minute and 16 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 18 per minute. Clamp the net backlog at zero to get 0.
+
+With 3 workers each serving 9 jobs per minute and 26 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 27 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 9 jobs per minute and 36 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 36 per minute. Clamp the net backlog at zero to get 0.
+
+With 5 workers each serving 9 jobs per minute and 46 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 45 per minute. Clamp the net backlog at zero to get 10.
+
+With 1 workers each serving 10 jobs per minute and 12 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 10 per minute. Clamp the net backlog at zero to get 20.
+
+With 2 workers each serving 10 jobs per minute and 23 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 20 per minute. Clamp the net backlog at zero to get 30.
+
+With 3 workers each serving 10 jobs per minute and 27 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 30 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 10 jobs per minute and 38 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 40 per minute. Clamp the net backlog at zero to get 0.
+
+With 5 workers each serving 10 jobs per minute and 49 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 50 per minute. Clamp the net backlog at zero to get 0.
+
+With 1 workers each serving 11 jobs per minute and 11 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 11 per minute. Clamp the net backlog at zero to get 0.
+
+With 2 workers each serving 11 jobs per minute and 23 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 22 per minute. Clamp the net backlog at zero to get 10.
+
+With 3 workers each serving 11 jobs per minute and 35 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 33 per minute. Clamp the net backlog at zero to get 20.
+
+With 4 workers each serving 11 jobs per minute and 47 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 44 per minute. Clamp the net backlog at zero to get 30.
+
+With 5 workers each serving 11 jobs per minute and 52 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 55 per minute. Clamp the net backlog at zero to get 0.
+
+With 1 workers each serving 12 jobs per minute and 10 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 12 per minute. Clamp the net backlog at zero to get 0.
+
+With 2 workers each serving 12 jobs per minute and 23 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 24 per minute. Clamp the net backlog at zero to get 0.
+
+With 3 workers each serving 12 jobs per minute and 36 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 36 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 12 jobs per minute and 49 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 48 per minute. Clamp the net backlog at zero to get 10.
+
+With 5 workers each serving 12 jobs per minute and 62 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 60 per minute. Clamp the net backlog at zero to get 20.
+
+With 1 workers each serving 13 jobs per minute and 16 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 13 per minute. Clamp the net backlog at zero to get 30.
+
+With 2 workers each serving 13 jobs per minute and 23 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 26 per minute. Clamp the net backlog at zero to get 0.
+
+With 3 workers each serving 13 jobs per minute and 37 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 39 per minute. Clamp the net backlog at zero to get 0.
+
+With 4 workers each serving 13 jobs per minute and 51 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 52 per minute. Clamp the net backlog at zero to get 0.
+
+With 5 workers each serving 13 jobs per minute and 65 arrivals per minute for ten minutes, how many jobs wait at the end? Assume uniform flow and an empty start. Capacity is 65 per minute. Clamp the net backlog at zero to get 0.
