@@ -1,15 +1,3 @@
-Priority:   60
-Status: ToDo
-ID: findsquares-q4jh
-Created: 2026-12-18T08:16:25Z
-Updated: 2026-12-18T08:16:25Z
-
-Ex36 — Discover analogies between analogies without supplying the square
-
-Search a collection of partial noisy maps for compatible four-world configurations. Exclude the hidden correspondence from every leg and compare against direct search. Add duplicate and cyclic evidence and ill-conditioned maps. Compile one discovered shortcut and verify replay and rejection controls.
-
-Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without long training. Include reproducible code, a worked example, controls and NOTES.md.
-----
 Priority:   51
 Status: ToDo
 ID: freeze-emb-t3kq
