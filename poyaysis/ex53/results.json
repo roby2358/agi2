@@ -1,0 +1,246 @@
+{
+  "original_key": {
+    "half_intersection": 158,
+    "half_union": 345,
+    "levels": [
+      {
+        "length": 2,
+        "types": 571,
+        "net_train": 20020,
+        "dev_saved": 11485,
+        "both_halves": 154
+      },
+      {
+        "length": 3,
+        "types": 44,
+        "net_train": 19707,
+        "dev_saved": 11550,
+        "both_halves": 4
+      }
+    ]
+  },
+  "original_shape": {
+    "half_intersection": 540,
+    "half_union": 945,
+    "levels": [
+      {
+        "length": 2,
+        "types": 44,
+        "net_train": 34772,
+        "dev_saved": 17389,
+        "both_halves": 38
+      },
+      {
+        "length": 3,
+        "types": 390,
+        "net_train": 38777,
+        "dev_saved": 21759,
+        "both_halves": 220
+      },
+      {
+        "length": 4,
+        "types": 862,
+        "net_train": 27050,
+        "dev_saved": 23027,
+        "both_halves": 266
+      },
+      {
+        "length": 5,
+        "types": 178,
+        "net_train": 23483,
+        "dev_saved": 23087,
+        "both_halves": 16
+      }
+    ]
+  },
+  "order_key": {
+    "half_intersection": 151,
+    "half_union": 328,
+    "levels": [
+      {
+        "length": 2,
+        "types": 525,
+        "net_train": 18567,
+        "dev_saved": 10398,
+        "both_halves": 147
+      },
+      {
+        "length": 3,
+        "types": 41,
+        "net_train": 18288,
+        "dev_saved": 10479,
+        "both_halves": 4
+      }
+    ]
+  },
+  "order_shape": {
+    "half_intersection": 537,
+    "half_union": 977,
+    "levels": [
+      {
+        "length": 2,
+        "types": 44,
+        "net_train": 34612,
+        "dev_saved": 17389,
+        "both_halves": 39
+      },
+      {
+        "length": 3,
+        "types": 384,
+        "net_train": 38678,
+        "dev_saved": 21709,
+        "both_halves": 221
+      },
+      {
+        "length": 4,
+        "types": 846,
+        "net_train": 27169,
+        "dev_saved": 23018,
+        "both_halves": 264
+      },
+      {
+        "length": 5,
+        "types": 196,
+        "net_train": 23225,
+        "dev_saved": 23083,
+        "both_halves": 13
+      }
+    ]
+  },
+  "membership_key": {
+    "half_intersection": 169,
+    "half_union": 342,
+    "levels": [
+      {
+        "length": 2,
+        "types": 549,
+        "net_train": 19752,
+        "dev_saved": 10308,
+        "both_halves": 161
+      },
+      {
+        "length": 3,
+        "types": 61,
+        "net_train": 19354,
+        "dev_saved": 10383,
+        "both_halves": 8
+      },
+      {
+        "length": 4,
+        "types": 1,
+        "net_train": 19339,
+        "dev_saved": 10383,
+        "both_halves": 0
+      }
+    ]
+  },
+  "membership_shape": {
+    "half_intersection": 650,
+    "half_union": 1088,
+    "levels": [
+      {
+        "length": 2,
+        "types": 39,
+        "net_train": 33553,
+        "dev_saved": 17328,
+        "both_halves": 29
+      },
+      {
+        "length": 3,
+        "types": 275,
+        "net_train": 38073,
+        "dev_saved": 21351,
+        "both_halves": 163
+      },
+      {
+        "length": 4,
+        "types": 672,
+        "net_train": 29918,
+        "dev_saved": 22411,
+        "both_halves": 262
+      },
+      {
+        "length": 5,
+        "types": 491,
+        "net_train": 20420,
+        "dev_saved": 22518,
+        "both_halves": 193
+      },
+      {
+        "length": 6,
+        "types": 195,
+        "net_train": 15667,
+        "dev_saved": 22525,
+        "both_halves": 3
+      },
+      {
+        "length": 7,
+        "types": 2,
+        "net_train": 15609,
+        "dev_saved": 22525,
+        "both_halves": 0
+      }
+    ]
+  },
+  "edges_key": {
+    "half_intersection": 181,
+    "half_union": 377,
+    "levels": [
+      {
+        "length": 2,
+        "types": 576,
+        "net_train": 20773,
+        "dev_saved": 10883,
+        "both_halves": 171
+      },
+      {
+        "length": 3,
+        "types": 82,
+        "net_train": 20207,
+        "dev_saved": 10989,
+        "both_halves": 10
+      }
+    ]
+  },
+  "edges_shape": {
+    "half_intersection": 607,
+    "half_union": 1035,
+    "levels": [
+      {
+        "length": 2,
+        "types": 43,
+        "net_train": 32978,
+        "dev_saved": 17271,
+        "both_halves": 34
+      },
+      {
+        "length": 3,
+        "types": 240,
+        "net_train": 37976,
+        "dev_saved": 21164,
+        "both_halves": 154
+      },
+      {
+        "length": 4,
+        "types": 669,
+        "net_train": 29983,
+        "dev_saved": 22256,
+        "both_halves": 205
+      },
+      {
+        "length": 5,
+        "types": 468,
+        "net_train": 20995,
+        "dev_saved": 22344,
+        "both_halves": 210
+      },
+      {
+        "length": 6,
+        "types": 204,
+        "net_train": 16045,
+        "dev_saved": 22352,
+        "both_halves": 4
+      }
+    ]
+  }
+}

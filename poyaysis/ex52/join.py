@@ -18,14 +18,14 @@ def children(rule):
     return key(row[:-1]), key(row[1:])
 
 
-def extend(rows, prior, n, minimum=5):
+def extend(rows, prior, n, minimum=5, encode=key):
     counts = Counter()
     out = {}
     for i, hits in prior.items():
         found = {}
         for j in hits:
             if j + 1 in hits:
-                found[j] = key(rows[i][j : j + n])
+                found[j] = encode(rows[i][j : j + n])
         counts.update(set(found.values()))
         if found:
             out[i] = found
@@ -35,11 +35,11 @@ def extend(rows, prior, n, minimum=5):
     }
 
 
-def levels(rows, minimum=5):
+def levels(rows, minimum=5, encode=key):
     prior = {i: dict.fromkeys(range(len(row))) for i, row in rows.items()}
     n = 2
     while True:
-        rules, prior = extend(rows, prior, n, minimum)
+        rules, prior = extend(rows, prior, n, minimum, encode)
         if not rules:
             return
         yield rules, prior
