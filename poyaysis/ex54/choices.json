@@ -1,0 +1,210 @@
+{
+  "original": {
+    "hits": {
+      "total": 1495,
+      "frequency": 419,
+      "lexical": 440,
+      "verb": 449,
+      "verbs": 452,
+      "direct": 461,
+      "pair": 462,
+      "recursive": 463,
+      "shape": 427,
+      "hybrid": 435
+    },
+    "example": {
+      "story": 795,
+      "index": 12,
+      "depth": 3,
+      "prefix": [
+        [
+          "frog",
+          "be",
+          "happy",
+          6
+        ],
+        [
+          "you",
+          "be",
+          "kind",
+          7
+        ],
+        [
+          "lily",
+          "play",
+          "",
+          8
+        ]
+      ],
+      "actual": "play",
+      "ranking": [
+        "play",
+        "say",
+        "find",
+        "go"
+      ],
+      "context": "k3[[1,\"be\",2,0],[3,\"be\",4,1],[5,\"play\",0,1]]",
+      "count_story_index": [
+        1,
+        2013,
+        12
+      ]
+    }
+  },
+  "order": {
+    "hits": {
+      "total": 1495,
+      "frequency": 416,
+      "lexical": 429,
+      "verb": 417,
+      "verbs": 421,
+      "direct": 432,
+      "pair": 436,
+      "recursive": 436,
+      "shape": 418,
+      "hybrid": 418
+    },
+    "example": {
+      "story": 508,
+      "index": 12,
+      "depth": 2,
+      "prefix": [
+        [
+          "lily",
+          "start",
+          "",
+          8
+        ],
+        [
+          "mom",
+          "see",
+          "",
+          9
+        ],
+        [
+          "her",
+          "cry",
+          "",
+          9
+        ]
+      ],
+      "actual": "happen",
+      "ranking": [
+        "happen",
+        "get",
+        "tell",
+        "hug"
+      ],
+      "context": "k2[[1,\"see\",0,0],[2,\"cry\",0,0]]",
+      "count_story_index": [
+        1,
+        2183,
+        8
+      ]
+    }
+  },
+  "membership": {
+    "hits": {
+      "total": 1495,
+      "frequency": 419,
+      "lexical": 424,
+      "verb": 434,
+      "verbs": 424,
+      "direct": 438,
+      "pair": 433,
+      "recursive": 433,
+      "shape": 401,
+      "hybrid": 402
+    },
+    "example": {
+      "story": 508,
+      "index": 12,
+      "depth": 2,
+      "prefix": [
+        [
+          "lily",
+          "start",
+          "",
+          8
+        ],
+        [
+          "mom",
+          "see",
+          "",
+          9
+        ],
+        [
+          "her",
+          "cry",
+          "",
+          9
+        ]
+      ],
+      "actual": "happen",
+      "ranking": [
+        "happen",
+        "get",
+        "tell",
+        "hug"
+      ],
+      "context": "k2[[1,\"see\",0,0],[2,\"cry\",0,0]]",
+      "count_story_index": [
+        1,
+        2165,
+        2
+      ]
+    }
+  },
+  "edges": {
+    "hits": {
+      "total": 1495,
+      "frequency": 419,
+      "lexical": 420,
+      "verb": 449,
+      "verbs": 452,
+      "direct": 461,
+      "pair": 465,
+      "recursive": 465,
+      "shape": 433,
+      "hybrid": 441
+    },
+    "example": {
+      "story": 795,
+      "index": 12,
+      "depth": 3,
+      "prefix": [
+        [
+          "frog",
+          "be",
+          "happy",
+          6
+        ],
+        [
+          "you",
+          "be",
+          "kind",
+          7
+        ],
+        [
+          "lily",
+          "play",
+          "",
+          8
+        ]
+      ],
+      "actual": "play",
+      "ranking": [
+        "play",
+        "say",
+        "find",
+        "go"
+      ],
+      "context": "k3[[1,\"be\",2,0],[3,\"be\",4,1],[5,\"play\",0,1]]",
+      "count_story_index": [
+        1,
+        2013,
+        12
+      ]
+    }
+  }
+}

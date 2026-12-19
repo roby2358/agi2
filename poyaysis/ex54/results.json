@@ -1,0 +1,494 @@
+{
+  "original": {
+    "total": 1500,
+    "contexts": 2794,
+    "scores": {
+      "frequency": {
+        "top1": 319,
+        "top3": 426
+      },
+      "lexical": {
+        "top1": 318,
+        "top3": 447
+      },
+      "verb": {
+        "top1": 312,
+        "top3": 438
+      },
+      "verbs": {
+        "top1": 305,
+        "top3": 436
+      },
+      "direct": {
+        "top1": 317,
+        "top3": 444
+      },
+      "pair": {
+        "top1": 314,
+        "top3": 442
+      },
+      "recursive": {
+        "top1": 313,
+        "top3": 440,
+        "conflicts": 166,
+        "structural_correct": 18,
+        "lexical_correct": 15,
+        "depth3": 12,
+        "changes": 5,
+        "wins": 0,
+        "losses": 1
+      },
+      "shape": {
+        "top1": 313,
+        "top3": 417
+      },
+      "hybrid": {
+        "top1": 311,
+        "top3": 418
+      }
+    },
+    "examples": {
+      "k1": {
+        "story": 552,
+        "index": 14,
+        "prefix": [
+          [
+            "it",
+            "!be",
+            "cold",
+            10
+          ],
+          [
+            "tim",
+            "climb",
+            "stairs",
+            11
+          ],
+          [
+            "they",
+            "get",
+            "",
+            12
+          ]
+        ],
+        "actual": "see",
+        "ranked": [
+          "see",
+          "be",
+          "say"
+        ],
+        "context": "k1[[1,\"get\",0,0]]",
+        "count_story_index": [
+          21,
+          2015,
+          17
+        ]
+      },
+      "k2": {
+        "story": 656,
+        "index": 10,
+        "prefix": [
+          [
+            "i",
+            "like",
+            "dog",
+            6
+          ],
+          [
+            "i",
+            "play",
+            "",
+            7
+          ],
+          [
+            "'s",
+            "play",
+            "",
+            8
+          ]
+        ],
+        "actual": "play",
+        "ranked": [
+          "play",
+          "be",
+          "say"
+        ],
+        "context": "k2[[1,\"play\",0,0],[2,\"play\",0,1]]",
+        "count_story_index": [
+          4,
+          2034,
+          10
+        ]
+      }
+    }
+  },
+  "order": {
+    "total": 1500,
+    "contexts": 2719,
+    "scores": {
+      "frequency": {
+        "top1": 319,
+        "top3": 441
+      },
+      "lexical": {
+        "top1": 307,
+        "top3": 420
+      },
+      "verb": {
+        "top1": 316,
+        "top3": 434
+      },
+      "verbs": {
+        "top1": 308,
+        "top3": 424
+      },
+      "direct": {
+        "top1": 319,
+        "top3": 436
+      },
+      "pair": {
+        "top1": 312,
+        "top3": 428
+      },
+      "recursive": {
+        "top1": 311,
+        "top3": 428,
+        "conflicts": 114,
+        "structural_correct": 23,
+        "lexical_correct": 10,
+        "depth3": 9,
+        "changes": 3,
+        "wins": 0,
+        "losses": 1
+      },
+      "shape": {
+        "top1": 316,
+        "top3": 418
+      },
+      "hybrid": {
+        "top1": 314,
+        "top3": 417
+      }
+    },
+    "examples": {
+      "k1": {
+        "story": 552,
+        "index": 14,
+        "prefix": [
+          [
+            "it",
+            "!be",
+            "cold",
+            10
+          ],
+          [
+            "tim",
+            "climb",
+            "stairs",
+            11
+          ],
+          [
+            "they",
+            "get",
+            "",
+            12
+          ]
+        ],
+        "actual": "see",
+        "ranked": [
+          "see",
+          "be",
+          "say"
+        ],
+        "context": "k1[[1,\"get\",0,0]]",
+        "count_story_index": [
+          23,
+          2015,
+          20
+        ]
+      },
+      "k2": {
+        "story": 1290,
+        "index": 18,
+        "prefix": [
+          [
+            "timmy",
+            "start",
+            "",
+            10
+          ],
+          [
+            "mom",
+            "ask",
+            "him",
+            11
+          ],
+          [
+            "what",
+            "be",
+            "wrong",
+            11
+          ]
+        ],
+        "actual": "say",
+        "ranked": [
+          "say",
+          "be",
+          "come"
+        ],
+        "context": "k2[[1,\"ask\",2,0],[3,\"be\",4,0]]",
+        "count_story_index": [
+          8,
+          2052,
+          7
+        ]
+      }
+    }
+  },
+  "membership": {
+    "total": 1500,
+    "contexts": 2777,
+    "scores": {
+      "frequency": {
+        "top1": 319,
+        "top3": 441
+      },
+      "lexical": {
+        "top1": 319,
+        "top3": 426
+      },
+      "verb": {
+        "top1": 313,
+        "top3": 442
+      },
+      "verbs": {
+        "top1": 298,
+        "top3": 417
+      },
+      "direct": {
+        "top1": 319,
+        "top3": 444
+      },
+      "pair": {
+        "top1": 315,
+        "top3": 429
+      },
+      "recursive": {
+        "top1": 315,
+        "top3": 427,
+        "conflicts": 104,
+        "structural_correct": 14,
+        "lexical_correct": 11,
+        "depth3": 12,
+        "changes": 1,
+        "wins": 0,
+        "losses": 0
+      },
+      "shape": {
+        "top1": 318,
+        "top3": 424
+      },
+      "hybrid": {
+        "top1": 316,
+        "top3": 423
+      }
+    },
+    "examples": {
+      "k1": {
+        "story": 542,
+        "index": 16,
+        "prefix": [
+          [
+            "he",
+            "scramble",
+            "",
+            8
+          ],
+          [
+            "it",
+            "record",
+            "",
+            8
+          ],
+          [
+            "he",
+            "press",
+            "play",
+            9
+          ]
+        ],
+        "actual": "hear",
+        "ranked": [
+          "hear",
+          "be",
+          "ask"
+        ],
+        "context": "k1[[1,\"press\",2,0]]",
+        "count_story_index": [
+          2,
+          2024,
+          17
+        ]
+      },
+      "k2": {
+        "story": 1290,
+        "index": 18,
+        "prefix": [
+          [
+            "timmy",
+            "start",
+            "",
+            10
+          ],
+          [
+            "mom",
+            "ask",
+            "him",
+            11
+          ],
+          [
+            "what",
+            "be",
+            "wrong",
+            11
+          ]
+        ],
+        "actual": "say",
+        "ranked": [
+          "say",
+          "be",
+          "see"
+        ],
+        "context": "k2[[1,\"ask\",2,0],[3,\"be\",4,0]]",
+        "count_story_index": [
+          7,
+          2135,
+          25
+        ]
+      }
+    }
+  },
+  "edges": {
+    "total": 1500,
+    "contexts": 2729,
+    "scores": {
+      "frequency": {
+        "top1": 319,
+        "top3": 426
+      },
+      "lexical": {
+        "top1": 315,
+        "top3": 421
+      },
+      "verb": {
+        "top1": 312,
+        "top3": 438
+      },
+      "verbs": {
+        "top1": 305,
+        "top3": 436
+      },
+      "direct": {
+        "top1": 317,
+        "top3": 444
+      },
+      "pair": {
+        "top1": 314,
+        "top3": 442
+      },
+      "recursive": {
+        "top1": 313,
+        "top3": 440,
+        "conflicts": 113,
+        "structural_correct": 14,
+        "lexical_correct": 8,
+        "depth3": 19,
+        "changes": 5,
+        "wins": 0,
+        "losses": 1
+      },
+      "shape": {
+        "top1": 310,
+        "top3": 433
+      },
+      "hybrid": {
+        "top1": 309,
+        "top3": 431
+      }
+    },
+    "examples": {
+      "k2": {
+        "story": 524,
+        "index": 11,
+        "prefix": [
+          [
+            "he",
+            "want",
+            "",
+            7
+          ],
+          [
+            "he",
+            "ask",
+            "mom",
+            8
+          ],
+          [
+            "they",
+            "go",
+            "",
+            8
+          ]
+        ],
+        "actual": "say",
+        "ranked": [
+          "say",
+          "be",
+          "think"
+        ],
+        "context": "k2[[1,\"ask\",2,0],[3,\"go\",0,0]]",
+        "count_story_index": [
+          3,
+          2170,
+          11
+        ]
+      },
+      "k1": {
+        "story": 552,
+        "index": 14,
+        "prefix": [
+          [
+            "it",
+            "!be",
+            "cold",
+            10
+          ],
+          [
+            "tim",
+            "climb",
+            "stairs",
+            11
+          ],
+          [
+            "they",
+            "get",
+            "",
+            12
+          ]
+        ],
+        "actual": "see",
+        "ranked": [
+          "see",
+          "be",
+          "say"
+        ],
+        "context": "k1[[1,\"get\",0,0]]",
+        "count_story_index": [
+          21,
+          2015,
+          17
+        ]
+      }
+    }
+  }
+}
