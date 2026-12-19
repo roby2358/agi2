@@ -1,0 +1,2 @@
+/ask Pip reports directly to Starbuck. Starbuck reports directly to Ahab. | Who is one hop above Pip?
+/ask Pip reports directly to Starbuck. Starbuck reports directly to Ahab. | Who is two hops above Pip?

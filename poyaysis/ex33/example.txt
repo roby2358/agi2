@@ -1,0 +1,3 @@
+/selector s 0
+/paired 0
+/paired 300

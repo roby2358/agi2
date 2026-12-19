@@ -1,0 +1,3 @@
+/ccg Ishmael knows Starbuck
+/ccg Ishmael reports to Starbuck
+/notes Highest information gain

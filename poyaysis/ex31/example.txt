@@ -1,0 +1,5 @@
+/source facts
+/source question
+/source answer
+/adapter A
+/adapter B

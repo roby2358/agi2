@@ -1,0 +1,2 @@
+/say king | help | pilot
+/read the pilot is helped by the king

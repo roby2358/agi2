@@ -1,0 +1,3 @@
+/trial 0 gold
+/trial 0 direct
+/trial 0 via

@@ -1,0 +1,2 @@
+/read king helps pilot
+/read pilot is helped by king

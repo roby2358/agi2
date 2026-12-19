@@ -1,0 +1,4 @@
+/read guard calls chief navigator
+/read chief navigator is called by guard
+/read chief navigator is never called by guard
+/operator order

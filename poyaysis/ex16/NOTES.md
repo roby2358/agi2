@@ -1,6 +1,6 @@
 # Ex16 — Who is still in contention?
 
-Run `sh poyaysis/ex16/run.sh` to reproduce results.json. Add `--chat` for the controlled expedition trial or redirect sample.txt into it. The trial has the three duties and anchors from EXPERIMENT.md. Use /contenders, /evidence, /ask and /undo. This is a dedicated dialogue for the diagnostic, with ex15's search and ex08's solver used as experimental controls. General ex15 queries remain in ex15.
+Run `sh poyaysis/ex16/run.sh` to reproduce results.json. Add `--chat` for the controlled expedition trial or redirect example.txt into it. The trial has the three duties and anchors from EXPERIMENT.md. Use /contenders, /evidence, /ask and /undo. This is a dedicated dialogue for the diagnostic, with ex15's search and ex08's solver used as experimental controls. General ex15 queries remain in ex15.
 
 ## Revision
 

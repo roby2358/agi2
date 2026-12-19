@@ -1,0 +1,5 @@
+/compile Pip reports directly to Starbuck. Starbuck reports directly to Ahab.
+/ask Does Pip report up the chain to Ahab?
+/compile Pip reports directly to Starbuck. Starbuck reports directly to Stubb.
+/ask Does Pip report up the chain to Ahab?
+/ask Does Pip report up the chain to Stubb?

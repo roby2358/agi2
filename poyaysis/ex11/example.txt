@@ -1,0 +1,3 @@
+/chain name
+/chain steps 0
+/scores seed=0 mode=fixed

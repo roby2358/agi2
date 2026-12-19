@@ -1,0 +1,2 @@
+/read king helps pilot who calls queen
+/read king helps pilot and calls queen

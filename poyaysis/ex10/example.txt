@@ -1,0 +1,4 @@
+/trace visible
+/trace withheld
+/trace proposals
+/scores seed=0 method=pseudo

@@ -1,0 +1,3 @@
+/trial 0
+/trial 0 lost
+/selector weights

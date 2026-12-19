@@ -1,0 +1,4 @@
+/heads
+/query kingdom-fleet king
+/query leadership king
+/query leadership king 1

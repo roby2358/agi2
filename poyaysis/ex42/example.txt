@@ -1,0 +1,6 @@
+court | A king helps a pilot. A pilot helps a princess.
+/walk court | king | helps | helps
+/walk @story | barber | in | in
+/suggest dog on
+/why
+/quit

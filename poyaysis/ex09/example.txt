@@ -1,0 +1,2 @@
+/scores noise=0
+/scores noise=0.05

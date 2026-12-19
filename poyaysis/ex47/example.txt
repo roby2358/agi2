@@ -1,0 +1,7 @@
+/read the king helps the pilot who is guarded by the queen
+/read the king helps the pilot and is guarded by the queen
+/say king | help | pilot | guard | princess
+/teach court | the king helps the pilot who guards the princess
+Who guards the princess?
+/undo
+/quit

@@ -1,0 +1,3 @@
+/notes Shared slots
+/notes 512
+/notes pilot

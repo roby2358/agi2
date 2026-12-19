@@ -1,0 +1,3 @@
+/read chief king helps chief pilot
+/read chief pilot is helped by chief king
+/pair chief king helps chief pilot | chief pilot is helped by chief king

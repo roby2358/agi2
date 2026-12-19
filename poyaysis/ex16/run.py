@@ -214,7 +214,7 @@ def main():
     routes = paths()
     worlds = [world(i) for i in range(30)]
     q = {k: [active(i, k) for i in range(30)] for k in ("active", "random", "first")}
-    transcript = list(replies(Path("sample.txt").read_text().splitlines()))
+    transcript = list(replies(Path(__file__).with_name("example.txt").read_text().splitlines()))
     assert "captain 0.75" in transcript[-1]
     controls = {}
     for scope in ["delegates", "imprisons"]:

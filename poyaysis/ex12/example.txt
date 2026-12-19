@@ -1,0 +1,2 @@
+/scores seed=0 kind=0
+/scores seed=0 kind=1
