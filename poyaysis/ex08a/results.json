@@ -1,0 +1,111 @@
+{
+  "ranks": {
+    "1 → 11": 100
+  },
+  "full_ranks": {
+    "1 → 13 → 25 → 41": 98,
+    "1 → 13 → 24 → 41": 2
+  },
+  "swap_ranks": {
+    "1 → 11 → 13 → 16": 100
+  },
+  "error": {
+    "min": 4.562053748394186e-15,
+    "mean": 7.787860310173035e-15,
+    "max": 1.3025618003793062e-14
+  },
+  "full_error": {
+    "min": 9.003000586846557e-15,
+    "mean": 1.3451760435731094e-14,
+    "max": 2.2633012152644318e-14
+  },
+  "visits_error": {
+    "min": 1.6781914463529617,
+    "mean": 2.381596531012798,
+    "max": 3.1036515689143456
+  },
+  "shuffled_error": {
+    "min": 5.914354726995561,
+    "mean": 6.486146081354992,
+    "max": 6.860118402024555
+  },
+  "swap_error": {
+    "min": 1.399708424447529,
+    "mean": 1.3997084244475304,
+    "max": 1.3997084244475313
+  },
+  "probes": {
+    "governs": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 600,
+      "queries": 600
+    },
+    "contains": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 600,
+      "queries": 600
+    },
+    "issues": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 600,
+      "queries": 600
+    },
+    "occupies": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 600,
+      "queries": 600
+    },
+    "reports": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 1200,
+      "queries": 1200
+    },
+    "belongs": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 600,
+      "queries": 600
+    },
+    "advises": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 600,
+      "queries": 600
+    },
+    "funds": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 0,
+      "queries": 0
+    },
+    "appoints": {
+      "ranks": {
+        "11": 100
+      },
+      "commutes": 100,
+      "right": 600,
+      "queries": 600
+    }
+  }
+}

@@ -1,0 +1,11 @@
+/roles
+governor 1
+governor 2
+/follow governs governor 2
+/follow visits governor 2
+/swap
+governor 1
+governor 2
+/visits
+governor 2
+/clean
