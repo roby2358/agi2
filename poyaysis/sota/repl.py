@@ -2,15 +2,22 @@
 """Interactive Poyaysis workbench."""
 
 import itertools
+import os
 import re
 import sys
 from pathlib import Path
+
+if __name__ == "__main__" and "PYTHON" not in os.environ:
+    python = Path(__file__).resolve().parents[2] / ".venv/bin/python"
+    if python.is_file() and python.parent.parent != Path(sys.prefix):
+        os.execv(python, [str(python), *sys.argv])
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from constructions import say, vocabulary
 
 from clarify import Choice, demo, missing_duties
-from readings import PAST, STEMS, interpret, statements
+from readings import PAST, STEMS, interpret, sentences
+from continuation import forecast
 from engine import Memory, followup, noun, roles
 from geometry import suggest, walk
 from routes import live, show, stories
@@ -45,6 +52,13 @@ Ask about events and carry a question forward.
   Who helps the guard?
   And chief navigator?
   And in a fleet?
+
+Predict a next verb from a short story. Each line starts a fresh story.
+  Bob saw Lily. Lily cried.
+  What might happen next?
+  /why
+  /next Bob saw Lily. Bob cried. ? want ask hear come
+  /next the king helps the pilot who guards the princess
 
 Explore the compiled grammar. Only /teach records these readings.
   /grammar chief n
@@ -112,13 +126,24 @@ class Session:
         self.clear()
 
     def clear(self):
+        self.story = []
         self.choice = None
         self.topic = self.question = self.last = None
         self.paths = self.story_rows = None
         self.common = None
         self.trace = "Try a comparison first."
 
+    def read_story(self, text):
+        story = sentences(text, story=True)
+        self.clear()
+        self.story = story
+        self.trace = "Reading only\n" + "\n".join(
+            describe(edge) for group in story for edge in group
+        )
+        return self.trace
+
     def compare(self, role, target):
+        self.story = []
         self.choice = None
         source, _, role = role.rpartition("/")
         if role != self.topic or source:
@@ -250,6 +275,17 @@ class Session:
         }
         if command in usage and not args:
             return f"Try {command} {usage[command]}"
+        if command == "/next" or t in ("what might happen next", "what happens next"):
+            prompt, _, options = args.partition("?") if command == "/next" else ("", "", "")
+            story = sentences(prompt, story=True) if prompt.strip() else self.story
+            if not story:
+                return "Try /next Bob saw Lily. Lily cried."
+            result, trace = forecast(story, options.split())
+            self.clear()
+            self.story = story
+            self.trace = trace
+            self.story_rows = result
+            return result
         if command == "/probe":
             self.clear()
             self.choice = demo()
@@ -285,13 +321,16 @@ class Session:
             return vocabulary(args)
         if command in ("/read", "/ccg"):
             self.clear()
-            result = interpret(args, ccg=command == "/ccg")
+            if command == "/read" and "." in args:
+                return self.read_story(args)
+            result = interpret(args, ccg=command == "/ccg", story=command == "/read")
             self.choice = result.choice
             if self.choice:
                 self.trace = "The final clause can join the main or relative clause. No facts recorded."
                 return (
                     "Reading only\n" + self.choice.describe() + "\n" + self.choice.ask()
                 )
+            self.story = [result.edges]
             self.trace = (
                 result.trace
                 if command == "/ccg"
@@ -316,11 +355,14 @@ class Session:
                     raise ValueError("Resolve a mixed-clause /read with /answer first.")
                 graph = next(iter(self.choice.items.values()))
                 facts = [(a, v + "s", b) for a, v, b in graph]
+                groups = [facts]
             else:
-                facts = statements(sentence)
+                groups = sentences(sentence)
+                facts = [edge for group in groups for edge in group]
             added = self.mem.add_facts(world, facts)
             previous = self.topic
             self.clear()
+            self.story = groups
             if command != "/teach":
                 self.topic = previous
             return (
@@ -544,6 +586,8 @@ class Session:
                 self.topic = hits[0][1][0]
             self.trace = t + "?\n" + "\n".join(w + " — " + describe(e) for w, e in hits)
             return ", ".join(display(e[0]) for w, e in hits) + "."
+        if "?" not in raw:
+            return self.read_story(t) + "\nAsk What might happen next?"
         return "Try /help for question forms."
 
 

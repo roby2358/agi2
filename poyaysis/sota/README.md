@@ -1,6 +1,6 @@
 # Poyaysis · SOTA
 
-Start from the repository root with `./poyaysis/sota/run.sh`. Type `/help` or paste lines from [sample.txt](sample.txt). To watch the entire run, use `./poyaysis/sota/run.sh < poyaysis/sota/sample.txt`. Requires Python 3.11+ with NumPy and the adjacent experiment artifacts. Set PYTHON to select an interpreter. No model download, training or network access is needed.
+From `poyaysis/sota`, run `./repl.py` for interactive chat. Type `/help` or paste lines from [example.txt](example.txt). To watch the entire run, use `cat example.txt | ./repl.py`. Requires Python 3.11+ with NumPy and the adjacent experiment artifacts. Set PYTHON to select an interpreter. No model download, training or network access is needed.
 
 ## Try changing the evidence
 
@@ -85,7 +85,7 @@ Run `../../.venv/bin/python -m unittest -v` here for regression checks.
 
 ## Search across worlds and words
 
-Role comparisons automatically search taught worlds. Try the final example in sample.txt. The rover and scout both guard something, and the scout and guide both help someone. The guide is an indirect candidate. Use /paths to inspect alternatives, /contenders to see their best scores and /why to inspect evidence. A world can appear once per route. Each extra hop multiplies strength by 0.85 in addition to the local overlap. Two half-strength links yield 0.2125. Repeated paths never add votes. /export saves individual projections. Replay of an individual projection gives the direct scores.
+Role comparisons automatically search taught worlds. Try the rover example in example.txt. The rover and scout both guard something, and the scout and guide both help someone. The guide is an indirect candidate. Use /paths to inspect alternatives, /contenders to see their best scores and /why to inspect evidence. A world can appear once per route. Each extra hop multiplies strength by 0.85 in addition to the local overlap. Two half-strength links yield 0.2125. Repeated paths never add votes. /export saves individual projections. Replay of an individual projection gives the direct scores.
 
 Use /index for coverage, /search dog for ten candidates, /search dog to tiger for up to three routes and /why for shared contexts on the strongest route. /story dog lists counts of distinct stories per relation. The vocabulary contains all 3,000 primer entries and 7,000 additional surface forms including names and inflections. The controlled sentence grammar uses /vocabulary. Story similarities can reflect common phrasing or extraction noise.
 
@@ -150,6 +150,35 @@ Who warns queen?
 Use `Does a dog bark?` for a recorded intransitive bark. Ask about past facts with `Did a mason build a wall?` or `Did a mason design a tower?`. Present and past records stay distinct.
 
 The [ex45 dictionary and templates](../ex45/NOTES.md) were compiled from 1,000 surface forms in controlled examples. The names are arbitrary labels, including story words that make odd participants. Use `/grammar` with a prefix to find names and see all 18 regular verb stems. Use bare names or put “the” before both participants. The [ex46 bindings](../ex46/NOTES.md) support up to six clauses with repeated “who” or repeated “and”. For one mixed pattern, use the clarification below. Negation and unknown names remain unsupported. The separate 10,000-word story index does not expand it.
+
+## Ask what might happen next
+
+```text
+Bob saw Lily. Lily cried.
+What might happen next?
+/why
+/next Bob saw Lily. Bob cried.
+/next Anna saw Sam. Sam cried.
+/next ? want ask hear come
+/read the king helps the pilot who is guarded by the queen
+/next
+```
+
+Enter the whole story on one line. A fresh line of prose replaces the previous
+story. You can also ask immediately after a successful /read, /ccg or teaching
+turn. Only teaching adds facts. A question mark after /next or its story
+restricts the ranking to the listed base verbs.
+
+SOTA uses its existing controlled grammar and also accepts a single name with
+cry, laugh, smile, go, run, sleep, fall or stop in base, third-person singular
+or past form for story readings. Repeat names to preserve identity. Pronouns
+count as separate names. Joined clauses share a sentence number.
+
+The first prediction loads the [ex55 table](../ex55/NOTES.md). Starting with
+overall verb frequency, it updates the ranking with matching patterns of the
+last one, two and three events. /why shows the normalized events, counts and
+example story IDs. A frequency-only result means no matching pattern was found.
+The guesses describe possible verbs, leaving the next actor and object open.
 
 ## Ask before choosing a reading
 

@@ -116,10 +116,42 @@ class Tests(unittest.TestCase):
                 self.ask("yard | " + bad)
             self.assertNotIn("yard", self.s.mem.db)
 
+    def test_story_continuation(self):
+        before = {world: list(rows) for world, rows in self.s.mem.db.items()}
+        self.ask("Bob saw Lily. Lily cried.")
+        first = self.ask("What might happen next?")
+        self.assertIn("want, ask, be", first)
+        self.assertIn("19 continuations", self.ask("/why"))
+        self.assertEqual(first, self.ask("/next Anna saw Sam. Sam cried."))
+        self.assertIn("be, hear, come", self.ask("/next Bob saw Lily. Bob cried."))
+        self.assertIn("hear, come", self.ask("/next ? hear come"))
+        self.assertEqual(before, self.s.mem.db)
+        self.ask("/reset")
+        self.assertIn("Try /next", self.ask("/next"))
+
+    def test_story_grammar(self):
+        self.ask("/read the king helps the pilot who is guarded by the queen")
+        self.ask("/next")
+        trace = self.ask("/why")
+        self.assertIn("Sentence 1 · king help pilot", trace)
+        self.assertIn("Sentence 1 · queen guard pilot", trace)
+        self.ask("court | The king helps the pilot. The queen guards the pilot.")
+        self.ask("/next")
+        self.assertIn("Sentence 2 · queen guard pilot", self.ask("/why"))
+        self.ask("/undo")
+        self.assertIn("Try /next", self.ask("/next"))
+        for line in [
+            "/next Bob saw Lily. Lily never cried.",
+            "/next king helps pilot who calls queen and guards princess",
+            "/next Bob saw Lily. ? cry xyzzy",
+        ]:
+            with self.assertRaises(ValueError):
+                self.ask(line)
+
     def test_sample(self):
         answers = [
             self.ask(line)
-            for line in Path(__file__).with_name("sample.txt").read_text().splitlines()
+            for line in Path(__file__).with_name("example.txt").read_text().splitlines()
         ]
         for i, x in [
             (1, "Manager."),
