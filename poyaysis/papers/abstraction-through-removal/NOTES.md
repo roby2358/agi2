@@ -14,7 +14,7 @@ question?
 
 ## The observation that prompted the paper
 
-[Experiment 57](../poyaysis/ex57/NOTES.md) built a shared role system from
+[Experiment 57](../../ex57/NOTES.md) built a shared role system from
 a kingdom, a corporation and a school. We applied it to a synthetic hospital
 with five chief physicians, five wards and five sets of protocols. We hid
 the hospital’s entire *issues* relation to ask what a physician issues.
@@ -41,7 +41,7 @@ The smaller model groups the hospital, all five wards and all five
 documents together. Each model satisfies its own equations exactly.
 The task supplies a separate test of usefulness. Can the answer exclude
 wards and the hospital? Only the five-role model passes.
-[Recorded measurements](../poyaysis/ex57/results.json)
+[Recorded measurements](../../ex57/results.json)
 
 This result depends on which observations we allow. A ward has an incoming
 *manages* edge. An organization has an incoming *leads* edge. A model that
@@ -103,5 +103,5 @@ the action to transfer. An undefined prediction deserves its own outcome.
   structures to test how far the observations generalize.
 
 Ex57 supplies one measured removal. The systematic comparisons above are
-proposed work. The [companion paper](../semantic_intertwiner_a_definition_of_abstraction/NOTES.md)
+proposed work. The [main paper](../the-semantic-intertwiner-a-definition-of-abstraction/NOTES.md)
 develops the common abstraction and its use in transfer.
