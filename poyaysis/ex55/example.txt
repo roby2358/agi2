@@ -1,0 +1,15 @@
+# Same verbs, different person crying.
+bob see lily | bob cry
+bob see lily | lily cry
+
+# Rename both people. The second pattern survives.
+anna see sam | sam cry
+
+# Two events in the same sentence follow the first one.
+# In story 524 the next verb was "say".
+he want | he ask mom + they go
+/why
+
+# Pick among four verbs from story 508. The next verb was "happen".
+lily start | mom see + her cry ? tell hug happen get
+/why

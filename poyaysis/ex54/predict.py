@@ -67,6 +67,8 @@ def predict(model, prefix, candidates=None):
         scores = {v: freq.get(v, 0) / base for v in (candidates or freq)}
         used = []
         for kind in chain:
+            if kind not in lookup:
+                continue
             k = lookup[kind]
             if k not in model["table"]:
                 continue
