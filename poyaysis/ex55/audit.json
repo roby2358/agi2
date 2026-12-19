@@ -1,0 +1,383 @@
+{
+  "1000": {
+    "hits": {
+      "total": 1495,
+      "frequency": 419,
+      "lexical": 440,
+      "verb": 449,
+      "verbs": 452,
+      "direct": 461,
+      "pair": 462,
+      "recursive": 463,
+      "shape": 427,
+      "hybrid": 435
+    },
+    "example": {
+      "story": 795,
+      "index": 12,
+      "depth": 3,
+      "prefix": [
+        [
+          "frog",
+          "be",
+          "happy",
+          6
+        ],
+        [
+          "you",
+          "be",
+          "kind",
+          7
+        ],
+        [
+          "lily",
+          "play",
+          "",
+          8
+        ]
+      ],
+      "actual": "play",
+      "ranking": [
+        "play",
+        "say",
+        "find",
+        "go"
+      ],
+      "context": "k3[[1,\"be\",2,0],[3,\"be\",4,1],[5,\"play\",0,1]]",
+      "count_story_index": [
+        1,
+        2013,
+        12
+      ]
+    },
+    "paired": {
+      "all": {
+        "n": 1495,
+        "recursive": 463,
+        "pair": 462,
+        "pair_wins_for_recursive": 1,
+        "pair_losses_for_recursive": 0,
+        "verbs": 452,
+        "verbs_wins_for_recursive": 33,
+        "verbs_losses_for_recursive": 22,
+        "rewired": 459,
+        "rewired_wins_for_recursive": 8,
+        "rewired_losses_for_recursive": 4
+      },
+      "across": {
+        "n": 945,
+        "recursive": 281,
+        "pair": 280,
+        "pair_wins_for_recursive": 1,
+        "pair_losses_for_recursive": 0,
+        "verbs": 281,
+        "verbs_wins_for_recursive": 17,
+        "verbs_losses_for_recursive": 17,
+        "rewired": 279,
+        "rewired_wins_for_recursive": 5,
+        "rewired_losses_for_recursive": 3
+      },
+      "within": {
+        "n": 550,
+        "recursive": 182,
+        "pair": 182,
+        "pair_wins_for_recursive": 0,
+        "pair_losses_for_recursive": 0,
+        "verbs": 171,
+        "verbs_wins_for_recursive": 16,
+        "verbs_losses_for_recursive": 5,
+        "rewired": 180,
+        "rewired_wins_for_recursive": 3,
+        "rewired_losses_for_recursive": 1
+      }
+    },
+    "directions": {
+      "v3": {
+        "tie": 1388,
+        "win": 82,
+        "loss": 25
+      },
+      "s3": {
+        "loss": 444,
+        "tie": 554,
+        "win": 497
+      },
+      "k3": {
+        "tie": 1478,
+        "win": 14,
+        "loss": 3
+      }
+    },
+    "rewired_test": {
+      "v3": {
+        "tie": 1388,
+        "win": 82,
+        "loss": 25
+      },
+      "s3": {
+        "win": 439,
+        "tie": 651,
+        "loss": 405
+      },
+      "k3": {
+        "tie": 1473,
+        "win": 19,
+        "loss": 3
+      }
+    }
+  },
+  "10000": {
+    "hits": {
+      "total": 1495,
+      "frequency": 419,
+      "lexical": 454,
+      "verb": 458,
+      "verbs": 463,
+      "direct": 464,
+      "pair": 475,
+      "recursive": 475,
+      "shape": 434,
+      "hybrid": 440
+    },
+    "example": {
+      "story": 664,
+      "index": 29,
+      "depth": 3,
+      "prefix": [
+        [
+          "they",
+          "see",
+          "plate",
+          22
+        ],
+        [
+          "they",
+          "be",
+          "angry",
+          23
+        ],
+        [
+          "you",
+          "do",
+          "what",
+          26
+        ]
+      ],
+      "actual": "shout",
+      "ranking": [
+        "shout",
+        "be",
+        "eat",
+        "could"
+      ],
+      "context": "k3[[1,\"see\",2,0],[1,\"be\",3,1],[4,\"do\",5,1]]",
+      "count_story_index": [
+        1,
+        7088,
+        18
+      ]
+    },
+    "paired": {
+      "all": {
+        "n": 1495,
+        "recursive": 475,
+        "pair": 475,
+        "pair_wins_for_recursive": 5,
+        "pair_losses_for_recursive": 5,
+        "verbs": 463,
+        "verbs_wins_for_recursive": 56,
+        "verbs_losses_for_recursive": 44,
+        "rewired": 482,
+        "rewired_wins_for_recursive": 9,
+        "rewired_losses_for_recursive": 16
+      },
+      "across": {
+        "n": 945,
+        "recursive": 298,
+        "pair": 299,
+        "pair_wins_for_recursive": 3,
+        "pair_losses_for_recursive": 4,
+        "verbs": 294,
+        "verbs_wins_for_recursive": 31,
+        "verbs_losses_for_recursive": 27,
+        "rewired": 301,
+        "rewired_wins_for_recursive": 6,
+        "rewired_losses_for_recursive": 9
+      },
+      "within": {
+        "n": 550,
+        "recursive": 177,
+        "pair": 176,
+        "pair_wins_for_recursive": 2,
+        "pair_losses_for_recursive": 1,
+        "verbs": 169,
+        "verbs_wins_for_recursive": 25,
+        "verbs_losses_for_recursive": 17,
+        "rewired": 181,
+        "rewired_wins_for_recursive": 3,
+        "rewired_losses_for_recursive": 7
+      }
+    },
+    "directions": {
+      "v3": {
+        "tie": 1063,
+        "win": 332,
+        "loss": 100
+      },
+      "s3": {
+        "loss": 477,
+        "tie": 462,
+        "win": 556
+      },
+      "k3": {
+        "tie": 1360,
+        "win": 117,
+        "loss": 18
+      }
+    },
+    "rewired_test": {
+      "v3": {
+        "tie": 1063,
+        "win": 332,
+        "loss": 100
+      },
+      "s3": {
+        "win": 462,
+        "tie": 619,
+        "loss": 414
+      },
+      "k3": {
+        "tie": 1352,
+        "win": 116,
+        "loss": 27
+      }
+    }
+  },
+  "98000": {
+    "hits": {
+      "total": 1495,
+      "frequency": 419,
+      "lexical": 458,
+      "verb": 454,
+      "verbs": 490,
+      "direct": 465,
+      "pair": 495,
+      "recursive": 514,
+      "shape": 433,
+      "hybrid": 468
+    },
+    "example": {
+      "story": 508,
+      "index": 12,
+      "depth": 3,
+      "prefix": [
+        [
+          "lily",
+          "start",
+          "",
+          8
+        ],
+        [
+          "mom",
+          "see",
+          "",
+          9
+        ],
+        [
+          "her",
+          "cry",
+          "",
+          9
+        ]
+      ],
+      "actual": "happen",
+      "ranking": [
+        "happen",
+        "tell",
+        "hug",
+        "get"
+      ],
+      "context": "k3[[1,\"start\",0,0],[2,\"see\",0,1],[3,\"cry\",0,0]]",
+      "count_story_index": [
+        2,
+        3688,
+        7
+      ]
+    },
+    "paired": {
+      "all": {
+        "n": 1495,
+        "recursive": 514,
+        "pair": 495,
+        "pair_wins_for_recursive": 28,
+        "pair_losses_for_recursive": 9,
+        "verbs": 490,
+        "verbs_wins_for_recursive": 73,
+        "verbs_losses_for_recursive": 49,
+        "rewired": 502,
+        "rewired_wins_for_recursive": 30,
+        "rewired_losses_for_recursive": 18
+      },
+      "across": {
+        "n": 945,
+        "recursive": 311,
+        "pair": 298,
+        "pair_wins_for_recursive": 19,
+        "pair_losses_for_recursive": 6,
+        "verbs": 303,
+        "verbs_wins_for_recursive": 45,
+        "verbs_losses_for_recursive": 37,
+        "rewired": 310,
+        "rewired_wins_for_recursive": 18,
+        "rewired_losses_for_recursive": 17
+      },
+      "within": {
+        "n": 550,
+        "recursive": 203,
+        "pair": 197,
+        "pair_wins_for_recursive": 9,
+        "pair_losses_for_recursive": 3,
+        "verbs": 187,
+        "verbs_wins_for_recursive": 28,
+        "verbs_losses_for_recursive": 12,
+        "rewired": 192,
+        "rewired_wins_for_recursive": 12,
+        "rewired_losses_for_recursive": 1
+      }
+    },
+    "directions": {
+      "v3": {
+        "win": 588,
+        "tie": 699,
+        "loss": 208
+      },
+      "s3": {
+        "loss": 474,
+        "tie": 451,
+        "win": 570
+      },
+      "k3": {
+        "win": 328,
+        "tie": 1088,
+        "loss": 79
+      }
+    },
+    "rewired_test": {
+      "v3": {
+        "win": 588,
+        "tie": 699,
+        "loss": 208
+      },
+      "s3": {
+        "win": 465,
+        "tie": 611,
+        "loss": 419
+      },
+      "k3": {
+        "tie": 1070,
+        "win": 327,
+        "loss": 98
+      }
+    }
+  }
+}

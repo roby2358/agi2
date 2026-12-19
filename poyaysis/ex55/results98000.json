@@ -1,0 +1,222 @@
+{
+  "total": 1500,
+  "contexts": 182626,
+  "scores": {
+    "frequency": {
+      "top1": 319,
+      "top3": 426
+    },
+    "lexical": {
+      "top1": 327,
+      "top3": 466
+    },
+    "verb": {
+      "top1": 319,
+      "top3": 450
+    },
+    "verbs": {
+      "top1": 324,
+      "top3": 478
+    },
+    "direct": {
+      "top1": 324,
+      "top3": 458
+    },
+    "pair": {
+      "top1": 325,
+      "top3": 481
+    },
+    "recursive": {
+      "top1": 324,
+      "top3": 476,
+      "depth3": 367,
+      "conflicts": 353,
+      "structural_correct": 42,
+      "lexical_correct": 43,
+      "changes": 85,
+      "wins": 9,
+      "losses": 10
+    },
+    "shape": {
+      "top1": 320,
+      "top3": 439
+    },
+    "hybrid": {
+      "top1": 324,
+      "top3": 448
+    }
+  },
+  "examples": {
+    "k3": {
+      "story": 524,
+      "index": 11,
+      "prefix": [
+        [
+          "he",
+          "want",
+          "",
+          7
+        ],
+        [
+          "he",
+          "ask",
+          "mom",
+          8
+        ],
+        [
+          "they",
+          "go",
+          "",
+          8
+        ]
+      ],
+      "actual": "say",
+      "ranked": [
+        "say",
+        "reply",
+        "go"
+      ],
+      "context": "k3[[1,\"want\",0,0],[1,\"ask\",2,1],[3,\"go\",0,0]]",
+      "count_story_index": [
+        32,
+        3283,
+        6
+      ],
+      "witness": [
+        [
+          "tim",
+          "want",
+          "",
+          3
+        ],
+        [
+          "tim",
+          "ask",
+          "mom",
+          4
+        ],
+        [
+          "i",
+          "go",
+          "",
+          4
+        ],
+        [
+          "mom",
+          "say",
+          "",
+          5
+        ]
+      ]
+    },
+    "k2": {
+      "story": 552,
+      "index": 14,
+      "prefix": [
+        [
+          "it",
+          "!be",
+          "cold",
+          10
+        ],
+        [
+          "tim",
+          "climb",
+          "stairs",
+          11
+        ],
+        [
+          "they",
+          "get",
+          "",
+          12
+        ]
+      ],
+      "actual": "see",
+      "ranked": [
+        "see",
+        "be",
+        "start"
+      ],
+      "context": "k2[[1,\"climb\",2,0],[3,\"get\",0,1]]",
+      "count_story_index": [
+        10,
+        7494,
+        12
+      ],
+      "witness": [
+        [
+          "max",
+          "climb",
+          "tree",
+          8
+        ],
+        [
+          "they",
+          "get",
+          "",
+          9
+        ],
+        [
+          "they",
+          "see",
+          "ball",
+          9
+        ]
+      ]
+    },
+    "k1": {
+      "story": 630,
+      "index": 12,
+      "prefix": [
+        [
+          "what",
+          "happen",
+          "",
+          7
+        ],
+        [
+          "she",
+          "step",
+          "",
+          8
+        ],
+        [
+          "something",
+          "happen",
+          "",
+          8
+        ]
+      ],
+      "actual": "start",
+      "ranked": [
+        "start",
+        "come",
+        "be"
+      ],
+      "context": "k1[[1,\"happen\",0,0]]",
+      "count_story_index": [
+        1438,
+        2155,
+        15
+      ],
+      "witness": [
+        [
+          "something",
+          "happen",
+          "",
+          8
+        ],
+        [
+          "he",
+          "start",
+          "",
+          9
+        ]
+      ]
+    }
+  },
+  "train": 97999,
+  "events": 2090018,
+  "verbs": 2327
+}
