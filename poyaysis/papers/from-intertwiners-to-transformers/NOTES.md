@@ -2,9 +2,9 @@
 
 How can a transformer execute an analogy? Start with the map F that translates a governor into a manager.
 
-1. [ex08](../../ex08/NOTES.md) finds F between two worlds by asking that corresponding actions agree under translation.
-2. [ex08a](../../ex08a/NOTES.md) finds F within one kingdom. All seven governors project to the same role.
-3. [ex14](../../ex14/NOTES.md) shows how to compile a given F into attention heads and verify its execution.
+1. **Intertwiner.** [ex08](../../ex08/NOTES.md) finds F between two worlds by asking that corresponding actions agree under translation.
+2. **Self-intertwiner.** [ex08a](../../ex08a/NOTES.md) finds F within one kingdom. All seven governors project to the same role.
+3. **Attention head.** [ex14](../../ex14/NOTES.md) shows how to compile a given F into attention heads and verify its execution.
 
 ## Experimental evidence
 
@@ -28,11 +28,3 @@ How can a transformer execute an analogy? Start with the map F that translates a
    reflection. External grounding selects an interpretation. The attention
    experiment executes supplied maps. It leaves discovery as a separate
    question.
-
-## Related experiment
-
-**Locate its boundary.** [ex09](../../ex09/NOTES.md) proposes a
-   permutation P from typed incidence, then checks PT = TP. In a clean
-   repeated graph the global and local errors were zero. Adding unique
-   outside links raised global error to .0357 with local error still zero.
-   State which relations the symmetry preserves.
