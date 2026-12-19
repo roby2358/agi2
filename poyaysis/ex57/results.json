@@ -1,0 +1,103 @@
+{
+  "refinement": [
+    4,
+    5
+  ],
+  "domains": {
+    "kingdom": {
+      "size": 8,
+      "rank": 5,
+      "right": 8,
+      "residual": 0.0
+    },
+    "corporation": {
+      "size": 11,
+      "rank": 5,
+      "right": 11,
+      "residual": 0.0
+    },
+    "school": {
+      "size": 14,
+      "rank": 5,
+      "right": 14,
+      "residual": 0.0
+    },
+    "hospital": {
+      "size": 17,
+      "rank": 5,
+      "right": 17,
+      "residual": 0.0
+    }
+  },
+  "transfer": {
+    "positive": 5,
+    "absent": 12,
+    "candidates_per_positive": 5
+  },
+  "concrete": {
+    "compatible": 120,
+    "hits": 120,
+    "trials": 600
+  },
+  "damage": [
+    {
+      "changed": 0,
+      "right": 5,
+      "residual_squared": 0
+    },
+    {
+      "changed": 1,
+      "right": 4,
+      "residual_squared": 2
+    },
+    {
+      "changed": 2,
+      "right": 3,
+      "residual_squared": 4
+    },
+    {
+      "changed": 3,
+      "right": 2,
+      "residual_squared": 6
+    },
+    {
+      "changed": 4,
+      "right": 1,
+      "residual_squared": 8
+    },
+    {
+      "changed": 5,
+      "right": 0,
+      "residual_squared": 10
+    }
+  ],
+  "inspection_residual": 1.0,
+  "controls": {
+    "zero": {
+      "residual": 0.0,
+      "rank": 0,
+      "positives": 0
+    },
+    "shift": {
+      "residual": 5.656854249492381,
+      "rank": 5,
+      "positives": 0
+    },
+    "constant": {
+      "residual": 6.164414002968976,
+      "rank": 1,
+      "positives": 0
+    }
+  },
+  "without_belongs": {
+    "rank": 3,
+    "residual": 0.0,
+    "candidates": 11,
+    "roles": [
+      "organization",
+      "unit",
+      "document"
+    ]
+  },
+  "early_stop": "Representatives disagree"
+}

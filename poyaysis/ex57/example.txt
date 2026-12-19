@@ -1,0 +1,10 @@
+/actions
+chief physician 1
+chief physician 2
+ward 2
+/issues chief physician 1
+/issues director
+/remove
+/damage 0
+/damage 2
+/damage 5
