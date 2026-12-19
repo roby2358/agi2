@@ -1,0 +1,13 @@
+/role manager
+/pair unit document
+leads manages belongs
+leads manages
+belongs
+/both
+leads manages
+leads belongs
+/flat
+leads belongs
+/outgoing
+leads manages belongs
+/quit

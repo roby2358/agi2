@@ -4,7 +4,111 @@ What makes a governor a governor? Which relationships let us distinguish
 a governor from a king, an official or a province? Can more than one set
 of relationships do the job?
 
-This is a proposed experiment. The measurements below come from
+**A governor can be identified in two ways.** In the original worlds,
+governors are the only people who manage a province and the only people
+who issue a decree. Either action alone identifies their role. Remove
+both and they become indistinguishable from the organization when we
+look only at outgoing actions.
+
+**Predicting what they issue takes different evidence.** With *issues*
+hidden, *manages* tells us who acts. The chain of *belongs to* links
+tells us which things are documents. Together they suffice even when
+the model cannot tell the king from the kingdom.
+
+## Run and inspect
+
+From this directory run `../../.venv/bin/python sweep.py` with NumPy to
+regenerate [results.json](results.json). Run `./repl.py < example.txt`
+to replay the comparisons or `./repl.py` for interactive exploration.
+The REPL reads the saved results. Try `/role manager`, then `leads manages`,
+then `/both` and repeat `leads manages`.
+
+## Results on the original graphs
+
+These are all inclusion-minimal sets for separating one role from every
+other role with outgoing evidence. All alternatives in each row tie for
+shortest.
+
+| Role | Keep | Minimal ways to lose the distinction starting from all four |
+|---|---|---|
+| Leader | leads | remove leads |
+| Manager | manages OR issues | remove both manages and issues |
+| Organization | leads + belongs + either manages or issues | remove leads, remove belongs, or remove both manages and issues |
+| Unit | belongs | remove belongs |
+| Document | belongs | remove belongs |
+
+The organization has no outgoing action. Identifying it by elimination
+requires evidence for every other role. A unit belongs to the organization.
+A document belongs to a unit, which in turn belongs to the organization.
+That extra step distinguishes documents from units.
+
+### Hospital predictions
+
+Each cell gives the candidate count **per physician** followed by the
+number of correct absences among the other twelve entities. A conflict
+means some donors in the same class issue a document and others issue
+nothing. Every remaining unscored entity also had a conflict. There were
+no unfamiliar signatures or conflicting target classes in these runs.
+
+| Visible relations | Outgoing | Outgoing and incoming |
+|---|---:|---:|
+| none | conflict / 0 | conflict / 0 |
+| leads | conflict / 1 | conflict / 2 |
+| manages | 12 / 12 | 7 / 12 |
+| belongs | conflict / 10 | conflict / 11 |
+| leads + manages | 11 / 12 | 5 / 12 |
+| leads + belongs | conflict / 11 | 5 / 12 |
+| manages + belongs | 5 / 12 | 5 / 12 |
+| all three | 5 / 12 | 5 / 12 |
+
+Every defined positive answer included all five sets of protocols,
+including the actual one. No run identified an individual physician's
+protocols uniquely. With outgoing evidence, removing *leads* drops the
+rank from five to four without changing a single prediction. Removing
+*belongs* instead drops it to three and adds five wards and the hospital
+to every answer. The kernel dimension on the 33 donor entities grows
+from 28 to 30. The retained actions have zero residual in both cases.
+
+With incoming evidence **any two visible relations suffice** here.
+For example, *leads* identifies the director and hospital, and *manages*
+identifies physicians and wards. Only the protocols remain. With *leads*
+and *belongs* instead, the physicians are the only isolated entities.
+This inference depends on the inventory of roles in these graphs.
+
+### Changing the membership chain
+
+We redirected each document's membership from its unit to the organization
+in all four worlds. Units and documents now have identical outgoing
+actions. Even with all four verbs the outgoing partition has rank four.
+With all three visible verbs the hospital answer grows to ten candidates,
+five wards and five sets of protocols. Incoming *manages* distinguishes
+wards again. With both directions, *leads + belongs* still gives ten but
+*manages + belongs* and *leads + manages* each give five. The two-step
+chain explains why membership alone distinguished documents earlier.
+
+### Checks and data layout
+
+We ran the 16 donor subsets and eight transfer subsets in each of four
+conditions, then repeated each with ten new vertex shuffles. All named
+partitions, pair comparisons and predictions were unchanged. We checked
+every one-relation deletion for coarsening on every donor pair, verified
+zero residual on all retained actions and matched both ex57 candidate
+counts. Incoming signatures use sets of predecessor classes. The residual
+checks apply to the original outgoing operators.
+
+In the JSON, masks add 1 for leads, 2 for manages, 4 for belongs and 8
+for issues. Each test records the joint donor partition and the role pairs
+newly merged relative to the full model. Look up those pairs in `pairs`
+for the actual entity pairs. `roles` and `pairs` record sufficient sets
+and minimal deletions, including shortest alternatives. In the flat
+outgoing graph the unit and document never separate, even at mask 15.
+Transfer outcomes use -1 for absence and nonnegative local class IDs
+for targets. A mixed list records disagreement.
+
+## Original experiment design
+
+
+The starting example comes from
 [ex57](../ex57/NOTES.md).
 
 ## Why remove a relationship?
