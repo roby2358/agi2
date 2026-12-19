@@ -1,0 +1,82 @@
+{
+  "stories": [
+    80000,
+    19999
+  ],
+  "units": 2746,
+  "test_types": 4678,
+  "1": {
+    "known": 3314,
+    "max_error": 0.0,
+    "compiled": {
+      "types": 3314,
+      "own": 0.6312021017074585,
+      "other": 0.011790894903242588,
+      "wins": 0.9389306149527811
+    }
+  },
+  "2": {
+    "known": 616,
+    "unique_1": 66,
+    "unique_2": 616,
+    "unique_3": 616,
+    "max_error": 2.384185791015625e-07,
+    "compiled": {
+      "types": 616,
+      "own": 0.36877188086509705,
+      "other": 0.02115633897483349,
+      "wins": 0.7638026607538803
+    },
+    "other_words_sharing_pieces": {
+      "types": 616,
+      "own": 0.1607547551393509,
+      "other": 0.08123716711997986,
+      "wins": 0.5776409566043712
+    }
+  },
+  "3": {
+    "known": 219,
+    "unique_1": 15,
+    "unique_2": 191,
+    "unique_3": 219,
+    "max_error": 9.5367431640625e-07,
+    "compiled": {
+      "types": 219,
+      "own": 0.41761836409568787,
+      "other": 0.031382542103528976,
+      "wins": 0.7723597670813959
+    },
+    "other_words_sharing_pieces": {
+      "types": 219,
+      "own": 0.2234063744544983,
+      "other": 0.12620069086551666,
+      "wins": 0.5939005487830422
+    }
+  },
+  "outside": {
+    "types": 529,
+    "fired": 0
+  },
+  "pair_ranks": {
+    "dog cat": 1,
+    "king queen": 4,
+    "prince princess": 7,
+    "boy girl": 1,
+    "mother father": 10,
+    "brother sister": 1,
+    "man woman": 6,
+    "day night": 22,
+    "red blue": 2,
+    "car truck": 2,
+    "bird fish": 5,
+    "apple banana": 6,
+    "hand foot": 16,
+    "hot cold": 13,
+    "happy sad": 53,
+    "run walk": 77,
+    "big small": 9,
+    "left right": 4190,
+    "black white": 3,
+    "sun moon": 43
+  }
+}

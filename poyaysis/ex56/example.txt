@@ -1,0 +1,7 @@
+king queen dog cat
+repairman
+waitress toddler lipstick headphones
+zookeepers shopkeepers
+/heads zookeepers
+/heads classmate
+grasshopper
