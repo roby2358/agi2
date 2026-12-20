@@ -98,7 +98,7 @@ The overlap can be quite literal. Two stories contributed the exact same
 16 tokens to head 1. Conversely, similar openings with “there was a boy”
 often landed in a different cluster. These examples leave open how much
 of the similarity comes from repeated words, order or the embedding.
-[ex60](../ex60/NOTES.md) describes a separate test.
+[ex61](../ex61/NOTES.md) describes a separate test.
 
 ## How strong was the clustering?
 
