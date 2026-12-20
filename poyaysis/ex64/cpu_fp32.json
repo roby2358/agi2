@@ -1,0 +1,210 @@
+{
+  "env": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "available": false,
+    "devices": 0,
+    "args": {
+      "cpu_check": true,
+      "float32": true,
+      "hybrid": false,
+      "batch": 32
+    }
+  },
+  "runs": [
+    {
+      "seconds": 10.221643969009165,
+      "penalized": [
+        "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there and he had a little",
+        "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom said to",
+        "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big little boy said to play with her mom and"
+      ],
+      "saved_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "rebuilt_differences": {
+        "A": {
+          "winners": 47,
+          "sets": 201,
+          "max_winner_margin": 0.0006032896790596626,
+          "max_boundary_margin": 0.000646546806015974
+        },
+        "B": {
+          "winners": 0,
+          "sets": 2,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 5.473484877706325e-06
+        },
+        "C60": {
+          "winners": 1,
+          "sets": 1,
+          "max_winner_margin": 4.7482834603790325e-06,
+          "max_boundary_margin": 2.5676421130556293e-06
+        },
+        "C61": {
+          "winners": 1,
+          "sets": 4,
+          "max_winner_margin": 1.07744542110072e-05,
+          "max_boundary_margin": 6.170524634349639e-06
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 1,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 6.154171895977889e-07
+        }
+      },
+      "stages": {
+        "load": {
+          "seconds": 0.015172570012509823
+        },
+        "probe": {
+          "seconds": 0.06756529700942338
+        },
+        "saved": {
+          "seconds": 0.6159143929835409
+        },
+        "generate": {
+          "seconds": 0.011587043991312385
+        },
+        "stream": {
+          "seconds": 0.16984312899876386
+        },
+        "discovery": {
+          "seconds": 1.1505589309963398
+        },
+        "cluster": {
+          "seconds": 0.33957037702202797
+        },
+        "compile": {
+          "seconds": 3.138908893975895
+        },
+        "fit": {
+          "seconds": 4.049187767028343
+        },
+        "test": {
+          "seconds": 0.6385436870041303
+        }
+      },
+      "probe_max_error": {
+        "heads": 7.86315743073196e-08,
+        "residual": 7.196915872142995e-07,
+        "hidden": 1.2085904188552377e-06,
+        "ffn": 8.014804846467882e-07,
+        "scores": 1.0107890197064151e-07
+      },
+      "saved": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "saved_matches": true,
+      "generations_match": true,
+      "registry": {
+        "candidates": 3986,
+        "clusters": 683,
+        "repeated": 447,
+        "rank_one": 3983
+      },
+      "aligned_columns": 128,
+      "max_weight_error": {
+        "A": 0.09264296293258667,
+        "B": 0.10040295869112015,
+        "C60": 0.11036167293787003,
+        "C61": 0.10529118031263351,
+        "C62": 0.09633557498455048,
+        "D": 0.08625498414039612
+      },
+      "rebuilt": {
+        "A": [
+          1720,
+          4755
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "rebuilt_matches": false,
+      "host_peak_mib": 1008.65625
+    }
+  ]
+}

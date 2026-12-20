@@ -124,4 +124,107 @@ the reference, fit in dedicated VRAM without spill and beat the CPU.
 Save compact measurements and verification logs. Keep temporary tensors
 and duplicate model weights out of version control.
 
-Status — planned. No GPU measurements yet.
+## Execution status
+
+**The CPU tensor replay passed in float64. GPU feasibility remains open.**
+This WSL2 container exposed zero CUDA devices to PyTorch 2.5.1+cu121.
+There was no NVIDIA device node, WSL GPU bridge or NVIDIA driver library
+here. The default CUDA command stopped at preflight. We have no GPU
+timing, VRAM, spill or speedup measurements for any stage.
+
+### CPU reference and port
+
+We verified the saved ex60 models and replayed the original experiment
+in a temporary directory on a Ryzen 9 7900X3D. It took 19.41 s after
+imports with two BLAS threads and peaked at 531 MiB. Only timing and
+peak memory differed in the resulting JSON.
+
+We then ran the port explicitly on CPU with three Torch threads and
+batches of 32. The implementation pads within each batch and masks
+story boundaries. It keeps singular vectors with singular values above
+1e−9, zeros null directions, and searches all eligible ranks for both
+lag operators. Tensor clustering merges disjoint reciprocal nearest
+neighbors in rounds using complete linkage. The hybrid option uses
+SciPy linkage on the host. Both paths assemble the 128 signed pairs and
+fit all six readouts. The C directions come from the saved random controls.
+
+| CPU check | Seconds | Peak host MiB | Clusters | Cross-story | Directions matched |
+|---|---:|---:|---:|---:|---:|
+| [Tensor float64](cpu.json) | 14.83 | 1,118 | 684 | 446 | 128/128 |
+| [SciPy linkage float64](cpu_hybrid.json) | 18.45 | 1,076 | 684 | 446 | 128/128 |
+| [Mixed precision](cpu_fp32.json) | 10.22 | 1,009 | 683 | 447 | 128/128 |
+
+These are individual checks. The port times transfer, probes, saved
+inference, generation, residual discovery, fitting and evaluation. It
+excludes tokenization, building the NumPy comparison rankings, the
+token-only control and writing artifacts. The original run included
+different work. The table cannot establish a speedup.
+
+### How closely did the port reproduce ex60?
+
+Both float64 variants reproduced every winner and every top-five set on
+20,587 held-out positions for all six models, both before and after
+rediscovery and refitting. The largest probe error was 1.78e−15.
+The three raw D generations matched. Model D got 3,663 top-1 and 8,280
+top-5 hits. Its output penalty is applied separately for display.
+
+The mixed run used float32 for the block and ridge fit, float64 for the
+passage decompositions and float32 for cosine comparisons. With saved
+weights all rankings checked above still matched. After refitting, A
+changed 47 winners and 201 top-five sets. D kept all winners and changed
+one top-five set. Only A's aggregate top-five hit count changed, falling
+by one. Full-precision fitting is the reference for future comparisons.
+
+### One cluster exposed a numerical sensitivity
+
+Initially Torch returned 683 clusters even in the double-precision run.
+We [isolated the difference](audit.json) by holding the passage bases
+fixed. Changing only the float32 matrix product preserved membership.
+Switching to Torch's default normalization changed 36 pair memberships
+involving 18 candidates. The maximum cosine shift was only 3.58e−7.
+Summing squared components in eight lanes within 128-element blocks
+and combining blocks pairwise restored the reference partition. On
+identical cosine matrices Torch and SciPy agreed on every pair. This
+check covers this corpus and hardware. The GPU still needs the same test.
+
+### Run it
+
+From ex64 on a CUDA-enabled Linux or WSL host with the same corpus,
+repository environment and a CUDA build of PyTorch, run
+
+```sh
+../../.venv/bin/python run.py
+../../.venv/bin/python run.py --hybrid
+../../.venv/bin/python run.py --float32
+./repl.py < example.txt
+```
+
+The CUDA commands record the first run and three warm runs separately,
+with synchronized timings, device events, allocator peaks and free
+memory snapshots. Check system memory monitoring for shared-memory
+spill separately. Host code handles story packing, control flow and
+verification. The optional SciPy path transfers the cosine matrix.
+Use `--cpu-check` on each command to reproduce the table and
+`../../.venv/bin/python audit.py` for the partition comparison.
+
+### Matched timing protocol
+
+We repeated the float64 tensor path with the same four-pass schedule
+used by the CUDA runner. All passes reproduced the rankings, hit counts,
+directions and prompts. Changing the adjacent story and suffix left
+the tested prefixes unchanged. A batch of lengths 1, 16 and 53 also
+matched the three separate reference sequences.
+
+The [CPU benchmark](cpu_benchmark.json) took a median 13.399 seconds
+over the last three passes. The largest stage was ridge fitting at
+7.594 seconds. Scoring all six saved readouts processed 25,963 positions
+per second. Greedy D generation averaged 0.167 ms per token across
+three prompts in the median warm pass. These are the comparison figures
+for a future CUDA run on this machine. They exclude initial corpus
+loading and construction of the independent reference rankings.
+
+Run `../../.venv/bin/python run.py --cpu-check --benchmark` to repeat
+the baseline and `python3 verify.py` to check the saved passes. For
+the corresponding GPU check use `python3 verify.py cuda.json` after
+the CUDA run. The verifier checks each pass separately and rejects
+the observed mixed-precision ranking differences.

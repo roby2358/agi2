@@ -1,0 +1,28 @@
+{
+  "max_norm_difference": 5.960464477539063e-08,
+  "reference": 684,
+  "torch_product": {
+    "clusters": 684,
+    "changed_pairs": 0,
+    "changed_members": 0,
+    "max_cosine_change": 2.384185791015625e-07
+  },
+  "torch_normalization_and_product": {
+    "clusters": 683,
+    "changed_pairs": 36,
+    "changed_members": 18,
+    "max_cosine_change": 3.5762786865234375e-07
+  },
+  "torch_discovery": {
+    "clusters": 684,
+    "changed_pairs": 0,
+    "changed_members": 0,
+    "max_cosine_change": 3.5762786865234375e-07
+  },
+  "same_cosines_torch_vs_scipy": {
+    "clusters": 684,
+    "changed_pairs": 0,
+    "changed_members": 0
+  },
+  "projector_error": 2.9799422041065782e-08
+}
