@@ -1,0 +1,10 @@
+/help
+/scores
+/trace Once upon a time
+/trace Once upon a time,
+/trace One day, a dog
+/source 1
+/compare The little girl
+One day, a dog
+/sweep
+/gain 128 The little girl

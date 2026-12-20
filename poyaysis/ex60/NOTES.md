@@ -16,7 +16,108 @@ without gradient training. The second is whether the discovered directions
 contribute anything beyond the residual connection and a generic nonlinear
 expansion. Coherent storytelling is an open question.
 
-**Status** — planned. No ex60 results yet.
+## Results
+
+**We compiled and ran the complete block on CPU. The largest gain came
+from keeping the current token in the residual stream.** Adding the
+discovered FFN changed the winning token on 85 of 20,587 held-out
+positions. It corrected ten predictions and spoiled two. Its top-5 count
+fell by twelve. This run gives little evidence of a predictive advantage
+over a generic expansion.
+
+| Readout | Top 1 | Top 5 | Top-1 hits |
+|---|---:|---:|---:|
+| A · ex59 heads | 8.355% | 23.102% | 1,720 |
+| B · Residual attention | 17.754% | 40.278% | 3,655 |
+| C · Random, seed 60 | 17.749% | 40.292% | 3,654 |
+| C · Random, seed 61 | 17.759% | 40.283% | 3,656 |
+| C · Random, seed 62 | 17.749% | 40.254% | 3,654 |
+| D · Discovered | 17.793% | 40.220% | 3,663 |
+
+B introduces token identity, normalization and a wider readout together.
+We cannot assign the gain to any one of them. All six readouts used the
+same 1,039,849 transitions from the 5,000 ex59 stories. We scored every
+within-story next-token position on the next 100 distinct stories in the
+seeded permutation. Each prediction used the true prefix. Generation used
+the model's own predictions and still looped.
+
+```text
+> The little girl
++ The little girl named Lily was a time, "The girl named Lily was a time, "The girl named Lily was a time,
+```
+
+## Try it
+
+Run `./repl.py < example.txt` or start `./repl.py` and type `/help`.
+Try these two prompts in sequence. The second ends with a comma.
+
+```text
+/trace Once upon a time
+/trace Once upon a time,
+/trace One day, a dog
+/source 46
+/compare The little girl
+```
+
+The first trace activates zero units. The second activates 128, one unit
+in every pair. On held-out text, 9,925 positions had no active units
+(48.2%) and 2,457 had all pairs active (11.9%). Averaging 30.62 active
+pairs per token hides how often the directions switch on together.
+
+For “One day, a dog” the model predicts “ named”. Fifteen units activate.
+The residual supplies 0.163748 of the winning score, and the FFN adds
+0.000031. The largest individual contribution comes from direction 46.
+The trace splits the linear score using the observed final normalization
+divisor. Removing a unit would also change that divisor. REPL directions
+are numbered from 1 and JSON indices from 0.
+
+## What changed during discovery?
+
+| First 500 stories, same 2,000 windows | Normalized token alone | Normalized residual |
+|---|---:|---:|
+| Eligible candidates | 4,000 | 3,986 |
+| Median relative commutator error | 0.171 | 0.098 |
+| Clusters at 0.90 | 1,954 | 684 |
+| Clusters spanning multiple stories | 74 | 446 |
+| Distinct projectors supplying 128 directions | 123 | 128 |
+
+Fourteen residual searches failed the energy criterion. All 128 selected
+residual projectors had rank one. We skipped directions with absolute
+dot product at least 0.99 against an earlier selection. We used extraction
+eigenvectors in descending eigenvalue order for the higher-rank control
+projectors. Unit thresholds used all 102,385 token positions in the
+discovery stories, including positions outside the sampled windows.
+
+91 of the 128 residual projectors reached cosine 0.90 with at least one
+selected token-only projector. When we paired distinct projectors one to
+one to maximize total cosine, only 35 of 123 assigned pairs reached 0.90.
+Many discoveries share neighbors. More repeated structure after attention
+does not by itself establish new semantic abstractions.
+
+The mean attention update had norm 0.353 against unit token vectors.
+After normalization the residual had mean norm 7.998. The discovered FFN
+added a mean norm of 0.128, about 1.6% of the residual norm. The random
+FFNs added 0.033–0.034. A follow-up could vary the branch scale while
+matching update norms across C and D. Here we kept the planned 1/128
+factor throughout.
+
+## Rebuild and verify
+
+- `../../.venv/bin/python experiment.py` uses the local TinyStories
+  `samples/data00.json`, NumPy, SciPy, tokenizers and ex59. It writes
+  [results.json](results.json) and `block.npz` here. No GPU was used.
+- `../../.venv/bin/python verify.py` checks the saved readouts, causal
+  window, signed-pair formula, trace and all 18 generations. Like the
+  REPL it needs the ex59 tokenizer and weights but no corpus or registry.
+
+The second run took 19.68 seconds after imports and peaked at 530 MiB
+resident memory. Both runs agreed on every accuracy count and sample
+continuation. We used float64 arithmetic, layer normalization epsilon
+1e−5 and ridge penalty 1. The fitted baseline weights matched ex59 to
+within 2.1e−10. During reconstruction we checked the corpus token count,
+saved prompt IDs and representative passages. We also tested the zero-bias
+identity, compared the windowed implementation against ex59 attention,
+verified prefix logits and replayed generation after reloading.
 
 ## Keep the first discovery fixed
 
@@ -114,7 +215,7 @@ tokenizer and compare next-token top-1 and top-5 accuracy on identical
 positions. Replay the ex59 prompts with 24 greedy steps. Save outputs
 even if they repeat.
 
-## What to record
+## Verification checklist
 
 - Runtime, peak RAM, candidate and cluster counts, effective width and
   activation rates. Measure the change each residual branch makes.
@@ -128,3 +229,57 @@ even if they repeat.
 If discovery adds useful structure, the next question is whether we can
 repeat the procedure on y to construct another layer. The separate
 [token-order control](../ex61/NOTES.md) remains focused on ex59.
+
+## Follow-up · Does increasing the FFN contribution help?
+
+**Keep 1× as the default.** Increasing the discovered branch gave no
+reliable top-1 gain on fresh stories. Removing the averaging entirely
+(128×) hurt validation accuracy with both decoders.
+
+We multiplied the FFN update before the second layer normalization.
+We froze the heads, directions and thresholds. For D we tested the
+original decoder and a new ridge solution at each gain. For each random
+FFN we first matched D's mean update norm on the 500 discovery stories
+(within-story prediction positions only), then applied the same gains and
+refit its ridge readout. No backpropagation or repeat discovery was needed.
+
+| Gain | D original decoder, top 1 | D refitted decoder, top 1 |
+|---:|---:|---:|
+| 1× | 17.793% | 17.793% |
+| 2× | 17.788% | 17.798% |
+| 4× | 17.734% | 17.773% |
+| 8× | 17.598% | 17.817% |
+| 16× | 17.122% | 17.375% |
+| 32× | 16.379% | 17.346% |
+| 64× | 15.932% | 17.399% |
+| 128× | 15.136% | 17.331% |
+
+We treated the original 100 evaluation stories as validation data.
+Among gains above 1× we selected 2× for the frozen decoder and 8× for
+the refitted decoder by top-1 count. The refitted 8× model scored five
+more hits than 1× on validation. We checked both choices on the next
+500 distinct stories in the seeded permutation, outside training and
+validation (104,743 prediction positions).
+
+| Fresh stories | Top 1 | Top 5 |
+|---|---:|---:|
+| B, residual attention | 18.724% | 40.838% |
+| D, 1× | 18.746% | 40.787% |
+| D, 2× original decoder | 18.742% | 40.725% |
+| D, 8× original decoder | 18.496% | 40.311% |
+| D, 8× refitted decoder | 18.725% | 40.499% |
+| Random FFNs, matched 8×, range across seeds | 18.709–18.764% | 40.866–41.206% |
+
+The frozen 2× model lost four top-1 hits against 1×. Refitted 8× lost 22
+top-1 hits and 302 top-5 hits. Its top-1 difference was −0.021 percentage
+points, with a 95% paired bootstrap interval of −0.061 to +0.020 points
+(5,000 resamples of whole stories). Every matched random seed beat D at
+8× on top 5. Scaling alone cannot change which units fire, including the
+many positions with no FFN activity.
+
+Run `../../.venv/bin/python sweep.py` to regenerate [sweep.json](sweep.json).
+The CPU run took 62.25 seconds and peaked at 685 MiB. Only scores and
+diagnostics are saved. In the REPL, `/sweep` lists validation results and
+`/gain 8 The little girl` changes the gain for one prompt with the original
+decoder. A gain of zero still applies the second normalization and keeps
+D's readout, so it is not model B.
