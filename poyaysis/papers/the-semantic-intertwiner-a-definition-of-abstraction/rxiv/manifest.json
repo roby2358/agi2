@@ -16,17 +16,17 @@
       "mimeType": "text/markdown",
       "role": "document",
       "mode": "blob",
-      "size": 21229,
-      "sha256": "916f98cf97b9a45df03526ea5b04147f74d1e57e54856782d0d1a6e16555e82d"
+      "size": 23278,
+      "sha256": "84512a4f735567cc2cc889d6f30fc5e6bdf192af00aa505dab06550bf8e554b5"
     },
     {
       "path": "references.json",
       "localPath": "references.json",
       "mimeType": "application/json",
       "role": "bibliography",
-      "mode": "text",
-      "size": 5705,
-      "sha256": "76d1e40759a19d03de45e4e744c5f2c5b4f5f20b93fb9fb484afa8ef1aac5cc0"
+      "mode": "blob",
+      "size": 12803,
+      "sha256": "cb87a376fca4e3eca99fb398b10abfb993d2e59562dcaeffafc5ba4be616f7f3"
     },
     {
       "path": "the-semantic-intertwiner-a-definition-of-abstraction.pdf",
@@ -34,8 +34,8 @@
       "mimeType": "application/pdf",
       "role": "rendering",
       "mode": "blob",
-      "size": 78205,
-      "sha256": "cb6eba57ca3073c5a4ba8b700867edad38a39ec6a56e00333cd0b5d84fd6edbd",
+      "size": 83424,
+      "sha256": "28f13d1a3c2298173efd08b002836fac457cfc0705817730ebf34614fd6fbc38",
       "label": "Authors' PDF"
     }
   ],
@@ -101,13 +101,27 @@
     ],
     "cites": [
       {
+        "key": "beckers2019",
+        "doi": "10.1609/aaai.v33i01.33012678",
+        "url": "https://doi.org/10.1609/aaai.v33i01.33012678"
+      },
+      {
         "key": "bronstein2021",
         "url": "https://arxiv.org/abs/2104.13478"
+      },
+      {
+        "key": "geiger2021",
+        "url": "https://arxiv.org/abs/2106.02997"
       },
       {
         "key": "gentner1983",
         "doi": "10.1207/s15516709cog0702_3",
         "url": "https://doi.org/10.1207/s15516709cog0702_3"
+      },
+      {
+        "key": "givan2003",
+        "doi": "10.1016/s0004-3702(02)00376-4",
+        "url": "https://doi.org/10.1016/s0004-3702(02)00376-4"
       },
       {
         "key": "godsil2001",
@@ -120,6 +134,16 @@
         "url": "https://doi.org/10.1109/lics52264.2021.9470677"
       },
       {
+        "key": "lindner2023",
+        "url": "https://arxiv.org/abs/2301.05062"
+      },
+      {
+        "key": "nickel2011"
+      },
+      {
+        "key": "ravindran2003"
+      },
+      {
         "key": "rutten2000",
         "doi": "10.1016/s0304-3975(00)00056-6",
         "url": "https://doi.org/10.1016/s0304-3975(00)00056-6"
@@ -127,17 +151,21 @@
       {
         "key": "vaswani2017",
         "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "key": "weiss2021",
+        "url": "https://arxiv.org/abs/2106.06981"
       }
     ],
     "code": {
       "repo": "https://github.com/roby2358/agi2",
-      "commit": "a9d04e7659cc094d9c20b31b8e9c59717a92da62",
+      "commit": "f8cb120ee237b94b24833887d517b1acbefb1e1e",
       "path": "poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction",
       "reproduce": "See poyaysis/ex08, poyaysis/ex08a, and poyaysis/ex14 for standalone Python/NumPy reproduction scripts."
     },
     "links": [
       {
-        "url": "https://github.com/roby2358/agi2/tree/a9d04e7659cc094d9c20b31b8e9c59717a92da62/poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction",
+        "url": "https://github.com/roby2358/agi2/tree/f8cb120ee237b94b24833887d517b1acbefb1e1e/poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction",
         "title": "Experiment code and data (poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction)",
         "kind": "code"
       }

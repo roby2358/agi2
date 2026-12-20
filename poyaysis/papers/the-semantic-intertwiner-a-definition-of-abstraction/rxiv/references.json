@@ -1,6 +1,29 @@
 {
   "references": [
     {
+      "id": "beckers2019",
+      "text": "S. Beckers and J. Y. Halpern (2019), \"Abstracting Causal Models,\" *Proceedings of the AAAI Conference on Artificial Intelligence* 33(01), 2678–2685. doi:10.1609/aaai.v33i01.33012678",
+      "doi": "10.1609/aaai.v33i01.33012678",
+      "url": "https://doi.org/10.1609/aaai.v33i01.33012678",
+      "checked": "index",
+      "csl": {
+        "id": "beckers2019",
+        "type": "paper-conference",
+        "title": "Abstracting Causal Models",
+        "author": [
+          { "family": "Beckers", "given": "Sander" },
+          { "family": "Halpern", "given": "Joseph Y." }
+        ],
+        "container-title": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "volume": "33",
+        "issue": "01",
+        "page": "2678-2685",
+        "issued": { "date-parts": [[2019, 7, 17]] },
+        "DOI": "10.1609/aaai.v33i01.33012678"
+      },
+      "note": "Formal definition of causal model abstraction via commuting intervention diagrams. Bibliographic record verified via Crossref."
+    },
+    {
       "id": "bronstein2021",
       "text": "M. M. Bronstein, J. Bruna, T. Cohen, and P. Veličković (2021), \"Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges,\" *arXiv:2104.13478*.",
       "url": "https://arxiv.org/abs/2104.13478",
@@ -21,6 +44,26 @@
       "note": "Equivariance and symmetry principles in geometric deep learning. Bibliographic record verified via arXiv API."
     },
     {
+      "id": "geiger2021",
+      "text": "A. Geiger, H. Lu, T. Icard, and C. Potts (2021), \"Causal Abstractions of Neural Networks,\" *NeurIPS 2021* (*arXiv:2106.02997*).",
+      "url": "https://arxiv.org/abs/2106.02997",
+      "checked": "index",
+      "csl": {
+        "id": "geiger2021",
+        "type": "article",
+        "title": "Causal Abstractions of Neural Networks",
+        "author": [
+          { "family": "Geiger", "given": "Atticus" },
+          { "family": "Lu", "given": "Hanson" },
+          { "family": "Icard", "given": "Thomas" },
+          { "family": "Potts", "given": "Christopher" }
+        ],
+        "issued": { "date-parts": [[2021, 6, 6]] },
+        "URL": "https://arxiv.org/abs/2106.02997"
+      },
+      "note": "Uses commuting intervention diagrams (interchange interventions) to test whether a neural network implements a high-level causal algorithm. Bibliographic record verified via arXiv API."
+    },
+    {
       "id": "gentner1983",
       "text": "D. Gentner (1983), \"Structure-Mapping: A Theoretical Framework for Analogy,\" *Cognitive Science* 7(2), 155–170. doi:10.1207/s15516709cog0702_3",
       "doi": "10.1207/s15516709cog0702_3",
@@ -39,6 +82,30 @@
         "DOI": "10.1207/s15516709cog0702_3"
       },
       "note": "Cognitive science foundation: analogy as systematic alignment of relational structure rather than surface attributes. Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "givan2003",
+      "text": "R. Givan, T. Dean, and M. Greig (2003), \"Equivalence notions and model minimization in Markov decision processes,\" *Artificial Intelligence* 147(1–2), 163–223. doi:10.1016/S0004-3702(02)00376-4",
+      "doi": "10.1016/s0004-3702(02)00376-4",
+      "url": "https://doi.org/10.1016/s0004-3702(02)00376-4",
+      "checked": "index",
+      "csl": {
+        "id": "givan2003",
+        "type": "article-journal",
+        "title": "Equivalence notions and model minimization in Markov decision processes",
+        "author": [
+          { "family": "Givan", "given": "Robert" },
+          { "family": "Dean", "given": "Thomas" },
+          { "family": "Greig", "given": "Matthew" }
+        ],
+        "container-title": "Artificial Intelligence",
+        "volume": "147",
+        "issue": "1-2",
+        "page": "163-223",
+        "issued": { "date-parts": [[2003, 7]] },
+        "DOI": "10.1016/s0004-3702(02)00376-4"
+      },
+      "note": "Stochastic bisimulation and model minimization for state abstraction in Markov decision processes. Bibliographic record verified via Crossref."
     },
     {
       "id": "godsil2001",
@@ -76,6 +143,65 @@
         "DOI": "10.1109/lics52264.2021.9470677"
       },
       "note": "Color refinement and 1-dimensional Weisfeiler-Leman equivalence for graph representations. Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "lindner2023",
+      "text": "D. Lindner, J. Kramár, S. Farquhar, M. Rahtz, T. McGrath, and V. Mikulik (2023), \"Tracr: Compiled Transformers as a Laboratory for Interpretability,\" *NeurIPS 2023* (*arXiv:2301.05062*).",
+      "url": "https://arxiv.org/abs/2301.05062",
+      "checked": "index",
+      "csl": {
+        "id": "lindner2023",
+        "type": "article",
+        "title": "Tracr: Compiled Transformers as a Laboratory for Interpretability",
+        "author": [
+          { "family": "Lindner", "given": "David" },
+          { "family": "Kramár", "given": "János" },
+          { "family": "Farquhar", "given": "Sebastian" },
+          { "family": "Rahtz", "given": "Matthew" },
+          { "family": "McGrath", "given": "Tom" },
+          { "family": "Mikulik", "given": "Vladimir" }
+        ],
+        "issued": { "date-parts": [[2023, 1, 12]] },
+        "URL": "https://arxiv.org/abs/2301.05062"
+      },
+      "note": "Compiler from RASP programs directly into transformer weights, paralleling ex14's attention-head compilation. Bibliographic record verified via arXiv API."
+    },
+    {
+      "id": "nickel2011",
+      "text": "M. Nickel, V. Tresp, and H.-P. Kriegel (2011), \"A Three-Way Model for Collective Learning on Multi-Relational Data,\" *Proceedings of the 28th International Conference on Machine Learning (ICML 2011)*, 809–816.",
+      "checked": "index",
+      "csl": {
+        "id": "nickel2011",
+        "type": "paper-conference",
+        "title": "A Three-Way Model for Collective Learning on Multi-Relational Data",
+        "author": [
+          { "family": "Nickel", "given": "Maximilian" },
+          { "family": "Tresp", "given": "Volker" },
+          { "family": "Kriegel", "given": "Hans-Peter" }
+        ],
+        "container-title": "Proceedings of the 28th International Conference on Machine Learning (ICML 2011)",
+        "page": "809-816",
+        "issued": { "date-parts": [[2011]] }
+      },
+      "note": "RESCAL tensor factorization representing relations as linear operators on entity embeddings. Bibliographic record verified via web search."
+    },
+    {
+      "id": "ravindran2003",
+      "text": "B. Ravindran and A. G. Barto (2003), \"SMDP Homomorphisms: An Algebraic Approach to Abstraction in Semi-Markov Decision Processes,\" *Proceedings of the Eighteenth International Joint Conference on Artificial Intelligence (IJCAI 2003)*, 1011–1017.",
+      "checked": "index",
+      "csl": {
+        "id": "ravindran2003",
+        "type": "paper-conference",
+        "title": "SMDP Homomorphisms: An Algebraic Approach to Abstraction in Semi-Markov Decision Processes",
+        "author": [
+          { "family": "Ravindran", "given": "Balaraman" },
+          { "family": "Barto", "given": "Andrew G." }
+        ],
+        "container-title": "Proceedings of the Eighteenth International Joint Conference on Artificial Intelligence (IJCAI 2003)",
+        "page": "1011-1017",
+        "issued": { "date-parts": [[2003]] }
+      },
+      "note": "Algebraic homomorphisms for state and action abstraction in reinforcement learning. Bibliographic record verified via web search."
     },
     {
       "id": "rutten2000",
@@ -120,6 +246,25 @@
         "URL": "https://arxiv.org/abs/1706.03762"
       },
       "note": "Multi-head attention architecture used as the compilation target in ex14. Bibliographic record verified via arXiv API."
+    },
+    {
+      "id": "weiss2021",
+      "text": "G. Weiss, Y. Goldberg, and E. Yahav (2021), \"Thinking Like Transformers,\" *ICML 2021* (*arXiv:2106.06981*).",
+      "url": "https://arxiv.org/abs/2106.06981",
+      "checked": "index",
+      "csl": {
+        "id": "weiss2021",
+        "type": "article",
+        "title": "Thinking Like Transformers",
+        "author": [
+          { "family": "Weiss", "given": "Gail" },
+          { "family": "Goldberg", "given": "Yoav" },
+          { "family": "Yahav", "given": "Eran" }
+        ],
+        "issued": { "date-parts": [[2021, 6, 13]] },
+        "URL": "https://arxiv.org/abs/2106.06981"
+      },
+      "note": "Introduces RASP, a programming language mapping directly onto transformer computations. Bibliographic record verified via arXiv API."
     }
   ]
 }

@@ -1,13 +1,13 @@
 # rxiv Publishing Bundle (`semantic-intertwiner-abstraction`)
 
 Prepared for [rxiv.mino.mobi](https://rxiv.mino.mobi/) (`com.minomobi.rxiv.*`, spec draft 0.1).
-Pinned commit: `a9d04e7659cc094d9c20b31b8e9c59717a92da62`.
+Pinned commit: `f8cb120ee237b94b24833887d517b1acbefb1e1e`.
 
 ## Contents
 
-- `paper.md` (document, `blob`, 21,229 bytes)
-- `references.json` (bibliography, `text`, 5,705 bytes)
-- `the-semantic-intertwiner-a-definition-of-abstraction.pdf` (rendering, `blob`, 78,205 bytes)
+- `paper.md` (document, `blob`, 23,278 bytes)
+- `references.json` (bibliography, `blob`, 12,803 bytes)
+- `the-semantic-intertwiner-a-definition-of-abstraction.pdf` (rendering, `blob`, 83,424 bytes)
 - `thumbnail.png` — `1200×630` title card for listings and social previews.
 - `manifest.json` — Ready-to-publish `com.minomobi.rxiv.version` and `com.minomobi.rxiv.paper` templates for `did:plc:cwa5qtro5bhfz25opigbe6qi` (`catblanketflower.yuwakisa.com`).
 

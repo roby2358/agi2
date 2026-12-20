@@ -118,7 +118,7 @@ When province 1 receives the palace and the kingdom receives city 1 in exchange,
 
 ### 3.3 Compiling an Intertwiner into Attention Heads (`ex14`)
 
-Once an intertwiner $F$ is known, can a transformer execute it natively? In `ex14`, a full-rank 32-dimensional map between two labeled rings (from `ex13`) is factored via its SVD and compiled directly into **four width-8 attention heads** in a single frozen attention layer—with no biases, normalization, MLP, or gradient updates. Each head reads the source subspace and writes additively into an initially empty target subspace, achieving relative forward error $\le 4.24 \times 10^{-15}$ in float64 ($\le 1.81 \times 10^{-7}$ in float32).
+Once an intertwiner $F$ is known, can a transformer execute it natively? Following the tradition of compiling known symbolic programs directly into transformer weights—as in RASP (Weiss et al., 2021) and Tracr (Lindner et al., 2023)—`ex14` factors a full-rank 32-dimensional map between two labeled rings via its SVD and compiles it directly into **four width-8 attention heads** in a single frozen attention layer, with no biases, normalization, MLP, or gradient updates. Each head reads the source subspace and writes additively into an initially empty target subspace, achieving relative forward error $\le 4.24 \times 10^{-15}$ in float64 ($\le 1.81 \times 10^{-7}$ in float32).
 
 Three findings from `ex14` sharpen the definition of semantic abstraction:
 
@@ -138,12 +138,16 @@ Three findings from `ex14` sharpen the definition of semantic abstraction:
 
 ## 4. Relation to Existing Theory
 
-The semantic intertwiner sits at the intersection of four established traditions, each illuminating one facet of the definition:
+The semantic intertwiner sits at the intersection of eight established traditions across mathematics, cognitive science, and machine learning, each illuminating one facet of the definition:
 
 - **Equivariant maps and representation theory:** In group and algebra representation theory, a linear map satisfying $F T_X = T_Y F$ is an *intertwining operator* (a module homomorphism). Schur's lemma characterizes the rigidity of intertwiners on irreducible representations, and geometric deep learning (Bronstein et al., 2021) uses equivariance to constrain neural architectures to known symmetries. Here, rather than fixing a symmetry group in advance, we treat *arbitrary relational operators* of a domain as the actions to be intertwined, and we study non-invertible intertwiners whose kernels perform semantic compression.
-- **Quotients and bisimulation:** In universal algebra and coalgebraic logic, a quotient map collapses states that exhibit identical observable transitions (bisimilarity). Our factorization $F = LC$ with $C T_r = S_r C$ constructs a linear quotient of the relational system.
-- **Equitable partitions and color refinement:** In algebraic graph theory, a partition of vertices whose indicator matrix commutes with the adjacency matrix is an *equitable partition*—the exact object computed by 1-dimensional Weisfeiler–Leman color refinement. Notice an important subtlety: `ex08a` demands an *orthogonal* projection commuting with $T_r$, which automatically closes under transposes $T_r^\top$ (both outgoing and incoming structure) and admits the averaging lift $L$. An outgoing-only quotient (as studied in the companion paper) is strictly weaker and need not admit an orthogonal averaging lift.
+- **Causal abstraction:** In mechanistic interpretability and formal causality, Beckers & Halpern (2019) and Geiger et al. (2021) use the exact same commuting-diagram test to ask whether a low-level neural network implements a high-level causal algorithm: intervening on a low-level representation and then abstracting must agree with abstracting first and intervening in the high-level model. The semantic intertwiner applies this commuting-diagram criterion to linear relational operators and studies both cross-world discovery and unsupervised role compression.
+- **MDP homomorphisms and state abstraction:** In reinforcement learning, Ravindran & Barto (2003) and Givan, Dean & Greig (2003) define state abstractions (MDP homomorphisms and stochastic bisimulation) by merging states whenever the abstraction map commutes with transition dynamics and reward structure. Our self-intertwining projection $F = LC$ plays the same role for multi-relational graphs, collapsing individuals into behaviorally equivalent roles.
+- **Knowledge graph embeddings:** Multi-relational factorization models such as RESCAL (Nickel, Tresp & Kriegel, 2011) already represent each relation as a linear operator (a bilinear matrix) acting on entity embeddings. The semantic intertwiner builds directly on this linear-operator view of relations, using commutation between paired operators to align independent spaces (`ex08`) or compress a single space (`ex08a`).
+- **Quotients and bisimulation:** In universal algebra and coalgebraic logic (Rutten, 2000), a quotient map collapses states that exhibit identical observable transitions (bisimilarity). Our factorization $F = LC$ with $C T_r = S_r C$ constructs a linear quotient of the relational system.
+- **Equitable partitions and color refinement:** In algebraic graph theory (Godsil & Royle, 2001), a partition of vertices whose indicator matrix commutes with the adjacency matrix is an *equitable partition*—the exact object computed by 1-dimensional Weisfeiler–Leman color refinement (Grohe, 2021). Notice an important subtlety: `ex08a` demands an *orthogonal* projection commuting with $T_r$, which automatically closes under transposes $T_r^\top$ (both outgoing and incoming structure) and admits the averaging lift $L$. An outgoing-only quotient (as studied in the companion paper) is strictly weaker and need not admit an orthogonal averaging lift.
 - **Structure-Mapping Theory:** In cognitive science, Gentner (1983) argued that analogy is not surface feature overlap but the systematic alignment of relational structure. The semantic intertwiner translates structure-mapping into linear algebra: an analogy is an approximate or exact intertwiner between domains, and an abstraction is a self-intertwiner whose kernel erases individual identities while keeping the relational grammar intact.
+- **Compiled transformers:** RASP (Weiss, Goldberg & Yahav, 2021) and Tracr (Lindner et al., 2023) demonstrate how known symbolic algorithms can be compiled directly into transformer weights without gradient descent. Experiment `ex14` applies the same weight-compilation perspective to linear intertwiners, separating the problem of executing a structural map in attention heads from the problem of discovering it.
 
 ---
 
@@ -161,9 +165,16 @@ Once abstraction is defined as a semantic intertwiner—specified jointly by wha
 
 ## 6. References
 
+- Beckers, S., & Halpern, J. Y. (2019). Abstracting Causal Models. *Proceedings of the AAAI Conference on Artificial Intelligence*, 33(01), 2678–2685.
 - Bronstein, M. M., Bruna, J., Cohen, T., & Veličković, P. (2021). *Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges*. arXiv:2104.13478.
+- Geiger, A., Lu, H., Icard, T., & Potts, C. (2021). Causal Abstractions of Neural Networks. *NeurIPS 2021* (arXiv:2106.02997).
 - Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. *Cognitive Science*, 7(2), 155–170.
+- Givan, R., Dean, T., & Greig, M. (2003). Equivalence notions and model minimization in Markov decision processes. *Artificial Intelligence*, 147(1–2), 163–223.
 - Godsil, C., & Royle, G. (2001). *Algebraic Graph Theory*. Springer. (Equitable partitions and quotient matrices.)
 - Grohe, M. (2021). The logic of graph neural networks. *LICS 2021*. (Color refinement and Weisfeiler–Leman equivalence.)
+- Lindner, D., Kramár, J., Farquhar, S., Rahtz, M., McGrath, T., & Mikulik, V. (2023). Tracr: Compiled Transformers as a Laboratory for Interpretability. *NeurIPS 2023* (arXiv:2301.05062).
+- Nickel, M., Tresp, V., & Kriegel, H.-P. (2011). A Three-Way Model for Collective Learning on Multi-Relational Data. *ICML 2011*, 809–816.
+- Ravindran, B., & Barto, A. G. (2003). SMDP Homomorphisms: An Algebraic Approach to Abstraction in Semi-Markov Decision Processes. *IJCAI 2003*, 1011–1017.
 - Rutten, J. J. M. M. (2000). Universal coalgebra: a theory of systems. *Theoretical Computer Science*, 249(1), 3–80.
 - Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention Is All You Need. *NeurIPS 2017*.
+- Weiss, G., Goldberg, Y., & Yahav, E. (2021). Thinking Like Transformers. *ICML 2021* (arXiv:2106.06981).
