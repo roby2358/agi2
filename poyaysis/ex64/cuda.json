@@ -1,0 +1,1099 @@
+{
+  "env": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "available": true,
+    "devices": 1,
+    "args": {
+      "cpu_check": false,
+      "float32": false,
+      "hybrid": false,
+      "batch": 32,
+      "benchmark": false
+    },
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "free_total": [
+      24104665088,
+      25756696576
+    ]
+  },
+  "runs": [
+    {
+      "seconds": 2.0446867620339617,
+      "penalized": [
+        "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there and he had a little",
+        "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom said to",
+        "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big little boy said to play with her mom and"
+      ],
+      "saved_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "rebuilt_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "stages": {
+        "load": {
+          "seconds": 0.012569191982038319,
+          "device_ms": 12.073984146118164,
+          "allocated": 7026688,
+          "reserved": 8388608,
+          "free_total": [
+            24096276480,
+            25756696576
+          ]
+        },
+        "probe": {
+          "seconds": 0.5909407690051012,
+          "device_ms": 571.2054443359375,
+          "allocated": 17548800,
+          "reserved": 31457280,
+          "free_total": [
+            23993516032,
+            25756696576
+          ]
+        },
+        "saved": {
+          "seconds": 0.17876395100029185,
+          "device_ms": 172.7760009765625,
+          "allocated": 276792320,
+          "reserved": 411041792,
+          "free_total": [
+            23613931520,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.0535273400018923,
+          "device_ms": 51.68975830078125,
+          "allocated": 15662080,
+          "reserved": 411041792,
+          "free_total": [
+            23613931520,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.016696219972800463,
+          "device_ms": 16.120159149169922,
+          "allocated": 182170624,
+          "reserved": 411041792,
+          "free_total": [
+            23613931520,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.2001247139996849,
+          "device_ms": 193.4305877685547,
+          "allocated": 359680512,
+          "reserved": 543162368,
+          "free_total": [
+            23446159360,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.14349737402517349,
+          "device_ms": 138.68019104003906,
+          "allocated": 306748928,
+          "reserved": 543162368,
+          "free_total": [
+            23446159360,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.09772916504880413,
+          "device_ms": 94.42153930664062,
+          "allocated": 1012120576,
+          "reserved": 1277165568,
+          "free_total": [
+            22710059008,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.6780922840116546,
+          "device_ms": 655.4580078125,
+          "allocated": 262697984,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "test": {
+          "seconds": 0.06488791096489877,
+          "device_ms": 62.696895599365234,
+          "allocated": 335251968,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        }
+      },
+      "probe_max_error": {
+        "heads": 2.220446049250313e-16,
+        "residual": 1.7763568394002505e-15,
+        "hidden": 1.7763568394002505e-15,
+        "ffn": 1.7763568394002505e-15,
+        "scores": 1.6653345369377348e-16,
+        "mixed_lengths": 1.7763568394002505e-15
+      },
+      "saved": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "saved_matches": true,
+      "generations_match": true,
+      "registry": {
+        "candidates": 3986,
+        "clusters": 684,
+        "repeated": 446,
+        "rank_one": 3983
+      },
+      "aligned_columns": 128,
+      "max_weight_error": {
+        "A": 2.7127633472900925e-11,
+        "B": 2.767890517479943e-12,
+        "C60": 1.0099097082151738e-11,
+        "C61": 5.496524459538965e-12,
+        "C62": 2.992279601182757e-12,
+        "D": 3.4019308637472934e-12
+      },
+      "rebuilt": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "rebuilt_matches": true,
+      "host_peak_mib": 1303.99609375
+    },
+    {
+      "seconds": 0.8990168099990115,
+      "penalized": [
+        "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there and he had a little",
+        "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom said to",
+        "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big little boy said to play with her mom and"
+      ],
+      "saved_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "rebuilt_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "stages": {
+        "load": {
+          "seconds": 0.0012895609834231436,
+          "device_ms": 1.2222720384597778,
+          "allocated": 15546368,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "probe": {
+          "seconds": 0.020062069001141936,
+          "device_ms": 19.37264060974121,
+          "allocated": 17548800,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "saved": {
+          "seconds": 0.06451663898769766,
+          "device_ms": 62.335487365722656,
+          "allocated": 276792320,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.03500953601906076,
+          "device_ms": 33.82508850097656,
+          "allocated": 15662080,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.014945924049243331,
+          "device_ms": 14.428223609924316,
+          "allocated": 182170624,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.024989115016069263,
+          "device_ms": 24.136831283569336,
+          "allocated": 359737856,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.019208296027500182,
+          "device_ms": 18.548032760620117,
+          "allocated": 306806272,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.04100375500274822,
+          "device_ms": 39.61609649658203,
+          "allocated": 1012105216,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.6133285919786431,
+          "device_ms": 592.844970703125,
+          "allocated": 263366144,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "test": {
+          "seconds": 0.06129529100144282,
+          "device_ms": 59.23392105102539,
+          "allocated": 335251968,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        }
+      },
+      "probe_max_error": {
+        "heads": 2.220446049250313e-16,
+        "residual": 1.7763568394002505e-15,
+        "hidden": 1.7763568394002505e-15,
+        "ffn": 1.7763568394002505e-15,
+        "scores": 1.6653345369377348e-16,
+        "mixed_lengths": 1.7763568394002505e-15
+      },
+      "saved": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "saved_matches": true,
+      "generations_match": true,
+      "registry": {
+        "candidates": 3986,
+        "clusters": 684,
+        "repeated": 446,
+        "rank_one": 3983
+      },
+      "aligned_columns": 128,
+      "max_weight_error": {
+        "A": 2.7130298008160025e-11,
+        "B": 4.617706824555645e-12,
+        "C60": 1.0330983152826746e-11,
+        "C61": 5.354917030631068e-12,
+        "C62": 3.89699036928981e-12,
+        "D": 2.425028927666162e-12
+      },
+      "rebuilt": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "rebuilt_matches": true,
+      "host_peak_mib": 1304.55859375
+    },
+    {
+      "seconds": 0.893684768001549,
+      "penalized": [
+        "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there and he had a little",
+        "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom said to",
+        "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big little boy said to play with her mom and"
+      ],
+      "saved_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "rebuilt_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "stages": {
+        "load": {
+          "seconds": 0.001341869996394962,
+          "device_ms": 1.277951955795288,
+          "allocated": 15546368,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "probe": {
+          "seconds": 0.016709736024495214,
+          "device_ms": 16.133312225341797,
+          "allocated": 17548800,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "saved": {
+          "seconds": 0.06408053799532354,
+          "device_ms": 61.91276931762695,
+          "allocated": 276792320,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.03386396600399166,
+          "device_ms": 32.70518493652344,
+          "allocated": 15662080,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.015161335992161185,
+          "device_ms": 14.63644790649414,
+          "allocated": 182170624,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.024931241001468152,
+          "device_ms": 24.07539176940918,
+          "allocated": 359737856,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.019362485967576504,
+          "device_ms": 18.695871353149414,
+          "allocated": 306806272,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.04093981796177104,
+          "device_ms": 39.55315017700195,
+          "allocated": 1012105216,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.6120812870212831,
+          "device_ms": 591.642333984375,
+          "allocated": 263366144,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "test": {
+          "seconds": 0.06145343102980405,
+          "device_ms": 59.38438415527344,
+          "allocated": 335251968,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        }
+      },
+      "probe_max_error": {
+        "heads": 2.220446049250313e-16,
+        "residual": 1.7763568394002505e-15,
+        "hidden": 1.7763568394002505e-15,
+        "ffn": 1.7763568394002505e-15,
+        "scores": 1.6653345369377348e-16,
+        "mixed_lengths": 1.7763568394002505e-15
+      },
+      "saved": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "saved_matches": true,
+      "generations_match": true,
+      "registry": {
+        "candidates": 3986,
+        "clusters": 684,
+        "repeated": 446,
+        "rank_one": 3983
+      },
+      "aligned_columns": 128,
+      "max_weight_error": {
+        "A": 2.6898039351408443e-11,
+        "B": 3.815989191302549e-12,
+        "C60": 7.5255174542075e-12,
+        "C61": 3.7603843650035884e-12,
+        "C62": 3.894121136660544e-12,
+        "D": 2.3339715576886633e-12
+      },
+      "rebuilt": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "rebuilt_matches": true,
+      "host_peak_mib": 1304.55859375
+    },
+    {
+      "seconds": 0.9005389199592173,
+      "penalized": [
+        "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there and he had a little",
+        "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom said to",
+        "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big little boy said to play with her mom and"
+      ],
+      "saved_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "rebuilt_differences": {
+        "A": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "B": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C60": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C61": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "C62": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        },
+        "D": {
+          "winners": 0,
+          "sets": 0,
+          "max_winner_margin": 0.0,
+          "max_boundary_margin": 0.0
+        }
+      },
+      "stages": {
+        "load": {
+          "seconds": 0.001303893979638815,
+          "device_ms": 1.2356799840927124,
+          "allocated": 15546368,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "probe": {
+          "seconds": 0.02256542700342834,
+          "device_ms": 21.796672821044922,
+          "allocated": 17548800,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "saved": {
+          "seconds": 0.06577652000123635,
+          "device_ms": 63.55299377441406,
+          "allocated": 276792320,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.033682599023450166,
+          "device_ms": 32.53753662109375,
+          "allocated": 15662080,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.015010470000561327,
+          "device_ms": 14.483743667602539,
+          "allocated": 182170624,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.024877331976313144,
+          "device_ms": 24.027904510498047,
+          "allocated": 359737856,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.01941732200793922,
+          "device_ms": 18.74300765991211,
+          "allocated": 306806272,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.04092937399400398,
+          "device_ms": 39.537471771240234,
+          "allocated": 1012105216,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.6120312630082481,
+          "device_ms": 591.596923828125,
+          "allocated": 263366144,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        },
+        "test": {
+          "seconds": 0.06137978105107322,
+          "device_ms": 59.30806350708008,
+          "allocated": 335251968,
+          "reserved": 1283457024,
+          "free_total": [
+            22703767552,
+            25756696576
+          ]
+        }
+      },
+      "probe_max_error": {
+        "heads": 2.220446049250313e-16,
+        "residual": 1.7763568394002505e-15,
+        "hidden": 1.7763568394002505e-15,
+        "ffn": 1.7763568394002505e-15,
+        "scores": 1.6653345369377348e-16,
+        "mixed_lengths": 1.7763568394002505e-15
+      },
+      "saved": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "saved_matches": true,
+      "generations_match": true,
+      "registry": {
+        "candidates": 3986,
+        "clusters": 684,
+        "repeated": 446,
+        "rank_one": 3983
+      },
+      "aligned_columns": 128,
+      "max_weight_error": {
+        "A": 2.7122304402382724e-11,
+        "B": 5.080808603702414e-12,
+        "C60": 9.422394857622543e-12,
+        "C61": 3.117783808903596e-12,
+        "C62": 3.931156615510911e-12,
+        "D": 2.9177320282069985e-12
+      },
+      "rebuilt": {
+        "A": [
+          1720,
+          4756
+        ],
+        "B": [
+          3655,
+          8292
+        ],
+        "C60": [
+          3654,
+          8295
+        ],
+        "C61": [
+          3656,
+          8293
+        ],
+        "C62": [
+          3654,
+          8287
+        ],
+        "D": [
+          3663,
+          8280
+        ]
+      },
+      "rebuilt_matches": true,
+      "host_peak_mib": 1304.55859375
+    }
+  ],
+  "warm_median_seconds": 0.8990168099990115,
+  "warm_stage_seconds": {
+    "load": 0.001303893979638815,
+    "probe": 0.020062069001141936,
+    "saved": 0.06451663898769766,
+    "generate": 0.03386396600399166,
+    "stream": 0.015010470000561327,
+    "discovery": 0.024931241001468152,
+    "cluster": 0.019362485967576504,
+    "compile": 0.04093981796177104,
+    "fit": 0.6120812870212831,
+    "test": 0.06137978105107322
+  },
+  "warm_six_readouts_positions_per_second": 319095.97776669095,
+  "warm_generation_ms_per_token": 0.4703328611665509,
+  "peak_allocated_bytes": 1012120576,
+  "peak_reserved_bytes": 1283457024
+}

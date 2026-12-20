@@ -2,7 +2,7 @@
 
 ## What we want to show
 
-Can one RTX 3090 reproduce the complete [ex60](../ex60/NOTES.md)
+Can one RTX 4090 reproduce the complete [ex60](../ex60/NOTES.md)
 experiment within its 24 GB of dedicated memory? Measure how much time
 and memory discovery, fitting and inference each require. A correct run
 that fits but takes longer than the CPU still answers the feasibility
@@ -126,11 +126,32 @@ and duplicate model weights out of version control.
 
 ## Execution status
 
-**The CPU tensor replay passed in float64. GPU feasibility remains open.**
-This WSL2 container exposed zero CUDA devices to PyTorch 2.5.1+cu121.
-There was no NVIDIA device node, WSL GPU bridge or NVIDIA driver library
-here. The default CUDA command stopped at preflight. We have no GPU
-timing, VRAM, spill or speedup measurements for any stage.
+**Float64 passed on the host RTX 4090 with PyTorch 2.5.1+cu121.**
+The initial container had no CUDA access. The host ran four passes
+for both the [original SVD](cuda_svd.json) and [optimized](cuda.json)
+implementations. Both passed `python3 verify.py cuda_svd.json cuda.json`.
+
+| Warm median | CPU | CUDA SVD | CUDA optimized |
+|---|---:|---:|---:|
+| Discovery | 923 ms | 4,823 ms | 24.93 ms |
+| Full timed pass | 13.399 s | 5.702 s | 0.899 s |
+
+Peak PyTorch allocation was 0.94 GiB with 1.20 GiB reserved in both
+CUDA runs. These counters do not independently measure driver spill.
+The CPU figures use the saved benchmark below.
+
+### Window basis
+
+Run `../../.venv/bin/python profile_discovery.py` here to compare
+the bases on all 2,000 windows. Direct CUDA SVD took 4.85 s warm.
+For each 16 by 64 window W, diagonalizing W Wᵀ gives left singular
+vectors U and squared singular values. Recover the right basis as
+Wᵀ U S⁻¹ and apply one Newton-Schulz step to improve orthogonality.
+Use direct SVD when the smallest squared singular value is at most
+1e−12 times the largest or at most 1e−18. This protects the two
+rank-15 windows. The optimized basis took 9.09 ms warm. Every rank
+matched and the maximum absolute entry difference between span
+projectors was 7.14e−12. This checks the observed windows only.
 
 ### CPU reference and port
 
@@ -220,7 +241,7 @@ over the last three passes. The largest stage was ridge fitting at
 7.594 seconds. Scoring all six saved readouts processed 25,963 positions
 per second. Greedy D generation averaged 0.167 ms per token across
 three prompts in the median warm pass. These are the comparison figures
-for a future CUDA run on this machine. They exclude initial corpus
+for the host CUDA runs. They exclude initial corpus
 loading and construction of the independent reference rankings.
 
 Run `../../.venv/bin/python run.py --cpu-check --benchmark` to repeat

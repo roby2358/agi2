@@ -68,11 +68,33 @@ def normalize_projectors(raw):
     return raw / z.sqrt()
 
 
+def window_basis(w):
+    if not w.is_cuda:
+        _, s, vh = t.linalg.svd(w, full_matrices=False)
+        return s, vh.mT
+
+    # W = U S V^T, so W^T U / S gives V. The 16x16 Gram matrix
+    # squares the condition number. Use direct SVD for small singular
+    # values to preserve the absolute rank cutoff and basis accuracy.
+    values, left = t.linalg.eigh(w @ w.mT)
+    unsafe = values[:, 0] <= (values[:, -1] * 1e-12).clamp_min(1e-18)
+    s = values.flip(-1).clamp_min(1e-18).sqrt()
+    basis = (w.mT @ left.flip(-1)) / s[:, None, :]
+    # One Newton-Schulz step removes first-order orthogonality error.
+    basis = 1.5 * basis - 0.5 * (basis @ (basis.mT @ basis))
+    indices = unsafe.nonzero().flatten()
+    if indices.numel():
+        _, exact, vh = t.linalg.svd(w[indices], full_matrices=False)
+        s[indices] = exact
+        basis[indices] = vh.mT
+    return s, basis
+
+
 def projectors(w):
     # Pad the null singular subspace with zeros and constrain ranks by the
     # actual span. Keep the ex59 cutoff in double precision for both passes.
-    _, s, b = t.linalg.svd(w, full_matrices=False)
-    b = b.transpose(1, 2) * (s > 1e-9)[:, None, :]
+    s, b = window_basis(w)
+    b = b * (s > 1e-9)[:, None, :]
     z = w @ b
     ts = t.stack([z[:, d:].mT @ z[:, :-d] for d in (1, 2)], 1)
     gram = (ts @ ts.mT + ts.mT @ ts).cumsum(1)
