@@ -107,4 +107,120 @@ saturation. Rising recurrence alongside falling effective rank and
 worse prediction would warn of collapse. Inspect the actual passages
 before assigning labels such as grammar or narrative to any layer.
 
-Status — planned, pending ex62.
+## Results
+
+**Both original stacks stopped after two layers. Reducing the attention
+update after layer one let the structural stack reach four layers.**
+Depth four did not improve top-1 or top-5 accuracy on the embedding
+baseline.
+
+### Why the original stacks stopped
+
+We compiled the structural and incremental stacks on identical training
+data. We drew 100 new selection and 500 new test stories after ex62's
+held-out rows. Each test row below uses the same 103,563 positions.
+
+| Stack and depth | Candidates | Recurring clusters | Loss ↓ | Top 1 | Top 5 |
+|---|---:|---:|---:|---:|---:|
+| Embedding, 0 | 4,000 | 75 | 0.933892 | 18.459% | 41.488% |
+| Structural, 1 | 3,984 | 445 | 0.934357 | 18.397% | 41.181% |
+| Structural, 2 | 0 | 0 | 0.933338 | 18.429% | 40.813% |
+| Incremental, 1 | 3,986 | 459 | 0.934350 | 18.416% | 41.271% |
+| Incremental, 2 | 0 | 0 | 0.933279 | 18.421% | 40.880% |
+
+Each row measures the stream **after** that many layers. Its candidates
+would supply the next layer. Both depth-two decoders improved squared
+loss over depth zero. Neither showed a clear top-1 improvement and both
+lost top-five hits. Ex62's advantage with scalar heads carried little
+weight once the decoder could see the whole residual stream.
+
+The first attempt hit an empty registry. We added explicit handling and
+independently checked every energy test. Ex59 requires at least 5% of
+operator energy in the block left outside the selected subspace. After
+removing only the leading direction, the **largest** remaining fraction
+among 4,000 searches was 2.95% for structural and 2.67% for incremental.
+Removing further directions can only reduce that fraction. The stopping
+rule ruled out every rank in this search family.
+
+The shared mean accounted for 16.1%, 38.8% and 74.7% of structural
+stream energy at depths zero, one and two. The effective rank of centered
+vectors rose from 36.3 to 39.0. The shared component grew strong enough
+to dominate discovery while variation around it remained diverse. This
+distinction matters when interpreting a failed search for abstractions.
+
+### Follow-up with smaller residual updates
+
+Layer normalization raised the typical token norm from one to about
+eight. The second structural update had 75% of the norm of its input.
+We kept the first layer unchanged and multiplied the attention update
+by 1/8 in layers two through four before residual addition. This was an
+exploratory choice after seeing the stop. We left discovery thresholds
+unchanged. We used the next disjoint 600 stories for this follow-up.
+Compare depths within the table, since the test set changed.
+
+| Depth | Candidates | Recurring clusters | Mean energy share | Loss ↓ | Top 1 | Top 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 4,000 | 75 | 16.1% | 0.933050 | 18.526% | 41.688% |
+| 1 | 3,984 | 445 | 38.8% | 0.933560 | 18.457% | 41.414% |
+| 2 | 3,630 | 310 | 45.4% | 0.933452 | 18.490% | 41.333% |
+| 3 | 1,682 | 132 | 51.8% | 0.933318 | 18.445% | 41.248% |
+| 4 | 316 | 30 | 57.9% | 0.933155 | 18.442% | 41.113% |
+
+The four layers filled 48 head slots. Consecutive layers shared 2, 6
+and 6 matched directions at cosine 0.90. Effective rank reached 38.5.
+On 105,384 positions, depth four had 88 fewer first hits and 605 fewer
+top-five hits than depth zero. The paired 95% interval for the top-1
+change was −0.145 to −0.027 percentage points. Depth four improved loss
+over depth one and the normalization-only control. Its loss difference
+from depth zero was inconclusive (−0.0000014 to +0.0002073).
+
+### What the shuffled controls revealed
+
+We replayed ten within-story permutations through each frozen stack.
+The embedding alone showed a strong gap. After the first layer even
+scrambled stories produced hundreds of recurring clusters.
+
+| Structural stream | Intact clusters | Shuffled mean | Intact windows covered | Shuffled mean |
+|---|---:|---:|---:|---:|
+| Embedding | 75 | 4.6 | 178 | 9.2 |
+| Layer 1 | 445 | 499.6 | 1,738 | 1,386.1 |
+| Damped layer 2 | 310 | 406.0 | 1,746 | 1,353.5 |
+| Damped layer 3 | 132 | 175.0 | 843 | 598.4 |
+| Damped layer 4 | 30 | 29.2 | 159 | 84.2 |
+
+The table counts clusters spanning stories and distinct windows in any
+such cluster. The original full-strength second layer rejected every
+candidate in all ten shuffles too. At layer one an average of five
+structural representatives matched the shuffled twelve at 0.90, up from
+zero in the embedding.
+
+We [separated the two operations](isolate.json) in the first layer.
+Normalization alone gave 74 recurring clusters on intact stories and
+4.6 on average after shuffling. Adding attention to the residual without
+normalization gave 424 and 490.5. **Attention itself can create much of
+the recurrence.** Intact text still covered more passages. Raw cluster
+counts alone are weak evidence for linguistic abstraction after attention.
+
+### Reproduction and artifacts
+
+Run these from ex63 with the repository environment.
+
+```sh
+../../.venv/bin/python run.py
+../../.venv/bin/python run.py --damped
+../../.venv/bin/python isolate.py
+../../.venv/bin/python verify.py
+./repl.py < example.txt
+```
+
+The primary run took 123 s and the follow-up took 65 s including the
+shuffles. Parent peaks were 1,548 and 1,635 MiB. The largest workers
+peaked at 1,413 and 1,331 MiB respectively. These are per-process figures.
+
+[Structural](structural.json), [incremental](incremental.json) and
+[damped](damped.json) records include per-depth timings, sources,
+intervals, raw generations and individual shuffles. [Verification](verification.json)
+replays every saved depth, the stopping rule and the three prompts.
+All final raw models looped on “Once upon a time”. The interactive
+default uses the [output penalty](../ex62/NOTES.md). Try `/model damped4`
+and `/penalty 1` to hear the original loop.

@@ -1,0 +1,80 @@
+{
+  "structural": {
+    "final_energy": {
+      "max_remaining": 0.029489311525084157,
+      "median_remaining": 0.0068296376665878625,
+      "passes": 0
+    },
+    "final_vs_zero": {
+      "loss": [
+        -0.0007163839699973305,
+        -0.00038487419614232255
+      ],
+      "top1": [
+        -0.0008391190380261693,
+        0.00022398633513049193
+      ],
+      "top5": [
+        -0.007629386471488444,
+        -0.005877425712170315
+      ]
+    },
+    "penalized": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the little boy named Tim and he had a big",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the little boy said to play with her mom and he"
+    ]
+  },
+  "incremental": {
+    "final_energy": {
+      "max_remaining": 0.026682780507494674,
+      "median_remaining": 0.007128727227708969,
+      "passes": 0
+    },
+    "final_vs_zero": {
+      "loss": [
+        -0.0007736153436328282,
+        -0.0004482313115990617
+      ],
+      "top1": [
+        -0.0009188771974682782,
+        0.00013697459704664375
+      ],
+      "top5": [
+        -0.006917840460229397,
+        -0.005244689169666901
+      ]
+    },
+    "penalized": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the little boy named Tim and he had a big",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the time, there was to play with her mom and"
+    ]
+  },
+  "damped": {
+    "final_energy": {
+      "max_remaining": 0.09952736339238565,
+      "median_remaining": 0.029888908020013552,
+      "passes": 316
+    },
+    "final_vs_zero": {
+      "loss": [
+        -1.3869538290742788e-06,
+        0.0002072548674501689
+      ],
+      "top1": [
+        -0.001454164640168116,
+        -0.00027227532580779344
+      ],
+      "top5": [
+        -0.0066177756411032,
+        -0.004829784279485173
+      ]
+    },
+    "penalized": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the little boy named Tim and he had a big",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the little boy said to play with her mom and he"
+    ]
+  }
+}
