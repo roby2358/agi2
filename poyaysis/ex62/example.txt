@@ -1,0 +1,6 @@
+/help
+/scores
+Once upon a time
+/penalty 1
+Once upon a time
+/quit

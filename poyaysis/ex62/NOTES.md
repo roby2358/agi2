@@ -10,7 +10,7 @@ it recurs. We want to add a third question. **Once we know the prefix
 through the heads we already have, what does this F tell us about the
 next token?**
 
-Status — planned. No ex62 results yet.
+**Incremental selection improved next-token prediction.** Across 104,011 fresh positions, choosing heads for what they added to the current set gave 337 more correct first guesses than choosing by recurrence.
 
 ## A working example
 
@@ -174,3 +174,73 @@ evidence for including prediction in the registry. If it also beats
 standalone selection, we have evidence that the other heads matter when
 scoring a new F. If the advantage disappears on fresh stories, record
 how much of the apparent gain came from searching the selection set.
+
+## Results
+
+We found 4,000 candidates in 2,000 passages. Of 1,958 clusters, 75
+spanned multiple stories. All 75 representatives had rank one. The
+frozen tokenizer and embedding came from 5,000 stories, which explains
+why this 500-story search differs from ex61's 500-story embedding.
+
+We used 500 stories for discovery, 4,500 for fitting, 100 for selection
+and 500 for testing. [Source IDs](splits.json) follow ex59 seed 59 and
+skip all 600 ex60 evaluation stories. The test set contained 104,011
+next-token positions. We checked all nine saved readouts against those
+positions and reproduced the paired intervals.
+
+| Selection | Squared loss ↓ | Top 1 | Top 5 |
+|---|---:|---:|---:|
+| Training frequencies | 0.988286 | 6.491% | 19.616% |
+| Random mean, seeds 620–624 | 0.979406 | 8.401% | 23.174% |
+| Recurrence and fidelity | 0.979445 | 8.543% | 22.985% |
+| Standalone prediction | 0.978899 | 8.585% | **24.219%** |
+| Incremental prediction | **0.976486** | **8.867%** | 23.997% |
+
+These readouts see only the selected scalar heads and an intercept.
+Ex60's residual readout also sees the current token. Its higher accuracy
+answers a different question.
+
+Incremental selection beat every random draw on loss and top 1. Against
+structural selection its top-1 advantage was 0.324 percentage points
+(95% paired story bootstrap interval +0.190 to +0.462). Its loss fell by
+0.002958 (reduction interval 0.002769 to 0.003148). Against standalone
+selection it gained 294 correct first guesses but lost 230 top-five hits.
+The latter difference was −0.221 points (−0.390 to −0.048). We used
+2,000 resamples with seed 620. These intervals describe variation across
+test stories for these fixed models.
+
+Only five of the twelve standalone heads also made the incremental set.
+Every incremental step improved selection loss. The last head selected
+was the most recurrent one. Its value depended on which other heads
+were already present.
+
+![Loss reduction at each of twelve steps](gain.svg)
+
+Incremental selection corrected 2,625 structural predictions and spoiled
+2,288. After “the village was safe and happy” it correctly switched a
+comma to a period. After “Once upon a” it replaced the correct “ time”
+with “ a”. The net improvement leaves many familiar phrases vulnerable.
+
+## Reproduction
+
+Run `../../.venv/bin/python run.py`, then `../../.venv/bin/python verify.py`.
+The recorded run took 19.65 s and peaked at 1,021 MiB. Use `python3 plot.py`
+to regenerate the figure. [Results](results.json) include the candidate
+registry, zero-based pool indices, gains, paired intervals and examples.
+Run `./repl.py < example.txt` or use `/model structural` and
+`/model incremental` interactively with the same prompt.
+
+## Output repetition check across experiments
+
+The REPLs use a 4× penalty per occurrence in the last 24 IDs and an extra
+factor for completing a previously seen pair. Cap the exponent at six.
+Divide positive scores and multiply negative scores so both move down.
+Use `/penalty 1` to recover raw greedy output. All training, model selection,
+held-out scores and archived raw reference generations stay unchanged.
+
+[repetition.py](repetition.py) counts repeated overlapping trigrams
+inside 24 generated IDs for each of the three ex60 prompts. The total
+fell from 114 to zero over twelve continuations. The raw counts were
+27 for ex59, 39 for ex60 D, 9 for ex62 incremental and 39 for ex63
+damped depth four. This is a small decoding check. It measures loops,
+not prose quality. See [the individual counts](repetition.json).

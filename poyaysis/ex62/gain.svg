@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="sans-serif" font-size="14" fill="#293447">
+<rect width="760" height="360" fill="white"/>
+<text x="40" y="30" font-size="18">Selection loss reduction per added head (× 1,000)</text>
+<path d="M70 290H720" stroke="#dae0e9"/><text x="32" y="295">0.0</text>
+<path d="M70 220H720" stroke="#dae0e9"/><text x="32" y="225">0.5</text>
+<path d="M70 150H720" stroke="#dae0e9"/><text x="32" y="155">1.0</text>
+<path d="M70 80H720" stroke="#dae0e9"/><text x="32" y="85">1.5</text>
+<text x="80" y="315" text-anchor="middle">1</text>
+<text x="137" y="315" text-anchor="middle">2</text>
+<text x="194" y="315" text-anchor="middle">3</text>
+<text x="251" y="315" text-anchor="middle">4</text>
+<text x="308" y="315" text-anchor="middle">5</text>
+<text x="365" y="315" text-anchor="middle">6</text>
+<text x="422" y="315" text-anchor="middle">7</text>
+<text x="479" y="315" text-anchor="middle">8</text>
+<text x="536" y="315" text-anchor="middle">9</text>
+<text x="593" y="315" text-anchor="middle">10</text>
+<text x="650" y="315" text-anchor="middle">11</text>
+<text x="707" y="315" text-anchor="middle">12</text>
+<polyline fill="none" stroke="#00765c" points="80,129.12 137,106.35 194,104.23 251,139.40 308,138.53 365,159.75 422,141.20 479,174.97 536,189.28 593,184.16 650,208.30 707,176.24" stroke-width="2"/>
+<circle cx="80" cy="129.12" r="4" fill="#00765c"/>
+<circle cx="137" cy="106.35" r="4" fill="#00765c"/>
+<circle cx="194" cy="104.23" r="4" fill="#00765c"/>
+<circle cx="251" cy="139.40" r="4" fill="#00765c"/>
+<circle cx="308" cy="138.53" r="4" fill="#00765c"/>
+<circle cx="365" cy="159.75" r="4" fill="#00765c"/>
+<circle cx="422" cy="141.20" r="4" fill="#00765c"/>
+<circle cx="479" cy="174.97" r="4" fill="#00765c"/>
+<circle cx="536" cy="189.28" r="4" fill="#00765c"/>
+<circle cx="593" cy="184.16" r="4" fill="#00765c"/>
+<circle cx="650" cy="208.30" r="4" fill="#00765c"/>
+<circle cx="707" cy="176.24" r="4" fill="#00765c"/>
+<text x="160" y="346" fill="#00765c">incremental</text>
+<polyline fill="none" stroke="#bd5000" points="80,129.12 137,135.27 194,191.16 251,180.29 308,154.87 365,145.83 422,218.01 479,128.29 536,222.33 593,234.68 650,253.78 707,217.45" stroke-width="2"/>
+<circle cx="80" cy="129.12" r="4" fill="#bd5000"/>
+<circle cx="137" cy="135.27" r="4" fill="#bd5000"/>
+<circle cx="194" cy="191.16" r="4" fill="#bd5000"/>
+<circle cx="251" cy="180.29" r="4" fill="#bd5000"/>
+<circle cx="308" cy="154.87" r="4" fill="#bd5000"/>
+<circle cx="365" cy="145.83" r="4" fill="#bd5000"/>
+<circle cx="422" cy="218.01" r="4" fill="#bd5000"/>
+<circle cx="479" cy="128.29" r="4" fill="#bd5000"/>
+<circle cx="536" cy="222.33" r="4" fill="#bd5000"/>
+<circle cx="593" cy="234.68" r="4" fill="#bd5000"/>
+<circle cx="650" cy="253.78" r="4" fill="#bd5000"/>
+<circle cx="707" cy="217.45" r="4" fill="#bd5000"/>
+<text x="350" y="346" fill="#bd5000">standalone</text>
+<polyline fill="none" stroke="#6055bb" points="80,202.45 137,93.43 194,200.54 251,199.27 308,208.73 365,191.51 422,194.70 479,167.59 536,217.19 593,208.82 650,164.37 707,202.48" stroke-width="2"/>
+<circle cx="80" cy="202.45" r="4" fill="#6055bb"/>
+<circle cx="137" cy="93.43" r="4" fill="#6055bb"/>
+<circle cx="194" cy="200.54" r="4" fill="#6055bb"/>
+<circle cx="251" cy="199.27" r="4" fill="#6055bb"/>
+<circle cx="308" cy="208.73" r="4" fill="#6055bb"/>
+<circle cx="365" cy="191.51" r="4" fill="#6055bb"/>
+<circle cx="422" cy="194.70" r="4" fill="#6055bb"/>
+<circle cx="479" cy="167.59" r="4" fill="#6055bb"/>
+<circle cx="536" cy="217.19" r="4" fill="#6055bb"/>
+<circle cx="593" cy="208.82" r="4" fill="#6055bb"/>
+<circle cx="650" cy="164.37" r="4" fill="#6055bb"/>
+<circle cx="707" cy="202.48" r="4" fill="#6055bb"/>
+<text x="540" y="346" fill="#6055bb">structural</text>
+</svg>
