@@ -1,4 +1,12 @@
 /help
+Once upon a time
+/model moby
+/penalty 4
+/length 100
+The great white whale
+/model little
+/length 24
+The little girl
 /registry
 /scores
 /samples

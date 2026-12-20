@@ -1,0 +1,8 @@
+/scale
+/widths
+/overlap
+/pair 2
+/pair 5
+/thresholds
+/controls
+/quit

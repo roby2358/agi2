@@ -1,0 +1,274 @@
+{
+  "explicit_cosine_errors": [
+    4.440892098500626e-16,
+    6.106226635438361e-16,
+    1.887379141862766e-15,
+    1.8041124150158794e-16,
+    1.3877787807814457e-16
+  ],
+  "controls": {
+    "610": [
+      {
+        "different": 485,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 284,
+        "first_quarter_windows": 247,
+        "pairs_checked": 569,
+        "recurrent_median_error": 0.15453216616489215,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      }
+    ],
+    "611": [
+      {
+        "different": 415,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 231,
+        "first_quarter_windows": 221,
+        "pairs_checked": 458,
+        "recurrent_median_error": 0.1538641268926821,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      }
+    ],
+    "612": [
+      {
+        "different": 479,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 287,
+        "first_quarter_windows": 237,
+        "pairs_checked": 543,
+        "recurrent_median_error": 0.15351996229558934,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      },
+      {
+        "different": 0,
+        "no_common_span": 0,
+        "distinct_both_after_first_quarter": 0,
+        "first_quarter_windows": 0,
+        "pairs_checked": 0,
+        "recurrent_median_error": null,
+        "example": null
+      }
+    ]
+  },
+  "widths": [
+    {
+      "different": 2185,
+      "no_common_span": 0,
+      "distinct_both_after_first_quarter": 1324,
+      "first_quarter_windows": 2054,
+      "pairs_checked": 8790,
+      "recurrent_median_error": 0.14735630867781735,
+      "example": {
+        "shared": 1,
+        "cosine": 0.9030424647082054,
+        "errors": [
+          0.08178027090299832,
+          0.12332661592242417
+        ],
+        "windows": [
+          2852,
+          4859
+        ],
+        "texts": [
+          ". Tom loved his coat very much. He saw his friend, a dog named",
+          " was so excited when her dog found her toy! She hugged her dog and thanked"
+        ]
+      }
+    },
+    {
+      "different": 160,
+      "no_common_span": 0,
+      "distinct_both_after_first_quarter": 39,
+      "first_quarter_windows": 461,
+      "pairs_checked": 2016,
+      "recurrent_median_error": 0.2294276698869383,
+      "example": {
+        "shared": 3,
+        "cosine": 0.914928295382895,
+        "errors": [
+          0.3569022214492406,
+          0.39855952886391877
+        ],
+        "windows": [
+          11581,
+          19621
+        ],
+        "texts": [
+          " said, \"Why are you sad?\" The shark said, \"I am",
+          " said, \"I will win the race!\" The cat said, \"No,"
+        ]
+      }
+    },
+    {
+      "different": 118,
+      "no_common_span": 0,
+      "distinct_both_after_first_quarter": 23,
+      "first_quarter_windows": 404,
+      "pairs_checked": 2174,
+      "recurrent_median_error": 0.46863345952132596,
+      "example": {
+        "shared": 2,
+        "cosine": 0.9115310397400999,
+        "errors": [
+          0.3972188030026908,
+          0.3898233835353515
+        ],
+        "windows": [
+          2735,
+          19147
+        ],
+        "texts": [
+          " be friends and play together again!\" And so, Lily, Tim, and their",
+          "Yes, you can join us!\" And so, Timmy, Bobo, and M"
+        ]
+      }
+    },
+    {
+      "different": 119,
+      "no_common_span": 3,
+      "distinct_both_after_first_quarter": 22,
+      "first_quarter_windows": 415,
+      "pairs_checked": 2299,
+      "recurrent_median_error": 0.7455491769194691,
+      "example": {
+        "shared": 0,
+        "cosine": 0.9233194759764011,
+        "errors": [
+          0.7425343087458287,
+          0.7390412419025111
+        ],
+        "windows": [
+          8804,
+          19576
+        ],
+        "texts": [
+          " there was a little girl named Sue. Sue loved to eat yummy food. Her",
+          ", there lived a boy named Tim. Tim loved to eat toast for break"
+        ]
+      }
+    },
+    {
+      "different": 45,
+      "no_common_span": 0,
+      "distinct_both_after_first_quarter": 0,
+      "first_quarter_windows": 192,
+      "pairs_checked": 642,
+      "recurrent_median_error": 0.7422958505575361,
+      "example": {
+        "shared": 1,
+        "cosine": 0.9246266098133495,
+        "errors": [
+          0.7329405415422638,
+          0.7331351643260642
+        ],
+        "windows": [
+          13676,
+          17664
+        ],
+        "texts": [
+          ", there was a little girl named Lily. She loved to play with her toys",
+          ", there was a little boy named Tim. He loved to play with his wag"
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,35 @@
 # SOTA on one GPU
 
+## Generate text
+
+From the repository root, run `cd poyaysis/sota` and then `just chat`
+or `./repl.py`. Try `./repl.py < example.txt` for a scripted session.
+
+```text
+> Once upon a time
+> /model moby
+> /length 100
+> /penalty 4
+> The great white whale
+> /model little
+> /length 24
+> The little girl
+> /quit
+```
+
+Each prompt starts fresh. The REPL runs model D on CPU, starting with
+TinyStories, 24 new BPE tokens and a 4× repetition penalty. Settings
+persist across prompts and model switches. Use `/penalty 1` for raw
+greedy output. Type `/help` for current settings. The report commands
+`/scores`, `/samples` and `/registry` show saved runs across both corpora.
+
+TinyStories uses the checked-in ex60 weights. Moby-Dick uses the local
+`cuda_moby.npz` if available, then `cpu_moby.npz`. These archives are
+gitignored. To build one from this folder without a GPU, run
+`../../.venv/bin/python run.py moby --cpu-check` with the local novel.
+
+## Rebuild and verify
+
 Run from the repository root with the project's PyTorch environment.
 
 ```sh

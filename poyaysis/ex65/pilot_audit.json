@@ -1,0 +1,80 @@
+{
+  "explicit_cosine_errors": [
+    4.440892098500626e-16,
+    6.106226635438361e-16,
+    1.887379141862766e-15,
+    1.8041124150158794e-16,
+    1.3877787807814457e-16
+  ],
+  "widths": [
+    {
+      "different": 95,
+      "no_common_span": 0,
+      "example": {
+        "shared": 1,
+        "cosine": 0.923203756422827,
+        "windows": [
+          77,
+          1705
+        ],
+        "texts": [
+          " forever. But then she remembered something her mommy always told her: \"If",
+          " really wanted. He asked his mom if they could buy it, but his mom"
+        ]
+      }
+    },
+    {
+      "different": 11,
+      "no_common_span": 0,
+      "example": {
+        "shared": 4,
+        "cosine": 0.9013428881398677,
+        "windows": [
+          912,
+          1556
+        ],
+        "texts": [
+          ", there was a boy named Tim. He loved to eat yogurt.",
+          ", there was a girl named Lily. She loved to play with her toys and"
+        ]
+      }
+    },
+    {
+      "different": 9,
+      "no_common_span": 0,
+      "example": {
+        "shared": 2,
+        "cosine": 0.9469729866407376,
+        "windows": [
+          516,
+          1636
+        ],
+        "texts": [
+          " little girl named Lily. She loved to play with her dolls and stuff",
+          " a boy named Tim. He loved to play with his basketball every day."
+        ]
+      }
+    },
+    {
+      "different": 10,
+      "no_common_span": 1,
+      "example": {
+        "shared": 0,
+        "cosine": 0.9408982907292157,
+        "windows": [
+          1396,
+          1404
+        ],
+        "texts": [
+          " was a jolly little boy named Timmy. He loved to play in the park",
+          " was a busy little girl named Lily. She loved to imagine and"
+        ]
+      }
+    },
+    {
+      "different": 0,
+      "no_common_span": 0,
+      "example": null
+    }
+  ]
+}
