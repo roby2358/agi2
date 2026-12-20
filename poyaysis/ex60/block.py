@@ -1,11 +1,15 @@
 """CPU inference for ex60. Reuse the frozen ex59 tokenizer and heads."""
 
+import sys
 from pathlib import Path
 
 import numpy as np
 from tokenizers import Tokenizer
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from ex59.decoding import pick
+
 BASE = HERE.parent / "ex59/scale5000"
 PROMPTS = ["Once upon a time", "The little girl", "One day, a dog"]
 
@@ -81,7 +85,7 @@ def load():
     return tok, x, u, params, read
 
 
-def generate(model, name, prompt, steps=24, gain=1):
+def generate(model, name, prompt, steps=24, gain=1, penalty=4):
     tok, x, u, params, read = model
     ids = tok.encode(prompt).ids
     if not ids:
@@ -95,7 +99,7 @@ def generate(model, name, prompt, steps=24, gain=1):
             if name == "B"
             else nonlinear(h[-1:], params[name], gain)[0]
         )
-        ids.append(int(np.argmax(y[-1] @ read[name])))
+        ids.append(pick(y[-1] @ read[name], ids, penalty))
     return tok.decode(ids)
 
 

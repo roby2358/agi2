@@ -14,9 +14,12 @@ if __name__ == "__main__":
 
 from block import HERE, generate, load, trace
 
+from ex59.decoding import DEFAULT, change
+
 HELP = """Enter a prompt to generate 24 tokens with D.
+/penalty N        Repetition penalty (default 4, 1 disables)
 /compare PROMPT   Generate with A, B, C60, C61, C62 and D
-/trace PROMPT     Inspect D's next token and strongest FFN contributions
+/trace PROMPT     Inspect D's raw next token and strongest FFN contributions
 /source N         Show a discovered direction's passage (numbered from 1)
 /gain N PROMPT    Generate with D at 0–128× and its original decoder
 /sweep            Show validation accuracy by FFN strength
@@ -30,6 +33,7 @@ def show(text):
 
 
 def chat():
+    penalty = DEFAULT
     model = load()
     data = json.loads((HERE / "results.json").read_text())
     sources = data["discovery"]["sources"]
@@ -46,7 +50,9 @@ def chat():
         cmd, _, arg = line.partition(" ")
         if cmd == "/quit":
             break
-        if cmd == "/scores":
+        if cmd == "/penalty":
+            penalty = change(line, penalty)
+        elif cmd == "/scores":
             ev = data["evaluation"]
             show("Model    Top 1     Top 5")
             for n, (one, five) in ev["correct"].items():
@@ -62,7 +68,7 @@ def chat():
             except ValueError:
                 show("Use /gain N PROMPT with N from 0 to 128.")
                 continue
-            show(generate(model, "D", prompt, gain=gain))
+            show(generate(model, "D", prompt, gain=gain, penalty=penalty))
         elif cmd == "/sweep":
             val = json.loads((HERE / "sweep.json").read_text())["validation"]
             show(
@@ -74,7 +80,7 @@ def chat():
                 show(f"{g:3}×   {fixed:8.3%}  {refit:8.3%}")
         elif cmd == "/compare" and arg:
             for n in model[-1]:
-                show(f"{n}  {generate(model, n, arg)}")
+                show(f"{n}  {generate(model, n, arg, penalty=penalty)}")
         elif cmd == "/trace" and arg:
             t = trace(model, arg)
             show(
@@ -103,7 +109,7 @@ def chat():
         elif cmd.startswith("/"):
             show(HELP)
         else:
-            show(generate(model, "D", line))
+            show(generate(model, "D", line, penalty=penalty))
 
 
 if __name__ == "__main__":

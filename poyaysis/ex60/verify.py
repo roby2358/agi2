@@ -3,7 +3,6 @@
 import json
 
 import numpy as np
-
 from block import BASE, HERE, PROMPTS, attention, generate, load, nonlinear, trace
 
 
@@ -14,7 +13,9 @@ def verify():
     baseline = json.loads((BASE / "results.json").read_text())
     assert data["generations"]["A"] == baseline["generation"]
     for name in read:
-        assert [generate(model, name, p) for p in PROMPTS] == data["generations"][name]
+        assert [generate(model, name, p, penalty=1) for p in PROMPTS] == data[
+            "generations"
+        ][name]
     ids = tok.encode(" ".join(PROMPTS * 4)).ids
     a, h, _ = attention(x, u, ids)
     assert np.allclose(attention(x, u, ids[:18])[1], h[:18])

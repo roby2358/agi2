@@ -283,3 +283,10 @@ diagnostics are saved. In the REPL, `/sweep` lists validation results and
 `/gain 8 The little girl` changes the gain for one prompt with the original
 decoder. A gain of zero still applies the second normalization and keeps
 D's readout, so it is not model B.
+
+## Interactive repetition control
+
+Prompt generation uses the [shared penalty](../ex59/decoding.py) by
+default. Use `/penalty 1` for raw greedy decoding and `/penalty 4` to
+restore the default. Saved benchmark generations, traces and prediction
+scores use the original raw readout. See the [loop check](../ex62/repetition.json).

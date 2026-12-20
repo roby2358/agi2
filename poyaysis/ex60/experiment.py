@@ -12,8 +12,6 @@ import time
 from collections import Counter
 
 import numpy as np
-from scipy.optimize import linear_sum_assignment
-
 from block import (
     BASE,
     HERE,
@@ -28,6 +26,7 @@ from block import (
     norm,
     trace,
 )
+from scipy.optimize import linear_sum_assignment
 
 sys.path.insert(0, str(HERE.parent))
 from ex59.discover import clusters, registry
@@ -222,10 +221,12 @@ def run():
     np.savez_compressed(HERE / "block.npz", **weights)
     loaded = load()
     before = tok, x, u, params, read
-    generations = {n: [generate(loaded, n, p) for p in PROMPTS] for n in read}
+    generations = {
+        n: [generate(loaded, n, p, penalty=1) for p in PROMPTS] for n in read
+    }
     assert generations["A"] == ref["generation"]
     for n in read:
-        assert generations[n] == [generate(before, n, p) for p in PROMPTS]
+        assert generations[n] == [generate(before, n, p, penalty=1) for p in PROMPTS]
     prefix = attention(x, u, s[:24])
     for (name, y), (_, yp) in zip(
         features(a, h, params), features(*prefix[:2], params)
