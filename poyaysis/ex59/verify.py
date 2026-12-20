@@ -5,7 +5,6 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 
 import numpy as np
-
 from model import HERE, forward, generate, load, select_build
 
 
@@ -42,7 +41,7 @@ def check(out, n, rows):
         )
     assert np.triu(np.array(fs) @ np.array(fs).T, 1).max() < 0.9
     prompts = ["Once upon a time", "The little girl", "One day, a dog"]
-    assert [generate(tok, x, u, w, p) for p in prompts] == data["generation"]
+    assert [generate(tok, x, u, w, p, penalty=1) for p in prompts] == data["generation"]
     print(n, "stories verified", Counter(m["rank"] for m in meta))
     return ids
 

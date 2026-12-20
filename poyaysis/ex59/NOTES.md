@@ -328,3 +328,10 @@ No clustering, head selection or decoder fit completed at this size.
 In-place clipping would remove this particular copy. Complete-link
 clustering still needs distances and working storage, so this result
 doesn't establish that the rest would fit.
+
+## Interactive repetition control
+
+Prompt generation uses the [shared penalty](../ex59/decoding.py) by
+default. Use `/penalty 1` for raw greedy decoding and `/penalty 4` to
+restore the default. Saved benchmark generations, traces and prediction
+scores use the original raw readout. See the [loop check](../ex62/repetition.json).

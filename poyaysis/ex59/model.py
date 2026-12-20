@@ -2,6 +2,11 @@
 
 from pathlib import Path
 
+if __package__:
+    from .decoding import pick
+else:
+    from decoding import pick
+
 import numpy as np
 from tokenizers import Tokenizer
 
@@ -49,17 +54,17 @@ def forward(x, u, ids, trace=False):
     return lifted
 
 
-def decode(x, u, w, ids):
+def decode(x, u, w, ids, penalty=1):
     y = forward(x, u, ids[-WINDOW:])[-1]
-    return np.argmax(y @ w).item()
+    return pick(y @ w, ids, penalty)
 
 
-def generate(tok, x, u, w, prompt, n=24):
+def generate(tok, x, u, w, prompt, n=24, penalty=4):
     ids = tok.encode(prompt).ids
     if not ids:
         raise ValueError("Enter a nonempty prompt.")
     for _ in range(n):
-        ids.append(decode(x, u, w, ids))
+        ids.append(decode(x, u, w, ids, penalty))
     return tok.decode(ids)
 
 
@@ -111,7 +116,7 @@ def compile_model(x, bases, stories, tok, out=DEFAULT_BUILD):
         "score_errors": errors,
         "fit_transitions": len(a),
         "ranks": [b.shape[1] for b in bases],
-        "generation": [generate(tok, x, u, w, p) for p in prompts],
+        "generation": [generate(tok, x, u, w, p, penalty=1) for p in prompts],
         "trace": {
             "prompt_ids": ids,
             "next_id": nxt,

@@ -12,6 +12,7 @@ if __name__ == "__main__":
     if python.is_file() and python.parent.parent != Path(sys.prefix):
         os.execv(python, [str(python), *sys.argv])
 
+from decoding import DEFAULT, change
 from model import generate, load, select_build
 
 
@@ -23,6 +24,7 @@ def chat(out):
         f"+ {data['stories']:,} stories · {data['candidates']:,} candidates · 12 heads"
     )
     print("+ Enter a prompt for 24 greedy tokens. /help lists commands.")
+    penalty = DEFAULT
     for_interactive = sys.stdin.isatty()
     while True:
         try:
@@ -36,7 +38,11 @@ def chat(out):
         if line == "/quit":
             break
         if line == "/help":
-            print("+ /heads lists support, /head N shows passages, /quit exits.")
+            print(
+                "+ /heads lists support, /head N shows passages, /penalty N (4 by default, 1 disables), /quit exits."
+            )
+        elif line.split()[0] == "/penalty":
+            penalty = change(line, penalty)
         elif line == "/heads":
             for i, rep in enumerate(heads["reps"]):
                 print(
@@ -55,7 +61,9 @@ def chat(out):
         elif line.startswith("/"):
             print("+ Try /help.")
         else:
-            print("+", generate(tok, x, u, w, line).replace("\n", "\n+ "))
+            print(
+                "+", generate(tok, x, u, w, line, penalty=penalty).replace("\n", "\n+ ")
+            )
 
 
 if __name__ == "__main__":

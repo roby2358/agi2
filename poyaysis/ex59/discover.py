@@ -106,6 +106,8 @@ def registry(stories, x, observe=None):
                     }
                 )
                 bases.append(u)
+    if not bases:
+        return meta, bases, np.empty((0, 0), dtype="f")
     f = np.stack([(u @ u.T).ravel() for u in bases]).astype("f")
     f /= np.linalg.norm(f, axis=1, keepdims=True)
     if observe:
