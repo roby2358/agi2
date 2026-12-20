@@ -1,0 +1,110 @@
+{
+  "incremental_avg_12": {
+    "warm_ms_per_token": 0.1528325002355915,
+    "samples": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there was so little boy named",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big time, there was to play with her mom"
+    ],
+    "head_and_decoder_bytes": 1071104
+  },
+  "incremental_cat_12": {
+    "warm_ms_per_token": 0.14523391534263888,
+    "samples": [
+      "Once upon a time, there was very happy.\nThe girl named Lily and said to the little boy named \"Lily's mom upon a",
+      "The little girl named Lily.\n\"Lily, \"I can't play with the big day, there was a time to be happy",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the time, there was to play with her mom and"
+    ],
+    "head_and_decoder_bytes": 1267712
+  },
+  "incremental_avg_24": {
+    "warm_ms_per_token": 0.1668439152935106,
+    "samples": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there was so little boy named",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big time, there was to play with her mom"
+    ],
+    "head_and_decoder_bytes": 1077248
+  },
+  "incremental_cat_24": {
+    "warm_ms_per_token": 0.1560560421138588,
+    "samples": [
+      "Once upon a time, there was very happy.\nThe girl named Lily and the little boy named \"\"Lily said to play with her",
+      "The little girl named Lily. She was a big to the time, \"Lily said and there was very happy.\n\"The boy",
+      "One day, a dog named Lily was to play.\nThe girl named Tim and the big bird. She said, \"\"Lily upon a"
+    ],
+    "head_and_decoder_bytes": 1470464
+  },
+  "incremental_avg_48": {
+    "warm_ms_per_token": 0.1864077073858223,
+    "samples": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there was so little boy named",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the big time, there was to play with her mom"
+    ],
+    "head_and_decoder_bytes": 1089536
+  },
+  "incremental_cat_48": {
+    "warm_ms_per_token": 0.182145862102819,
+    "samples": [
+      "Once upon a time, there was a little girl named Lily.\nThe boy named Tim loved to play with the big day, \"Lily",
+      "The little girl named Lily. She was a big to the time, \"Lily said and there was very happy.\n\"The boy",
+      "One day, a dog named Lily was to play.\nThe girl named Tim and the big time, \"Lily said there was very happy."
+    ],
+    "head_and_decoder_bytes": 1875968
+  },
+  "incremental_avg_96": {
+    "warm_ms_per_token": 0.22958630547186154,
+    "samples": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the big day, there was so little boy named",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the little boy to play with her mom and said,"
+    ],
+    "head_and_decoder_bytes": 1114112
+  },
+  "incremental_cat_96": {
+    "warm_ms_per_token": 0.2401220279150746,
+    "samples": [
+      "Once upon a time, there was a little girl named Lily. She loved to play with the big day, \"The boy named Tim and",
+      "The little girl named Lily. She loved to play with the big day, \"\"Lily was a time, there was very happy and",
+      "One day, a dog named Lily. She was to the little girl named Tim loved to play with her mom and said, \"The bird."
+    ],
+    "head_and_decoder_bytes": 2686976
+  },
+  "incremental_avg_192": {
+    "warm_ms_per_token": 0.32353777755310553,
+    "samples": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the little boy named Tim and he had a big",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the little boy to play with her mom and said,"
+    ],
+    "head_and_decoder_bytes": 1163264
+  },
+  "incremental_cat_192": {
+    "warm_ms_per_token": 0.3461007355427783,
+    "samples": [
+      "Once upon a time, there was a little girl named Lily. She loved to play with the big day, \"The boy named Tim and",
+      "The little girl named Lily. She loved to play with the big, \"\"I can't day, there was a time of fun",
+      "One day, a dog named Lily. She was to play with the big little girl named Tim loved to her mom and said, \"The bird"
+    ],
+    "head_and_decoder_bytes": 4308992
+  },
+  "incremental_avg_384": {
+    "warm_ms_per_token": 0.5167818049408702,
+    "samples": [
+      "Once upon a time, \"The girl named Lily was very happy.\nLily said to the little boy named Tim and he had a big",
+      "The little girl named Lily was a time, \"Lily upon the big day.\n\"I can't play with her mom and said",
+      "One day, a dog named Lily was very happy.\nThe girl named \"Lily upon the little boy to play with her mom and said,"
+    ],
+    "head_and_decoder_bytes": 1261568
+  },
+  "incremental_cat_384": {
+    "warm_ms_per_token": 0.5726691112310315,
+    "samples": [
+      "Once upon a time, there was a little girl named Lily. She loved to play with the big day, \"The boy named Tim and",
+      "The little girl named Lily. She loved to play with the big, \"\"I can't day, there was a time of fun",
+      "One day, a dog named Lily. She loved to play with the big park and One day on the little girl was very happy.\nThe"
+    ],
+    "head_and_decoder_bytes": 7553024
+  }
+}
