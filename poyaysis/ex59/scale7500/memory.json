@@ -1,0 +1,40 @@
+{
+  "limit_bytes": 18767728640,
+  "available_bytes": 19841470464,
+  "stages": {
+    "bpe": {
+      "stories": 7500,
+      "tokens": 1569446,
+      "seconds": 8.771,
+      "peak_mib": 676.76953125
+    },
+    "embedding": {
+      "seconds": 9.882,
+      "peak_mib": 676.76953125
+    },
+    "projectors": {
+      "candidates": 60000,
+      "windows": 30000,
+      "rank_one": 59078,
+      "median_error": 0.1678183307463841,
+      "bytes": 983040000,
+      "seconds": 19.113,
+      "peak_mib": 4066.78515625
+    },
+    "similarity": {
+      "shape": [
+        60000,
+        60000
+      ],
+      "bytes": 14400000000,
+      "first_last": 0.3163486123085022,
+      "seconds": 131.362,
+      "peak_mib": 14992.34765625
+    },
+    "allocation_failure": {
+      "message": "Unable to allocate 13.4 GiB for an array with shape (60000, 60000) and data type float32",
+      "seconds": 131.366,
+      "peak_mib": 14992.34765625
+    }
+  }
+}

@@ -102,3 +102,7 @@ Thumbs.db
 /hegel/compiled/
 /hegel/runs/
 /hegel/resources/*.txt
+
+# Reproducible ex59 discovery outputs
+/poyaysis/ex59/scale*/registry.json
+/poyaysis/ex59/scale*/curves.json
