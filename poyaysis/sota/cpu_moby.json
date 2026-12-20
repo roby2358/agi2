@@ -1,0 +1,58 @@
+{
+  "env": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "available": false,
+    "devices": 0,
+    "args": {
+      "corpus": "moby",
+      "cpu_check": true,
+      "float32": false,
+      "hybrid": false,
+      "batch": 32,
+      "benchmark": false
+    }
+  },
+  "runs": [
+    {
+      "seconds": 7.386038506985642,
+      "tokens": 475006,
+      "transitions": 475005,
+      "registry": {
+        "candidates": 3998,
+        "clusters": 1785,
+        "repeated": 209,
+        "rank_one": 3988
+      },
+      "penalized": [
+        "Call me Ishmaels,\ntheading the\nwestion of the whale-\ufffdness.\u201d and a",
+        "Captain Ahabosting,\nwequeglands of the\n\u201ccomed to be a sin",
+        "The white whale,\nthes of the\nwesting to be a sines.\u201d and\ufffdness"
+      ],
+      "stages": {
+        "load": {
+          "seconds": 0.00396045099478215
+        },
+        "stream": {
+          "seconds": 0.7465514279901981
+        },
+        "discovery": {
+          "seconds": 0.9079291999805719
+        },
+        "cluster": {
+          "seconds": 0.10804858995834365
+        },
+        "compile": {
+          "seconds": 4.436876158986706
+        },
+        "fit": {
+          "seconds": 1.1559225909877568
+        },
+        "generate": {
+          "seconds": 0.016115674981847405
+        }
+      },
+      "weights": "cpu_moby.npz"
+    }
+  ]
+}

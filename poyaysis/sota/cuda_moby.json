@@ -1,0 +1,391 @@
+{
+  "env": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "available": true,
+    "devices": 1,
+    "args": {
+      "corpus": "moby",
+      "cpu_check": false,
+      "float32": false,
+      "hybrid": false,
+      "batch": 32,
+      "benchmark": false
+    },
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "free_total": [
+      24104665088,
+      25756696576
+    ]
+  },
+  "runs": [
+    {
+      "seconds": 1.391207737964578,
+      "tokens": 475006,
+      "transitions": 475005,
+      "registry": {
+        "candidates": 3998,
+        "clusters": 1785,
+        "repeated": 209,
+        "rank_one": 3988
+      },
+      "penalized": [
+        "Call me Ishmaels,\ntheading the\nwestion of the whale-\ufffdness.\u201d and a",
+        "Captain Ahabosting,\nwequeglands of the\n\u201ccomed to be a sin",
+        "The white whale,\nthes of the\nwesting to be a sines.\u201d and\ufffdness"
+      ],
+      "stages": {
+        "load": {
+          "seconds": 0.013782256981357932,
+          "device_ms": 13.16921615600586,
+          "allocated": 7026688,
+          "reserved": 8388608,
+          "free_total": [
+            24096276480,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.4522355659864843,
+          "device_ms": 434.26153564453125,
+          "allocated": 502515712,
+          "reserved": 622854144,
+          "free_total": [
+            23402119168,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.35349735798081383,
+          "device_ms": 339.56524658203125,
+          "allocated": 552355840,
+          "reserved": 956301312,
+          "free_total": [
+            23033020416,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.20834208698943257,
+          "device_ms": 200.12393188476562,
+          "allocated": 499149824,
+          "reserved": 956301312,
+          "free_total": [
+            23033020416,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.16132606897735968,
+          "device_ms": 154.9539794921875,
+          "allocated": 4637735424,
+          "reserved": 5335154688,
+          "free_total": [
+            18654167040,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.13953414699062705,
+          "device_ms": 134.01910400390625,
+          "allocated": 72005632,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.05661355098709464,
+          "device_ms": 54.361534118652344,
+          "allocated": 18154496,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        }
+      },
+      "weights": "cuda_moby.npz"
+    },
+    {
+      "seconds": 0.29113835300086066,
+      "tokens": 475006,
+      "transitions": 475005,
+      "registry": {
+        "candidates": 3998,
+        "clusters": 1785,
+        "repeated": 209,
+        "rank_one": 3988
+      },
+      "penalized": [
+        "Call me Ishmaels,\ntheading the\nwestion of the whale-\ufffdness.\u201d and a",
+        "Captain Ahabosting,\nwequeglands of the\n\u201ccomed to be a sin",
+        "The white whale,\nthes of the\nwesting to be a sines.\u201d and\ufffdness"
+      ],
+      "stages": {
+        "load": {
+          "seconds": 0.0012799110263586044,
+          "device_ms": 1.195199966430664,
+          "allocated": 15546368,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.02786320896120742,
+          "device_ms": 26.74188804626465,
+          "allocated": 502515712,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.05506206501740962,
+          "device_ms": 52.87116622924805,
+          "allocated": 552355840,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.014259501011110842,
+          "device_ms": 13.664128303527832,
+          "allocated": 499149824,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.049667561950627714,
+          "device_ms": 47.68057632446289,
+          "allocated": 4637735424,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.09329704899573699,
+          "device_ms": 89.59324645996094,
+          "allocated": 72005632,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.04667129600420594,
+          "device_ms": 44.81407928466797,
+          "allocated": 18154496,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        }
+      },
+      "weights": "cuda_moby.npz"
+    },
+    {
+      "seconds": 0.2910427949973382,
+      "tokens": 475006,
+      "transitions": 475005,
+      "registry": {
+        "candidates": 3998,
+        "clusters": 1785,
+        "repeated": 209,
+        "rank_one": 3988
+      },
+      "penalized": [
+        "Call me Ishmaels,\ntheading the\nwestion of the whale-\ufffdness.\u201d and a",
+        "Captain Ahabosting,\nwequeglands of the\n\u201ccomed to be a sin",
+        "The white whale,\nthes of the\nwesting to be a sines.\u201d and\ufffdness"
+      ],
+      "stages": {
+        "load": {
+          "seconds": 0.001266342995222658,
+          "device_ms": 1.184607982635498,
+          "allocated": 15546368,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.0280582380364649,
+          "device_ms": 26.929344177246094,
+          "allocated": 502515712,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.054893556982278824,
+          "device_ms": 52.71039962768555,
+          "allocated": 552355840,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.014210817986167967,
+          "device_ms": 13.615967750549316,
+          "allocated": 499149824,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.0496524500194937,
+          "device_ms": 47.67212677001953,
+          "allocated": 4637735424,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.09334307204699144,
+          "device_ms": 89.63398742675781,
+          "allocated": 72005632,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.04602147999685258,
+          "device_ms": 44.1776008605957,
+          "allocated": 18154496,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        }
+      },
+      "weights": "cuda_moby.npz"
+    },
+    {
+      "seconds": 0.2916315619950183,
+      "tokens": 475006,
+      "transitions": 475005,
+      "registry": {
+        "candidates": 3998,
+        "clusters": 1785,
+        "repeated": 209,
+        "rank_one": 3988
+      },
+      "penalized": [
+        "Call me Ishmaels,\ntheading the\nwestion of the whale-\ufffdness.\u201d and a",
+        "Captain Ahabosting,\nwequeglands of the\n\u201ccomed to be a sin",
+        "The white whale,\nthes of the\nwesting to be a sines.\u201d and\ufffdness"
+      ],
+      "stages": {
+        "load": {
+          "seconds": 0.001308277016505599,
+          "device_ms": 1.2230720520019531,
+          "allocated": 15546368,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "stream": {
+          "seconds": 0.028188138036057353,
+          "device_ms": 27.053119659423828,
+          "allocated": 502515712,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "discovery": {
+          "seconds": 0.0555071120033972,
+          "device_ms": 53.29817581176758,
+          "allocated": 552355840,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "cluster": {
+          "seconds": 0.014316399989183992,
+          "device_ms": 13.723360061645508,
+          "allocated": 499149824,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "compile": {
+          "seconds": 0.0496175040025264,
+          "device_ms": 47.637760162353516,
+          "allocated": 4637735424,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "fit": {
+          "seconds": 0.09321396297309548,
+          "device_ms": 89.50294494628906,
+          "allocated": 72005632,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        },
+        "generate": {
+          "seconds": 0.04659007699228823,
+          "device_ms": 44.734527587890625,
+          "allocated": 18154496,
+          "reserved": 5337251840,
+          "free_total": [
+            18652069888,
+            25756696576
+          ]
+        }
+      },
+      "weights": "cuda_moby.npz"
+    }
+  ],
+  "warm_median_seconds": 0.29113835300086066,
+  "warm_stage_seconds": {
+    "load": 0.0012799110263586044,
+    "stream": 0.0280582380364649,
+    "discovery": 0.05506206501740962,
+    "cluster": 0.014259501011110842,
+    "compile": 0.0496524500194937,
+    "fit": 0.09329704899573699,
+    "generate": 0.04659007699228823
+  },
+  "peak_allocated_bytes": 4637735424,
+  "peak_reserved_bytes": 5337251840
+}
