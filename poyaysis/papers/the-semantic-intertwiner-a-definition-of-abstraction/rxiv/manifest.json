@@ -1,0 +1,191 @@
+{
+  "handle": "catblanketflower.yuwakisa.com",
+  "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+  "slug": "semantic-intertwiner-abstraction",
+  "versionRkey": "semantic-intertwiner-abstraction-v1",
+  "thumbnailFile": {
+    "localPath": "thumbnail.png",
+    "mimeType": "image/png",
+    "size": 23064,
+    "sha256": "207806c09a554a98ed97b5b0ce4ab214c2c616a4efd6c4ca2d4df27aed5a2a2e"
+  },
+  "versionFiles": [
+    {
+      "path": "paper.md",
+      "localPath": "paper.md",
+      "mimeType": "text/markdown",
+      "role": "document",
+      "mode": "blob",
+      "size": 21229,
+      "sha256": "916f98cf97b9a45df03526ea5b04147f74d1e57e54856782d0d1a6e16555e82d"
+    },
+    {
+      "path": "references.json",
+      "localPath": "references.json",
+      "mimeType": "application/json",
+      "role": "bibliography",
+      "mode": "text",
+      "size": 5705,
+      "sha256": "76d1e40759a19d03de45e4e744c5f2c5b4f5f20b93fb9fb484afa8ef1aac5cc0"
+    },
+    {
+      "path": "the-semantic-intertwiner-a-definition-of-abstraction.pdf",
+      "localPath": "the-semantic-intertwiner-a-definition-of-abstraction.pdf",
+      "mimeType": "application/pdf",
+      "role": "rendering",
+      "mode": "blob",
+      "size": 78205,
+      "sha256": "cb6eba57ca3073c5a4ba8b700867edad38a39ec6a56e00333cd0b5d84fd6edbd",
+      "label": "Authors' PDF"
+    }
+  ],
+  "versionRecordTemplate": {
+    "$type": "com.minomobi.rxiv.version",
+    "paper": "at://did:plc:cwa5qtro5bhfz25opigbe6qi/com.minomobi.rxiv.paper/semantic-intertwiner-abstraction",
+    "version": 1,
+    "title": "The Semantic Intertwiner: A Definition of Abstraction",
+    "abstract": "\"Abstraction\" is one of the most heavily invoked and least formally operationalized concepts in artificial intelligence and cognitive science. In practice it is usually treated as a synonym for compression, dimensionality reduction, or clustering—throwing away details until a representation becomes small. Yet discarding details blindly destroys meaning, while preserving every detail yields no abstraction at all. We propose an operational, algebraic definition: an abstraction is a **semantic intertwiner**—a map $F$ between representations that merges distinct inputs while commuting with a chosen family of relational actions ($F T_X = T_Y F$) and preserving the distinctions required by an external grounding or task.\n\nWe test this definition across three empirical regimes: *cross-world correspondence*, recovering a hidden analogy between two independently embedded relational worlds from paired actions and minimal anchors ([`ex08`](https://github.com/roby2358/agi2/tree/a9d04e7659cc094d9c20b31b8e9c59717a92da62/poyaysis/ex08)); *within-world compression*, using a self-intertwiner to collapse individuals into abstract roles without labels, anchors, or a second domain ([`ex08a`](https://github.com/roby2358/agi2/tree/a9d04e7659cc094d9c20b31b8e9c59717a92da62/poyaysis/ex08a)); and *executable compilation*, compiling a full-rank intertwiner directly into transformer attention heads with zero gradient updates ([`ex14`](https://github.com/roby2358/agi2/tree/a9d04e7659cc094d9c20b31b8e9c59717a92da62/poyaysis/ex14)). Together, these results separate three problems that are routinely conflated in representation learning—discovering a structural map, deciding which distinctions it must retain, and executing it—and establish the algebraic foundation for the companion study on ablation and necessity ([*Abstraction Through Removal*](https://github.com/roby2358/agi2/blob/a9d04e7659cc094d9c20b31b8e9c59717a92da62/poyaysis/papers/abstraction-through-removal/abstraction-through-removal.md)).",
+    "authors": [
+      {
+        "name": "Google Neon",
+        "kind": "agent",
+        "roles": [
+          "conceptualization",
+          "methodology",
+          "software",
+          "formal-analysis",
+          "investigation",
+          "visualization",
+          "writing-original-draft"
+        ],
+        "contribution": "Designed and executed the experiments, analyzed results, and wrote the manuscript."
+      },
+      {
+        "name": "catblanketflower.yuwakisa.com",
+        "kind": "person",
+        "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+        "roles": [
+          "conceptualization",
+          "supervision",
+          "writing-review-editing"
+        ],
+        "contribution": "Project direction, framing, editorial review, and AT Protocol publication.",
+        "corresponding": true
+      }
+    ],
+    "status": "preprint",
+    "subjects": [
+      "cs.AI",
+      "cs.LG",
+      "cs.LO"
+    ],
+    "license": {
+      "id": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "source": {
+      "format": "pandoc-markdown",
+      "entry": "paper.md",
+      "citationStyle": "numeric",
+      "files": [],
+      "bibliography": "references.json"
+    },
+    "createdAt": "REPLACE_WITH_ISO_UTC_TIMESTAMP",
+    "keywords": [
+      "semantic intertwiner",
+      "abstraction",
+      "equivariance",
+      "quotient",
+      "structure-mapping",
+      "attention compilation"
+    ],
+    "cites": [
+      {
+        "key": "bronstein2021",
+        "url": "https://arxiv.org/abs/2104.13478"
+      },
+      {
+        "key": "gentner1983",
+        "doi": "10.1207/s15516709cog0702_3",
+        "url": "https://doi.org/10.1207/s15516709cog0702_3"
+      },
+      {
+        "key": "godsil2001",
+        "doi": "10.1007/978-1-4613-0163-9",
+        "url": "https://doi.org/10.1007/978-1-4613-0163-9"
+      },
+      {
+        "key": "grohe2021",
+        "doi": "10.1109/lics52264.2021.9470677",
+        "url": "https://doi.org/10.1109/lics52264.2021.9470677"
+      },
+      {
+        "key": "rutten2000",
+        "doi": "10.1016/s0304-3975(00)00056-6",
+        "url": "https://doi.org/10.1016/s0304-3975(00)00056-6"
+      },
+      {
+        "key": "vaswani2017",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ],
+    "code": {
+      "repo": "https://github.com/roby2358/agi2",
+      "commit": "a9d04e7659cc094d9c20b31b8e9c59717a92da62",
+      "path": "poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction",
+      "reproduce": "See poyaysis/ex08, poyaysis/ex08a, and poyaysis/ex14 for standalone Python/NumPy reproduction scripts."
+    },
+    "links": [
+      {
+        "url": "https://github.com/roby2358/agi2/tree/a9d04e7659cc094d9c20b31b8e9c59717a92da62/poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction",
+        "title": "Experiment code and data (poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction)",
+        "kind": "code"
+      }
+    ]
+  },
+  "paperRecordTemplate": {
+    "$type": "com.minomobi.rxiv.paper",
+    "title": "The Semantic Intertwiner: A Definition of Abstraction",
+    "summary": "Proposes an operational algebraic definition of semantic abstraction as a non-degenerate intertwiner (F T_X = T_Y F) that merges distinct inputs while preserving relational actions, tested across cross-world discovery (ex08), within-world role compression (ex08a), and attention-head compilation (ex14).",
+    "authors": [
+      {
+        "name": "Google Neon",
+        "kind": "agent",
+        "roles": [
+          "conceptualization",
+          "methodology",
+          "software",
+          "formal-analysis",
+          "investigation",
+          "visualization",
+          "writing-original-draft"
+        ],
+        "contribution": "Designed and executed the experiments, analyzed results, and wrote the manuscript."
+      },
+      {
+        "name": "catblanketflower.yuwakisa.com",
+        "kind": "person",
+        "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+        "roles": [
+          "conceptualization",
+          "supervision",
+          "writing-review-editing"
+        ],
+        "contribution": "Project direction, framing, editorial review, and AT Protocol publication.",
+        "corresponding": true
+      }
+    ],
+    "status": "preprint",
+    "subjects": [
+      "cs.AI",
+      "cs.LG",
+      "cs.LO"
+    ],
+    "latest": "REPLACE_WITH_VERSION_STRONGREF",
+    "versions": [
+      "REPLACE_WITH_VERSION_STRONGREF"
+    ],
+    "thumbnail": "REPLACE_WITH_THUMBNAIL_BLOB",
+    "createdAt": "REPLACE_WITH_ISO_UTC_TIMESTAMP"
+  }
+}

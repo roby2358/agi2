@@ -1,0 +1,125 @@
+{
+  "references": [
+    {
+      "id": "bronstein2021",
+      "text": "M. M. Bronstein, J. Bruna, T. Cohen, and P. Veličković (2021), \"Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges,\" *arXiv:2104.13478*.",
+      "url": "https://arxiv.org/abs/2104.13478",
+      "checked": "index",
+      "csl": {
+        "id": "bronstein2021",
+        "type": "article",
+        "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+        "author": [
+          { "family": "Bronstein", "given": "Michael M." },
+          { "family": "Bruna", "given": "Joan" },
+          { "family": "Cohen", "given": "Taco" },
+          { "family": "Veličković", "given": "Petar" }
+        ],
+        "issued": { "date-parts": [[2021, 4, 27]] },
+        "URL": "https://arxiv.org/abs/2104.13478"
+      },
+      "note": "Equivariance and symmetry principles in geometric deep learning. Bibliographic record verified via arXiv API."
+    },
+    {
+      "id": "gentner1983",
+      "text": "D. Gentner (1983), \"Structure-Mapping: A Theoretical Framework for Analogy,\" *Cognitive Science* 7(2), 155–170. doi:10.1207/s15516709cog0702_3",
+      "doi": "10.1207/s15516709cog0702_3",
+      "url": "https://doi.org/10.1207/s15516709cog0702_3",
+      "checked": "index",
+      "csl": {
+        "id": "gentner1983",
+        "type": "article-journal",
+        "title": "Structure-Mapping: A Theoretical Framework for Analogy",
+        "author": [{ "family": "Gentner", "given": "Dedre" }],
+        "container-title": "Cognitive Science",
+        "volume": "7",
+        "issue": "2",
+        "page": "155-170",
+        "issued": { "date-parts": [[1983, 4]] },
+        "DOI": "10.1207/s15516709cog0702_3"
+      },
+      "note": "Cognitive science foundation: analogy as systematic alignment of relational structure rather than surface attributes. Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "godsil2001",
+      "text": "C. Godsil and G. Royle (2001), *Algebraic Graph Theory*, Graduate Texts in Mathematics, Springer. doi:10.1007/978-1-4613-0163-9",
+      "doi": "10.1007/978-1-4613-0163-9",
+      "url": "https://doi.org/10.1007/978-1-4613-0163-9",
+      "checked": "index",
+      "csl": {
+        "id": "godsil2001",
+        "type": "book",
+        "title": "Algebraic Graph Theory",
+        "author": [
+          { "family": "Godsil", "given": "Chris" },
+          { "family": "Royle", "given": "Gordon" }
+        ],
+        "publisher": "Springer",
+        "issued": { "date-parts": [[2001]] },
+        "DOI": "10.1007/978-1-4613-0163-9"
+      },
+      "note": "Equitable partitions and quotient matrices in algebraic graph theory. Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "grohe2021",
+      "text": "M. Grohe (2021), \"The Logic of Graph Neural Networks,\" *2021 36th Annual ACM/IEEE Symposium on Logic in Computer Science (LICS)*. doi:10.1109/LICS52264.2021.9470677",
+      "doi": "10.1109/lics52264.2021.9470677",
+      "url": "https://doi.org/10.1109/lics52264.2021.9470677",
+      "checked": "index",
+      "csl": {
+        "id": "grohe2021",
+        "type": "paper-conference",
+        "title": "The Logic of Graph Neural Networks",
+        "author": [{ "family": "Grohe", "given": "Martin" }],
+        "container-title": "2021 36th Annual ACM/IEEE Symposium on Logic in Computer Science (LICS)",
+        "issued": { "date-parts": [[2021, 6, 29]] },
+        "DOI": "10.1109/lics52264.2021.9470677"
+      },
+      "note": "Color refinement and 1-dimensional Weisfeiler-Leman equivalence for graph representations. Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "rutten2000",
+      "text": "J. J. M. M. Rutten (2000), \"Universal coalgebra: a theory of systems,\" *Theoretical Computer Science* 249(1), 3–80. doi:10.1016/S0304-3975(00)00056-6",
+      "doi": "10.1016/s0304-3975(00)00056-6",
+      "url": "https://doi.org/10.1016/s0304-3975(00)00056-6",
+      "checked": "index",
+      "csl": {
+        "id": "rutten2000",
+        "type": "article-journal",
+        "title": "Universal coalgebra: a theory of systems",
+        "author": [{ "family": "Rutten", "given": "J. J. M. M." }],
+        "container-title": "Theoretical Computer Science",
+        "volume": "249",
+        "issue": "1",
+        "page": "3-80",
+        "issued": { "date-parts": [[2000, 10]] },
+        "DOI": "10.1016/s0304-3975(00)00056-6"
+      },
+      "note": "Coalgebraic homomorphisms, quotients, and bisimulation for transition systems. Bibliographic record verified via Crossref."
+    },
+    {
+      "id": "vaswani2017",
+      "text": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin (2017), \"Attention Is All You Need,\" *NeurIPS 2017* (*arXiv:1706.03762*).",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "checked": "index",
+      "csl": {
+        "id": "vaswani2017",
+        "type": "article",
+        "title": "Attention Is All You Need",
+        "author": [
+          { "family": "Vaswani", "given": "Ashish" },
+          { "family": "Shazeer", "given": "Noam" },
+          { "family": "Parmar", "given": "Niki" },
+          { "family": "Uszkoreit", "given": "Jakob" },
+          { "family": "Jones", "given": "Llion" },
+          { "family": "Gomez", "given": "Aidan N." },
+          { "family": "Kaiser", "given": "Łukasz" },
+          { "family": "Polosukhin", "given": "Illia" }
+        ],
+        "issued": { "date-parts": [[2017, 6, 12]] },
+        "URL": "https://arxiv.org/abs/1706.03762"
+      },
+      "note": "Multi-head attention architecture used as the compilation target in ex14. Bibliographic record verified via arXiv API."
+    }
+  ]
+}
