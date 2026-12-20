@@ -1,0 +1,7 @@
+/help
+/heads
+/scores
+Once upon a time
+The little girl
+One day, a dog
+/quit
