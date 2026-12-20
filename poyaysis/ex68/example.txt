@@ -1,0 +1,9 @@
+/help
+/remove issues
+/remove manages
+/remove manages issues
+/action
+/targets
+/flat
+/targets
+/quit
