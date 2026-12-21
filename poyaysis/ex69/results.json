@@ -1,0 +1,129 @@
+{
+  "train": 5184,
+  "test": 864,
+  "rules": {
+    "(4, 14)": {
+      "jumped above": 3,
+      "jumped below": 8,
+      "ducked above": 8,
+      "ducked below": 3
+    },
+    "(5, 14)": {
+      "over above": 3,
+      "over below": 8,
+      "under above": 8,
+      "under below": 3
+    }
+  },
+  "prefix": [
+    "the",
+    "quick",
+    "brown",
+    "fox",
+    "jumped",
+    "over",
+    "the",
+    "lazy",
+    "dog",
+    "."
+  ],
+  "trace": [
+    6048,
+    6048,
+    2016,
+    672,
+    84,
+    42,
+    42,
+    42,
+    14,
+    2,
+    2
+  ],
+  "metrics": {
+    "compiled": {
+      "n": 16416,
+      "top1": 0.7509398496240718,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": 0.6611706539063923
+    },
+    "5gram": {
+      "n": 16416,
+      "top1": 0.703947368421067,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": 0.8292046053770435
+    },
+    "compiled noun": {
+      "n": 864,
+      "top1": 1.0,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": -0.0
+    },
+    "5gram noun": {
+      "n": 864,
+      "top1": 0.125,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": 3.0
+    },
+    "literal noun": {
+      "n": 864,
+      "top1": 0.0,
+      "coverage": 0.0,
+      "zero": 864,
+      "bits_per_word": null
+    },
+    "last animal": {
+      "n": 864,
+      "top1": 0.5,
+      "coverage": 1.0,
+      "zero": 432,
+      "bits_per_word": null
+    },
+    "first animal": {
+      "n": 864,
+      "top1": 0.5,
+      "coverage": 1.0,
+      "zero": 432,
+      "bits_per_word": null
+    },
+    "unbound animals": {
+      "n": 864,
+      "top1": 0.5,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": 1.0
+    },
+    "hide verb": {
+      "n": 864,
+      "top1": 1.0,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": -0.0
+    },
+    "hide preposition": {
+      "n": 864,
+      "top1": 1.0,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": -0.0
+    },
+    "hide both": {
+      "n": 864,
+      "top1": 0.5,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": 1.0
+    },
+    "hide query": {
+      "n": 864,
+      "top1": 0.5,
+      "coverage": 1.0,
+      "zero": 0,
+      "bits_per_word": 1.0
+    }
+  }
+}

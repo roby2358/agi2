@@ -1,0 +1,9 @@
+/help
+The quick brown fox jumped over the lazy dog.
+The quick brown fox jumped over the lazy dog. Moments later the animal above was the
+The quick brown fox ducked under the lazy dog. Moments later the animal above was the
+The quick brown fox * * the lazy dog. Moments later the animal above was the
+The quick brown fox jumped over the lazy dog. Moments later the animal above was the dog.
+/rules
+/scores
+/quit
