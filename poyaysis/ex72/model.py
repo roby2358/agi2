@@ -17,39 +17,10 @@ def frame(raw):
         not 1 <= len(line) <= WIDTH or not line.isascii() for line in lines
     ):
         raise ValueError("Expected 1–64 ASCII records of 1–128 bytes")
-    return torch.tensor(
-        [list(line.ljust(WIDTH, bytes([PAD]))) + [READ] for line in lines]
-    )
-
-
-def positional_heads(dtype):
-    # One-dimensional dot products. A fixed relative position bias favors
-    # i+d, with the read token acting as the out-of-bounds sentinel.
-    positions = torch.arange(WIDTH + 1)
-    offsets = torch.arange(1, 10)
-    targets = (positions[:-1, None] + offsets).clamp_max(WIDTH)
-    bias = 32.0 * (targets[:, :, None] == positions).to(dtype)
-    causal = torch.zeros(WIDTH, WIDTH, dtype=dtype).masked_fill(
-        positions[None, :-1] > positions[:-1, None], -torch.inf
-    )
-    return bias.flatten(0, 1), causal
-
-
-def dictionary(dtype):
-    alphabet = sorted(set('"' + "".join(WORDS)))
-    embedding = torch.zeros(READ + 1, len(alphabet), dtype=dtype)
-    for i, c in enumerate(alphabet):
-        embedding[ord(c), i] = 1
-    # Each row checks a complete quoted word across ten character slots.
-    weights = torch.zeros(len(WORDS), 10, len(alphabet), dtype=dtype)
-    for row, word in enumerate(WORDS):
-        for offset, c in enumerate('"' + word + '"'):
-            weights[row, offset, alphabet.index(c)] = 1
-    return (
-        embedding,
-        weights.flatten(1),
-        torch.tensor([len(w) + 2 for w in WORDS], dtype=dtype),
-    )
+    pad = bytes([PAD])
+    read = bytes([READ])
+    data = bytearray().join(line.ljust(WIDTH, pad) + read for line in lines)
+    return torch.frombuffer(data, dtype=torch.uint8).view(-1, WIDTH + 1)
 
 
 def binary(score):
@@ -57,50 +28,61 @@ def binary(score):
 
 
 class Encoder(nn.Module):
+    """Rank opening quotes, then read nine following bytes per slot."""
+
     def __init__(self, dtype):
         super().__init__()
-        table, weights, lengths = dictionary(dtype)
-        offsets, causal = positional_heads(dtype)
-        self.register_buffer("table", table)
-        self.register_buffer("words", weights)
-        self.register_buffer("lengths", lengths)
-        self.register_buffer("offset_bias", offsets)
-        self.register_buffer("causal", causal)
-        self.register_buffer("ones", torch.ones(WIDTH + 1, 1, dtype=dtype))
-        self.register_buffer("first", torch.eye(1, WIDTH, dtype=dtype).T)
-        ranks = [[4 * k + 1] * 2 + [4 * k + 3] * 5 for k in range(4)]
-        self.register_buffer("ranks", torch.tensor(ranks, dtype=dtype))
+        # The opening quote is guaranteed by the rank heads. Zero means wildcard.
+        words = [list((word + '"').encode().ljust(9, b"\0")) for word in WORDS]
+        self.register_buffer("words", torch.tensor(words, dtype=dtype))
+        self.register_buffer("ranks", torch.arange(1, 16, 2, dtype=dtype))
         self.register_buffer(
             "key_for_value", torch.tensor([[1, 0]] * 2 + [[0, 1]] * 3, dtype=dtype)
         )
 
-    def literals(self, x):
-        logits = self.ones[:1] @ self.ones.T + self.offset_bias
-        following = logits.softmax(-1) @ x
-        window = torch.cat(
-            (x[:, :WIDTH], following.unflatten(1, (WIDTH, 9)).flatten(2)), dim=2
-        )
-        return binary(F.linear(window, self.words) - self.lengths + 1)
+    def starts(self, x):
+        # Scalar identity embedding. Only byte 34 has positive quote activation.
+        d = x[:, :WIDTH] - 34
+        quote = F.relu(1 - F.relu(d) - F.relu(-d))
+        # All records share one uniform causal attention map. Its first
+        # column is the reciprocal prefix length at every position.
+        causal = x.new_full((WIDTH, WIDTH), -torch.inf).triu(1).softmax(-1)
+        fraction = quote @ causal.T
+        delta = fraction[:, None, :] - self.ranks[:, None] * causal[:, 0]
+        distance = F.relu(delta) + F.relu(-delta)
+        # A missing rank selects the dummy window at logit 32.
+        logits = 64 * quote[:, None, :] - 8192 * distance
+        return F.pad(logits, (0, 1), value=32).softmax(-1)
 
     def ordinals(self, ids):
-        x = F.embedding(ids, self.table)
-        # Quote is alphabet column zero. The first-position marker averages to 1/n.
-        signals = torch.cat(
-            (x[:, :WIDTH, :1], self.first.expand(x.size(0), -1, -1)), dim=-1
+        x = ids.to(self.words.dtype)
+        read = self.starts(x)
+        # Local softmax heads have fixed relative keys at offsets 1..9.
+        # Associate read @ (windows @ local) to mix offsets only eight times.
+        windows = F.pad(x[:, 1:], (0, 9)).unfold(1, 9, 1).contiguous()
+        local = (32 * torch.eye(9, dtype=x.dtype, device=x.device)).softmax(-1)
+        slots = ((read @ windows) @ local).reshape(-1, 4, 2, 9)
+        return torch.cat(
+            (
+                self.match(slots[:, :, 0], self.words[:2]),
+                self.match(slots[:, :, 1], self.words[2:]),
+            ),
+            dim=-1,
         )
-        prefix = (self.ones[:-1] @ self.ones[:-1].T + self.causal).softmax(-1) @ signals
-        delta = prefix[:, :, None, :1] - prefix[:, :, None, 1:] * self.ranks
-        distance = F.relu(delta) + F.relu(-delta)
-        matches = binary(self.literals(x)[:, :, None, :] - 256 * distance)
-        # Readout attends over exactly 128 slots including padding.
-        read = (self.ones[-1:] @ self.ones[:-1].T).softmax(-1)
-        return (WIDTH * (read @ matches.flatten(2))).reshape(-1, 4, 7)
+
+    @staticmethod
+    def match(values, words):
+        delta = values[:, :, None, :] - words
+        error = F.relu(delta) + F.relu(-delta)
+        required = F.relu(error - 130 * F.relu(1 - words))
+        return binary(1 - required.sum(-1))
+
+    def bind(self, slots):
+        keys = F.linear(slots[:, :, :2], self.key_for_value)
+        return F.relu(keys + slots[:, :, 2:] - 1).sum(1)
 
     def forward(self, ids):
-        slots = self.ordinals(ids)
-        keys = F.linear(slots[:, :, :2], self.key_for_value)
-        bound = F.relu(keys + slots[:, :, 2:] - 1)
-        return (self.ones[:1] @ self.ones[:4].T @ bound).squeeze(1)
+        return self.bind(self.ordinals(ids))
 
 
 class Query(nn.Module):

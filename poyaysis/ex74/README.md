@@ -12,7 +12,7 @@ just html  # Create or replace explore.html
 
 The HTML snapshot shows the default views. Use `just run` to change the controls. The sandbox installs the dependencies listed in `explore.py`. No GPU or benchmark build is required. Switch metrics, choose a comparison baseline, or select several implementations to inspect individual trials.
 
-The notebook uses `results.json` and loads `cuda-results.json` when the main report lacks CUDA timings. It checks the workload and hashes before combining reports. Restart after regenerating the data.
+The notebook uses `results.json` and loads `cuda-results.json` when the main report lacks CUDA timings. It checks the workload and model source hashes before combining reports. Run `just cc-cuda` on the host after changing ex72/model.py. Older CUDA samples remain excluded until then. Restart after regenerating the data.
 
 ## Run just the GPU measurement
 

@@ -103,9 +103,7 @@ class Exposed(nn.Module):
     def forward(self, ids):
         e = self.encoder
         slots = e.ordinals(ids)
-        keys = F.linear(slots[:, :, :2], e.key_for_value)
-        bound = F.relu(keys + slots[:, :, 2:] - 1)
-        return (e.ones[:1] @ e.ones[:4].T @ bound).squeeze(1), slots
+        return e.bind(slots), slots
 
 
 class Attention(nn.Module):

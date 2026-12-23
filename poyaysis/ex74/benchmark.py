@@ -108,6 +108,9 @@ def metadata(chunks, expected):
     data = b"".join(chunks)
     return {
         "query": Q1,
+        "model_sha256": hashlib.sha256(
+            (HERE.parent / "ex72/model.py").read_bytes()
+        ).hexdigest(),
         "records": data.count(b"\n"),
         "bytes": len(data),
         "batches": len(chunks),

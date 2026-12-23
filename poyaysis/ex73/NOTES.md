@@ -88,20 +88,20 @@ The exact ex72 manifest supplied all 822 batches and 10,964 record appearances.
 
 ## Measurements
 
-Linux WSL2, Ryzen 9 7900X3D, Python 3.12.13, PyTorch 2.5.1+cu121. All runs used one CPU thread and zero trainable parameters. The baseline stored 168,904 coefficients including fixed positions and masks. The parallel and attention versions stored 168,919 and 168,973 respectively.
+Linux WSL2, Ryzen 9 7900X3D, Python 3.12.13, PyTorch 2.5.1+cu121. All runs used one CPU thread and zero trainable parameters. The baseline stored 91 coefficients. The parallel and attention versions stored 106 and 160 respectively.
 
 | Model | Precision | Archive bytes | Attach ms | Model ms, 1 / 64 records | Oracle ms, 1 / 64 records |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Original | float64 | 1,354,424 | — | 0.890 / 34.150 | 0.00176 / 0.0800 |
-| Parallel | float64 | 1,355,324 | 0.194 | 0.919 / 34.818 | 0.00345 / 0.1684 |
-| Attention | float64 | 1,356,377 | 2.885 | 0.934 / 36.107 | 0.00342 / 0.1708 |
-| Original | float32 | 678,776 | — | 0.442 / 9.903 | 0.00176 / 0.0836 |
-| Parallel | float32 | 679,548 | 0.109 | 0.451 / 9.410 | 0.00352 / 0.1701 |
-| Attention | float32 | 680,409 | 0.176 | 0.481 / 9.791 | 0.00331 / 0.1665 |
+| Original | float64 | 2,640 | — | 0.24491 / 0.89156 | 0.00170 / 0.07887 |
+| Parallel | float64 | 3,293 | 0.115 | 0.27268 / 2.14335 | 0.00330 / 0.16832 |
+| Attention | float64 | 4,274 | 6.255 | 0.33275 / 0.96959 | 0.00359 / 0.17393 |
+| Original | float32 | 2,256 | — | 0.23126 / 0.56529 | 0.00172 / 0.07992 |
+| Parallel | float32 | 2,781 | 0.121 | 0.23524 / 0.58909 | 0.00339 / 0.16383 |
+| Attention | float32 | 3,570 | 0.193 | 0.27064 / 0.62898 | 0.00347 / 0.17176 |
 
-Attachment measures one construction and eval call with the baseline loaded. First-use overhead can affect it. Peak worker RSS across both precisions was 402.1 MiB for the original, 401.3 MiB for the parallel extension and 402.4 MiB for attention. Those peaks include the framework, data and trace audit. Differences this small do not establish a memory advantage.
+Attachment measures one construction and eval call with the baseline loaded. First-use overhead can affect it. Peak worker RSS across both precisions ranged from 368.4 to 370.5 MiB. Those peaks include the framework, data and trace audit. Differences this small do not establish a memory advantage.
 
-Warm timings are medians of 21 calls after four warmups on identical compact red-circle lines. Model time includes framing, inference, external totals and rounding. The oracle parses and counts once per requested query, twice for extended models. The parallel version took about 2% longer at 64 records in float64. Float32 reversed the ordering. We can directly establish shared work from the graph and call counts. Timing at this scale gives only a rough estimate of the incremental cost.
+Warm timings are medians of 21 calls after four warmups on identical compact red-circle lines. Model time includes framing, inference, external totals and rounding. The oracle parses and counts once per requested query, twice for extended models. We can directly establish shared work from the graph and call counts. Timing at this scale gives only a rough estimate of the incremental cost.
 
 ## Results
 
@@ -109,6 +109,6 @@ Warm timings are medians of 21 calls after four warmups on identical compact red
 
 The worked example returned Q1 [1, 1] and Q2 [1, 1, 0] together. In the equal-frequency contrast, moving circle from red to blue changed Q1 from [1, 0] to [0, 1]. Q2 moved from [1, 0, 0] to [0, 1, 0] because the red object became square. Zeroing shape on copies of the active features erased both distinctions. A red square with note "circle" fooled the substring matcher. Both extensions correctly counted zero circles and one red square.
 
-Each inlined trace showed a single embedding operation. Original and parallel models had three softmax operations. The attention model had four because its two new heads run together. The traces showed no conditional dispatch, loops or argmax. [results.json](results.json) records the complete inventories, hashes, dimensions, errors and timings. [README.md](README.md) describes reproduction.
+Each inlined trace showed a single fixed window layout. Original and parallel models had three softmax operations. The attention model had four because its two new heads run together. The traces showed no conditional dispatch, loops or argmax. [results.json](results.json) records the complete inventories, hashes, dimensions, errors and timings. [README.md](README.md) describes reproduction.
 
 **The reusable part was the representation.** Ex72 already distinguished the fields Q2 needed. We could attach a small readout after binding or compile a new retrieval over the earlier slots. The simpler readout sufficed. The experiment leaves open how to extend a model when its representation has already discarded a necessary distinction.

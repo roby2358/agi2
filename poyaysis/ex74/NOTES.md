@@ -8,7 +8,7 @@ We can change how a program represents and computes field bindings while preserv
 
 ## Draft abstract
 
-We implemented a grouped count over flat JSON records in a transformer with analytically generated weights. We then used its embedding, literal detectors and query weights to generate parts of a specialized Boolean program. Both implementations recover the same five field indicators on our test corpus. On 10,964 records the packed CPU program took a median of 0.953 ms, the Talos SIMD parser took 6.725 ms, and the original float32 transformer took 242.164 ms end to end on an RTX 4090. Keeping inputs and outputs on the GPU reduced the latter time to 114.098 ms. The packed implementation exploits a fixed grammar and replaces dense attention with direct bit operations. These results characterize one specialization on a small, repeated workload.
+A transformer with 91 stored coefficients extracts five field indicators for a grouped JSON query. We used its literal detectors and query weights to specialize a Boolean program. All implementations matched the oracle on 10,964 records. The float32 transformer took 97.732 ms per corpus on one CPU thread, Talos took 6.520 ms and generated AVX-512 assembly took 0.662 ms. These timings describe a small repeated workload with a fixed grammar.
 
 ## The computation we preserved
 
@@ -42,7 +42,7 @@ Write E(x) for the five tensor indicators, B(x) for the packed field bits and P 
 
 For binary inputs, ReLU(g + p − 1) equals the Boolean conjunction of g and p. Thus the two readouts agree whenever the indicators agree. For the example above the packed integer is 9. Neither required bit pair, 5 or 6, is present.
 
-The evidence comes from independent comparisons to the same field oracle. Ex72 checked all five float64 encoder features and ex74 checked both packed builds. The CUDA run checked individual query outputs and totals. It did not record all five GPU features. This motivates a future test of intertwining at intermediate layers. Equality at the output alone cannot establish that every layer commutes with a representation change.
+The evidence comes from independent comparisons to the same field oracle. Ex72 checked all five float64 encoder features and ex74 checked all three packed builds. This motivates a future test of intertwining at intermediate layers. Equality at the output alone cannot establish that every layer commutes with a representation change.
 
 ## Results
 
@@ -50,46 +50,18 @@ All measured implementations returned **1,830 red circles and 1,792 blue circles
 
 | Implementation | Median ms per corpus | Records/s | MB/s |
 | --- | ---: | ---: | ---: |
-| Packed Boolean, native AVX-512 | 0.953 | 11,502,960 | 1,061.33 |
-| Packed Boolean, SSE2 control | 1.532 | 7,154,916 | 660.16 |
-| Talos, Haskell SIMD | 6.725 | 1,630,437 | 150.43 |
-| Ex72 float32 transformer, CPU | 2,896.121 | 3,786 | 0.35 |
-| Ex72 float32 transformer, RTX 4090 end to end | 242.164 | 45,275 | 4.18 |
-| Ex72 float32 transformer, RTX 4090 resident | 114.098 | 96,093 | 8.87 |
-
-### What each measurement answers
-
-| Measurement | Question | Timed boundary |
-| --- | --- | --- |
-| Tensor CPU | What does the original dense program cost on one CPU thread? | Python byte framing through returned counts, including eager PyTorch execution. |
-| GPU end to end | What does a caller with bytes in host memory pay? | Frame each batch, transfer IDs, execute, reduce, round and return its two counts to the CPU. |
-| GPU resident | What if a GPU pipeline already holds the framed input? | Execute the same 172 batches, reduce and stack device results, then synchronize once. Includes Python dispatch. |
-| Talos | How fast is an existing SIMD parser with a selective query? | Index pre-grouped NDJSON, filter and project on demand, then fold into counts. |
-| Packed native | What can a schema-specific Boolean implementation achieve here? | Process pre-grouped NDJSON through the native library, including line splitting, field extraction and counting. |
-| Packed SSE2 | How much of that result remains with baseline x86-64 code generation? | Same source and call boundary with a different target and byte comparison path. |
-
-### Variation across seven passes
-
-All times below are milliseconds per complete corpus. Records/s divides 10,964 by median seconds. MB/s uses decimal megabytes of original NDJSON, including line feeds. For resident execution this is an equivalent input rate, not measured GPU memory bandwidth.
-
-| Implementation | Minimum | Median | Maximum |
-| --- | ---: | ---: | ---: |
-| Packed native | 0.944 | 0.953 | 1.014 |
-| Packed SSE2 | 1.525 | 1.532 | 1.576 |
-| Talos | 6.674 | 6.725 | 22.433 |
-| GPU resident | 112.474 | 114.098 | 117.230 |
-| GPU end to end | 236.864 | 242.164 | 247.625 |
-| Tensor CPU | 2,855.354 | 2,896.121 | 3,030.160 |
+| AVX-512 assembly | 0.662 | 16,549,784 | 1,526.98 |
+| AVX-512 assembly | 0.646 | 0.662 | 0.710 |
+| Packed native | 0.872 | 0.886 | 0.903 |
+| Packed SSE2 | 1.424 | 1.474 | 1.496 |
+| Talos | 6.450 | 6.520 | 24.832 |
+| Tensor CPU | 95.497 | 97.732 | 101.391 |
 
 The seven passes reuse the same data. Their range describes timing variability within one run. It gives no estimate of variation across machines or corpora. Talos had the largest relative spread. We retained every sample and have no measurement identifying the cause of its slowest pass.
 
 ### Interpretation
 
-The RTX 4090 ran the end-to-end query 12.0 times as fast as the CPU transformer. Native packed Boolean code on the CPU still processed 254 times as many records per second as the end-to-end GPU run. Keeping framed inputs and totals on the GPU cut elapsed time by 53%. That comparison changes framing, transfers and synchronization together, so it cannot isolate the cost of any one of them.
-
-The resident GPU pass still took about 120 times as long as the native packed CPU pass. Removing the host boundary alone would leave a substantial gap at this batch size. The GPU still executes the dense model in 172 separate calls. We did not measure device utilization or fused kernels.
-
-The native packed version ran about 7.1 times as fast as Talos on this workload. Restricting the packed implementation to baseline x86-64 instructions still gave about 4.4 times the throughput. SIMD width alone cannot explain the difference. Specialization, parser responsibilities, compiler, language and calling conventions all vary. This test cannot apportion the difference among them.
+Generated assembly processed 9.8 times as many records per second as Talos. The native C build achieved 7.4 times the throughput and the SSE2 control 4.4 times. Specialization, parser responsibilities, compiler and calling conventions vary.
 
 **The useful result is that we kept the five field indicators while changing how we compute them.** The packed program knows the entire grammar in advance and assumes valid input. Talos supports a much broader language. These timings do not establish a general JSON parsing advantage. The packed path also replaces the attention computation itself. Its speed cannot be attributed to running ordinary transformer layers at lower precision.
 
@@ -101,7 +73,7 @@ The native packed version ran about 7.1 times as fast as Talos on this workload.
 
 ### Packed Boolean
 
-[lower.py](lower.py) constructs ex72's analytical model. It reads the byte embedding and literal weights to generate one bit expression per literal. It checks the quote ranks and field-routing matrix against the supported architecture. The Q1 matrix supplies the final two conjunctions. [packed.c](packed.c) supplies the fixed quote selection and field binding circuit.
+[lower.py](lower.py) constructs ex72's analytical model. It reads the literal byte weights to generate one bit expression per literal. It checks the quote ranks and field-routing matrix against the supported architecture. The Q1 matrix supplies the final two conjunctions. [packed.c](packed.c) supplies the fixed quote selection and field binding circuit.
 
 1. Put each byte position in one bit of a 128-bit mask. A SIMD comparison gives all positions where a byte equals a particular character.
 2. Shift each required character mask right by its offset within the quoted literal. AND the shifted masks. Each surviving bit marks the opening quote of an exact match, including both delimiters.
@@ -113,21 +85,21 @@ This is a specialized implementation of the same discrete decisions. It assumes 
 
 ### Tensor model
 
-The runner constructs the unmodified ex72 Q1 architecture in PyTorch float32. Each batch starts as bytes and passes through ex72 framing, the encoder, the readout, one external sum and rounding. CPU inference used one thread. The [CPU report](results.json) and [separate CUDA report](cuda-results.json) have identical manifest and NDJSON hashes. The [host command](README.md) ran two CUDA measurements with TF32 disabled on an RTX 4090 using Python 3.12.14 and PyTorch 2.5.1+cu121. Peak PyTorch allocation across both paths was 34.2 MiB. One includes framing, transfers and retrieval of each batch total. The other keeps inputs and totals on device and synchronizes at the end of each corpus pass. Neither estimates peak throughput for arbitrarily large batches.
+The [ex72 encoder](../ex72/model.py) uses a scalar identity embedding. Causal attention supplies quote fractions. Eight readouts locate the opening quotes of keys and values. Nine local offset heads retrieve following bytes, then the model compares literal bytes only at those eight slots. The benchmark includes byte framing, float32 inference, reduction and returning the counts. The container has no CUDA device. Run `just cc-cuda` on the host for current GPU timings. The notebook requires matching model and corpus hashes.
 
 ## Experimental procedure
 
 We verified the original ex72 manifest hash, retained all records in order and included a terminal LF per record. We regrouped the 10,964 appearances into 171 groups of 64 and one of 20. The 1,011,605 input bytes include repeated records and are small enough to fit in CPU cache. This measures repeated in-memory queries over a small corpus.
 
-The independent oracle uses json.loads and ordinary comparisons. Talos ran a second, untimed singleton pass to check individual answers. Both packed builds exposed all five bits for each record and matched the oracle's field identities. Tensor checks compared unrounded rows and totals exactly. Tests included distractors, permutations, whitespace and full-width records.
+The independent oracle uses json.loads and ordinary comparisons. Talos ran a second, untimed singleton pass to check individual answers. All three packed builds exposed all five bits for each record and matched the oracle's field identities. Tensor checks compared unrounded rows and totals exactly. Tests included distractors, permutations, whitespace and full-width records.
 
-Each timing covers one corpus pass. We report the median of seven passes after at least three warmups. Talos's first timed pass took 22.43 ms and its last took 6.67 ms. [results.json](results.json) preserves all samples and input hashes. File I/O, compilation, pre-grouping and the independent oracle checks are outside the timed query. Talos also checks its final pair for stability inside each timed pass. Talos times its own loop and forces both final counts. Packed timings include a Python-to-C call per batch, LF splitting, padding, field bits and totals. Tensor timings include Python framing and eager dispatch. The timed loops do slightly different bookkeeping. The Talos loop also accumulates batch totals into a final pair.
+Each timing covers one corpus pass. We report the median of seven passes after at least three warmups. [results.json](results.json) preserves all samples and input hashes. File I/O, compilation, pre-grouping and the independent oracle checks are outside the timed query. Talos also checks its final pair for stability inside each timed pass. Talos times its own loop and forces both final counts. Packed timings include a Python-to-C call per batch, LF splitting, padding, field bits and totals. Tensor timings include Python framing and eager dispatch. The timed loops do slightly different bookkeeping. The Talos loop also accumulates batch totals into a final pair.
 
 Host CPU was an AMD Ryzen 9 7900X3D under Linux WSL2. The packed builds used GCC 12.2 with -O3. The tensor run used Python 3.12.13 and PyTorch 2.5.1+cu121. See [README.md](README.md) for reproduction.
 
 ## What to test before making a broader claim
 
-- Run both CPU and CUDA paths from the same host environment. The current CPU run used a container and the GPU run used the host. Matching input hashes control the workload, while runtime environments differ.
+- Run both CPU and CUDA paths from the same host environment. The CPU run used a container. Matching input hashes control the workload, while runtime environments differ.
 - Increase the number of independent batches submitted together. Keep the per-record grammar and oracle fixed. Compare eager and fused execution to measure the contribution of dispatch.
 - Stream fresh data exceeding cache capacity. Vary record length, distractor frequency and predicate selectivity. Talos can exit early, while the packed circuit checks a fixed set of literals.
 - Compare with a hand-written, schema-specific scalar parser. That would help separate the benefit of specialization from the benefit of bit packing.
@@ -135,4 +107,4 @@ Host CPU was an AMD Ryzen 9 7900X3D under Linux WSL2. The packed builds used GCC
 
 ## Paper figures and data
 
-Use the red-square example as a diagram from bytes through field slots to five indicators and two counts. For the timing figure, plot all seven points per implementation on a logarithmic time axis and mark each median. Label the resident GPU boundary explicitly. The [interactive analysis](explore.py), [CPU samples](results.json), [GPU samples](cuda-results.json) and [benchmark runner](benchmark.py) accompany these notes.
+Use the red-square example as a diagram from bytes through field slots to five indicators and two counts. For the timing figure, plot all seven points per implementation on a logarithmic time axis and mark each median. Label the resident GPU boundary explicitly. The [interactive analysis](explore.py), [CPU samples](results.json), and [benchmark runner](benchmark.py) accompany these notes.

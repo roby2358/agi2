@@ -35,7 +35,8 @@ def _(Path, json, median):
                      "totals", "manifest_sha256", "ndjson_sha256"):
             if workload[_key] != _cuda["workload"][_key]:
                 raise ValueError(f"CUDA workload differs in {_key}. Rerun just cc-cuda.")
-        gpu = _cuda["results"]["tensor_cuda"]
+        if _cuda["workload"].get("model_sha256") == workload.get("model_sha256"):
+            gpu = _cuda["results"]["tensor_cuda"]
 
     samples = {}
     if "packed_asm" in _results:

@@ -4,9 +4,9 @@
 
 When a transformer executes a discrete, structured computation—matching quoted literals, tracking delimiters, and binding JSON keys to values—how much of its runtime cost belongs to the computation itself, and how much is an artifact of executing discrete logic through dense floating-point attention?
 
-We answer this question across a three-part series. **Ex72** analytically compiles a grouped-count query over flat ASCII NDJSON records (“count circles by color”) into a fixed-weight PyTorch transformer with zero training. **Ex73** shows that the encoder’s five-indicator output vector `[red, blue, circle, square, triangle]` forms a clean, reusable semantic interface: attaching a second query takes only 15 new weights while leaving the first query bitwise unchanged. **Ex74** lowers those compiled transformer weights—its byte embedding, literal detectors, and query readout—into 128-bit SIMD (Single Instruction, Multiple Data) Boolean programs in both C and direct x86-64 AVX-512 assembly (zero C compiler, zero libc) that preserve the exact five-bit representation $B(x) = P(E(x))$ on every record.
+We answer this question across a three-part series. **Ex72** analytically compiles a grouped-count query over flat ASCII NDJSON records (“count circles by color”) into a fixed-weight PyTorch transformer with just **91 stored coefficients** and zero training. **Ex73** shows that the encoder’s five-indicator output vector `[red, blue, circle, square, triangle]` forms a clean, reusable semantic interface: attaching a second query takes only 15 new weights while leaving the first query bitwise unchanged. **Ex74** lowers those compiled transformer weights—its literal detectors and query readout—into 128-bit SIMD (Single Instruction, Multiple Data) Boolean programs in both C and direct x86-64 AVX-512 assembly (zero C compiler, zero libc) that preserve the exact five-bit representation $B(x) = P(E(x))$ on every record.
 
-On 10,964 records (1.01 MB of NDJSON across 172 batches) measured on a single host, every implementation returns the exact same totals (**1,830 red circles and 1,792 blue circles**). Direct x86-64 AVX-512 assembly finishes in a median of **0.699 ms** (15.7M records/s, 1,447 MB/s)—**1.3×** faster than GCC `-O3 -march=native` C (0.890 ms), **2.2×** faster than an SSE2 C baseline (1.516 ms), **9.8×** faster than the Talos Haskell SIMD JSON query engine (6.827 ms), **164×** faster than the float32 transformer running resident on an RTX 4090 (114.8 ms), **345×** faster than the same GPU model end to end (241.3 ms), and **3,696×** faster than the single-threaded CPU transformer (2,584 ms). These results quantify the structural cost of running exact discrete logic as dense attention, while showing how a verified intermediate interface lets us swap the execution substrate—all the way down to native machine code—without changing a single answer.
+On 10,964 records (1.01 MB of NDJSON across 172 batches) measured on a single host, every implementation returns the exact same totals (**1,830 red circles and 1,792 blue circles**). Direct x86-64 AVX-512 assembly finishes in a median of **0.690 ms** (15.9M records/s, 1,466 MB/s)—**1.1×** faster than GCC `-O3 -march=native` C (0.755 ms), **2.1×** faster than an SSE2 C baseline (1.421 ms), **9.4×** faster than the Talos Haskell SIMD JSON query engine (6.470 ms), **136×** faster than the 91-parameter float32 transformer on one CPU thread (93.7 ms), **234×** faster than the same transformer running resident on an RTX 4090 (161.5 ms), and **270×** faster than the GPU model end to end (186.0 ms). Even after reducing the transformer to 91 coefficients—small enough that single-threaded CPU execution beats eager GPU dispatch—replacing dense attention with exact bit operations still delivers a two-order-of-magnitude speedup without changing a single answer.
 
 ## 1. Context and Motivation
 
@@ -36,13 +36,13 @@ The correct contribution is `[0, 0]`: the string `"circle"` belongs to `"note"`,
 
 ## 2. Background: Ex72 and Ex73 Establish the Circuit and Interface
 
-### Ex72: Compiling the query into dense transformer weights
+### Ex72: Compiling the query into a 91-parameter transformer
 
-[Ex72](../ex72/NOTES.md) builds a fixed-weight PyTorch model with **168,904 frozen buffer entries** and zero trainable parameters. The caller splits lines, pads each record to 128 bytes, and appends one readout token (shape $B \times 129$). Inside the network—using only embeddings, fixed positional biases, scaled dot-product softmax attention, linear maps, and ReLUs, with no regex, branching, or argmax—the encoder $E$ executes four stages:
+[Ex72](../ex72/NOTES.md) builds a fixed-weight PyTorch model with **91 frozen buffer entries** (`words`: $7 \times 9 = 63$, `ranks`: $8$, `key_for_value`: $5 \times 2 = 10$, `routing`: $2 \times 5 = 10$) and zero trainable parameters. The caller splits lines, pads each record to 128 bytes, and appends one readout sentinel (shape $B \times 129$). Inside the network—using only scalar byte identities, softmax attention, linear maps, and ReLUs, with no regex, branching, or argmax—the encoder $E$ executes four stages:
 
-1. **Count quotes:** Uniform causal attention over the prefix returns the quote fraction $q/n$ and $1/n$. Because escapes and nesting are excluded, each field contributes exactly four quotes: opening key quotes have inclusive rank $4k+1$ and opening value quotes have rank $4k+3$ ($k \in \{0,1,2,3\}$). A ReLU circuit tests these ranks with an exact margin of at least $1/128$.
-2. **Match whole literals:** Nine parallel offset attention heads look ahead by 1–9 bytes (with softmax leakage bounded below $1.63 \times 10^{-12}$). Seven linear rows detect the exact quoted literals (`"color"`, `"shape"`, `"red"`, `"blue"`, `"circle"`, `"square"`, `"triangle"`), including both delimiters.
-3. **Bind within each slot:** A uniform readout gathers four field rows, each holding two key indicators and five value indicators. Computing $\mathrm{ReLU}(\text{key} + \text{value} - 1)$ within each slot discards distractors (such as `"note":"circle"`, where the `"shape"` key bit is zero), and summing across slots yields five binary indicators $E(x) \in \{0,1\}^5$ in order `[red, blue, circle, square, triangle]`.
+1. **Rank opening quotes:** A scalar ReLU test isolates quote bytes (`byte == 34`), and uniform causal attention computes the running quote fraction $q/n$ alongside $1/n$ (its first column). Because escapes and nesting are excluded, each field contributes four quotes, so the opening key and value quotes occupy the eight odd ranks $1, 3, \dots, 15$. Eight softmax readout heads attend directly to those eight opening-quote positions (routing missing optional fields to a dummy sentinel).
+2. **Read and match literals at the 8 slots:** Local softmax attention over offsets 1–9 retrieves the nine bytes following each opening quote—evaluating literal comparisons *only* at the eight located slots rather than across all 128 positions. A ReLU distance test against `words` (with zero as wildcard for shorter literals) detects exact matches for `"color"`, `"shape"`, `"red"`, `"blue"`, `"circle"`, `"square"`, and `"triangle"`, including closing quotes.
+3. **Bind within each slot:** Grouping the eight slots into four `(key, value)` pairs and computing $\mathrm{ReLU}(\text{key} + \text{value} - 1)$ within each slot discards distractors (such as `"note":"circle"`, where the `"shape"` key bit is zero). Summing across the four slots yields five binary indicators $E(x) \in \{0,1\}^5$ in order `[red, blue, circle, square, triangle]`.
 4. **Compile the query:** A $2 \times 5$ routing matrix selects the requested group and predicate indicators via $\mathrm{ReLU}(g + p - 1)$, emitting per-record counts that the caller sums once and rounds.
 
 Ex72 compiled all five legal queries separately and matched an independent `json.loads` oracle on all **822 batches (10,964 record appearances)** in both float64 and float32 with **zero observed error before rounding**. Swapping `"circle"` and `"square"` between a red and blue record preserved global byte frequencies while moving the count from `[1, 0]` to `[0, 1]`, ruling out bag-of-bytes shortcuts.
@@ -70,16 +70,16 @@ For binary inputs $g, p \in \{0,1\}$, the transformer’s readout $\mathrm{ReLU}
 
 ### How each neural operation maps to bit arithmetic
 
-The lowering script ([lower.py](lower.py)) instantiates ex72’s compiled PyTorch model, verifies its rank and key-for-value structure, and inspects its byte-embedding table, literal-detector matrix, and `Q1` readout weights to generate two C header files (`literals.h` and `readout.h`) compiled into a 68-line C kernel ([packed.c](packed.c)). Every layer of the transformer has a direct, one-to-one bit-level counterpart over `unsigned __int128` masks (one bit per byte position across the 128-byte record):
+The lowering script ([lower.py](lower.py)) instantiates ex72’s compiled PyTorch model, verifies its rank and key-for-value structure, and inspects its literal byte matrix (`encoder.words`) and `Q1` readout weights (`query.routing`) to generate two C header files (`literals.h` and `readout.h`) compiled into a 68-line C kernel ([packed.c](packed.c)). Every stage of the transformer has a direct, one-to-one bit-level counterpart over `unsigned __int128` masks (one bit per byte position across the 128-byte record):
 
-1. **Byte embedding $\to$ SIMD character masks (`positions`):** Instead of a $130 \times 18$ floating-point embedding lookup, `positions(line, c)` uses CPU vector (SIMD) instructions to compare many bytes against character `c` in a single clock cycle—two 64-byte AVX-512 `_mm512_cmpeq_epi8_mask` instructions in the native build, or eight 16-byte SSE2 comparisons in the baseline control—returning a 128-bit mask with a `1` at every occurrence of `c`.
-2. **Nine offset attention heads + literal rows $\to$ shifted mask intersections (`literals.h`):** For each row of `encoder.words`, `lower.py` emits an intersection of right-shifted character masks. For example, `"red"` lowers to:
+1. **Scalar byte test $\to$ SIMD character masks (`positions`):** Instead of floating-point byte comparisons, `positions(line, c)` uses CPU vector (SIMD) instructions to compare many bytes against character `c` in a single clock cycle—two 64-byte AVX-512 `_mm512_cmpeq_epi8_mask` instructions in the native build, or eight 16-byte SSE2 comparisons in the baseline control—returning a 128-bit mask with a `1` at every occurrence of `c`.
+2. **Local offset attention + literal matching $\to$ shifted mask intersections (`literals.h`):** For each row of `encoder.words`, `lower.py` prepends the opening quote and emits an intersection of right-shifted character masks. For example, `"red"` lowers to:
    ```c
    matches[2] = (positions(line, '"') >> 0) & (positions(line, 'r') >> 1)
               & (positions(line, 'e') >> 2) & (positions(line, 'd') >> 3)
               & (positions(line, '"') >> 4);
    ```
-   Every surviving `1` bit marks the exact opening quote of a complete delimited literal, replacing nine dense attention heads and a $7 \times 180$ linear layer with a few bit shifts and ANDs.
+   Every surviving `1` bit marks the exact opening quote of a complete delimited literal, replacing local offset attention and floating-point byte-distance sums with a few bit shifts and ANDs.
 3. **Causal quote-counting attention $\to$ lowest-bit extraction (`first_quote`):** Rather than averaging quote indicators over causal prefixes and thresholding $q/n$, `packed.c` takes `quotes = positions(line, '"')` and extracts the lowest set bit (`bit = q & (0 - q); q ^= bit;`) four times per field slot. The 1st and 3rd extracted bits are the opening key and value quotes of that slot; absent optional fields yield zero.
 4. **ReLU slot binding $\to$ bitwise AND and OR:** Within each of the four slots, `((key & matches[k]) != 0) & ((value & matches[2+v]) != 0)` binds key and value; ORing across slots builds the 5-bit integer `B(x)`. For our red-square distractor, slot 0 sets bit 0 (`red`), slot 1 sets bit 3 (`square`), and slot 2 (`"note":"circle"`) fails the `"shape"` key test, leaving `B(x) = 9` (`0b01001`).
 5. **`Q1` readout matrix $\to$ bitmask checks (`readout.h`):** `lower.py` translates the two rows of `query.routing` directly into:
@@ -100,23 +100,23 @@ We benchmarked all seven implementations in a single unified run on the full ex7
 
 Every implementation returned the exact same counts: **1,830 red circles and 1,792 blue circles**, passing all 172 batch totals and individual record checks against the `json.loads` oracle. All three packed native builds (direct AVX-512 assembly, C AVX-512, and C SSE2) and the float64 ex72 model were additionally verified across all five field indicators per record; the CUDA run verified per-record `Q1` outputs and totals (recording all five GPU intermediate features is left to a future layer-wise intertwining check).
 
-All runs executed on the same host: an **AMD Ryzen 9 7900X3D** under Linux WSL2 (GCC 12.2 `-O3` for C; GNU `as`/`ld` for direct assembly; GHC 10.0.0.20261210 and Cabal 3.16.1.0 with `+simd` for the pinned Talos Haskell SIMD parser; Python 3.12.14 and PyTorch 2.5.1+cu121, 1 CPU thread) and an **NVIDIA RTX 4090** (CUDA 12.1, TF32 disabled, peak PyTorch allocation 34.2 MiB). Each reported timing is the median of **seven full-corpus passes** after at least three warmup passes; file I/O, compilation, pre-grouping, and oracle checks lie outside the timed loop.
+All runs executed on the same host: an **AMD Ryzen 9 7900X3D** under Linux WSL2 (GCC 12.2 `-O3` for C; GNU `as`/`ld` for direct assembly; GHC 10.0.0.20261210 and Cabal 3.16.1.0 with `+simd` for the pinned Talos Haskell SIMD parser; Python 3.12.14 and PyTorch 2.5.1+cu121, 1 CPU thread) and an **NVIDIA RTX 4090** (CUDA 12.1, TF32 disabled, peak PyTorch allocation 11.1 MiB). Each reported timing is the median of **seven full-corpus passes** after at least three warmup passes; file I/O, compilation, pre-grouping, and oracle checks lie outside the timed loop.
 
 ### Timing results
 
 | Implementation | Median (ms) | Min – Max (ms) | Records/s | MB/s | vs. AVX-512 asm |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Packed Boolean, AVX-512 asm (no C) | 0.699 | 0.684 – 0.714 | 15,681,563 | 1,446.88 | 1.0× |
-| Packed Boolean, C AVX-512 | 0.890 | 0.886 – 0.956 | 12,324,252 | 1,137.11 | 1.3× |
-| Packed Boolean, C SSE2 control | 1.516 | 1.485 – 1.559 | 7,231,136 | 667.19 | 2.2× |
-| Talos, Haskell SIMD | 6.827 | 6.721 – 24.850 | 1,605,997 | 148.18 | 9.8× |
-| Ex72 float32, RTX 4090 resident\* | 114.829 | 110.607 – 116.059 | 95,481 | 8.81 | 164× |
-| Ex72 float32, RTX 4090 end to end | 241.348 | 236.022 – 244.963 | 45,428 | 4.19 | 345× |
-| Ex72 float32, CPU (1 thread) | 2,583.904 | 2,544.632 – 2,610.969 | 4,243 | 0.39 | 3,696× |
+| Packed Boolean, AVX-512 asm (no C) | 0.690 | 0.667 – 0.703 | 15,886,378 | 1,465.77 | 1.0× |
+| Packed Boolean, C AVX-512 | 0.755 | 0.737 – 0.778 | 14,521,066 | 1,339.80 | 1.1× |
+| Packed Boolean, C SSE2 control | 1.421 | 1.385 – 1.476 | 7,714,553 | 711.79 | 2.1× |
+| Talos, Haskell SIMD | 6.470 | 6.363 – 21.596 | 1,694,463 | 156.34 | 9.4× |
+| Ex72 float32, CPU (1 thread) | 93.698 | 89.878 – 94.650 | 117,014 | 10.80 | 136× |
+| Ex72 float32, RTX 4090 resident\* | 161.483 | 158.326 – 168.890 | 67,896 | 6.26 | 234× |
+| Ex72 float32, RTX 4090 end to end | 186.011 | 182.280 – 187.688 | 58,943 | 5.44 | 270× |
 
 <figure>
   <img src="timings.svg" alt="Log-scale plot of all seven timed passes and medians for all seven implementations"/>
-  <figcaption><strong>Figure 2.</strong> Full-corpus execution time (10,964 records) on a logarithmic scale across all seven timed passes on one host. Direct AVX-512 assembly reaches 0.699 ms (1.45 GB/s on one core); even keeping framed tensors resident on an RTX 4090 remains 164× slower.</figcaption>
+  <figcaption><strong>Figure 2.</strong> Full-corpus execution time (10,964 records) on a logarithmic scale across all seven timed passes on one host. Direct AVX-512 assembly reaches 0.690 ms (1.47 GB/s on one core); at 91 parameters, single-threaded CPU PyTorch (93.7 ms) outperforms eager RTX 4090 execution (161.5–186.0 ms), yet still trails the lowered bit-mask circuit by 136×.</figcaption>
 </figure>
 
 ### What each timed boundary actually answers
@@ -129,26 +129,26 @@ Because comparing native libraries, a Haskell SIMD parser, and a PyTorch GPU mod
 | Packed C AVX-512 | What does GCC `-O3 -march=native` achieve from C? | Python-to-C call per batch, `memchr` splitting, `memcpy` padding, 5-bit extraction, and counting. |
 | Packed C SSE2 | How much of that speed depends on AVX-512 width? | Identical C source and call boundary compiled with baseline x86-64 SSE2 byte compares. |
 | Talos | How fast is a general SIMD JSON query engine here? | Indexing pre-grouped NDJSON, filtering shape, projecting color (with early exit), and folding totals. |
+| Tensor CPU | What does the 91-parameter transformer cost on CPU? | Python byte framing through returned counts on one CPU thread under eager PyTorch. |
 | GPU resident\* | What if a GPU pipeline already holds framed inputs? | Executing all 172 eager batches on device, reducing/stacking totals, and synchronizing once (includes Python dispatch). |
 | GPU end to end | What does a caller with raw host bytes pay on GPU? | Framing each batch on CPU, host-to-device transfer, execution, reduction, rounding, and device-to-host return. |
-| Tensor CPU | What does the unmodified dense transformer cost on CPU? | Python byte framing through returned counts on one CPU thread under eager PyTorch. |
 
 ### Interpreting the numbers
 
 Four comparisons carry the real meaning of these results:
 
-1. **Direct assembly beats GCC `-O3 -march=native` C by 1.3× (0.699 ms vs. 0.890 ms).** Eliminating `memchr`, `memcpy`, and redundant character broadcasts—keeping all 18 schema character needles resident in `zmm2`–`zmm20` and loading directly via masked AVX-512 loads—pushes single-core throughput from **1.14 GB/s** to **1.45 GB/s** (15.7M records/s) with zero C compiler or `libc` dependency.
-2. **The GPU removes 91% of CPU transformer time—yet still trails the lowered CPU circuit by 164×–345×.** Moving the dense float32 model from one CPU thread (2,584 ms) to an RTX 4090 (241.3 ms) gives a **10.7×** speedup. Keeping framed inputs and totals resident on the GPU cuts another **52%** (down to 114.8 ms, combining framing, transfer, and per-batch synchronization savings). Even so, the resident GPU pass still takes **164× longer** than direct AVX-512 assembly (and 129× longer than C AVX-512). Eliminating host transfers alone does not close the gap: executing 172 small batches of dense softmax attention and floating-point matrix multiplies pays a two-order-of-magnitude structural cost over exact 128-bit logic.
-3. **SIMD width explains only a small fraction of the gap against Talos.** Restricting `packed.c` from AVX-512 to baseline SSE2 reduces throughput by **1.7×** (0.890 ms to 1.516 ms), yet the SSE2 build still runs **4.5× faster** than Talos (6.827 ms; 7.7× for C AVX-512; 9.8× for AVX-512 assembly). The remaining gap reflects multiple confounded factors: the lowered circuits know the exact 7-literal, escape-free, 128-byte grammar in advance, whereas Talos supports general JSON parsing, streaming structure, and early predicate exit—plus differences in language, compiler, and bookkeeping. These timings **do not** claim a general JSON parsing advantage over Talos.
-4. **Within-run stability.** Six of the seven implementations showed tight variation across their seven timed passes ($\le 8\%$ spread). Talos had the widest spread (24.85 ms on its first timed pass down to 6.72 ms); all seven samples are retained in [results.json](results.json) without dropping outliers.
+1. **Direct assembly beats GCC `-O3 -march=native` C (0.690 ms vs. 0.755 ms).** Eliminating `memchr`, `memcpy`, and redundant character broadcasts—keeping all 18 schema character needles resident in `zmm2`–`zmm20` and loading directly via masked AVX-512 loads—reaches **1.47 GB/s** (15.9M records/s) on one core with zero C compiler or `libc` dependency.
+2. **At 91 parameters, CPU beats GPU—yet still trails the lowered CPU circuit by 136×.** It is initially surprising to see a single CPU thread (**93.7 ms**) beat an RTX 4090 (**161.5 ms** resident, **186.0 ms** end to end) by 1.7×–2.0×, but the reason is straightforward: a 91-parameter model evaluated in batches of 64 is far too small to saturate a GPU. Because the encoder matches literals only at the eight opening-quote slots, each batch fits comfortably inside the CPU’s L1/L2 cache and completes in roughly 0.5 ms. On the GPU, by contrast, each eager PyTorch forward pass issues dozens of tiny operations (`triu`, `softmax`, `pad`, `unfold`, `relu`, `sum`, `linear`)—several thousand separate CUDA kernel launches across 172 batches—so launch and driver overhead dominate while the 4090’s compute cores sit mostly idle. (Fusing the graph via `torch.compile`/CUDA Graphs or combining batches into larger tensors would let the GPU recover that launch tax, though even against the faster CPU transformer, lowering the circuit into native AVX-512 bit masks still delivers a **136×** speedup—and **234×–270×** over the RTX 4090.)
+3. **SIMD width explains only a fraction of the gap against Talos.** Restricting `packed.c` from AVX-512 to baseline SSE2 reduces throughput by **1.9×** (0.755 ms to 1.421 ms), yet the SSE2 build still runs **4.6× faster** than Talos (6.470 ms; 8.6× for C AVX-512; 9.4× for AVX-512 assembly). The remaining gap reflects multiple confounded factors: the lowered circuits know the exact 7-literal, escape-free, 128-byte grammar in advance, whereas Talos supports general JSON parsing, streaming structure, and early predicate exit—plus differences in language, compiler, and bookkeeping. These timings **do not** claim a general JSON parsing advantage over Talos.
+4. **Within-run stability.** Six of the seven implementations showed tight variation across their seven timed passes ($\le 7\%$ spread). Talos had the widest spread (21.60 ms on its first timed pass down to 6.36 ms); all seven samples are retained in [results.json](results.json) without dropping outliers.
 
 ## 5. Import, Limitations, and Open Questions
 
-The point of ex72–ex74 is not that hand-tuned C beats eager PyTorch—that would be obvious. The import is **representation-preserving lowering across substrates**:
+The point of ex72–ex74 is not that hand-tuned assembly beats eager PyTorch—that would be obvious. The import is **representation-preserving lowering across substrates**:
 
-- **Ex72** shows that a bounded relational query can be compiled into exact transformer weights.
+- **Ex72** shows that a bounded relational query can be compiled into a tiny **91-parameter** transformer.
 - **Ex73** shows that the model’s five-indicator layer is a genuine, reusable semantic boundary.
-- **Ex74** shows that lowering those weights across that boundary into 128-bit SIMD logic—all the way down to standalone x86-64 AVX-512 machine code—preserves **every bit of the five-indicator representation** while accelerating execution by **164× over a resident RTX 4090** and **3,696× over CPU**.
+- **Ex74** shows that lowering those weights across that boundary into 128-bit SIMD logic—all the way down to standalone x86-64 AVX-512 machine code—preserves **every bit of the five-indicator representation** while accelerating execution by **136× over single-threaded CPU PyTorch** and **234×–270× over an RTX 4090**.
 
 In other words, the speed of the packed path does not come from running ordinary transformer layers at lower precision; it comes from recognizing that the attention and ReLU layers implement a discrete Boolean circuit and replacing dense floating-point execution with bit operations directly.
 

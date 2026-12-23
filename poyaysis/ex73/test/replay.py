@@ -80,7 +80,7 @@ def audit_graph(model, ids, attention):
     trace = torch.jit.trace(model, ids)
     ops = Counter(node.kind() for node in trace.inlined_graph.nodes())
     require(
-        ops["aten::embedding"] == 1 and ops["aten::softmax"] == 3 + int(attention),
+        ops["aten::unfold"] == 1 and ops["aten::softmax"] == 3 + int(attention),
         "Unexpected encoder graph",
     )
     require(

@@ -20,22 +20,8 @@ from ex72.model import Q1, compile_query
 def extract_spec(model):
     """Extract literal character patterns and readout masks from ex72 weights."""
     encoder, query = model
-    assert encoder.ranks.tolist() == [
-        [4 * k + 1] * 2 + [4 * k + 3] * 5 for k in range(4)
-    ]
-    assert encoder.key_for_value.tolist() == [[1, 0]] * 2 + [[0, 1]] * 3
-
-    columns = encoder.table.shape[1]
-    symbols = {}
-    for byte, column in encoder.table.nonzero().tolist():
-        assert column not in symbols
-        symbols[column] = byte
-
-    literals = []
-    for i, row in enumerate(encoder.words):
-        cells = row.view(-1, columns).nonzero().tolist()
-        assert [pos for pos, _ in cells] == list(range(int(encoder.lengths[i])))
-        literals.append([(pos, symbols[col]) for pos, col in cells])
+    from lower import literals as decode_literals
+    literals = decode_literals(encoder)
 
     readouts = []
     for weights in query.routing.tolist():

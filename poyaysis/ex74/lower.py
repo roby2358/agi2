@@ -9,17 +9,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ex72.model import Q1, compile_query
 
 
+def literals(encoder):
+    assert encoder.ranks.tolist() == list(range(1, 16, 2))
+    assert encoder.key_for_value.tolist() == [[1, 0]] * 2 + [[0, 1]] * 3
+    patterns = []
+    for row in encoder.words.tolist():
+        literal = b'"' + bytes(map(int, row)).rstrip(b"\0")
+        assert literal.endswith(b'"') and 0 not in literal
+        patterns.append(list(enumerate(literal)))
+    return patterns
+
+
 def literal_masks(encoder):
-    columns = encoder.table.shape[1]
-    symbols = {}
-    for byte, column in encoder.table.nonzero().tolist():
-        assert column not in symbols
-        symbols[column] = byte
     gates = []
-    for i, row in enumerate(encoder.words):
-        cells = row.view(-1, columns).nonzero().tolist()
-        assert [x for x, _ in cells] == list(range(int(encoder.lengths[i])))
-        terms = [f"(positions(line, {symbols[c]}) >> {pos})" for pos, c in cells]
+    for i, pattern in enumerate(literals(encoder)):
+        terms = [f"(positions(line, {byte}) >> {pos})" for pos, byte in pattern]
         gates.append(f"matches[{i}] = " + " & ".join(terms) + ";")
     return gates
 
@@ -35,10 +39,6 @@ def readout_masks(query):
 
 def lower(model):
     encoder, query = model
-    assert encoder.ranks.tolist() == [
-        [4 * k + 1] * 2 + [4 * k + 3] * 5 for k in range(4)
-    ]
-    assert encoder.key_for_value.tolist() == [[1, 0]] * 2 + [[0, 1]] * 3
     for name, lines in [
         ("literals", literal_masks(encoder)),
         ("readout", readout_masks(query)),

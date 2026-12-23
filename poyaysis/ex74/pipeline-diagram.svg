@@ -24,14 +24,14 @@
 
   <!-- Left column header: Dense Transformer -->
   <rect x="16" y="80" width="312" height="196" rx="6" fill="#f4f7fb" stroke="#4a76a8" stroke-width="1.2"/>
-  <text x="172" y="99" text-anchor="middle" class="title" fill="#1a4e8a">Ex72 Dense Transformer (float32)</text>
+  <text x="172" y="99" text-anchor="middle" class="title" fill="#1a4e8a">Ex72 Transformer (91 params, float32)</text>
 
   <rect x="28" y="108" width="288" height="44" rx="4" fill="#fff" stroke="#a6bdd7" stroke-width="0.9"/>
   <text x="38" y="123" class="sub" font-weight="700">1. Quote ranks (uniform causal attention)</text>
-  <text x="38" y="139" class="small">Computes q/n and 1/n; ReLU selects ranks 4k+1, 4k+3</text>
+  <text x="38" y="139" class="small">Scalar quote test; 8 odd-rank readouts locate slots</text>
 
   <rect x="28" y="160" width="288" height="44" rx="4" fill="#fff" stroke="#a6bdd7" stroke-width="0.9"/>
-  <text x="38" y="175" class="sub" font-weight="700">2. Literal matches (9 offset heads + linear)</text>
+  <text x="38" y="175" class="sub" font-weight="700">2. Literal matches (9 local offsets at 8 slots)</text>
   <text x="38" y="191" class="small">Matches "color","red","shape","square","circle"</text>
 
   <rect x="28" y="212" width="288" height="54" rx="4" fill="#fff" stroke="#a6bdd7" stroke-width="0.9"/>
