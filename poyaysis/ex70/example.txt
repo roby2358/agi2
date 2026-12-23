@@ -1,0 +1,7 @@
+/help
+/scores
+/heads
+/next Once upon a time
+Once upon a time
+The quick brown fox
+/quit
