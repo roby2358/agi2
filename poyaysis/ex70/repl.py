@@ -23,6 +23,10 @@ def load(name):
         if name == "predictive_700"
         else HERE / "cache" / f"{name}.npz"
     )
+    return read_model(path)
+
+
+def read_model(path):
     with np.load(path) as f:
         heads = json.loads(str(f["heads"]))
         return heads, [compile_group([h]) for h in heads], f["w"]
@@ -38,11 +42,14 @@ def predict(model, ids):
 
 def chat():
     results = json.loads((HERE / "results.json").read_text())
-    name = "predictive_700"
-    model = load(name)
+    session(results, "predictive_700", load, "ex70", {})
+
+
+def session(results, name, loader, title, commands):
+    model = loader(name)
     length = 24
     penalty = 4
-    print("+ ex70 · predictive_700 · Type /help or a prompt.")
+    print(f"+ {title} · {name} · Type /help or a prompt.")
     while True:
         try:
             line = input("> " if sys.stdin.isatty() else "").strip()
@@ -63,7 +70,7 @@ def chat():
         elif cmd == "/model":
             if arg in results:
                 try:
-                    model = load(arg)
+                    model = loader(arg)
                     name = arg
                 except FileNotFoundError:
                     print("+ Rebuild the sweep for alternate models.")
@@ -84,7 +91,11 @@ def chat():
                 "+ Top five by raw score",
                 ", ".join(repr(TOK.decode([int(i)])) for i in np.argsort(-out)[:5]),
             )
+        elif cmd in commands:
+            commands[cmd](name)
         elif cmd.startswith("/"):
+            if commands:
+                print("+", " · ".join(commands))
             print(
                 "+ /scores · /model NAME · /heads · /next PROMPT · /length N · /penalty N · /quit"
             )

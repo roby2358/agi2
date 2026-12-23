@@ -1,0 +1,17 @@
+py := "../../.venv/bin/python"
+cc-prepare:
+    mkdir -p cache
+    cd ../ex70 && just cc-kernel
+    {{py}} -c 'import sys; sys.path.insert(0,"../ex70"); from prepare_data import prepare_excluding; prepare_excluding([70])'
+cc-test:
+    {{py}} -m unittest discover -s test
+cc-pilot:
+    {{py}} run71.py pilot
+cc-run:
+    {{py}} run71.py full
+cc-extra:
+    {{py}} run71.py extra
+cc-report:
+    {{py}} report71.py
+chat:
+    ./repl.py

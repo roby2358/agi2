@@ -25,11 +25,15 @@ SEEDS = (700, 701, 702)
 
 
 def stream(seed):
-    split = json.loads((HERE / "splits.json").read_text())
+    return indexed_stream(seed, HERE)
+
+
+def indexed_stream(seed, directory):
+    split = json.loads((directory / "splits.json").read_text())
     order = np.random.default_rng(seed).permutation(5000).tolist() + list(
         range(5000, 5500)
     )
-    with (CACHE / "data.txt").open("rb") as f:
+    with (directory / "cache/data.txt").open("rb") as f:
         offsets = []
         for i in range(5500):
             offsets.append(f.tell())

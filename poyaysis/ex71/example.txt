@@ -1,0 +1,7 @@
+/help
+/errors
+/heads
+/scores
+/next From that day on
+The moral of the story
+/quit

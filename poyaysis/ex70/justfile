@@ -1,7 +1,8 @@
 py := "../../.venv/bin/python"
-cc-prepare:
+cc-kernel:
     mkdir -p cache
     if command -v cc >/dev/null; then cc -O3 -std=c11 -fPIC -shared kernel.c -lm -o cache/kernel.so; else uv tool run --from ziglang python -m ziglang cc -O3 -std=c11 -fPIC -shared kernel.c -o cache/kernel.so; fi
+cc-prepare: cc-kernel
     {{py}} prepare_data.py
 cc-test:
     {{py}} -m unittest discover -s test
