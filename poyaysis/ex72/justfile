@@ -1,0 +1,14 @@
+py := "../../.venv/bin/python"
+
+cc-test:
+    {{py}} -m unittest discover -s test
+
+cc-run: cc-test
+    {{py}} -m test.run
+
+cc-format:
+    uv tool run ruff format .
+    uv tool run ruff check . --fix --ignore EXE002
+
+chat:
+    ./repl.py
