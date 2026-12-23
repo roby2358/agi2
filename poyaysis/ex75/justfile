@@ -1,0 +1,15 @@
+py := "../../.venv/bin/python"
+cc-prepare:
+    mkdir -p cache
+    if test -f ../ex71/cache/data.txt; then cd ../ex70 && just cc-kernel; else cd ../ex71 && just cc-prepare; fi
+    {{py}} prepare.py
+    {{py}} models.py
+cc-run: cc-prepare
+    {{py}} generate.py
+    {{py}} audit.py
+    {{py}} report75.py
+    gzip -dc cache/*.jsonl.gz | gzip -n > continuations.jsonl.gz
+cc-test:
+    {{py}} -m unittest discover -s test
+chat:
+    ./repl.py
