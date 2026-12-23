@@ -1,0 +1,2214 @@
+{
+  "base": {
+    "float64": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 188576,
+      "q1_bitwise_verified": false,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "e29a87b5df91a16cc919839ed2075276f2f4f069a96cf183d633bfb29f3e0090",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 12,
+        "prim::Constant": 21,
+        "aten::embedding": 1,
+        "aten::slice": 27,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 8,
+        "aten::add": 5,
+        "aten::softmax": 3,
+        "aten::unsqueeze": 3,
+        "aten::mul": 7,
+        "aten::sub": 11,
+        "aten::relu": 8,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 2,
+        "aten::linear": 3,
+        "aten::reshape": 1,
+        "aten::squeeze": 1
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.8904871065169573,
+          "oracle_ms": 0.0017570564523339272
+        },
+        "64": {
+          "model_ms": 34.149592043831944,
+          "oracle_ms": 0.08003006223589182
+        }
+      },
+      "bytes": 1354424,
+      "sha256": "096344189dd1d546848d194970c06f3db27040d9b92d2b19a14b7895e994c4c2",
+      "hashes": {
+        "0.table": "40ad388bb65062e1e07eb8a714b0c8b3a5ce95595e6d994c6bca9ed8f9c06542",
+        "0.words": "5a81b4e8f44302d1d67affb2b227386a351637e1af29f9e7e3f8ed5ec5d63d27",
+        "0.lengths": "d03ce34b124bbcd1339287ce8c9c3be860252a57a2a176b01f64629a4ee1b8d2",
+        "0.offset_bias": "ec8f9ca13f599b4c1a35ea758ab848602dabdf7879fffe1ae83239a100a5d51b",
+        "0.causal": "b301ffd0db8050d32abcc8d8ec622b3b1bad4de2a1c5c1a44b6396b37ee9309b",
+        "0.ones": "dfc06bd397987edc3d629dce17ea4f16f3a8d9cf39ae9c2ffe94c40e50e97ccc",
+        "0.first": "91170c9662528fd302ce361383bad0080f71f1eb917dcfa9a349bbb66738d85c",
+        "0.ranks": "5ff8befaf7a1f9e397e75a331628c904c0863cbd0ca6ccec6ee93c4e32a93078",
+        "0.key_for_value": "e517eba0a42548f76e18b2e88893c9f710d8bd0bc5a1cd28b4ea3d0cf84da632",
+        "1.routing": "c639b583748a70efea469c789d7c96bff6d18cd4fe721b91d524338b49b28920"
+      },
+      "shapes": {
+        "0.table": [
+          130,
+          18
+        ],
+        "0.words": [
+          7,
+          180
+        ],
+        "0.lengths": [
+          7
+        ],
+        "0.offset_bias": [
+          1152,
+          129
+        ],
+        "0.causal": [
+          128,
+          128
+        ],
+        "0.ones": [
+          129,
+          1
+        ],
+        "0.first": [
+          128,
+          1
+        ],
+        "0.ranks": [
+          4,
+          7
+        ],
+        "0.key_for_value": [
+          5,
+          2
+        ],
+        "1.routing": [
+          2,
+          5
+        ]
+      },
+      "coefficients": 168904,
+      "parameters": 0,
+      "extension_ms": 0
+    },
+    "float32": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 94288,
+      "q1_bitwise_verified": false,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "55307b37ff5a5f1fc04bd072bd1ccb41ee8ba363dd6129a662b8929b3e28b1a4",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 12,
+        "prim::Constant": 21,
+        "aten::embedding": 1,
+        "aten::slice": 27,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 8,
+        "aten::add": 5,
+        "aten::softmax": 3,
+        "aten::unsqueeze": 3,
+        "aten::mul": 7,
+        "aten::sub": 11,
+        "aten::relu": 8,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 2,
+        "aten::linear": 3,
+        "aten::reshape": 1,
+        "aten::squeeze": 1
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.44209801126271486,
+          "oracle_ms": 0.0017629936337471008
+        },
+        "64": {
+          "model_ms": 9.902923949994147,
+          "oracle_ms": 0.08357700426131487
+        }
+      },
+      "bytes": 678776,
+      "sha256": "44963b428db35586b8af5a331c18f183c01c27957a0afb0f5b4b93e37ac9fb8b",
+      "hashes": {
+        "0.table": "0c9f3dc3818d413caff338a393669597a2d1785f0b0d68f362f793366c0bb917",
+        "0.words": "601fd5f5b404e23902f01337f5bb53076fa0b3aec5fdbc945c21b9322d577669",
+        "0.lengths": "f456d74210eb0adfc1735e021896b0edf9675260a9182291e3ea0f010c0d71a2",
+        "0.offset_bias": "62b0bbc03309fc319a6b600dd099be8a8e371b1350bf62476fc29adf04d0c4c1",
+        "0.causal": "b74b61e0f5e1fb4531f7386170c36ce53ac3da3816704c3d1b22232c32f719e9",
+        "0.ones": "6c86bdf11a7aa492a496ef699b89650653f6ef531fcf01d0d4c59892593a051a",
+        "0.first": "3c563f14ae18c17c9365324c2fd265ee96251a3448d5ae43e0fee1474cd5233c",
+        "0.ranks": "e661a19c54a464528434dc175183d8b693fa73400aed7d67b2453a2f7a33b2e9",
+        "0.key_for_value": "63958f9c12702e49b909187d5c645bd4d9a2e14c282258e44d22e863c887d43a",
+        "1.routing": "269a93e5d0455abf87dbcba0d9a304ce62677fcd43ef3cd1d8d98b56fbc1cef9"
+      },
+      "shapes": {
+        "0.table": [
+          130,
+          18
+        ],
+        "0.words": [
+          7,
+          180
+        ],
+        "0.lengths": [
+          7
+        ],
+        "0.offset_bias": [
+          1152,
+          129
+        ],
+        "0.causal": [
+          128,
+          128
+        ],
+        "0.ones": [
+          129,
+          1
+        ],
+        "0.first": [
+          128,
+          1
+        ],
+        "0.ranks": [
+          4,
+          7
+        ],
+        "0.key_for_value": [
+          5,
+          2
+        ],
+        "1.routing": [
+          2,
+          5
+        ]
+      },
+      "coefficients": 168904,
+      "parameters": 0,
+      "extension_ms": 0
+    },
+    "peak_rss_KiB": 411708,
+    "environment": {
+      "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+      "torch": "2.5.1+cu121",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "threads": 1
+    },
+    "manifest_sha256": "3d25cf1be205361e330888146823aaabfdcc5b21bd6a92d8a6d7cf5b76551115",
+    "families": {
+      "example": {
+        "batches": 1,
+        "records": 4
+      },
+      "exhaustive": {
+        "batches": 456,
+        "records": 456
+      },
+      "ordered_pairs": {
+        "batches": 36,
+        "records": 72
+      },
+      "contrasts": {
+        "batches": 2,
+        "records": 4
+      },
+      "distractors": {
+        "batches": 1,
+        "records": 2
+      },
+      "extremes": {
+        "batches": 6,
+        "records": 384
+      },
+      "invariance": {
+        "batches": 5,
+        "records": 30
+      },
+      "concatenation": {
+        "batches": 3,
+        "records": 12
+      },
+      "random_17": {
+        "batches": 152,
+        "records": 5000
+      },
+      "random_29": {
+        "batches": 160,
+        "records": 5000
+      }
+    },
+    "seeds": [
+      17,
+      29
+    ]
+  },
+  "parallel": {
+    "float64": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 188576,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "e29a87b5df91a16cc919839ed2075276f2f4f069a96cf183d633bfb29f3e0090",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "e873d34081f6a37247ce84c7528722935a0029b6df1a52528705886d6b798974",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 16,
+        "prim::Constant": 24,
+        "aten::embedding": 1,
+        "aten::slice": 27,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 8,
+        "aten::add": 5,
+        "aten::softmax": 3,
+        "aten::unsqueeze": 3,
+        "aten::mul": 7,
+        "aten::sub": 12,
+        "aten::relu": 9,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 2,
+        "aten::linear": 4,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.9187899995595217,
+          "oracle_ms": 0.0034490367397665977
+        },
+        "64": {
+          "model_ms": 34.8182920133695,
+          "oracle_ms": 0.1684210728853941
+        }
+      },
+      "bytes": 1355324,
+      "sha256": "37c0ba86b8651083dc18b8ad88ecdbf0902fb26219aa365771511e53e61cdad9",
+      "hashes": {
+        "base.0.table": "40ad388bb65062e1e07eb8a714b0c8b3a5ce95595e6d994c6bca9ed8f9c06542",
+        "base.0.words": "5a81b4e8f44302d1d67affb2b227386a351637e1af29f9e7e3f8ed5ec5d63d27",
+        "base.0.lengths": "d03ce34b124bbcd1339287ce8c9c3be860252a57a2a176b01f64629a4ee1b8d2",
+        "base.0.offset_bias": "ec8f9ca13f599b4c1a35ea758ab848602dabdf7879fffe1ae83239a100a5d51b",
+        "base.0.causal": "b301ffd0db8050d32abcc8d8ec622b3b1bad4de2a1c5c1a44b6396b37ee9309b",
+        "base.0.ones": "dfc06bd397987edc3d629dce17ea4f16f3a8d9cf39ae9c2ffe94c40e50e97ccc",
+        "base.0.first": "91170c9662528fd302ce361383bad0080f71f1eb917dcfa9a349bbb66738d85c",
+        "base.0.ranks": "5ff8befaf7a1f9e397e75a331628c904c0863cbd0ca6ccec6ee93c4e32a93078",
+        "base.0.key_for_value": "e517eba0a42548f76e18b2e88893c9f710d8bd0bc5a1cd28b4ea3d0cf84da632",
+        "base.1.routing": "c639b583748a70efea469c789d7c96bff6d18cd4fe721b91d524338b49b28920",
+        "q2.routing": "557252ad22338f2c0007bc7c749e9c2dfbb23632171d17f52b1cb0882f667f7b"
+      },
+      "shapes": {
+        "base.0.table": [
+          130,
+          18
+        ],
+        "base.0.words": [
+          7,
+          180
+        ],
+        "base.0.lengths": [
+          7
+        ],
+        "base.0.offset_bias": [
+          1152,
+          129
+        ],
+        "base.0.causal": [
+          128,
+          128
+        ],
+        "base.0.ones": [
+          129,
+          1
+        ],
+        "base.0.first": [
+          128,
+          1
+        ],
+        "base.0.ranks": [
+          4,
+          7
+        ],
+        "base.0.key_for_value": [
+          5,
+          2
+        ],
+        "base.1.routing": [
+          2,
+          5
+        ],
+        "q2.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168919,
+      "parameters": 0,
+      "extension_ms": 0.19349390640854836
+    },
+    "float32": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 94288,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "55307b37ff5a5f1fc04bd072bd1ccb41ee8ba363dd6129a662b8929b3e28b1a4",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "3e1525354c4c3dfb10d2d4f4f4cccc5227b346e4619e813b6f6c15feea1024a2",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 16,
+        "prim::Constant": 24,
+        "aten::embedding": 1,
+        "aten::slice": 27,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 8,
+        "aten::add": 5,
+        "aten::softmax": 3,
+        "aten::unsqueeze": 3,
+        "aten::mul": 7,
+        "aten::sub": 12,
+        "aten::relu": 9,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 2,
+        "aten::linear": 4,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.4505340475589037,
+          "oracle_ms": 0.0035159755498170853
+        },
+        "64": {
+          "model_ms": 9.409977938048542,
+          "oracle_ms": 0.17014006152749062
+        }
+      },
+      "bytes": 679548,
+      "sha256": "d66ae49ddce49048519baf5637440ffbaae2140df460b529d71ac9ad66ed83eb",
+      "hashes": {
+        "base.0.table": "0c9f3dc3818d413caff338a393669597a2d1785f0b0d68f362f793366c0bb917",
+        "base.0.words": "601fd5f5b404e23902f01337f5bb53076fa0b3aec5fdbc945c21b9322d577669",
+        "base.0.lengths": "f456d74210eb0adfc1735e021896b0edf9675260a9182291e3ea0f010c0d71a2",
+        "base.0.offset_bias": "62b0bbc03309fc319a6b600dd099be8a8e371b1350bf62476fc29adf04d0c4c1",
+        "base.0.causal": "b74b61e0f5e1fb4531f7386170c36ce53ac3da3816704c3d1b22232c32f719e9",
+        "base.0.ones": "6c86bdf11a7aa492a496ef699b89650653f6ef531fcf01d0d4c59892593a051a",
+        "base.0.first": "3c563f14ae18c17c9365324c2fd265ee96251a3448d5ae43e0fee1474cd5233c",
+        "base.0.ranks": "e661a19c54a464528434dc175183d8b693fa73400aed7d67b2453a2f7a33b2e9",
+        "base.0.key_for_value": "63958f9c12702e49b909187d5c645bd4d9a2e14c282258e44d22e863c887d43a",
+        "base.1.routing": "269a93e5d0455abf87dbcba0d9a304ce62677fcd43ef3cd1d8d98b56fbc1cef9",
+        "q2.routing": "467eb34b3f6668111f47b70da54c20044f7115f3b852f495e35079cc6b2995c1"
+      },
+      "shapes": {
+        "base.0.table": [
+          130,
+          18
+        ],
+        "base.0.words": [
+          7,
+          180
+        ],
+        "base.0.lengths": [
+          7
+        ],
+        "base.0.offset_bias": [
+          1152,
+          129
+        ],
+        "base.0.causal": [
+          128,
+          128
+        ],
+        "base.0.ones": [
+          129,
+          1
+        ],
+        "base.0.first": [
+          128,
+          1
+        ],
+        "base.0.ranks": [
+          4,
+          7
+        ],
+        "base.0.key_for_value": [
+          5,
+          2
+        ],
+        "base.1.routing": [
+          2,
+          5
+        ],
+        "q2.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168919,
+      "parameters": 0,
+      "extension_ms": 0.10944891255348921
+    },
+    "peak_rss_KiB": 410916,
+    "environment": {
+      "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+      "torch": "2.5.1+cu121",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "threads": 1
+    },
+    "manifest_sha256": "3d25cf1be205361e330888146823aaabfdcc5b21bd6a92d8a6d7cf5b76551115",
+    "families": {
+      "example": {
+        "batches": 1,
+        "records": 4
+      },
+      "exhaustive": {
+        "batches": 456,
+        "records": 456
+      },
+      "ordered_pairs": {
+        "batches": 36,
+        "records": 72
+      },
+      "contrasts": {
+        "batches": 2,
+        "records": 4
+      },
+      "distractors": {
+        "batches": 1,
+        "records": 2
+      },
+      "extremes": {
+        "batches": 6,
+        "records": 384
+      },
+      "invariance": {
+        "batches": 5,
+        "records": 30
+      },
+      "concatenation": {
+        "batches": 3,
+        "records": 12
+      },
+      "random_17": {
+        "batches": 152,
+        "records": 5000
+      },
+      "random_29": {
+        "batches": 160,
+        "records": 5000
+      }
+    },
+    "seeds": [
+      17,
+      29
+    ]
+  },
+  "parallel_reload": {
+    "float64": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 188576,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "e29a87b5df91a16cc919839ed2075276f2f4f069a96cf183d633bfb29f3e0090",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "e873d34081f6a37247ce84c7528722935a0029b6df1a52528705886d6b798974",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 16,
+        "prim::Constant": 24,
+        "aten::embedding": 1,
+        "aten::slice": 27,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 8,
+        "aten::add": 5,
+        "aten::softmax": 3,
+        "aten::unsqueeze": 3,
+        "aten::mul": 7,
+        "aten::sub": 12,
+        "aten::relu": 9,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 2,
+        "aten::linear": 4,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.941867008805275,
+          "oracle_ms": 0.0034829135984182358
+        },
+        "64": {
+          "model_ms": 35.52509704604745,
+          "oracle_ms": 0.16449799295514822
+        }
+      },
+      "bytes": 1355324,
+      "sha256": "37c0ba86b8651083dc18b8ad88ecdbf0902fb26219aa365771511e53e61cdad9",
+      "hashes": {
+        "base.0.table": "40ad388bb65062e1e07eb8a714b0c8b3a5ce95595e6d994c6bca9ed8f9c06542",
+        "base.0.words": "5a81b4e8f44302d1d67affb2b227386a351637e1af29f9e7e3f8ed5ec5d63d27",
+        "base.0.lengths": "d03ce34b124bbcd1339287ce8c9c3be860252a57a2a176b01f64629a4ee1b8d2",
+        "base.0.offset_bias": "ec8f9ca13f599b4c1a35ea758ab848602dabdf7879fffe1ae83239a100a5d51b",
+        "base.0.causal": "b301ffd0db8050d32abcc8d8ec622b3b1bad4de2a1c5c1a44b6396b37ee9309b",
+        "base.0.ones": "dfc06bd397987edc3d629dce17ea4f16f3a8d9cf39ae9c2ffe94c40e50e97ccc",
+        "base.0.first": "91170c9662528fd302ce361383bad0080f71f1eb917dcfa9a349bbb66738d85c",
+        "base.0.ranks": "5ff8befaf7a1f9e397e75a331628c904c0863cbd0ca6ccec6ee93c4e32a93078",
+        "base.0.key_for_value": "e517eba0a42548f76e18b2e88893c9f710d8bd0bc5a1cd28b4ea3d0cf84da632",
+        "base.1.routing": "c639b583748a70efea469c789d7c96bff6d18cd4fe721b91d524338b49b28920",
+        "q2.routing": "557252ad22338f2c0007bc7c749e9c2dfbb23632171d17f52b1cb0882f667f7b"
+      },
+      "shapes": {
+        "base.0.table": [
+          130,
+          18
+        ],
+        "base.0.words": [
+          7,
+          180
+        ],
+        "base.0.lengths": [
+          7
+        ],
+        "base.0.offset_bias": [
+          1152,
+          129
+        ],
+        "base.0.causal": [
+          128,
+          128
+        ],
+        "base.0.ones": [
+          129,
+          1
+        ],
+        "base.0.first": [
+          128,
+          1
+        ],
+        "base.0.ranks": [
+          4,
+          7
+        ],
+        "base.0.key_for_value": [
+          5,
+          2
+        ],
+        "base.1.routing": [
+          2,
+          5
+        ],
+        "q2.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168919,
+      "parameters": 0,
+      "extension_ms": 0
+    },
+    "float32": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 94288,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "55307b37ff5a5f1fc04bd072bd1ccb41ee8ba363dd6129a662b8929b3e28b1a4",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "3e1525354c4c3dfb10d2d4f4f4cccc5227b346e4619e813b6f6c15feea1024a2",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 16,
+        "prim::Constant": 24,
+        "aten::embedding": 1,
+        "aten::slice": 27,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 8,
+        "aten::add": 5,
+        "aten::softmax": 3,
+        "aten::unsqueeze": 3,
+        "aten::mul": 7,
+        "aten::sub": 12,
+        "aten::relu": 9,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 2,
+        "aten::linear": 4,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.4522310337051749,
+          "oracle_ms": 0.005885027348995209
+        },
+        "64": {
+          "model_ms": 9.126652032136917,
+          "oracle_ms": 0.1681790454313159
+        }
+      },
+      "bytes": 679548,
+      "sha256": "d66ae49ddce49048519baf5637440ffbaae2140df460b529d71ac9ad66ed83eb",
+      "hashes": {
+        "base.0.table": "0c9f3dc3818d413caff338a393669597a2d1785f0b0d68f362f793366c0bb917",
+        "base.0.words": "601fd5f5b404e23902f01337f5bb53076fa0b3aec5fdbc945c21b9322d577669",
+        "base.0.lengths": "f456d74210eb0adfc1735e021896b0edf9675260a9182291e3ea0f010c0d71a2",
+        "base.0.offset_bias": "62b0bbc03309fc319a6b600dd099be8a8e371b1350bf62476fc29adf04d0c4c1",
+        "base.0.causal": "b74b61e0f5e1fb4531f7386170c36ce53ac3da3816704c3d1b22232c32f719e9",
+        "base.0.ones": "6c86bdf11a7aa492a496ef699b89650653f6ef531fcf01d0d4c59892593a051a",
+        "base.0.first": "3c563f14ae18c17c9365324c2fd265ee96251a3448d5ae43e0fee1474cd5233c",
+        "base.0.ranks": "e661a19c54a464528434dc175183d8b693fa73400aed7d67b2453a2f7a33b2e9",
+        "base.0.key_for_value": "63958f9c12702e49b909187d5c645bd4d9a2e14c282258e44d22e863c887d43a",
+        "base.1.routing": "269a93e5d0455abf87dbcba0d9a304ce62677fcd43ef3cd1d8d98b56fbc1cef9",
+        "q2.routing": "467eb34b3f6668111f47b70da54c20044f7115f3b852f495e35079cc6b2995c1"
+      },
+      "shapes": {
+        "base.0.table": [
+          130,
+          18
+        ],
+        "base.0.words": [
+          7,
+          180
+        ],
+        "base.0.lengths": [
+          7
+        ],
+        "base.0.offset_bias": [
+          1152,
+          129
+        ],
+        "base.0.causal": [
+          128,
+          128
+        ],
+        "base.0.ones": [
+          129,
+          1
+        ],
+        "base.0.first": [
+          128,
+          1
+        ],
+        "base.0.ranks": [
+          4,
+          7
+        ],
+        "base.0.key_for_value": [
+          5,
+          2
+        ],
+        "base.1.routing": [
+          2,
+          5
+        ],
+        "q2.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168919,
+      "parameters": 0,
+      "extension_ms": 0
+    },
+    "peak_rss_KiB": 411016,
+    "environment": {
+      "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+      "torch": "2.5.1+cu121",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "threads": 1
+    },
+    "manifest_sha256": "3d25cf1be205361e330888146823aaabfdcc5b21bd6a92d8a6d7cf5b76551115",
+    "families": {
+      "example": {
+        "batches": 1,
+        "records": 4
+      },
+      "exhaustive": {
+        "batches": 456,
+        "records": 456
+      },
+      "ordered_pairs": {
+        "batches": 36,
+        "records": 72
+      },
+      "contrasts": {
+        "batches": 2,
+        "records": 4
+      },
+      "distractors": {
+        "batches": 1,
+        "records": 2
+      },
+      "extremes": {
+        "batches": 6,
+        "records": 384
+      },
+      "invariance": {
+        "batches": 5,
+        "records": 30
+      },
+      "concatenation": {
+        "batches": 3,
+        "records": 12
+      },
+      "random_17": {
+        "batches": 152,
+        "records": 5000
+      },
+      "random_29": {
+        "batches": 160,
+        "records": 5000
+      }
+    },
+    "seeds": [
+      17,
+      29
+    ]
+  },
+  "attention": {
+    "float64": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 188576,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "e29a87b5df91a16cc919839ed2075276f2f4f069a96cf183d633bfb29f3e0090",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "e873d34081f6a37247ce84c7528722935a0029b6df1a52528705886d6b798974",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 26,
+        "prim::Constant": 32,
+        "aten::embedding": 1,
+        "aten::slice": 33,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 10,
+        "aten::add": 5,
+        "aten::softmax": 4,
+        "aten::unsqueeze": 3,
+        "aten::mul": 9,
+        "aten::sub": 15,
+        "aten::relu": 11,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 3,
+        "aten::linear": 5,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 2,
+        "prim::TupleUnpack": 1,
+        "aten::transpose": 1,
+        "aten::div": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.9338409872725606,
+          "oracle_ms": 0.0034240074455738068
+        },
+        "64": {
+          "model_ms": 36.10698995180428,
+          "oracle_ms": 0.1708349445834756
+        }
+      },
+      "bytes": 1356377,
+      "sha256": "faba7e65347486f9818c21db49e3f769e909f733356e5d4b17fd072f49449cf9",
+      "hashes": {
+        "exposed.encoder.table": "40ad388bb65062e1e07eb8a714b0c8b3a5ce95595e6d994c6bca9ed8f9c06542",
+        "exposed.encoder.words": "5a81b4e8f44302d1d67affb2b227386a351637e1af29f9e7e3f8ed5ec5d63d27",
+        "exposed.encoder.lengths": "d03ce34b124bbcd1339287ce8c9c3be860252a57a2a176b01f64629a4ee1b8d2",
+        "exposed.encoder.offset_bias": "ec8f9ca13f599b4c1a35ea758ab848602dabdf7879fffe1ae83239a100a5d51b",
+        "exposed.encoder.causal": "b301ffd0db8050d32abcc8d8ec622b3b1bad4de2a1c5c1a44b6396b37ee9309b",
+        "exposed.encoder.ones": "dfc06bd397987edc3d629dce17ea4f16f3a8d9cf39ae9c2ffe94c40e50e97ccc",
+        "exposed.encoder.first": "91170c9662528fd302ce361383bad0080f71f1eb917dcfa9a349bbb66738d85c",
+        "exposed.encoder.ranks": "5ff8befaf7a1f9e397e75a331628c904c0863cbd0ca6ccec6ee93c4e32a93078",
+        "exposed.encoder.key_for_value": "e517eba0a42548f76e18b2e88893c9f710d8bd0bc5a1cd28b4ea3d0cf84da632",
+        "q1.routing": "c639b583748a70efea469c789d7c96bff6d18cd4fe721b91d524338b49b28920",
+        "q2.queries": "9700820039add51c627a5f3b7ad0c33f119a9eefc34934ea784501a2ccc386f8",
+        "q2.projection": "68242986e7407f17f0ff63b75d188dd4a5749e44ef7dd012eef2ee6d1b4e3d77",
+        "q2.readout.routing": "557252ad22338f2c0007bc7c749e9c2dfbb23632171d17f52b1cb0882f667f7b"
+      },
+      "shapes": {
+        "exposed.encoder.table": [
+          130,
+          18
+        ],
+        "exposed.encoder.words": [
+          7,
+          180
+        ],
+        "exposed.encoder.lengths": [
+          7
+        ],
+        "exposed.encoder.offset_bias": [
+          1152,
+          129
+        ],
+        "exposed.encoder.causal": [
+          128,
+          128
+        ],
+        "exposed.encoder.ones": [
+          129,
+          1
+        ],
+        "exposed.encoder.first": [
+          128,
+          1
+        ],
+        "exposed.encoder.ranks": [
+          4,
+          7
+        ],
+        "exposed.encoder.key_for_value": [
+          5,
+          2
+        ],
+        "q1.routing": [
+          2,
+          5
+        ],
+        "q2.queries": [
+          2,
+          2
+        ],
+        "q2.projection": [
+          5,
+          10
+        ],
+        "q2.readout.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168973,
+      "parameters": 0,
+      "extension_ms": 2.8846790082752705
+    },
+    "float32": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 94288,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "55307b37ff5a5f1fc04bd072bd1ccb41ee8ba363dd6129a662b8929b3e28b1a4",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "3e1525354c4c3dfb10d2d4f4f4cccc5227b346e4619e813b6f6c15feea1024a2",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 26,
+        "prim::Constant": 32,
+        "aten::embedding": 1,
+        "aten::slice": 33,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 10,
+        "aten::add": 5,
+        "aten::softmax": 4,
+        "aten::unsqueeze": 3,
+        "aten::mul": 9,
+        "aten::sub": 15,
+        "aten::relu": 11,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 3,
+        "aten::linear": 5,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 2,
+        "prim::TupleUnpack": 1,
+        "aten::transpose": 1,
+        "aten::div": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.48090796917676926,
+          "oracle_ms": 0.003310968168079853
+        },
+        "64": {
+          "model_ms": 9.791315998882055,
+          "oracle_ms": 0.16648601740598679
+        }
+      },
+      "bytes": 680409,
+      "sha256": "fd727edbe3e8bf8838426503a6befd19239dafd38b5076c7f426b54a2c749374",
+      "hashes": {
+        "exposed.encoder.table": "0c9f3dc3818d413caff338a393669597a2d1785f0b0d68f362f793366c0bb917",
+        "exposed.encoder.words": "601fd5f5b404e23902f01337f5bb53076fa0b3aec5fdbc945c21b9322d577669",
+        "exposed.encoder.lengths": "f456d74210eb0adfc1735e021896b0edf9675260a9182291e3ea0f010c0d71a2",
+        "exposed.encoder.offset_bias": "62b0bbc03309fc319a6b600dd099be8a8e371b1350bf62476fc29adf04d0c4c1",
+        "exposed.encoder.causal": "b74b61e0f5e1fb4531f7386170c36ce53ac3da3816704c3d1b22232c32f719e9",
+        "exposed.encoder.ones": "6c86bdf11a7aa492a496ef699b89650653f6ef531fcf01d0d4c59892593a051a",
+        "exposed.encoder.first": "3c563f14ae18c17c9365324c2fd265ee96251a3448d5ae43e0fee1474cd5233c",
+        "exposed.encoder.ranks": "e661a19c54a464528434dc175183d8b693fa73400aed7d67b2453a2f7a33b2e9",
+        "exposed.encoder.key_for_value": "63958f9c12702e49b909187d5c645bd4d9a2e14c282258e44d22e863c887d43a",
+        "q1.routing": "269a93e5d0455abf87dbcba0d9a304ce62677fcd43ef3cd1d8d98b56fbc1cef9",
+        "q2.queries": "9bdf13d2a1687e3a3146808ed1cdddcd6add1763949ccadb2c9c68391e74aa0a",
+        "q2.projection": "8d223549939e09d69340a23416a1a0d0abfe478ea89b2a81ec9a677afe33f2eb",
+        "q2.readout.routing": "467eb34b3f6668111f47b70da54c20044f7115f3b852f495e35079cc6b2995c1"
+      },
+      "shapes": {
+        "exposed.encoder.table": [
+          130,
+          18
+        ],
+        "exposed.encoder.words": [
+          7,
+          180
+        ],
+        "exposed.encoder.lengths": [
+          7
+        ],
+        "exposed.encoder.offset_bias": [
+          1152,
+          129
+        ],
+        "exposed.encoder.causal": [
+          128,
+          128
+        ],
+        "exposed.encoder.ones": [
+          129,
+          1
+        ],
+        "exposed.encoder.first": [
+          128,
+          1
+        ],
+        "exposed.encoder.ranks": [
+          4,
+          7
+        ],
+        "exposed.encoder.key_for_value": [
+          5,
+          2
+        ],
+        "q1.routing": [
+          2,
+          5
+        ],
+        "q2.queries": [
+          2,
+          2
+        ],
+        "q2.projection": [
+          5,
+          10
+        ],
+        "q2.readout.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168973,
+      "parameters": 0,
+      "extension_ms": 0.17615698743611574
+    },
+    "peak_rss_KiB": 412060,
+    "environment": {
+      "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+      "torch": "2.5.1+cu121",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "threads": 1
+    },
+    "manifest_sha256": "3d25cf1be205361e330888146823aaabfdcc5b21bd6a92d8a6d7cf5b76551115",
+    "families": {
+      "example": {
+        "batches": 1,
+        "records": 4
+      },
+      "exhaustive": {
+        "batches": 456,
+        "records": 456
+      },
+      "ordered_pairs": {
+        "batches": 36,
+        "records": 72
+      },
+      "contrasts": {
+        "batches": 2,
+        "records": 4
+      },
+      "distractors": {
+        "batches": 1,
+        "records": 2
+      },
+      "extremes": {
+        "batches": 6,
+        "records": 384
+      },
+      "invariance": {
+        "batches": 5,
+        "records": 30
+      },
+      "concatenation": {
+        "batches": 3,
+        "records": 12
+      },
+      "random_17": {
+        "batches": 152,
+        "records": 5000
+      },
+      "random_29": {
+        "batches": 160,
+        "records": 5000
+      }
+    },
+    "seeds": [
+      17,
+      29
+    ]
+  },
+  "attention_reload": {
+    "float64": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 188576,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "e29a87b5df91a16cc919839ed2075276f2f4f069a96cf183d633bfb29f3e0090",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "e873d34081f6a37247ce84c7528722935a0029b6df1a52528705886d6b798974",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 26,
+        "prim::Constant": 32,
+        "aten::embedding": 1,
+        "aten::slice": 33,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 10,
+        "aten::add": 5,
+        "aten::softmax": 4,
+        "aten::unsqueeze": 3,
+        "aten::mul": 9,
+        "aten::sub": 15,
+        "aten::relu": 11,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 3,
+        "aten::linear": 5,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 2,
+        "prim::TupleUnpack": 1,
+        "aten::transpose": 1,
+        "aten::div": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.9082870092242956,
+          "oracle_ms": 0.003251945599913597
+        },
+        "64": {
+          "model_ms": 32.4490760685876,
+          "oracle_ms": 0.15939504373818636
+        }
+      },
+      "bytes": 1356377,
+      "sha256": "faba7e65347486f9818c21db49e3f769e909f733356e5d4b17fd072f49449cf9",
+      "hashes": {
+        "exposed.encoder.table": "40ad388bb65062e1e07eb8a714b0c8b3a5ce95595e6d994c6bca9ed8f9c06542",
+        "exposed.encoder.words": "5a81b4e8f44302d1d67affb2b227386a351637e1af29f9e7e3f8ed5ec5d63d27",
+        "exposed.encoder.lengths": "d03ce34b124bbcd1339287ce8c9c3be860252a57a2a176b01f64629a4ee1b8d2",
+        "exposed.encoder.offset_bias": "ec8f9ca13f599b4c1a35ea758ab848602dabdf7879fffe1ae83239a100a5d51b",
+        "exposed.encoder.causal": "b301ffd0db8050d32abcc8d8ec622b3b1bad4de2a1c5c1a44b6396b37ee9309b",
+        "exposed.encoder.ones": "dfc06bd397987edc3d629dce17ea4f16f3a8d9cf39ae9c2ffe94c40e50e97ccc",
+        "exposed.encoder.first": "91170c9662528fd302ce361383bad0080f71f1eb917dcfa9a349bbb66738d85c",
+        "exposed.encoder.ranks": "5ff8befaf7a1f9e397e75a331628c904c0863cbd0ca6ccec6ee93c4e32a93078",
+        "exposed.encoder.key_for_value": "e517eba0a42548f76e18b2e88893c9f710d8bd0bc5a1cd28b4ea3d0cf84da632",
+        "q1.routing": "c639b583748a70efea469c789d7c96bff6d18cd4fe721b91d524338b49b28920",
+        "q2.queries": "9700820039add51c627a5f3b7ad0c33f119a9eefc34934ea784501a2ccc386f8",
+        "q2.projection": "68242986e7407f17f0ff63b75d188dd4a5749e44ef7dd012eef2ee6d1b4e3d77",
+        "q2.readout.routing": "557252ad22338f2c0007bc7c749e9c2dfbb23632171d17f52b1cb0882f667f7b"
+      },
+      "shapes": {
+        "exposed.encoder.table": [
+          130,
+          18
+        ],
+        "exposed.encoder.words": [
+          7,
+          180
+        ],
+        "exposed.encoder.lengths": [
+          7
+        ],
+        "exposed.encoder.offset_bias": [
+          1152,
+          129
+        ],
+        "exposed.encoder.causal": [
+          128,
+          128
+        ],
+        "exposed.encoder.ones": [
+          129,
+          1
+        ],
+        "exposed.encoder.first": [
+          128,
+          1
+        ],
+        "exposed.encoder.ranks": [
+          4,
+          7
+        ],
+        "exposed.encoder.key_for_value": [
+          5,
+          2
+        ],
+        "q1.routing": [
+          2,
+          5
+        ],
+        "q2.queries": [
+          2,
+          2
+        ],
+        "q2.projection": [
+          5,
+          10
+        ],
+        "q2.readout.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168973,
+      "parameters": 0,
+      "extension_ms": 0
+    },
+    "float32": {
+      "batches": 822,
+      "encoder_calls": 822,
+      "q1_bytes": 94288,
+      "q1_bitwise_verified": true,
+      "answers": [
+        {
+          "query": {
+            "group_by": "color",
+            "where_field": "shape",
+            "equals": "circle"
+          },
+          "output_sha256": "55307b37ff5a5f1fc04bd072bd1ccb41ee8ba363dd6129a662b8929b3e28b1a4",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        },
+        {
+          "query": {
+            "group_by": "shape",
+            "where_field": "color",
+            "equals": "red"
+          },
+          "output_sha256": "3e1525354c4c3dfb10d2d4f4f4cccc5227b346e4619e813b6f6c15feea1024a2",
+          "max_record_error": 0,
+          "max_total_error": 0,
+          "example": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "contrasts": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "additive": true,
+          "invariant": true
+        }
+      ],
+      "ops": {
+        "prim::GetAttr": 26,
+        "prim::Constant": 32,
+        "aten::embedding": 1,
+        "aten::slice": 33,
+        "aten::size": 1,
+        "prim::ListConstruct": 5,
+        "aten::expand": 1,
+        "aten::cat": 2,
+        "aten::numpy_T": 4,
+        "aten::matmul": 10,
+        "aten::add": 5,
+        "aten::softmax": 4,
+        "aten::unsqueeze": 3,
+        "aten::mul": 9,
+        "aten::sub": 15,
+        "aten::relu": 11,
+        "aten::neg": 1,
+        "aten::unflatten": 1,
+        "aten::flatten": 3,
+        "aten::linear": 5,
+        "aten::reshape": 1,
+        "aten::squeeze": 1,
+        "prim::TupleConstruct": 2,
+        "prim::TupleUnpack": 1,
+        "aten::transpose": 1,
+        "aten::div": 1
+      },
+      "controls": {
+        "line": "{\"color\":\"red\",\"shape\":\"square\",\"note\":\"circle\"}",
+        "naive": [
+          1,
+          0
+        ],
+        "actual": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "zero_shape": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "timings": {
+        "1": {
+          "model_ms": 0.5101460264995694,
+          "oracle_ms": 0.0033499673008918762
+        },
+        "64": {
+          "model_ms": 9.466813993640244,
+          "oracle_ms": 0.16428902745246887
+        }
+      },
+      "bytes": 680409,
+      "sha256": "fd727edbe3e8bf8838426503a6befd19239dafd38b5076c7f426b54a2c749374",
+      "hashes": {
+        "exposed.encoder.table": "0c9f3dc3818d413caff338a393669597a2d1785f0b0d68f362f793366c0bb917",
+        "exposed.encoder.words": "601fd5f5b404e23902f01337f5bb53076fa0b3aec5fdbc945c21b9322d577669",
+        "exposed.encoder.lengths": "f456d74210eb0adfc1735e021896b0edf9675260a9182291e3ea0f010c0d71a2",
+        "exposed.encoder.offset_bias": "62b0bbc03309fc319a6b600dd099be8a8e371b1350bf62476fc29adf04d0c4c1",
+        "exposed.encoder.causal": "b74b61e0f5e1fb4531f7386170c36ce53ac3da3816704c3d1b22232c32f719e9",
+        "exposed.encoder.ones": "6c86bdf11a7aa492a496ef699b89650653f6ef531fcf01d0d4c59892593a051a",
+        "exposed.encoder.first": "3c563f14ae18c17c9365324c2fd265ee96251a3448d5ae43e0fee1474cd5233c",
+        "exposed.encoder.ranks": "e661a19c54a464528434dc175183d8b693fa73400aed7d67b2453a2f7a33b2e9",
+        "exposed.encoder.key_for_value": "63958f9c12702e49b909187d5c645bd4d9a2e14c282258e44d22e863c887d43a",
+        "q1.routing": "269a93e5d0455abf87dbcba0d9a304ce62677fcd43ef3cd1d8d98b56fbc1cef9",
+        "q2.queries": "9bdf13d2a1687e3a3146808ed1cdddcd6add1763949ccadb2c9c68391e74aa0a",
+        "q2.projection": "8d223549939e09d69340a23416a1a0d0abfe478ea89b2a81ec9a677afe33f2eb",
+        "q2.readout.routing": "467eb34b3f6668111f47b70da54c20044f7115f3b852f495e35079cc6b2995c1"
+      },
+      "shapes": {
+        "exposed.encoder.table": [
+          130,
+          18
+        ],
+        "exposed.encoder.words": [
+          7,
+          180
+        ],
+        "exposed.encoder.lengths": [
+          7
+        ],
+        "exposed.encoder.offset_bias": [
+          1152,
+          129
+        ],
+        "exposed.encoder.causal": [
+          128,
+          128
+        ],
+        "exposed.encoder.ones": [
+          129,
+          1
+        ],
+        "exposed.encoder.first": [
+          128,
+          1
+        ],
+        "exposed.encoder.ranks": [
+          4,
+          7
+        ],
+        "exposed.encoder.key_for_value": [
+          5,
+          2
+        ],
+        "q1.routing": [
+          2,
+          5
+        ],
+        "q2.queries": [
+          2,
+          2
+        ],
+        "q2.projection": [
+          5,
+          10
+        ],
+        "q2.readout.routing": [
+          3,
+          5
+        ]
+      },
+      "coefficients": 168973,
+      "parameters": 0,
+      "extension_ms": 0
+    },
+    "peak_rss_KiB": 409232,
+    "environment": {
+      "python": "3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]",
+      "torch": "2.5.1+cu121",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "threads": 1
+    },
+    "manifest_sha256": "3d25cf1be205361e330888146823aaabfdcc5b21bd6a92d8a6d7cf5b76551115",
+    "families": {
+      "example": {
+        "batches": 1,
+        "records": 4
+      },
+      "exhaustive": {
+        "batches": 456,
+        "records": 456
+      },
+      "ordered_pairs": {
+        "batches": 36,
+        "records": 72
+      },
+      "contrasts": {
+        "batches": 2,
+        "records": 4
+      },
+      "distractors": {
+        "batches": 1,
+        "records": 2
+      },
+      "extremes": {
+        "batches": 6,
+        "records": 384
+      },
+      "invariance": {
+        "batches": 5,
+        "records": 30
+      },
+      "concatenation": {
+        "batches": 3,
+        "records": 12
+      },
+      "random_17": {
+        "batches": 152,
+        "records": 5000
+      },
+      "random_29": {
+        "batches": 160,
+        "records": 5000
+      }
+    },
+    "seeds": [
+      17,
+      29
+    ]
+  },
+  "decision": {
+    "parallel": "pass",
+    "attention": "pass"
+  }
+}

@@ -1,0 +1,18 @@
+export PYTHONPATH := ".."
+py := "../../.venv/bin/python"
+
+cc-prepare:
+    test -f ../ex72/cache/batches.json && test -f ../ex72/cache/float64.pt && test -f ../ex72/cache/float32.pt || (cd ../ex72 && just cc-run)
+
+cc-test: cc-prepare
+    {{py}} -m unittest discover -s test
+
+cc-run: cc-test
+    {{py}} run73.py
+
+cc-format:
+    uv tool run ruff format .
+    uv tool run ruff check . --fix --ignore EXE002
+
+chat: cc-prepare
+    ./repl.py
