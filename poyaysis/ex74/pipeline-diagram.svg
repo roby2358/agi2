@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#444"/>
+    </marker>
+    <style>
+      .title { font-family: "DejaVu Serif", Georgia, serif; font-size: 12px; font-weight: 700; fill: #111; }
+      .sub { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5px; fill: #333; }
+      .small { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.5px; fill: #444; }
+      .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5px; fill: #111; }
+      .mono-sm { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8px; fill: #222; }
+      .badge { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Input record box -->
+  <rect x="60" y="10" width="600" height="44" rx="5" fill="#f7f7f7" stroke="#555" stroke-width="1"/>
+  <text x="360" y="27" text-anchor="middle" class="small" font-weight="700">Input NDJSON record (distractor "circle" inside "note")</text>
+  <text x="360" y="44" text-anchor="middle" class="mono">{"color":"red","shape":"square","note":"circle"}</text>
+
+  <!-- Split arrows -->
+  <path d="M 240 54 L 185 78" stroke="#444" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 480 54 L 535 78" stroke="#444" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Left column header: Dense Transformer -->
+  <rect x="16" y="80" width="312" height="196" rx="6" fill="#f4f7fb" stroke="#4a76a8" stroke-width="1.2"/>
+  <text x="172" y="99" text-anchor="middle" class="title" fill="#1a4e8a">Ex72 Dense Transformer (float32)</text>
+
+  <rect x="28" y="108" width="288" height="44" rx="4" fill="#fff" stroke="#a6bdd7" stroke-width="0.9"/>
+  <text x="38" y="123" class="sub" font-weight="700">1. Quote ranks (uniform causal attention)</text>
+  <text x="38" y="139" class="small">Computes q/n and 1/n; ReLU selects ranks 4k+1, 4k+3</text>
+
+  <rect x="28" y="160" width="288" height="44" rx="4" fill="#fff" stroke="#a6bdd7" stroke-width="0.9"/>
+  <text x="38" y="175" class="sub" font-weight="700">2. Literal matches (9 offset heads + linear)</text>
+  <text x="38" y="191" class="small">Matches "color","red","shape","square","circle"</text>
+
+  <rect x="28" y="212" width="288" height="54" rx="4" fill="#fff" stroke="#a6bdd7" stroke-width="0.9"/>
+  <text x="38" y="227" class="sub" font-weight="700">3. Slot binding: ReLU(key + val − 1)</text>
+  <text x="38" y="242" class="small">Slot 0: color+red → 1   |   Slot 1: shape+square → 1</text>
+  <text x="38" y="256" class="small" fill="#8a2a2a">Slot 2: note+circle (shape key = 0) → discarded (0)</text>
+
+  <!-- Right column header: Packed Boolean -->
+  <rect x="392" y="80" width="312" height="196" rx="6" fill="#f5faf5" stroke="#3c7a47" stroke-width="1.2"/>
+  <text x="548" y="99" text-anchor="middle" class="title" fill="#235a2d">Ex74 Packed Boolean (128-bit SIMD)</text>
+
+  <rect x="404" y="108" width="288" height="44" rx="4" fill="#fff" stroke="#a2c9a8" stroke-width="0.9"/>
+  <text x="414" y="123" class="sub" font-weight="700">1. Quote masks (SIMD byte compare)</text>
+  <text x="414" y="139" class="mono-sm">positions(line,'"') → first_quote() ×4/slot</text>
+
+  <rect x="404" y="160" width="288" height="44" rx="4" fill="#fff" stroke="#a2c9a8" stroke-width="0.9"/>
+  <text x="414" y="175" class="sub" font-weight="700">2. Literal masks (generated literals.h)</text>
+  <text x="414" y="191" class="mono-sm">&amp; of right-shifted byte masks per literal</text>
+
+  <rect x="404" y="212" width="288" height="54" rx="4" fill="#fff" stroke="#a2c9a8" stroke-width="0.9"/>
+  <text x="414" y="227" class="sub" font-weight="700">3. Slot binding: (key &amp; km) &amp; (val &amp; vm)</text>
+  <text x="414" y="242" class="small">Slot 0 sets bit 0 (red) | Slot 1 sets bit 3 (square)</text>
+  <text x="414" y="256" class="small" fill="#8a2a2a">Slot 2: key has no "shape" bit → bit 2 stays 0</text>
+
+  <!-- Lowering arrow between columns -->
+  <line x1="332" y1="178" x2="386" y2="178" stroke="#555" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+  <text x="360" y="169" text-anchor="middle" class="small" font-size="8.5">lower.py</text>
+
+  <!-- Arrows into shared interface -->
+  <path d="M 180 276 L 180 296" stroke="#444" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 540 276 L 540 296" stroke="#444" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Shared 5-indicator interface -->
+  <rect x="20" y="300" width="680" height="56" rx="6" fill="#fffaf0" stroke="#b57c1c" stroke-width="1.3"/>
+  <text x="360" y="317" text-anchor="middle" class="title" fill="#7c520d">Shared 5-Indicator Interface (ex73) :  B(x) = P(E(x))</text>
+  <text x="180" y="335" text-anchor="middle" class="mono">E(x) = [1, 0, 0, 1, 0]</text>
+  <text x="360" y="335" text-anchor="middle" class="sub" font-weight="700">⟷</text>
+  <text x="540" y="335" text-anchor="middle" class="mono">B(x) = 0b01001 = 9</text>
+  <text x="360" y="349" text-anchor="middle" class="small">bit 0: red (1)  ·  bit 1: blue (0)  ·  bit 2: circle (0)  ·  bit 3: square (1)  ·  bit 4: triangle (0)</text>
+
+  <!-- Arrows into readout -->
+  <path d="M 180 356 L 180 374" stroke="#444" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 540 356 L 540 374" stroke="#444" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Readout boxes -->
+  <rect x="20" y="378" width="320" height="42" rx="5" fill="#f4f7fb" stroke="#4a76a8" stroke-width="1"/>
+  <text x="180" y="395" text-anchor="middle" class="sub" font-weight="700">Q1 Readout: ReLU(g + p − 1)</text>
+  <text x="180" y="411" text-anchor="middle" class="mono">red∧circle=0, blue∧circle=0 → [0, 0]</text>
+
+  <rect x="380" y="378" width="320" height="42" rx="5" fill="#f5faf5" stroke="#3c7a47" stroke-width="1"/>
+  <text x="540" y="395" text-anchor="middle" class="sub" font-weight="700">Q1 Readout (readout.h): bitmask test</text>
+  <text x="540" y="411" text-anchor="middle" class="mono">(9&amp;5)==5 (0), (9&amp;6)==6 (0) → [0, 0]</text>
+</svg>

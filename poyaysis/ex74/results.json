@@ -1,0 +1,126 @@
+{
+  "workload": {
+    "query": {
+      "group_by": "color",
+      "where_field": "shape",
+      "equals": "circle"
+    },
+    "records": 10964,
+    "bytes": 1011605,
+    "batches": 172,
+    "batch_limit": 64,
+    "totals": [
+      1830,
+      1792
+    ],
+    "manifest_sha256": "3d25cf1be205361e330888146823aaabfdcc5b21bd6a92d8a6d7cf5b76551115",
+    "ndjson_sha256": "17c983a45e4e4a8615f7614c49e790c415885e6be6ac44e90742c22586bf0761",
+    "torch": "2.5.1+cu121",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "threads": 1
+  },
+  "results": {
+    "talos": {
+      "trials_ms": [
+        24.849815,
+        10.468281,
+        7.097045,
+        6.73588,
+        6.826913,
+        6.72067,
+        6.764447
+      ],
+      "median_ms": 6.826913,
+      "records_per_second": 1605996.7367388452,
+      "MB_per_second": 148.1789792839018
+    },
+    "packed_asm": {
+      "trials_ms": [
+        0.699165,
+        0.684364,
+        0.706682,
+        0.685367,
+        0.713558,
+        0.711001,
+        0.691363
+      ],
+      "median_ms": 0.699165,
+      "records_per_second": 15681563.007301565,
+      "MB_per_second": 1446.8759162715523
+    },
+    "packed": {
+      "trials_ms": [
+        0.892736,
+        0.885506,
+        0.886906,
+        0.955897,
+        0.88554,
+        0.889628,
+        0.896648
+      ],
+      "median_ms": 0.889628,
+      "records_per_second": 12324252.384142585,
+      "MB_per_second": 1137.1101179369355
+    },
+    "packed_sse2": {
+      "trials_ms": [
+        1.546506,
+        1.559466,
+        1.516221,
+        1.485143,
+        1.508198,
+        1.510876,
+        1.523726
+      ],
+      "median_ms": 1.516221,
+      "records_per_second": 7231135.830462709,
+      "MB_per_second": 667.1883584253219
+    },
+    "tensor_cpu": {
+      "trials_ms": [
+        2610.196167,
+        2544.632457,
+        2583.67378,
+        2583.90447,
+        2609.676333,
+        2610.969459,
+        2557.261475
+      ],
+      "median_ms": 2583.90447,
+      "records_per_second": 4243.190925707869,
+      "MB_per_second": 0.3915024768698202
+    },
+    "tensor_cuda": {
+      "trials_ms": [
+        244.681089,
+        242.534771,
+        244.963496,
+        241.347558,
+        238.676051,
+        238.07245,
+        236.021545
+      ],
+      "median_ms": 241.347558,
+      "records_per_second": 45428.26159442641,
+      "MB_per_second": 4.191486370871008,
+      "resident": {
+        "trials_ms": [
+          110.607206,
+          114.828999,
+          113.002461,
+          115.60379,
+          113.962077,
+          116.059335,
+          114.888642
+        ],
+        "median_ms": 114.828999,
+        "records_per_second": 95481.10752058373,
+        "MB_per_second": 8.809664882648677
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "cuda": "12.1",
+      "peak_allocated_bytes": 35879424
+    }
+  }
+}

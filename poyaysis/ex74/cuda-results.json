@@ -1,0 +1,56 @@
+{
+  "workload": {
+    "query": {
+      "group_by": "color",
+      "where_field": "shape",
+      "equals": "circle"
+    },
+    "records": 10964,
+    "bytes": 1011605,
+    "batches": 172,
+    "batch_limit": 64,
+    "totals": [
+      1830,
+      1792
+    ],
+    "manifest_sha256": "3d25cf1be205361e330888146823aaabfdcc5b21bd6a92d8a6d7cf5b76551115",
+    "ndjson_sha256": "17c983a45e4e4a8615f7614c49e790c415885e6be6ac44e90742c22586bf0761",
+    "torch": "2.5.1+cu121",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "threads": 1
+  },
+  "results": {
+    "tensor_cuda": {
+      "trials_ms": [
+        238.13952,
+        244.137419,
+        246.276948,
+        242.164107,
+        236.863708,
+        241.288717,
+        247.624781
+      ],
+      "median_ms": 242.164107,
+      "records_per_second": 45275.08281811557,
+      "MB_per_second": 4.177353169848577,
+      "resident": {
+        "trials_ms": [
+          113.34209,
+          112.473941,
+          114.958128,
+          114.098299,
+          112.898466,
+          117.229776,
+          114.669942
+        ],
+        "median_ms": 114.098299,
+        "records_per_second": 96092.5806615224,
+        "MB_per_second": 8.866083095594616
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "cuda": "12.1",
+      "peak_allocated_bytes": 35879424
+    }
+  }
+}

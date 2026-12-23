@@ -1,0 +1,4 @@
+{"color":"red","shape":"circle"}
+{"shape":"square","color":"red"}
+{"color":"blue","note":"red circle","shape":"circle"}
+{"shape":"triangle","color":"blue"}

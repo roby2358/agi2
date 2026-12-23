@@ -5,6 +5,7 @@ PKG-INFO
 dist/
 build/
 *.so
+*.o
 *.dylib
 *.dll
 

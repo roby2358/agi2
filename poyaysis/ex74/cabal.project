@@ -1,0 +1,14 @@
+packages: .
+source-repository-package
+  type: git
+  location: https://github.com/Boarders/talos
+  tag: b43189e40909ea93c3449e74cd453b44f17d3487
+allow-newer: *
+package hashable
+  ghc-options: -package ghc-bignum
+package talos
+  flags: +simd -c-simd
+  optimization: 2
+package talos-simd
+  flags: +simd
+  optimization: 2

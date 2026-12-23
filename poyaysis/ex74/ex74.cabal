@@ -1,0 +1,8 @@
+cabal-version: 3.4
+name: ex74
+version: 0.1.0.0
+executable talos74
+  main-is: Main.hs
+  build-depends: base, bytestring, text, talos == 0.2.1.0
+  default-language: GHC2021
+  ghc-options: -O2 -Wall

@@ -114,9 +114,49 @@ code {
     border-radius: 2pt;
 }
 
+pre {
+    font-family: "DejaVu Sans Mono", "Ubuntu Mono", ui-monospace, monospace;
+    font-size: 8.2pt;
+    line-height: 1.35;
+    background: #f7f7f7;
+    border: 0.6pt solid #ddd;
+    border-radius: 3pt;
+    padding: 6pt 8pt;
+    margin: 7pt 0;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+}
+
 a {
     color: #1a4e8a;
     text-decoration: none;
+}
+
+figure {
+    margin: 10pt 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+figcaption {
+    font-size: 8.6pt;
+    line-height: 1.35;
+    color: #444;
+    margin-top: 4pt;
+    text-align: left;
 }
 
 /* Booktabs-style academic tables */
@@ -131,12 +171,12 @@ table {
 thead th {
     border-top: 1.1pt solid #111;
     border-bottom: 0.6pt solid #111;
-    padding: 4pt 10pt;
+    padding: 4pt 7pt;
     font-weight: 700;
     text-align: left;
 }
 tbody td {
-    padding: 3pt 10pt;
+    padding: 3pt 7pt;
 }
 tbody tr:last-child td {
     border-bottom: 1.1pt solid #111;
@@ -144,6 +184,7 @@ tbody tr:last-child td {
 th[style*="text-align:right"], td[style*="text-align:right"] {
     text-align: right;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 /* References section */
