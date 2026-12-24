@@ -1,0 +1,11 @@
+cc-build:
+    mkdir -p build
+    python3 export.py > build/model.h
+    if command -v cc >/dev/null; then cc -O2 -mavx2 -ffp-contract=off -Wall -Wextra daughter.c -lm -o build/daughter; else uv tool run --from ziglang==0.14.1 python -m ziglang cc -O2 -mavx2 -ffp-contract=off -Wall -Wextra daughter.c -lm -o build/daughter; fi
+
+cc-test: cc-build
+    uv pip install --target build/deps safetensors
+    PYTHONPATH=.:build/deps ../../.venv/bin/python test/check.py
+
+chat: cc-build
+    ./build/daughter

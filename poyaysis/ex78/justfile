@@ -1,0 +1,9 @@
+py := "../../.venv/bin/python"
+cc-prepare:
+    uv pip install --target build/deps safetensors
+cc-run:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} run.py
+cc-test:
+    PYTHONPATH=build/deps {{py}} -m unittest discover -s test
+cc-controls:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} controls.py

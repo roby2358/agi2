@@ -1,0 +1,20 @@
+cc := "uv tool run --from ziglang==0.14.1 python -m ziglang cc -O2 -Wall -Wextra -ffp-contract=off"
+cc-extract:
+    mkdir -p build
+    cd ../ex76 && just cc-build && {{cc}} -mavx2 ../ex77/decompile.c -lm -o ../ex77/build/decompile && ../ex77/build/decompile
+
+cc-build:
+    mkdir -p build
+    {{cc}} logic.c -o build/logic
+
+cc-test: cc-build
+    uv pip install --target build/deps safetensors
+    PYTHONPATH=build/deps ../../.venv/bin/python test/check.py
+
+cc-tables:
+    PYTHONPATH=build/deps ../../.venv/bin/python test/tables.py
+
+cc-run: cc-extract cc-test cc-tables
+
+chat:
+    ./repl.py

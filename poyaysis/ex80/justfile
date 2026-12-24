@@ -1,0 +1,103 @@
+py := "../../.venv/bin/python"
+cc := "uv tool run --from ziglang==0.14.1 python -m ziglang cc -O3 -Wall -Wextra -ffp-contract=off"
+cc-data:
+    mkdir -p build
+    uv pip install --target build/deps safetensors
+    PYTHONPATH=build/deps {{py}} data.py
+
+cc-trace:
+    {{cc}} traces.c -lm -o build/traces
+cc-refine: cc-trace
+    OPENBLAS_NUM_THREADS=1 {{py}} refine.py
+cc-emit:
+    PYTHONPATH=build/deps {{py}} emit.py
+cc-build:
+    {{cc}} digits.c -lm -o build/control
+cc-sweep: cc-build
+    {{py}} sweep.py
+cc-tune: cc-trace
+    OPENBLAS_NUM_THREADS=1 {{py}} tuning.py
+cc-forest:
+    OPENBLAS_NUM_THREADS=1 {{py}} forest.py
+cc-evaluate:
+    OPENBLAS_NUM_THREADS=1 {{py}} evaluate.py
+cc-test:
+    PYTHONPATH=build/deps {{py}} -m unittest discover -s test
+cc-all: cc-data cc-refine cc-tune cc-forest cc-emit cc-sweep cc-evaluate cc-test cc-heads cc-revise
+chat:
+    ./repl.py
+cc-heads: cc-trace cc-build
+    PYTHONPATH=build/deps {{py}} heads.py
+
+cc-specialize:
+    OPENBLAS_NUM_THREADS=1 {{py}} specialize.py
+cc-mixed:
+    OPENBLAS_NUM_THREADS=1 {{py}} -c 'from forest import develop; from specialize import FIXED; develop("mixed",FIXED)'
+cc-fresh:
+    PYTHONPATH=build/deps {{py}} fresh.py
+cc-compare:
+    OPENBLAS_NUM_THREADS=1 {{py}} revision.py
+
+cc-revise: cc-trace cc-mixed cc-specialize cc-fresh cc-compare
+
+cc-probes:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} probes.py
+cc-pool:
+    OPENBLAS_NUM_THREADS=1 {{py}} pooling.py
+cc-transfer:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} transfer.py
+cc-classes: cc-probes cc-transfer cc-pool cc-test
+cc-mapped-data:
+    PYTHONPATH=build/deps {{py}} mapped_data.py
+cc-mapped:
+    OPENBLAS_NUM_THREADS=1 {{py}} mapped.py
+cc-headmaps: cc-trace cc-mapped-data cc-mapped cc-test
+cc-intertwine:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} intertwine.py
+cc-swap:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} swap.py
+cc-compose: cc-trace
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} compose.py
+cc-schema:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} schema.py
+cc-fields: cc-trace
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} fields.py
+cc-tension:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} tension.py
+cc-tension-examples:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} tension_examples.py
+cc-exceptions:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} exceptions.py
+cc-discover:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} discover.py
+cc-combined: cc-trace
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} combined.py
+cc-induction:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} induction.py
+cc-continuity:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} continuity.py
+cc-pointer: cc-trace
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} pointer.py
+cc-groups:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} group_sweep.py
+
+notebook:
+    uv run --isolated --with marimo==0.26.1 --with plotly==7.3.0 marimo edit groups_notebook.py
+
+cc-export-groups:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} export_groups.py
+
+cc-alignment:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} alignment.py
+
+cc-slots:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} prediction_slots.py
+
+cc-themes:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} themes.py
+
+cc-latent:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} latent.py
+
+cc-distance:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} distance.py

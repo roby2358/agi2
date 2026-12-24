@@ -1,0 +1,258 @@
+{
+  "poetry": {
+    "voting_fraction": [
+      0.24210611979166666,
+      1.0,
+      0.35205078125,
+      1.0
+    ],
+    "ex79": {
+      "relative_to": "both",
+      "agreement": 0.68310546875,
+      "tv": 0.2351239649873306,
+      "changed": 3894,
+      "fixed": 411,
+      "broken": 834,
+      "paired_gain95": [
+        -0.040692138671874996,
+        -0.027913411458333332
+      ]
+    },
+    "local_only": {
+      "relative_to": "both",
+      "agreement": 0.6751302083333334,
+      "tv": 0.24150133948453592,
+      "changed": 3992,
+      "fixed": 399,
+      "broken": 920,
+      "paired_gain95": [
+        -0.04834391276041666,
+        -0.036702473958333336
+      ]
+    },
+    "both": {
+      "relative_to": "both",
+      "agreement": 0.717529296875,
+      "tv": 0.21391778865404634,
+      "changed": 3471,
+      "fixed": 0,
+      "broken": 0,
+      "paired_gain95": [
+        0.0,
+        0.0
+      ]
+    },
+    "broad_only": {
+      "relative_to": "both",
+      "agreement": 0.713623046875,
+      "tv": 0.21507553598594117,
+      "changed": 3519,
+      "fixed": 355,
+      "broken": 403,
+      "paired_gain95": [
+        -0.008544921875,
+        0.0004903157552083223
+      ]
+    },
+    "conditional": {
+      "relative_to": "both",
+      "agreement": 0.714599609375,
+      "tv": 0.2133188455662113,
+      "changed": 3507,
+      "fixed": 240,
+      "broken": 276,
+      "paired_gain95": [
+        -0.006673177083333333,
+        0.0006510416666666666
+      ]
+    },
+    "hard": {
+      "relative_to": "vote",
+      "agreement": 0.76318359375,
+      "tv": 0.2165302518361002,
+      "changed": 2910,
+      "fixed": 349,
+      "broken": 571,
+      "paired_gain95": [
+        -0.023274739583333332,
+        -0.012939453125
+      ]
+    },
+    "vote": {
+      "relative_to": "vote",
+      "agreement": 0.78125,
+      "tv": 0.20822781781064847,
+      "changed": 2688,
+      "fixed": 0,
+      "broken": 0,
+      "paired_gain95": [
+        0.0,
+        0.0
+      ]
+    },
+    "mixed": {
+      "relative_to": "vote",
+      "agreement": 0.7722981770833334,
+      "tv": 0.21079324652219375,
+      "changed": 2798,
+      "fixed": 318,
+      "broken": 428,
+      "paired_gain95": [
+        -0.013590494791666666,
+        -0.004557291666666667
+      ]
+    },
+    "adaptive": {
+      "relative_to": "vote",
+      "agreement": 0.7742513020833334,
+      "tv": 0.2093594293179474,
+      "changed": 2774,
+      "fixed": 258,
+      "broken": 344,
+      "paired_gain95": [
+        -0.01123046875,
+        -0.0031717936197916776
+      ]
+    },
+    "channels": {
+      "relative_to": "vote",
+      "agreement": 0.7803548177083334,
+      "tv": 0.2089806375755264,
+      "changed": 2699,
+      "fixed": 358,
+      "broken": 369,
+      "paired_gain95": [
+        -0.005859375,
+        0.0036641438802083224
+      ]
+    }
+  },
+  "shuffled": {
+    "voting_fraction": [
+      0.15657552083333334,
+      1.0,
+      0.11165364583333333,
+      1.0
+    ],
+    "ex79": {
+      "relative_to": "both",
+      "agreement": 0.6744791666666666,
+      "tv": 0.27442212791510695,
+      "changed": 1000,
+      "fixed": 113,
+      "broken": 152,
+      "paired_gain95": [
+        -0.024422200520833333,
+        -0.0009765625
+      ]
+    },
+    "local_only": {
+      "relative_to": "both",
+      "agreement": 0.6705729166666666,
+      "tv": 0.27579679889428654,
+      "changed": 1012,
+      "fixed": 104,
+      "broken": 155,
+      "paired_gain95": [
+        -0.027669270833333332,
+        -0.006184895833333333
+      ]
+    },
+    "both": {
+      "relative_to": "both",
+      "agreement": 0.6871744791666666,
+      "tv": 0.2655067010451608,
+      "changed": 961,
+      "fixed": 0,
+      "broken": 0,
+      "paired_gain95": [
+        0.0,
+        0.0
+      ]
+    },
+    "broad_only": {
+      "relative_to": "both",
+      "agreement": 0.6904296875,
+      "tv": 0.2666086984632978,
+      "changed": 951,
+      "fixed": 75,
+      "broken": 65,
+      "paired_gain95": [
+        -0.005859375,
+        0.0126953125
+      ]
+    },
+    "conditional": {
+      "relative_to": "both",
+      "agreement": 0.6888020833333334,
+      "tv": 0.2659424961898829,
+      "changed": 956,
+      "fixed": 60,
+      "broken": 55,
+      "paired_gain95": [
+        -0.0068359375,
+        0.010091145833333334
+      ]
+    },
+    "hard": {
+      "relative_to": "vote",
+      "agreement": 0.6155598958333334,
+      "tv": 0.33049735122425655,
+      "changed": 1181,
+      "fixed": 84,
+      "broken": 104,
+      "paired_gain95": [
+        -0.016276041666666668,
+        0.0035807291666666665
+      ]
+    },
+    "vote": {
+      "relative_to": "vote",
+      "agreement": 0.6220703125,
+      "tv": 0.32867349854888617,
+      "changed": 1161,
+      "fixed": 0,
+      "broken": 0,
+      "paired_gain95": [
+        0.0,
+        0.0
+      ]
+    },
+    "mixed": {
+      "relative_to": "vote",
+      "agreement": 0.6142578125,
+      "tv": 0.33115012035702945,
+      "changed": 1185,
+      "fixed": 62,
+      "broken": 86,
+      "paired_gain95": [
+        -0.016927083333333332,
+        0.0009847005208332889
+      ]
+    },
+    "adaptive": {
+      "relative_to": "vote",
+      "agreement": 0.619140625,
+      "tv": 0.33132677150561984,
+      "changed": 1170,
+      "fixed": 65,
+      "broken": 74,
+      "paired_gain95": [
+        -0.010416666666666666,
+        0.004565429687499956
+      ]
+    },
+    "channels": {
+      "relative_to": "vote",
+      "agreement": 0.6214192708333334,
+      "tv": 0.33109473914042753,
+      "changed": 1163,
+      "fixed": 71,
+      "broken": 73,
+      "paired_gain95": [
+        -0.0087890625,
+        0.007486979166666667
+      ]
+    }
+  }
+}

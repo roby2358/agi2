@@ -1,0 +1,98 @@
+[
+  {
+    "length": 1,
+    "positions": 1,
+    "vs_c": 0.0,
+    "vs_torch": 3.552713678800501e-15,
+    "same": 384,
+    "changed_top1": 0
+  },
+  {
+    "length": 5,
+    "positions": 5,
+    "vs_c": 8.881784197001252e-16,
+    "vs_torch": 5.329070518200751e-15,
+    "same": 1915,
+    "changed_top1": 0
+  },
+  {
+    "length": 11,
+    "positions": 11,
+    "vs_c": 8.881784197001252e-16,
+    "vs_torch": 5.329070518200751e-15,
+    "same": 4222,
+    "changed_top1": 0
+  },
+  {
+    "length": 10,
+    "positions": 10,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 5.329070518200751e-15,
+    "same": 3200,
+    "changed_top1": 0
+  },
+  {
+    "length": 6,
+    "positions": 6,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 3.552713678800501e-15,
+    "same": 1930,
+    "changed_top1": 0
+  },
+  {
+    "length": 128,
+    "positions": 128,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 6.661338147750939e-15,
+    "same": 33939,
+    "changed_top1": 0
+  },
+  {
+    "length": 128,
+    "positions": 128,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 7.105427357601002e-15,
+    "same": 42664,
+    "changed_top1": 0
+  },
+  {
+    "length": 128,
+    "positions": 128,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 5.329070518200751e-15,
+    "same": 40213,
+    "changed_top1": 0
+  },
+  {
+    "length": 128,
+    "positions": 128,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 7.993605777301127e-15,
+    "same": 40689,
+    "changed_top1": 0
+  },
+  {
+    "length": 129,
+    "positions": 65,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 6.217248937900877e-15,
+    "same": 22072,
+    "changed_top1": 0
+  },
+  {
+    "length": 193,
+    "positions": 65,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 5.329070518200751e-15,
+    "same": 22182,
+    "changed_top1": 0
+  },
+  {
+    "length": 384,
+    "positions": 128,
+    "vs_c": 3.552713678800501e-15,
+    "vs_torch": 7.993605777301127e-15,
+    "same": 40689,
+    "changed_top1": 0
+  }
+]

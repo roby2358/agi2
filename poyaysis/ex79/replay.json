@@ -1,0 +1,34 @@
+{
+  "max_error": 1.6653345369377348e-15,
+  "program_bytes": 131039232,
+  "poetry": {
+    "positions": 3072,
+    "agreement": 0.7350260416666666,
+    "tv": 0.21759391728668157
+  },
+  "balanced": {
+    "positions": 768,
+    "agreement": 0.6966145833333334,
+    "tv": 0.26569265932285874
+  },
+  "novel": {
+    "positions": 2974,
+    "agreement": 0.7320107599193006,
+    "tv": 0.22191819994354298
+  },
+  "hard_poetry": {
+    "positions": 3072,
+    "agreement": 0.6936848958333334,
+    "tv": 0.24023511226497996
+  },
+  "hard_balanced": {
+    "positions": 768,
+    "agreement": 0.68359375,
+    "tv": 0.26935437473530544
+  },
+  "hard_novel": {
+    "positions": 2974,
+    "agreement": 0.691661062542031,
+    "tv": 0.2448063305309375
+  }
+}

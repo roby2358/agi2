@@ -1,0 +1,19 @@
+py := "../../.venv/bin/python"
+cc-prepare:
+    mkdir -p build
+    uv pip install --target build/deps safetensors
+    PYTHONPATH=build/deps {{py}} prepare.py
+cc-run:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} run.py
+
+cc-build:
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O2 -Wall -Wextra -ffp-contract=off replay.c -lm -o build/replay
+
+cc-test: cc-build
+    {{py}} -m unittest discover -s test
+
+cc-all: cc-prepare cc-run cc-test
+    cd ../ex76 && just cc-build
+
+chat:
+    ./repl.py

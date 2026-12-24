@@ -33,11 +33,29 @@ Three findings shape how we'd build it.
    We need to measure whether earlier events still constrain later choices
    when the model has to put familiar pieces together in a new way.
 
-Our leading hypothesis is that the model needs two kinds of information
-at once. It needs the general pattern *someone loves to do something*,
-and it needs the particular fact *the someone here is Tim*. We have
-evidence for each capability in isolation. Combining them in a model
-that reads an opaque token stream is the open problem.
+**Our central conjecture is that language comprehension applies
+abstractions to particulars while preserving the distinctions needed
+later.** The pattern *someone loves to do something* helps us predict
+*play*. To write the next sentence, we still need to know that the
+someone is Tim.
+
+**We may be asking our abstractions to do too much.** A rule for lending
+applies to anyone precisely because it leaves out the names. Give it
+a companion mechanism that remembers who filled each role.
+
+> Tim lent Jo the kite. Later, Jo returned it.
+
+| What the model needs to do | What that means here |
+|---|---|
+| Abstract | Recognize lending and returning as transfers. |
+| Bind and retrieve | Remember that Tim lent the kite to Jo and recover the kite when we read *it*. |
+| Compose | Use the first transfer to infer who gets the kite back. Tim has it again. |
+
+[Ex80](ex80/NOTES.md) gives us a starting point. Daughter, a small
+Chinese poetry transformer, has a pointer that can copy a character
+from an earlier position. We isolated its contribution to recalling
+what followed a cue. The next question is whether we can retrieve a
+participant by the role they played, even when the wording changes.
 
 ## What we mean by an abstraction
 
@@ -140,6 +158,9 @@ one part of its state and bind the giver, recipient and object in another.
 query. [Ex74](ex74/NOTES.md) showed how to execute that particular
 computation efficiently with bit masks. In those experiments we supplied
 the fields and the binding rule. Finding the roles in prose is harder.
+[Hypothesis 11](#11-attention-can-use-an-abstraction-to-retrieve-a-particular)
+suggests how to separate finding a position from recovering the name
+at that position. We still need to connect that position to a role.
 
 **Test.** Compare three models on the same stories. Give one only the
 token stream, one correct role bindings, and one bindings inferred from
@@ -177,6 +198,13 @@ without improving top-1 or top-5 accuracy over the embedding baseline.
 Widening a single layer gave clearer gains in [ex66](ex66/NOTES.md),
 including gains with random heads.
 
+In ex80, Daughter could still retrieve the successor of a repeated
+cue after we removed the previous-character input from all four
+attention heads. Its separate pointer retained that input. This gives
+us a way to test whether a dedicated retrieval mechanism leaves more
+capacity for composition. The experiment used an already trained model,
+so it cannot tell us how the layers would use that capacity.
+
 **Test.** Let one layer find spans, a second bind participants to
 actions, and a third update those bindings after an event. Compare
 against a wide layer at similar cost. Remove each stage in turn. If
@@ -212,6 +240,12 @@ A 4× repetition penalty eliminated the measured loops and brought
 coverage down to 0.5%. Those figures tell us how much text changed.
 They leave open whether Tim is still in the story.
 
+In ex80, disabling Daughter's pointer reduced repeated three-character
+sequences from 12.10% to 3.19% of generated trigrams. Our test for
+related imagery was inconclusive even with the pointer intact. We can
+measure the loss of repetition here. We still need a separate measure
+of whether the story makes sense.
+
 **Test.** Limit the Markov context to several shorter lengths and
 measure reuse at each length. Ask blind readers to score continuity
 and grammar separately. Include a real story continuation, record
@@ -220,9 +254,186 @@ survive each exclusion. Measure uncertainty during generation as well
 as on the prompt. In ex75 the suffix chain usually had only one
 successor once it started writing.
 
+## Hypotheses from a trained transformer
+
+### 10. Learned abstractions may be approximate intertwiners
+
+**The tolerance may determine which distinctions we can give up.**
+For a proposed map $F$, actions $T_X$ and $T_Y$, and a chosen norm,
+we can ask how much the two paths disagree.
+
+$$
+\lVert F T_X - T_Y F \rVert \leq \epsilon
+$$
+
+[Ex77](ex77/NOTES.md) found that both first-layer heads could distinguish
+all 384 characters. [Ex78](ex78/NOTES.md) asked how much a substitution
+changed a score in the worst case. At a tolerance of 1.521 score units
+per substitution, 192 groups remained. They included the four seasons
+and a group for wind, rain and snow.
+
+That experiment measured how well a score function survives grouping.
+Testing the equation above also requires an action on the groups.
+
+Ex80 tested corresponding changes directly inside Daughter. We fitted
+an output transformation for the second-layer local head on the edit
+“I love you” → “you love me.” On new passages it captured 86% of the
+squared change relative to leaving the response untouched. With
+“I wait for you” it captured 82%. With “he loves her” it did worse
+than leaving the response untouched. The transformation survived a
+change of verb. A general rule for reversing roles remains elusive.
+
+**Test.** Choose an event such as lending. Compare updating the named
+participants and then mapping them to roles with updating the roles
+directly. Measure disagreement on unseen participants and on chains of
+loans. Track how errors accumulate as we relax the tolerance.
+
+### 11. Attention can use an abstraction to retrieve a particular
+
+**A possible mechanism for hypothesis 5.** Queries and keys determine
+where a head looks. Values carry information from those positions.
+In ex78 we substituted group representatives in first-layer queries
+and keys while leaving values, residual inputs and copy identities intact.
+
+At 192 groups, Daughter kept its top prediction at 95.61% of 3,072
+positions. Reassigning the same characters randomly among the same
+representatives preserved 89.10% on average. Even one group preserved
+87.40%. The other paths through the model still carry considerable
+information.
+
+Ex80 tested the distinction in a second reconstruction. Starting at
+72.61% agreement with Daughter, grouping only the keys retained 71.91%.
+Grouping only the values left 66.64%. Hypothesis 14 examines a separate
+path that can recover an exact character once a position is selected.
+
+**Test.** Repeat the Tim and Jo role reversals with four interventions.
+Group queries and keys only, values only, both, or neither. Then isolate
+the residual and copy paths. If grouping values selectively breaks
+identity questions while grouping queries and keys preserves them,
+we have evidence for this division of labor.
+
+### 12. Abstractions may form a hierarchy that preserves actions
+
+**Open.** At 192 groups, 他 and 她 (he and she) shared a group. At
+twelve groups they belonged to a larger group with other pronouns and
+the plural suffix 們. The clustering procedure forces groups to nest.
+The scientific question is whether the same operations still work as
+we move between levels. The largest relative gap in the range we
+examined was only 7.07%, between twelve and eleven groups. We have
+little reason to privilege twelve.
+
+**Test.** Follow [ex68](ex68/NOTES.md). Let $R$ merge fine roles into
+coarse roles. Estimate the action at each level independently and
+measure $\lVert R T_{fine} - T_{coarse} R \rVert$ on held-out events.
+Compare with random merges of the same sizes. Record which distinctions
+we need to restore when an action stops working.
+
+### 13. Behavioral equivalences may let us decompile learned operations
+
+**Partly demonstrated.** [Ex74](ex74/NOTES.md) translated a known JSON
+query into Boolean operations. [Ex76](ex76/NOTES.md) gave us a faithful
+C implementation of Daughter. Ex77 replaced first-layer score calculations
+with exhaustive lookups and reproduced the remaining weighted computation
+with integer logic. Ex78 supplied candidate classes for expressing rules
+over groups of characters.
+
+Ex80 replaced all four attention heads with compiled lookups and
+retained 89.44% of Daughter's top choices on 12,288 poetry positions.
+The first layer used discovered groups and individual corrections.
+The second scored short character histories. Both still used softmax
+and weighted sums. The feed-forward networks and decoder kept their
+original computations. Reproducing a choice leaves open which semantic
+rule, if any, explains it.
+
+**Test.** Extract a rule for one head that predicts which earlier
+position it will favor using only group IDs and relative positions.
+Compare its choices, attention distribution and downstream predictions
+with the original. Use counterexamples to split groups. Report whether
+the rule still needs exceptions for individual characters.
+
+### 14. A dedicated retrieval mechanism can preserve particulars
+
+**Supported for character retrieval.** In [ex80](ex80/NOTES.md) we
+presented paired sequences such as `A B … C D … A` and `C B … A D … A`.
+The candidates B and D stayed in place. We asked whether Daughter
+favored the character that had followed A over the other candidate.
+
+| Intervention | Preferred the earlier successor |
+|---|---:|
+| Intact Daughter | 88.87% |
+| Remove the previous character from the four attention heads' keys | 89.60% |
+| Remove it from the pointer's keys alone | 59.13% |
+| Remove it from the pointer and restore the original total copy probability | 61.43% |
+| Disable the pointer | 50.05% |
+
+The pointer used the preceding character to help choose *what* to
+copy. The successor won across the entire vocabulary only 2.10% of
+the time on these synthetic inputs. The table measures preference
+between two candidates.
+
+**Test.** Give a model a pointer to earlier words, then give it a
+pointer indexed by event and role. Compare “Tim lent the kite to Jo”
+with “Tim borrowed the kite from Jo.” Both names stay in the same word
+positions. Ask who has the kite. The answer should change from Jo to Tim.
+
+### 15. We can build induction into the architecture
+
+**Open.** By induction we mean using an earlier `A B` to predict B
+when A recurs. Daughter builds half of each key from the preceding
+character. This makes a transition available to a single lookup.
+The model still has to learn when to use it.
+
+**Test.** Build four versions with ordinary or split keys, each with
+and without a copy pointer. Match the data and compute budget. Measure
+successor retrieval, participant binding and chains of transfers
+separately. If the built-in mechanism improves copying alone, we have
+no evidence that it frees capacity for composition.
+
+### 16. We can compile general rules and particular corrections separately
+
+**Demonstrated for first-layer attention.** Write the numerical
+response as
+
+$$
+F(x) = A(x) + E(x).
+$$
+
+Here $A$ gives the answer for a class and $E$ restores a selected
+entry's difference from that answer. In ex80 we discovered 41 groups
+from Daughter's tables. Weighting characters by frequency gave 87.28%
+agreement on fresh poems. Adding 2,061 pair corrections and 32 value
+corrections raised it to 92.46%, with the rest of Daughter intact.
+
+At the same numerical budget, a single class with more exceptions
+reached 92.64% on poems. On a balanced character stream it reached
+76.33%, compared with 82.49% for groups discovered with equal weight
+per character plus corrections. The balanced stream tests coverage
+of rare characters. Generalization to new stories remains open.
+
+**Test.** Hold out some combinations of participants and events.
+At a fixed budget, compare adding individual corrections with splitting
+a class. Remove corrections in order of measured impact. Track when
+the model loses a particular name and when it loses the transfer rule.
+
+### Where did the abstractions come from?
+
+Separate the information supplied by **fixed descriptors**, the
+relationships acquired through **training**, and the behavior encouraged
+by **architecture**. The descriptors already grouped three seasons.
+The input embeddings grouped all four before attention. Daughter's
+positional biases also encourage some heads to look nearby.
+
+Compare the same probes across initial and trained checkpoints, with
+descriptors intact or shuffled and positional biases enabled or removed.
+Until we have those controls, we can say where a distinction is visible
+in the trained model. Its origin remains open.
+
 ## The experiment we'd run first
 
-Change one fact and follow its consequences.
+Change one fact and follow its consequences. Compare a model with
+no retrieval path, one that can copy earlier tokens, and one that can
+retrieve the participant bound to a role. Give the last model correct
+bindings first, then ask it to infer them.
 
 | Prompt | Who received the kite? | What should change? |
 |---|---|---|
@@ -231,6 +442,7 @@ Change one fact and follow its consequences.
 | Tim lent Jo the red kite. | Jo | Keep the answer through a descriptive change. |
 | Jo borrowed the kite from Tim. | Jo | Preserve the event through a change of wording. |
 | Tim lent Jo the kite. Jo then lent it to Sam. | Sam on the second loan | Update the recipient while retaining the first event. |
+| Tim lent Jo the kite. Later, Jo returned it. | Tim on the return | Recover the original lender and update who has the kite. |
 
 Use unseen combinations of names and objects. Vary the distance to
 the question, including distances beyond the current 16-token context.
