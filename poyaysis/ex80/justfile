@@ -101,3 +101,9 @@ cc-latent:
 
 cc-distance:
     PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} distance.py
+
+cc-opening:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} opening.py
+
+cc-slot-units:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} slot_units.py

@@ -1575,3 +1575,115 @@ including the initial ~. The REPL compares the original, hard baseline,
 both repaired programs and two numerical settings. On the ex79 example
 ~今夜的月, both repaired programs recovered Daughter's top choice 。,
 although they assigned different probabilities to it.
+
+## Is FFN0 unit 33 necessary for slot 3 retrieval?
+
+**Hypothesis.** Unit 33 responds to clause openings. If it prepares the
+position signal used by the next attention layer, removing its residual
+write should weaken the pointer's slot 3 preference more than removing
+a comparable unit. Keeping only unit 33 in FFN0 tests sufficiency.
+
+Run `just cc-opening`. We used the same step-400 checkpoint as the C
+simulator and the ex80 slot probe's 2,000 sequences (seed 8180). In each
+sequence the first three clauses have 5–8 randomly drawn Hanzi apiece.
+No Hanzi repeats. At character 2 of the fourth clause we sum the pointer
+probability assigned to each corresponding slot across the three earlier
+clauses. These are percentages of the joint vocabulary and pointer
+distribution. All interventions zero output columns at every position.
+
+The main measure is log(k3 / sqrt(k2 × k4)) per sequence. This cancels
+the shared softmax denominator. We also checked the raw k3 minus k5
+margin after seeing the close finish without FFN0. In `opening.json`
+triples give the mean and normal-approximation 95% interval over
+sequences. Changes are paired. Intervals describe random prompt variation
+for this checkpoint and generator. We used unit 4 as the write-size
+control from the simulator's feed-forward probe and unit 85 as a
+pronoun-associated comparison.
+
+| Intervention | k2 % | k3 % | k4 % | k5 % | Change in log peak |
+|---|---:|---:|---:|---:|---:|
+| Intact | 0.9774 | 1.3716 | 1.1504 | 1.0876 | 0 |
+| Remove FFN0 unit 33 | 0.9624 | 1.3493 | 1.1308 | 1.0683 | −0.00306 |
+| Remove FFN0 unit 4 | 0.9719 | 1.3675 | 1.1431 | 1.0788 | +0.00299 |
+| Remove FFN0 unit 85 | 0.9829 | 1.3728 | 1.1476 | 1.0857 | −0.00198 |
+| Remove FFN1 unit 78 | 0.9780 | 1.3720 | 1.1508 | 1.0879 | +0.00151 |
+| Remove FFN0 | 0.7139 | 1.0849 | 1.0215 | 1.0618 | −0.04068 |
+| Keep only 33 in FFN0 | 0.7032 | 1.0928 | 1.0216 | 1.0619 | −0.02192 |
+| Remove FFN1 | 1.0318 | 1.3453 | 1.1400 | 1.0803 | −0.02487 |
+
+Unit 33 made a small contribution. Its removal reduced the log peak
+more than removing unit 4 (paired difference −0.00604, 95% interval
+−0.00927 to −0.00282). The contrast with unit 85 was inconclusive.
+Keeping 33 alone raised the log peak by 0.01876 over removing FFN0,
+partly because k2 fell. The k3 lead over k5 improved by just 0.00775
+percentage points.
+
+The intact k3 lead over k5 was 0.284 percentage points. Without FFN0 it
+fell to 0.023 (95% interval −0.031 to 0.077). Keeping only 33 gave 0.031
+(−0.023 to 0.085). Kira reported a reversal. Our sample supports the
+weakening but leaves the ordering unresolved. The local k3 peak relative
+to k2 and k4 survived. Removing FFN1 left a 0.265 point k3 lead over k5.
+
+Unit 33 is dispensable for the intact model's clear preference and
+insufficient to restore it alone. Redundant features and a different
+dominant unit both remain possible. These interventions do not isolate
+the route through layer 1 attention from the direct residual path.
+
+## Do several FFN0 neurons carry clause position into layer 1 attention?
+
+Run `just cc-slot-units`. The test asks whether the units most sensitive
+to moving a delimiter collectively produce the pointer's slot 3 preference.
+
+We held the final character and absolute position fixed in 1,024 sets
+of four matched prompts from distance.py. Moving a comma puts the query
+in slots 1 through 4. For each FFN0 ReLU we subtracted its mean within
+each set. We ranked units by the fraction of that remaining variance
+explained by the mean response at each offset. A second ranking used
+slots 2–4 alone. Each control group matches eight units by estimated RMS
+residual write size from the less responsive half of the full ranking.
+
+On 1,024 new sets using disjoint Hanzi the selected units retained
+consistent responses. The slots 1–4 group (33, 43, 121, 84, 10, 105,
+46, 127) scored 0.255–0.594. The slots 2–4 group (84, 67, 62, 13, 119,
+3, 29, 68) scored 0.189–0.276. Moving a comma swaps another character
+into its former position. The scores measure sensitivity to this change,
+and do not establish a general position counter.
+
+We then generated 2,000 fresh variable-length sequences from the held-out
+alphabet (seed 8303). As above, the query is at slot 2. The lead is
+pointer mass on prior slot 3 minus prior slot 5 in percentage points.
+The local peak compares slot 3 to its two immediate neighbors in log space.
+Changes below use the intact checkpoint as reference.
+
+| FFN0 intervention | Lead | Change in local peak |
+|---|---:|---:|
+| Intact | +0.2237 | 0 |
+| Silence FFN0 | −0.0582 | −0.0873 |
+| Remove slots 1–4 group | +0.1925 | +0.0016 |
+| Remove matched controls | +0.2141 | +0.0041 |
+| Keep only slots 1–4 group | −0.0172 | −0.0687 |
+| Remove slots 2–4 group | +0.2309 | −0.0087 |
+| Remove matched controls | +0.2214 | −0.0050 |
+| Keep only slots 2–4 group | −0.0298 | −0.0840 |
+
+For the first group the lead fell 0.0216 points more than for controls
+(paired approximate 95% interval 0.0047–0.0385). Unit 43 had the largest
+individual effect at −0.0160 points. Unit 33 ranked first by sensitivity
+but removing it changed the lead by only −0.0043. These individual
+comparisons are exploratory. Effects need not add linearly.
+
+We also separated the two paths out of FFN0. Removing the first group's
+writes only from the input to layer 1 attention reduced the lead by
+0.0349 points. Removing those writes only from the skip connection while
+preserving the original attention update changed it by +0.0043 points
+(interval −0.0062 to +0.0148). Both paths still pass through FFN1.
+For the local peak the changes went in opposite directions (−0.0155
+and +0.0167), leaving little net change. The slots 2–4 group showed
+no clear lead reduction relative to controls.
+
+Several units contribute through layer 1 attention. Neither selected
+group alone restores a clear lead. The experiment leaves open whether
+other units carry position jointly or whether the most important writes
+serve a different function. The alphabet differs from the prior test,
+so compare interventions within each run. See slot_units.json for
+paired intervals and test/test_slot_units.py for checkpoint parity.
