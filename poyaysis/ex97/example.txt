@@ -1,0 +1,9 @@
+/help
+/seed 9700
+/length 128
+i see
+/inspect i hear america singing
+/model untied
+/seed 9700
+i see
+/quit

@@ -1,0 +1,227 @@
+# ex97 · A calculated Whitman Daughter
+
+## What we want to show
+
+Can we build a small transformer that sounds recognizably like Whitman
+without gradient training? We want it to carry a phrase across several
+lines while changing the image each time. A new catalog of ordinary
+people at work would be a good result. Reproducing a passage from
+*Leaves of Grass* would tell us little.
+
+**Result** — We compiled a two-pass transformer directly from Whitman.
+It produces fragments of English. The bigram control spells more words
+correctly by our vocabulary check and predicts held-out text better.
+The most promising result is a way to measure continuity between lines.
+
+Run `just cc-build`, then `./repl.py` or `cat example.txt | ./repl.py`.
+The executable invokes uv directly. No environment activation is required.
+Use `just test` for checks and `just cc-run` for the full comparison.
+Python dependencies are NumPy, SciPy and tokenizers. The justfile runs
+`uv run --locked` from the repository project. The host defaults to
+`.venv`. This container sets `UV_PROJECT_ENVIRONMENT=.venv-container`.
+These environments share the lockfile and keep separate installations. Weights and all unfiltered draws
+are local in `build/`. See [results.json](results.json) for measurements.
+
+## Look at the language first
+
+Here is part of “I Hear America Singing” from
+`samples/whitman.txt` (lines 418–423), lowercased with print wraps joined.
+
+> the carpenter singing his as he measures his plank or beam,  
+> the mason singing his as he makes ready for work, or leaves off work,  
+> the boatman singing what belongs to him in his boat, the deckhand singing on the steamboat deck,  
+> the shoemaker singing as he sits on his bench, the hatter singing as he stands,
+
+The carpenter and mason share almost an entire sentence frame. Then
+Whitman fits two workers into one line. The singing continues while
+the tools, actions and places change. Even the relationship changes.
+The first two men sing as they work. The boatman sings what belongs to him.
+
+This gives us a concrete test for the pointer. Can it bring back
+“singing” while leaving room for a different worker and a fitting action?
+A pointer that copies the whole preceding line would get the repetition
+right and miss the variation.
+
+### A first count
+
+These are descriptive counts of the entire source, including headings.
+For words, lowercase and match `[a-z]+(?:[’'-][a-z]+)*`. This keeps
+internal apostrophes and single hyphens. The 122,278 matches include
+13,888 distinct spellings. Whitespace splitting gives 121,712 items.
+
+| Most frequent whole words retained | Share of word occurrences covered |
+|---:|---:|
+| 128 | 53.3% |
+| 256 | 60.8% |
+| 384 | 65.2% |
+| 1,024 | 75.3% |
+
+“Singing” makes the first 384. None of the four workers who open those
+lines do. Collapsing rare words to a single unknown would erase much of
+the variation we want to hear.
+
+Of 10,619 physical lines indented exactly two spaces, 177 begin with
+“i see”, 74 with “i am”, 61 with “i hear” and 55 with “i will”.
+These counts use the first two whitespace-separated words, punctuation
+intact. Another 2,674 lines start with six spaces. The boatman example
+shows why treating every physical newline as a verse boundary would
+teach the model something about the width of the printed page.
+
+The source contains 17,936 commas, 1,890 periods, 1,228 exclamation
+marks, 743 question marks and 2,376 curly apostrophes. Contractions
+such as *pass’d*, *o’er* and *fill’d* are common enough to preserve.
+
+## Text conventions
+
+- Set every line flush left. Lowercase everything. Keep a space between words, one newline between
+  verse lines and a blank line between stanzas. Reset context at poem boundaries.
+- Separate titles, book headings and section numbers from verse before
+  removing indentation. Inspect the five-space opening dedication and
+  unusual indentation by hand. Join confirmed print wraps with a space.
+- Keep comma, period, question mark, exclamation mark and straight
+  apostrophe. Normalize curly apostrophes. Keep apostrophes inside words.
+  Turn semicolons, colons and long dashes into commas. Split hyphenated
+  compounds at the hyphen. Remove quotation marks and brackets while
+  keeping the enclosed words. Review a sample for lost pauses.
+
+## Why 2,048 BPE tokens?
+
+The preliminary check used 122,280 normalized word occurrences, 12,761
+distinct spellings and 10,786 estimated verse lines. We fit BPE within
+words, marking word endings and reserving six tokens for the start,
+newline, comma, period, question mark and exclamation mark.
+
+| Vocabulary | Word occurrences in one token | Tokens per word | Mean complete lines in 128 tokens | Median lexical token frequency |
+|---:|---:|---:|---:|---:|
+| 384 | 49.2% | 2.15 | 4.37 | 354 |
+| 1,024 | 62.8% | 1.69 | 5.48 | 93 |
+| **2,048** | **72.3%** | **1.45** | **6.30** | **35** |
+| 4,096 | 82.2% | 1.26 | 7.12 | 13 |
+
+At 2,048 the phrase reads `the car/pen/ter singing his as he measur/es`.
+The context holds about six lines when we start at a line boundary.
+Only 90 active lexical tokens occur fewer than ten times, compared with
+1,254 at 4,096. That leaves more examples per token for estimating
+semantic groups. Whether those groups capture useful roles remains open.
+
+These figures describe the full source. Fit a fresh 2,048-token BPE
+vocabulary on the construction poems alone after splitting the corpus.
+
+## How we calculated the loop
+
+We used the source's unindented headings to separate poems. Six-space
+continuations join the previous line. We discard indentation, headings,
+numbered section labels, the opening signature and bracketed editorial
+material. Stanza breaks survive. This is a heuristic segmentation.
+We corrected an early parser that split speaker labels in *The Centenarian's
+Story* and reran all measurements. The corrected split supersedes that run.
+The preliminary vocabulary inspection used the whole book, so this is
+exploratory. We shuffled poem units with seed 97, reserved 38 and used
+345 for all counts, BPE merges and projections (197,499 tokens including
+start markers). The final tokenizer reserves an unknown token too.
+
+The loop computes H(H(x)). Both passes use the same weights, two heads,
+128 residual dimensions, 128 positions and one 128-unit ReLU block.
+Neither pass gets a layer number. We retained Daughter's split keys,
+RMS normalization, residual additions and joint vocabulary/copy softmax.
+Each head combines a fixed rule and a comparison in corpus-derived
+coordinates. Two independent compiled heads followed by two independent
+calculated heads would give us separate layers. We included that division
+of labor as the untied control, so it changes routing as well as sharing.
+
+1. Count successors and smooth each row with eight observations drawn
+   from the overall token frequencies. Calculate log conditional probability
+   relative to the unigram prior. A fixed-seed low-rank decomposition of
+   the row-centered matrix gives 80 coordinates. Another 24 come from
+   positive pointwise mutual information at distances 2 through 16.
+   Leave 16 coordinates for retrieved information and eight for markers
+   and other scalar features.
+2. Head 0 prefers the preceding position and compares successor profiles
+   on previous keys and context profiles on current keys. It writes a
+   short summary of earlier tokens and some contextual information.
+   Head 1 decays more slowly with distance and reads boundary markers
+   and similar predecessor profiles. Its main write is contextual.
+   The comparisons use fixed coordinate selectors. We have yet to
+   establish an intertwining relation for them.
+3. Construct paired positive and negative ReLU detectors along 40
+   principal directions of the embeddings and 24 register/marker axes.
+   Write them back with different gains for the two signs.
+4. Accumulate state cross-products in one forward sweep. Solve a ridge
+   system for the vocabulary matrix with the smoothed log ratios as
+   targets. Add log unigram bias. A separate pointer compares 64
+   coordinates with earlier predecessor states and contributes mass to
+   the tokens that followed them. No gradient steps, prediction-driven
+   adjustments or Daughter checkpoint weights enter the calculation.
+
+## What came out
+
+Each generator received the same eight prompts with four seeds each,
+128 new tokens per draw, and matched Gumbel noise. We excluded the opening
+and last lines from style scores. Known words are exact matches to the
+construction vocabulary. This credits real words used in the wrong place
+and penalizes legitimate unseen words. Bits per character (BPC, lower is
+better) score the held-out normalized text under its canonical BPE encoding.
+Every target counts once. Transformer evaluation carries 32 tokens of
+overlap at chunk boundaries. Generation uses a sliding 128-token window.
+
+| Generator | BPC | Known words | Words per nonempty line |
+|---|---:|---:|---:|
+| Held-out Whitman | — | 95.58% | 11.09 |
+| Smoothed bigram | 2.245 | 82.18% | 9.17 |
+| Smoothed trigram | 2.271 | 86.36% | 9.51 |
+| One structural pass | 2.332 | 75.48% | 7.66 |
+| Separate specialized passes | 2.345 | 74.57% | 6.97 |
+| Shared loop | 2.352 | 74.07% | 7.18 |
+| Shared loop without FF writes | 2.346 | 74.34% | 7.15 |
+| Shared loop without pointer | 2.386 | 74.55% | 6.97 |
+
+The first two loop draws open with “i see the indomingly omfor pressing
+the future,” and “i hear you i,”. The prompts supplied “i see” and
+“i hear”. Recognizable phrases coexist with broken words. We have partial
+lexical coherence. The pointer helped BPC. The second pass and FF writes
+showed no advantage here.
+
+**Structure.** Count adjacent nonempty lines with the same first two
+words and different full word sequences. Whitman has 66 of 801 pairs.
+The loop has 0 of 223. None of the generators produced an eight-word
+sequence matching construction text in the scored lines. Held-out
+Whitman has 33 matching eight-word windows. The style test does not
+require verbatim copying, and the results give little evidence of
+Whitman's characteristic parallel openings.
+
+**Continuity.** We built an independent word-level measure from the
+construction poems. Exclude the 100 most common words and words seen
+fewer than four times. Represent each remaining word by the other words
+that share its verse lines, weighted by inverse line frequency and
+normalized. For each neighboring pair, remove words shared by both lines,
+sum the remaining profiles on each side and take their cosine. Omit
+pairs missing either side. Shuffle lines within each poem or draw 100
+times and repeat. This keeps the subject matter available while changing
+the order.
+
+| Source | Eligible pairs | Adjacent cosine | Shuffled mean | Shuffled 95th percentile |
+|---|---:|---:|---:|---:|
+| Held-out Whitman | 761 | .1726 | .1656 | .1678 |
+| Loop | 99 | .1343 | .1355 | .1427 |
+
+Whitman's adjacent lines have a small advantage even after removing
+direct repetition. The loop has none detectable here. Only 99 of its
+223 pairs qualified. Short draws and broken words limit sensitivity.
+This measures local association. It cannot certify that a thought
+develops or that an action makes sense. A useful follow-up would compare
+length-matched stretches of real verse with shuffled and generated verse
+in a blind reading.
+
+## The limitation to address next
+
+The decoder target depends only on the **last token**. Every occurrence
+of “the” asks the readout to recover the same successor distribution,
+even when attention retrieved different information. The pointer can
+still exploit the prefix. The vocabulary solve rewards ignoring much of
+it. That design makes it unsafe to blame recurrence for the result.
+
+Next, keep the loop fixed and tally continuations conditional on both the
+token and a preceding structural feature, such as whether this is a line
+opening or a repeated phrase. Compare against the same counts with that
+feature shuffled. This would give the readout a reason to use context
+without introducing a prediction-error feedback loop.
