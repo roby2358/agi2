@@ -1,0 +1,5 @@
+/scores
+/depth
+/balanced
+/samples
+/quit
