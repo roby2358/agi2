@@ -1,0 +1,34 @@
+{
+  "words": 12386,
+  "states": 7674,
+  "decisions": 15716352,
+  "errors": 0,
+  "max_state_error": 2.0250467969162855e-13,
+  "held_unavailable": 411,
+  "original": {
+    "words": 1832,
+    "known_pct": 74.07205240174673,
+    "words_per_line": 7.184313725490196,
+    "pairs": 223,
+    "parallel": 0,
+    "repeated": 0,
+    "copied_8grams": 0,
+    "eligible": 99,
+    "cosine": 0.13429228161471943,
+    "shuffled_mean": 0.13545976757376837,
+    "shuffled95": 0.14272134461238023
+  },
+  "lexical": {
+    "words": 1464,
+    "known_pct": 100.0,
+    "words_per_line": 7.664921465968586,
+    "pairs": 159,
+    "parallel": 1,
+    "repeated": 0,
+    "copied_8grams": 0,
+    "eligible": 78,
+    "cosine": 0.1157746026967574,
+    "shuffled_mean": 0.11488986461067605,
+    "shuffled95": 0.1222743897221958
+  }
+}
