@@ -1,0 +1,7 @@
+/calibration
+/scores
+/grid
+/balanced
+/grid balanced
+/fine
+/quit
