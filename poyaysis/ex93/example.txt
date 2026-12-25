@@ -1,0 +1,8 @@
+/scores
+/roles
+/char 我
+/char 風
+/char 月
+/char 雨
+/balanced
+/quit
