@@ -1,0 +1,5 @@
+/scores
+/attention
+/balanced
+/compare 今夜的月
+/quit
