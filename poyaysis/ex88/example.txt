@@ -1,0 +1,7 @@
+/scores
+/balanced
+/errors
+/seed 88
+/passes 2
+今夜的月
+/quit
