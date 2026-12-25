@@ -1,0 +1,18 @@
+py := "../../.venv/bin/python"
+export PYTHONPATH := "../ex80/build/deps:../ex80:../ex84:../ex86:../ex93:../ex91:../ex94"
+export OPENBLAS_NUM_THREADS := "1"
+export DAUGHTER_SIM := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+
+cc-build:
+    mkdir -p build
+    just --justfile "$DAUGHTER_SIM/justfile" transpile
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O3 -ffp-contract=off -Wall -Wextra -mavx2 -shared -fPIC -I"$DAUGHTER_SIM/build" packed.c -lm -o build/partial.so
+
+cc-run: cc-build
+    {{py}} precision.py
+
+test: cc-build
+    {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py

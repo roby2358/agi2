@@ -1,0 +1,6 @@
+/recent
+/scores
+/ties
+/balanced
+/ties balanced
+/quit
