@@ -1,0 +1,7 @@
+/scores
+/probe
+/depth
+/samples
+/passes 2
+今夜的月
+/quit
