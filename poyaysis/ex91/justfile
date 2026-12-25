@@ -1,0 +1,14 @@
+py := "../../.venv/bin/python"
+export PYTHONPATH := "../ex90:../ex89:../ex88:../ex80/build/deps:../ex80:../ex84:../ex86"
+export OPENBLAS_NUM_THREADS := "1"
+export DAUGHTER_SIM := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+
+cc-run:
+    mkdir -p build
+    {{py}} study.py
+
+test:
+    {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py
