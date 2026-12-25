@@ -1,0 +1,18 @@
+py := "../../.venv/bin/python"
+export PYTHONPATH := "../ex80/build/deps:../ex80:../ex82"
+export OPENBLAS_NUM_THREADS := "1"
+
+cc-families:
+    {{py}} families.py
+
+test:
+    {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py
+
+cc-recognition:
+    {{py}} recognition.py
+
+cc-swap:
+    {{py}} swap.py
