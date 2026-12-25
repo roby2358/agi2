@@ -1,0 +1,17 @@
+py := "../../.venv/bin/python"
+export PYTHONPATH := "../ex80/build/deps:../ex80:../ex84"
+export OPENBLAS_NUM_THREADS := "1"
+
+cc-signed:
+    mkdir -p build
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O3 -ffp-contract=off -shared -fPIC signed.c -o build/signed.so
+
+cc-compose: cc-signed
+    just --justfile ../ex80/justfile cc-bridge
+    {{py}} compose.py
+
+test: cc-signed
+    {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py

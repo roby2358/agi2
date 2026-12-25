@@ -110,3 +110,25 @@ cc-slot-units:
 
 cc-export-ff:
     PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} export_ff.py
+
+cc-floor:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} floor.py
+
+simdir := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+
+cc-bridge:
+    mkdir -p build
+    just --justfile "{{simdir}}/justfile" transpile
+    {{cc}} -mavx2 -shared -fPIC -I"{{simdir}}/build" bridge.c -lm -o build/bridge.so
+
+cc-common: cc-bridge
+    PYTHONPATH=build/deps:../ex84 OPENBLAS_NUM_THREADS=1 {{py}} common_scores.py
+
+cc-boundaries: cc-bridge
+    PYTHONPATH=build/deps:../ex84 OPENBLAS_NUM_THREADS=1 {{py}} boundaries.py
+
+cc-head-controls: cc-bridge
+    just cc-head-report
+
+cc-head-report:
+    DAUGHTER_SIM="{{simdir}}" PYTHONPATH=build/deps:../ex84:../ex86 OPENBLAS_NUM_THREADS=1 {{py}} head_report.py

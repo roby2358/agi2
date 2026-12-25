@@ -1739,3 +1739,154 @@ other units carry position jointly or whether the most important writes
 serve a different function. The alphabet differs from the prior test,
 so compare interventions within each run. See slot_units.json for
 paired intervals and test/test_slot_units.py for checkpoint parity.
+
+## Common evaluation after ex84
+
+The two-character table agrees with Daughter at 66.19% of 12,288 positions
+in 192 sampled poems. We keep the 4,154 misses fixed across strategies.
+At 1,536 of those positions, removing both second-layer attention heads
+from Daughter also changes its choice. These subsets help distinguish a
+good local guess from a prediction sensitive to that attention update.
+Other mechanisms can still solve either subset.
+
+| Strategy | All | Table misses | Both miss | Mean TV on table misses |
+|---|---:|---:|---:|---:|
+| Corrected first layer | 89.10% | 80.04% | 70.12% | .0947 |
+| Combined | 87.48% | 77.88% | 63.48% | .1103 |
+| Discrete | 82.58% | 65.19% | 47.14% | .1550 |
+| ex84 rank 64 with original first layer | 96.29% | 92.61% | 82.29% | .0300 |
+
+Use `/common` and `/balanced` for saved results, `/compose` and `/gains`
+for [ex85](../ex85/NOTES.md). Balanced inputs permute eight copies of
+every vocabulary character over 48 sequences. TV is half the L1 distance
+between next-character distributions. All comparisons use identical prefixes.
+
+For an attention write A, approximation B, ex84 state basis U and frozen
+mean write m, sum squared norms over each subset. Local normalized error
+is ||(B−A)U|| / ||(A−m)U||. Skill is one minus its square. Capture is
+||(A−m)U||² / ||A−m||². Local A uses the same incoming state as B.
+Original skill instead compares B with the write from Daughter's own
+state. Only a program operating on projected input alone gets a
+commutation test from the local comparison. For the contextual lookup,
+which can inspect token identities, this measures projected write error.
+
+Run `just cc-common` with ex80 dependencies, ex76 checkpoint, AVX2 and
+the sibling daughter-eim1-simd checkout (tested at cbffb63, override
+with DAUGHTER_SIM). The adapter checks exact states, writes and probabilities
+against Python and replays two sequences per mode and corpus at the
+intervention boundary. The saved common.json includes all subset metrics.
+
+## Restoring one component at a time after ex85
+
+The C simulator now defaults to `intertwined`. That is ex85's **signed**
+arm. The simulator calls ex85's **full** arm `discrete`. The name
+`intertwined` in the original ex85 report refers to an earlier stage
+with dense products. We retain the original reports and labels for
+reproducibility. The first layer uses 16 groups with exceptions.
+
+On the 4,154 poem table misses, substituting the original first-layer
+attention alone gained **14.11 percentage points** in the default
+program. The 95% paired sequence bootstrap interval was +12.63 to
++15.66. The two feed-forward replacements each changed agreement by
+at most 0.10 points. This tests arithmetic fidelity. The learned
+feed-forward functions could still be essential.
+
+| Restore just this component | Intertwined agreement | Discrete agreement |
+|---|---:|---:|
+| No change | 78.14% | 65.36% |
+| Attention 0 | 92.25% | 74.00% |
+| FFN0 | 78.09% | 65.36% |
+| Attention 1 | 80.04% | 66.61% |
+| FFN1 | 78.24% | 65.38% |
+| Neural copy pointer | Already active | 77.15% |
+| Original vocabulary readout | Already active | 65.50% |
+
+Each intervention restores a computation on the input it actually
+receives, at every position. The effects need not add. Restoring
+attention 0 also raised intertwined agreement from 52.74% to 88.19%
+on the 1,185 balanced table misses. The exact first layer recovered
+much more of the behavior than restoring the dense second-layer heads.
+
+The signed rank-64 operator scored .9892 on the local projected write
+test with .7424 capture and .8956 skill against the original run.
+The input to this operator already differed from Daughter by .2639
+in relative residual norm. The first place to inspect is the split
+between grouped scores and grouped values in attention 0. This study
+does not distinguish those two sources of error.
+
+### Inspect the boundary
+
+Use `just cc-boundaries` with the updated sibling simulator to rebuild
+the bridge and regenerate boundaries.json. The old ex85 lookup paths
+remain internal controls in the bridge. The adapter checks the public
+programs against the instrumented execution, then the tests compare
+agreement, TV and geometry with ex85. Run `just cc-test` to verify.
+
+* `/intertwiner` shows the new programs, projected errors, capture
+  and agreement together. `/common` and `/compose` keep the old controls.
+* `/restore` or `/restore balanced` shows the one-component interventions.
+  Each gain is relative to its unmodified program. As in ex84, the
+  paired bootstrap resamples whole sequences 2,000 times.
+* `/boundaries` or `/boundaries balanced` measures the residual stream
+  after each operation on table misses. The score is the norm of the
+  difference from the exact state divided by the exact state's norm
+  across that subset. All programs start with the same embedding.
+  Each output becomes the next operation's input.
+* `/trace ~春風吹過山，秋雨` runs a fresh prompt using the compiled bridge.
+  It reports the final position's relative errors, top choice and TV.
+  Here restoring attention 0 reduced TV from .2107 to .0512 even
+  though both programs chose 。. This command needs `just cc-bridge`
+  and the ex76 Python dependencies. Saved reports work without rebuilding.
+
+See [the simulator derivation](https://github.com/roby2358/daughter-eim1-simd/blob/main/INTERTWINER.md)
+for the exact maps and their interpretation.
+
+## Ex86 follow-up · Where a head looks and what it writes
+
+A first-layer head scores source positions with queries and split keys.
+It returns a weighted sum of the source characters' projected values.
+We can restore either operation independently for either head. The
+`exact-values` reference keeps the simulator's grouped scores and
+exceptions. It retrieves all original value vectors after the output
+projection. It costs more than the 32 value exceptions in the simulator.
+
+| Restored component | All poem positions | Poem table misses | Balanced table misses |
+|---|---:|---:|---:|
+| None | 88.88% | 79.00% | 53.38% |
+| Both heads' scores | 89.22% | 79.42% | 54.23% |
+| Head 0 values | 92.37% | 83.71% | 76.65% |
+| Head 1 values | 91.36% | 84.08% | 57.14% |
+| Both heads' values | 95.41% | 90.21% | 82.63% |
+| Both heads in full | 96.39% | 92.15% | 89.05% |
+
+These are the [ex86](../ex86/NOTES.md) sequences and masks, including
+4,077 poem and 1,169 balanced table misses. The paired gain from restoring
+head 1 values instead of head 0 was +0.37 points on poem misses (95%
+sequence bootstrap interval −0.91 to +1.58). The corresponding difference
+on balanced misses was −19.50 points (−22.29 to −16.75). The shuffled
+control changes both character frequencies and order. It cannot isolate
+rarity, grammatical structure or any particular semantic category.
+
+Direct inspection gives a second check. On poem misses the approximate
+heads chose the same highest-weight source as the original heads 97.60%
+and 86.22% of the time respectively. Mean attention TV was .0352 and
+.0540. Relative error in the weighted write was .4308 and .6167.
+Restoring the scores alone left errors of .4237 and .6089. Restoring
+the values alone reduced them to .1044 and .1513. Write error divides
+the norm of the difference by the norm of the original head write over
+the whole subset. A small top-choice effect can coexist with different
+attention patterns.
+
+Use `/addressing`, `/values` and `/heads` in the REPL. Append
+` balanced` to switch datasets. `/exceptions` lists selected value
+characters. `/exceptions 雨` shows which ordered pairs use exact scores
+in the shipped masks. Selection indicates a budget allocation, not a
+proof that a character needs an exception.
+
+Run `just cc-head-controls` to rebuild the adapter and results, or
+`just cc-head-report` with a current bridge. Python recomputes the
+two attention maps and their writes, then sends their sum to the C
+simulator before FFN0. Both signed feed-forward networks, the rank-64
+second-layer heads and the neural pointer stay fixed. The unmodified
+path is checked against C probabilities. The four joint controls
+are checked against ex86 in `just cc-test`.

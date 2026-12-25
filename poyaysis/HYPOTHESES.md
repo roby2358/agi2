@@ -306,6 +306,33 @@ Ex80 tested the distinction in a second reconstruction. Starting at
 Grouping only the values left 66.64%. Hypothesis 14 examines a separate
 path that can recover an exact character once a position is selected.
 
+**Different operations may need different abstractions.** Call the
+map that preserves source selection $F_{\text{address}}$ and the map
+that preserves the contribution of a selected source $F_{\text{value}}$.
+For example, two names might fill the same grammatical role. We could
+score their positions alike when looking for a borrower. To say who
+borrowed the book, we still have to distinguish the names somewhere.
+
+[Ex86](ex86/NOTES.md) tested this distinction with 16 groups. On
+4,077 poem positions where the two-character baseline failed, restoring
+the original first-layer scores raised agreement from 79.00% to 79.42%.
+Restoring the original values alone raised it to 90.21%. Reranking
+exceptions by downstream loss at the original budget did not improve
+agreement. The exact-value control uses more information.
+
+[Ex80](ex80/NOTES.md#ex86-follow-up--where-a-head-looks-and-what-it-writes)
+found that both heads contributed on poems. Restoring values separately
+gained 4.71 and 5.08 percentage points. Head 0 mattered much more on
+shuffled, frequency-balanced input. These results locate a loss in the
+reconstruction. They leave open which distinctions the learned vectors
+encode and whether two compact maps can preserve them.
+
+**Next test.** Keep the score approximation fixed. For each head,
+compress the difference between each character's value and its group
+mean. Compare independent and shared bases at equal storage cost.
+Measure write error and next-character agreement against the
+exact-value control on both poems and balanced inputs.
+
 **Test.** Repeat the Tim and Jo role reversals with four interventions.
 Group queries and keys only, values only, both, or neither. Then isolate
 the residual and copy paths. If grouping values selectively breaks

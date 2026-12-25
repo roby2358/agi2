@@ -1,0 +1,11 @@
+/floor
+/balanced
+/poems
+/random
+/ranks
+/wide
+/hanzi
+/random
+/ranks
+/wide
+/quit

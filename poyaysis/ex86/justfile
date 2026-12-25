@@ -1,0 +1,24 @@
+py := "../../.venv/bin/python"
+sim := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+export PYTHONPATH := "../ex80/build/deps:../ex80:../ex84"
+export OPENBLAS_NUM_THREADS := "1"
+export DAUGHTER_SIM := sim
+
+cc-bridge:
+    mkdir -p build
+    just --justfile "{{sim}}/justfile" transpile
+    sed -E 's/static const unsigned char (pair_exception|value_exception)/static unsigned char \1/' "{{sim}}/build/daughter.c" >build/daughter.c
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O3 -mavx2 -ffp-contract=off -shared -fPIC -Ibuild -I"{{sim}}/build" masks.c -lm -o build/masks.so
+
+cc-rank:
+    mkdir -p build
+    {{py}} rank.py
+
+cc-evaluate: cc-bridge
+    {{py}} examine.py
+
+test:
+    {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py
