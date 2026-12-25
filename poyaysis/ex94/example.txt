@@ -1,0 +1,5 @@
+/scores
+/reads
+/balanced
+/reads balanced
+/quit
