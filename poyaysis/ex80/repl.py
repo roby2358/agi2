@@ -11,6 +11,7 @@ os.chdir(here)
 python = here.parents[1] / ".venv/bin/python"
 if python.exists() and Path(sys.prefix) != python.parent.parent:
     os.execv(python, [str(python), *sys.argv])
+from feedforward import HELP, report
 from evaluate import read, ensemble, run, np
 from refine import trace
 
@@ -62,6 +63,7 @@ if __name__ == "__main__":
     print(
         "+ Enter a prompt starting with ~. /roles compares head policies, /original restores the original comparison, /quit exits."
     )
+    print("+", HELP)
     while True:
         try:
             text = input("> ").strip()
@@ -69,6 +71,11 @@ if __name__ == "__main__":
             break
         if text == "/quit":
             break
+        if report(text):
+            continue
+        if text.startswith("/") and text not in ("/roles", "/original"):
+            print("+ /roles  /original  /quit ", HELP)
+            continue
         if text in ("/roles", "/original"):
             roles = text == "/roles"
             if roles and not all(

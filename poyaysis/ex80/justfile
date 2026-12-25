@@ -107,3 +107,6 @@ cc-opening:
 
 cc-slot-units:
     PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} slot_units.py
+
+cc-export-ff:
+    PYTHONPATH=build/deps OPENBLAS_NUM_THREADS=1 {{py}} export_ff.py

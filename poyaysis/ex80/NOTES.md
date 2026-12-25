@@ -1,6 +1,58 @@
 # ex80 · Which mistakes can we repair?
 
-## Current simulator · 16 groups
+## What the feed-forward layers contribute
+
+The workbench now reads the saved ex81–83 results. Enter `/ff` for
+signed arithmetic, `/routes` for compression, `/pairs` for held-out
+sign prediction and `/families` for the five selected neighborhoods.
+Try `/unit 1 58`, `/effects`, `/cues` and `/swap` together. These commands
+use recorded experiments. The earlier prompt comparisons below are
+still available with `/original` and `/roles`.
+
+**Arithmetic.** [Ex81](../ex81/NOTES.md) replaces all four feed-forward
+matrix products with signed routing, accumulation and scaling. With
+31 levels the replacement preserved 99.504% of the earlier discrete
+simulator's top choices on 12,288 positions. We chose that operating
+point for discrete inference. Keep the original matrices for calibration
+and the other three modes. The three partitions of FFN0's write were
+selected using induction, pronoun and structure probes. Ordinary edits
+evoked similar responses. The partitions are numerical groups, and
+their labels remain hypotheses.
+
+**Routing.** [Ex82](../ex82/NOTES.md) recovered 96.02% of seven-level
+routes with 256 local patterns, even after shuffling. We therefore
+retain individual routes. A stronger clue came from pairs of output
+columns. The signs of their writes agree more frequently than chance
+on held-out coordinates after accounting for their relative direction.
+
+**Recognition and expression.** [Ex83](../ex83/NOTES.md) confirmed the
+effect with original weights. In FFN1, unit 58 responds to pronoun-group
+characters (r = +.666), while its closest output neighbor 123 responds
+negatively (−.228). Keeping 58's recognition and borrowing 123's output
+direction reduced mean TV from .00528 for silence to .00383. Borrowing
+123's recognition increased it to .00863. The reverse output substitution
+had no clear benefit. Keep swaps diagnostic and preserve the original
+neuron identities in generation.
+
+Run `just cc-export-ff` for the simulator's feedforward.json. It contains
+ex81's FFN0 partition and the ex83 training-split activation RMS ratio
+for units 58 and 123. The normalizers are derived from each unit's
+reported write strength and the norm of its checkpoint output column.
+The discrete pointer reads token IDs directly, so use exact mode to
+test causal effects on neural pointer alignment.
+
+### Standalone C verification
+
+The integrated 31-level program matched exact Daughter on 10,190 of
+12,288 poem positions (82.93%) and 2,323 of 3,072 balanced positions
+(75.62%). Mean poem TV was 0.12224. The dense discrete version below
+had one fewer top match and slightly lower TV. Treat this as preserved
+fidelity. In the simulator, `/ablate PROMPT` isolates the arithmetic
+change in its last two rows. `/ff PROMPT`, `/unit 1 58 PROMPT` and
+`/swap PROMPT` calculate live results for a prefix. The swap command
+uses the original neural model, independently of the generation mode.
+
+## Earlier simulator · 16 groups and dense feed-forward layers
 
 The Marimo notebook starts at the uniform 16-group cut. Run
 `just cc-export-groups` with the fit data and checkpoint to reproduce

@@ -1,3 +1,9 @@
+/ff
+/routes
+/pairs
+/families
+/unit 1 58
+/swap
 ~我愛你，你愛我。我愛
 ~今夜的月
 /quit
