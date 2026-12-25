@@ -1,0 +1,17 @@
+sim := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+py := "../../.venv/bin/python"
+
+build:
+    just --justfile "{{sim}}/justfile" transpile
+    mkdir -p build
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O2 -mavx2 -ffp-contract=off -I"{{sim}}/build" probe.c -lm -o build/probe
+
+cc-factors: build
+    OPENBLAS_NUM_THREADS=1 {{py}} factors.py "{{sim}}"
+
+test: build
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O2 -mavx2 -ffp-contract=off -I"{{sim}}/build" test/check.c -lm -o build/check
+    OPENBLAS_NUM_THREADS=1 {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py

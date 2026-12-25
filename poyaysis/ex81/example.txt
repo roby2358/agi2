@@ -1,0 +1,5 @@
+/scores
+/controls
+/group 33
+/trace 0 今夜的月
+/quit
