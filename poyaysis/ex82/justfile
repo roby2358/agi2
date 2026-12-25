@@ -1,0 +1,14 @@
+sim := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+py := "../../.venv/bin/python"
+
+build:
+    just --justfile ../ex81/justfile build
+
+cc-routes: build
+    OPENBLAS_NUM_THREADS=1 {{py}} routes.py "{{sim}}"
+
+test:
+    OPENBLAS_NUM_THREADS=1 {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py
