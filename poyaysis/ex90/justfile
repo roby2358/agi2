@@ -1,5 +1,5 @@
 py := "../../.venv/bin/python"
-export PYTHONPATH := "../ex89:../ex88:../ex80/build/deps:../ex80:../ex84:../ex86"
+export PYTHONPATH := "../ex89:../ex88:../ex80/build/deps:../ex80:../ex84:../ex86:../ex91"
 export OPENBLAS_NUM_THREADS := "1"
 export DAUGHTER_SIM := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
 
@@ -8,6 +8,7 @@ cc-structural:
     just cc-run
     just cc-dynamics
     just cc-probe
+    just cc-recent
 
 cc-run:
     mkdir -p build
@@ -24,3 +25,6 @@ cc-dynamics:
 
 cc-probe:
     {{py}} probe.py
+
+cc-recent:
+    {{py}} recent.py

@@ -6,7 +6,7 @@ import sys
 import os
 
 ROOT = Path(__file__).resolve().parent
-HELP = "/scores  /balanced  /depth  /probe  /samples  /passes 2  /seed 90  /quit  or enter a poem opening"
+HELP = "/recent  /model H|recent|near  /scores  /balanced  /depth  /probe  /samples  /passes 2  /seed 90  /quit  or enter a poem opening"
 
 
 def show(dataset):
@@ -38,11 +38,30 @@ def depth(data, samples):
         )
 
 
-def poem(text, passes, seed):
+def recent():
+    path = ROOT / "recent.json"
+    if not path.exists():
+        print("+ Run just cc-recent first.")
+        return
+    print(
+        "+ Near fits individual targets. Far fits group targets. Recent and oldest use both."
+    )
+    print(
+        "+ Corpus    Loop       All    Miss   Both    TV     Miss gain vs H [95%] in points"
+    )
+    for corpus, rows in json.loads(path.read_text()).items():
+        for name, row in rows.items():
+            gain, lo, hi = [100 * x for x in row.get("vs_H", [0, 0, 0])]
+            print(
+                f"+ {corpus:9} {name:7} {row['all']['top']:6.2%} {row['miss']['top']:6.2%} {row['both']['top']:6.2%} {row['all']['tv']:.4f}  {gain:+.2f} [{lo:+.2f}, {hi:+.2f}]"
+            )
+
+
+def poem(text, passes, seed, artifact):
     import torch
 
     torch.set_num_threads(2)
-    net = torch.jit.load(str(ROOT / "build/structural.pt"))
+    net = torch.jit.load(str(artifact))
     vocab = json.loads((ROOT / "build/vocab.json").read_text())
     codes = {c: i for i, c in enumerate(vocab)}
     if not text.startswith("~"):
@@ -67,6 +86,8 @@ def poem(text, passes, seed):
 
 def main():
     passes, seed = 2, 90
+    models = {"H": "structural", "recent": "recent", "near": "near"}
+    artifact = ROOT / "build/structural.pt"
     data = json.loads((ROOT / "results.json").read_text())
     print("+", HELP)
     while True:
@@ -76,7 +97,24 @@ def main():
             break
         if line == "/quit":
             break
-        if line in ("/scores", "/balanced"):
+        if line == "/recent":
+            recent()
+        elif line.startswith("/model "):
+            name = line[7:].strip()
+            if name not in models:
+                print("+ Use /model H, /model recent or /model near")
+                continue
+            path = ROOT / "build" / (models[name] + ".pt")
+            if not path.exists():
+                print("+ Build H with just cc-structural, then run just cc-recent.")
+                continue
+            artifact = path
+            print(
+                "+ Generation model",
+                name,
+                "· /scores and /depth describe the original experiment",
+            )
+        elif line in ("/scores", "/balanced"):
             show(data["poems" if line == "/scores" else "balanced"])
         elif line == "/probe":
             print("+ Relative errors against ex88 on original inputs except live state")
@@ -112,10 +150,10 @@ def main():
                 print("+ Use 1–32 passes and a nonnegative 63-bit seed.")
         elif not line or line.startswith("/"):
             print("+", HELP)
-        elif not (ROOT / "build/structural.pt").exists():
+        elif not artifact.exists():
             print("+ Run just cc-structural to generate poems.")
         else:
-            poem(line, passes, seed)
+            poem(line, passes, seed, artifact)
 
 
 if __name__ == "__main__":

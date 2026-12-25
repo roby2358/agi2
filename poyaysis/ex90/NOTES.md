@@ -1,5 +1,51 @@
 # ex90 · One recurrent transformation
 
+## Follow-up · Does the recent-quarter rule transfer to a shared loop?
+
+The C simulator in [ex96](../ex96/NOTES.md) can choose original
+first-layer scores and writes by distance. H has no character IDs
+or layer number inside its block. We tested whether it can use
+distance alone to choose between two fitted maps of the live state.
+
+We kept H's FFN, embeddings, position scores and decoder. Using the
+same 192 ex88 calibration traces, we fitted two sets of shared bilinear
+forms and affine value maps. Both use the same second-pass targets.
+For the first pass, **near** targets individual character scores and
+values. **Far** targets grouped scores and rank-eight corrected values.
+Both remain approximations even on the near branch.
+
+**Recent** uses near for the newest quarter of key halves and values
+on every pass. **Oldest** spends the same allowance on the first
+positions. In the previous-key plane the mask applies before shifting
+the score into the following slot. The block sees only the residual
+and the causal position grid. Both sets of maps are evaluated densely,
+so this comparison measures fidelity, without a claim of lower cost.
+
+### Two-pass results on the original ex90 prefixes
+
+| Shared loop | All poems | Poem misses | Balanced misses |
+|---|---:|---:|---:|
+| Original H | 82.10% | 66.65% | 47.19% |
+| Far everywhere | 81.35% | 64.69% | 53.75% |
+| Oldest quarter | 81.51% | 65.40% | 53.32% |
+| Recent quarter | 83.95% | 69.13% | 56.39% |
+| Near everywhere | 84.51% | 70.55% | 57.16% |
+
+Recent beat oldest by 3.72 points on poem misses (paired 95% interval
++2.64 to +4.77). Against H it gained 2.47 points (+1.19 to +3.77).
+Near everywhere beat recent by 1.42 points (+0.59 to +2.25). It also
+needs only one set of forms and value maps. The window helps when
+choosing where to spend detail. Here the simpler option is to fit
+one block to individual targets throughout. H remains the historical
+default. These are exploratory comparisons on previously used inputs.
+
+Run `just cc-structural` from scratch or `just cc-recent` with the
+original ex88 and H builds. Use `/recent` for saved results and
+`/model recent`, `/model near` or `/model H` to switch generation.
+The earlier ex88 teacher remains fixed for these fits. It represents
+the historical exception-based simulator. The public simulator does
+not execute this recurrent experiment.
+
 ## Hypothesis before measurement
 
 One phase-blind block applied twice can match Daughter on at least 80%

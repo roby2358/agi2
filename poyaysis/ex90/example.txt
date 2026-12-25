@@ -1,7 +1,12 @@
+/recent
 /scores
 /probe
 /depth
 /samples
 /passes 2
+今夜的月
+/model recent
+今夜的月
+/model near
 今夜的月
 /quit
