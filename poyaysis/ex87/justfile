@@ -1,0 +1,21 @@
+py := "../../.venv/bin/python"
+export PYTHONPATH := "../ex80/build/deps:../ex80:../ex84:../ex86"
+export OPENBLAS_NUM_THREADS := "1"
+export DAUGHTER_SIM := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+
+cc-values:
+    just --justfile ../ex80/justfile cc-bridge
+    just cc-measure
+
+cc-measure:
+    mkdir -p build
+    {{py}} values.py
+
+test:
+    {{py}} -m unittest discover -s test
+
+repl:
+    ./repl.py
+
+cc-neighbors:
+    {{py}} values.py --neighbors
