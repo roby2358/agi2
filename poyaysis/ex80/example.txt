@@ -1,3 +1,6 @@
+/recency
+/window 64
+/window 9
 /heads
 /addressing
 /values

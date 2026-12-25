@@ -23,7 +23,9 @@ class CommonScores(unittest.TestCase):
     def test_signed_c_matches_ex85(self):
         root = Path(__file__).resolve().parents[1]
         old = json.loads((root.parent / "ex85/results.json").read_text())
-        for corpus, data in json.loads((root / "boundaries.json").read_text()).items():
+        for corpus, data in json.loads(
+            (root / "boundaries_ex85.json").read_text()
+        ).items():
             self.assertEqual(data["counts"], old[corpus]["counts"])
             for new, prior in (
                 ("intertwined", "signed"),
@@ -40,3 +42,19 @@ class CommonScores(unittest.TestCase):
                         self.assertAlmostEqual(
                             row["local"][metric], ref["local"][metric], places=10
                         )
+
+    def test_current_restoration(self):
+        root = Path(__file__).resolve().parents[1]
+        archive = json.loads((root / "boundaries_ex85.json").read_text())
+        for corpus, data in json.loads((root / "boundaries.json").read_text()).items():
+            self.assertEqual(data["counts"], archive[corpus]["counts"])
+            for name in ("intertwined", "discrete"):
+                for subset in data["counts"]:
+                    # Restoring the first attention bypasses the entire new policy.
+                    key = name + "+attention0"
+                    old = archive[corpus]["scores"][key][subset]
+                    restored = data["scores"][key][subset]
+                    self.assertAlmostEqual(restored["tv"], old["tv"], places=10)
+                    self.assertEqual(restored["top"], old["top"])
+                    top = data["scores"][name][subset]["top"]
+                    self.assertAlmostEqual(restored["delta"][0], restored["top"] - top)

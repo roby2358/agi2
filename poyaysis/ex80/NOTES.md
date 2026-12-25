@@ -1,5 +1,64 @@
 # ex80 · Which mistakes can we repair?
 
+## Current simulator · Preserve recent detail
+
+The first two attention heads now decide how much detail to keep
+by distance. For a prefix of length n each spends floor(n/4) exact
+values and floor((2n−1)/4) exact split-key scores on the newest
+sources. With 64 visible tokens, that gives each head 16 individual
+writes and 31 exact scores. A character can move from an individual
+write to a group mean plus a rank-eight correction as the text grows.
+Older positions still compete for attention. The second layer still
+projects into the same 64 coordinates.
+
+* [Ex87](../ex87/NOTES.md) recovered individual differences inside
+  16 groups with eight coordinates per character per head.
+* [Ex93](../ex93/NOTES.md) made exceptions for selected identities.
+  Those lists sent nearly 94% of poem half-scores to exact tables.
+* [Ex94](../ex94/NOTES.md) limited actual reads. Ranking by error beat
+  frequency, but required a detailed priority map.
+* [Ex95](../ex95/NOTES.md) found that breaking ties toward the newest
+  source helped. Giving everything equal priority worked even better.
+* [Ex96](../ex96/NOTES.md) replicated that result. Giving the heads
+  different windows had no clear advantage. Identical windows covered
+  84.9% of head 0's attention mass and 44.7% of head 1's on poems.
+
+### Current first-layer interventions
+
+On ex86's 4,077 poem misses and 1,169 balanced misses we independently
+reconstructed each attention write and verified the combined baseline
+against C. Each row restores only the indicated operations to Daughter's
+original computation. Later layers stay in intertwined mode.
+
+| First attention | All poems | Poem misses | Balanced misses |
+|---|---:|---:|---:|
+| Recent quarter | 93.90% | 87.22% | 86.06% |
+| Exact scores | 95.17% | 89.82% | 86.48% |
+| Exact values | 94.78% | 88.50% | 88.45% |
+| Both exact | 96.39% | 92.15% | 89.05% |
+
+The older exception model benefited most from restoring values.
+With the window, restoring scores gains more on poem misses. On
+balanced misses restoring values still gains more. This changes where
+we should look for further errors.
+
+On the separate ex85 review (4,154 poem misses), the current
+intertwined simulator reached 88.64%. Restoring first attention gained
+3.61 points and restoring second attention gained 3.32. Local projected
+skill stayed at .9898 while projected skill against Daughter's own run
+rose from .9391 to .9726 relative to the rank-eight release. Better
+inputs made the existing second-layer approximation more faithful.
+
+### Inspect and reproduce
+
+Try `/window 64`, `/recency`, `/heads`, `/addressing`, `/values` and
+`/restore`. Run `just cc-head-controls` and `just cc-boundaries` against
+the recent-quarter C checkout, followed by `just cc-test`.
+`head_recent.json` and `boundaries.json` contain the current studies.
+`head_controls.json` and `boundaries_ex85.json` preserve their earlier
+counterparts. The original studies below describe the versions tested
+at the time. `/exceptions` displays the historical masks.
+
 ## What the feed-forward layers contribute
 
 The workbench now reads the saved ex81–83 results. Enter `/ff` for
@@ -1820,7 +1879,7 @@ Use `just cc-boundaries` with the updated sibling simulator to rebuild
 the bridge and regenerate boundaries.json. The old ex85 lookup paths
 remain internal controls in the bridge. The adapter checks the public
 programs against the instrumented execution, then the tests compare
-agreement, TV and geometry with ex85. Run `just cc-test` to verify.
+the archived agreement, TV and geometry with ex85 and verify that restoring the first attention still gives the same endpoint. Run `just cc-test` to verify.
 
 * `/intertwiner` shows the new programs, projected errors, capture
   and agreement together. `/common` and `/compose` keep the old controls.
@@ -1877,10 +1936,10 @@ the norm of the difference by the norm of the original head write over
 the whole subset. A small top-choice effect can coexist with different
 attention patterns.
 
-Use `/addressing`, `/values` and `/heads` in the REPL. Append
+The current `/addressing`, `/values` and `/heads` reports use the new window. Append
 ` balanced` to switch datasets. `/exceptions` lists selected value
 characters. `/exceptions 雨` shows which ordered pairs use exact scores
-in the shipped masks. Selection indicates a budget allocation, not a
+in the archived masks. Selection indicates a budget allocation, not a
 proof that a character needs an exception.
 
 Run `just cc-head-controls` to rebuild the adapter and results, or

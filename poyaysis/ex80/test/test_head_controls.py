@@ -29,9 +29,28 @@ class Controls(unittest.TestCase):
                     for field in ("attention_tv", "same_source"):
                         self.assertTrue(0 <= row[field] <= 1)
 
+    def test_recent(self):
+        root = Path(__file__).resolve().parents[1]
+        old = json.loads((root / "head_controls.json").read_text())
+        for name, data in json.loads((root / "head_recent.json").read_text()).items():
+            self.assertEqual(data["counts"], old[name]["counts"])
+            for subset in data["counts"]:
+                self.assertAlmostEqual(
+                    data["scores"]["both"][subset]["tv"],
+                    old[name]["scores"]["both"][subset]["tv"],
+                )
+            for row in data["scores"].values():
+                self.assertAlmostEqual(
+                    row["gain"][0],
+                    row["miss"]["top"] - data["scores"]["shipped"]["miss"]["top"],
+                )
+
     def test_commands(self):
         for command, expected in [
             ("/heads", "head-1"),
+            ("/window 64", "31 exact key halves"),
+            ("/window 3", "0 exact values"),
+            ("/recency", "94.47%"),
             ("/addressing", "attention TV"),
             ("/values balanced", "exact-values"),
             ("/exceptions 雨", "Queries"),

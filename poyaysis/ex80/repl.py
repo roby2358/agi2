@@ -73,7 +73,7 @@ if __name__ == "__main__":
             break
         if text == "/quit":
             break
-        if text.partition(" ")[0] in ("/heads", "/addressing", "/values", "/exceptions"):
+        if text.partition(" ")[0] in ("/recency", "/window", "/heads", "/addressing", "/values", "/exceptions"):
             head_view.show(text)
             continue
         if report(text):

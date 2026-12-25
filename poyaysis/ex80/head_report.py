@@ -4,7 +4,7 @@ import ctypes as c
 import json
 import numpy as np
 import torch
-from rank import inputs, tables, V
+from rank import inputs, tables, V, SIM
 from common_scores import ROOT, Simulator
 from hard_positions import (
     balanced,
@@ -73,13 +73,40 @@ def maps(m, ids, data, group, i):
     return pair
 
 
+def recent_maps(m, ids, data, group, i):
+    """Independent dense reconstruction of the C recent-quarter rule."""
+    (s, ds), (v, dv) = data
+    basis = torch.tensor(
+        json.loads((SIM / "value_basis.json").read_text())[i], dtype=v.dtype
+    )
+    approx = v[i] + dv[i] @ basis.T @ basis
+    n = ids.size(1)
+    j = torch.arange(n)
+    length = j[:, None] + 1
+    lag = j[:, None] - j
+    slots = (2 * length - 1) // 4
+    q, k = ids[:, :, None], ids[:, None, :]
+    l = 2 * i
+    score = s[l + 1][q, k] + ds[l + 1][q, k] * (2 * lag < slots)
+    prev = k[:, :, :-1]
+    score[:, :, 1:] += s[l][q, prev] + ds[l][q, prev] * (2 * lag[:, 1:] + 1 < slots)
+    score += m.W[f"position.{i}"][:n, :n]
+    a = score.masked_fill(lag < 0, -torch.inf).softmax(-1)
+    b, w = maps(m, ids, data, group, i)[1]
+    local = lag < length // 4
+
+    def retrieve(weights):
+        return (weights * local) @ w + (weights * ~local) @ approx[ids]
+
+    return a, b, [retrieve(a), retrieve(b), a @ w, b @ w]
+
+
 def rel(x, y):
     return float((x - y).norm() / y.norm())
 
 
 def head(m, ids, data, group, i, masks):
-    (a, v), (b, w) = maps(m, ids, data, group, i)
-    writes = [a @ v, b @ v, a @ w, b @ w]
+    a, b, writes = recent_maps(m, ids, data, group, i)
     report = {}
     for k, mask in masks.items():
         report[k] = dict(
@@ -131,7 +158,7 @@ def main():
     result = {}
     for key, ids in (("poems", poems), ("balanced", balanced(86002, 48))):
         result[key] = review(m, ids, data, group, table)
-    output = ROOT / "head_controls.json"
+    output = ROOT / "head_recent.json"
     output.write_text(json.dumps(result, indent=2) + "\n")
 
 
