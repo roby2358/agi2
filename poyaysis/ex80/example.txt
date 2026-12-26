@@ -1,3 +1,6 @@
+/axis 3
+/loops
+/copy24 ~你唱我也
 /descriptors 26
 /themes
 /alignment

@@ -2,6 +2,52 @@
 
 ## Current findings · What the simulator preserves
 
+### Inspecting a copy decision
+
+In the ex80 REPL, try these commands.
+
+```text
+/copy24 ~你唱我也
+/axis 3
+/loops
+```
+
+`/copy24` runs the checkpoint on your prompt. It compares the intact
+pointer, the first 24 paired directions, and all directions except
+number 3. Source indices start at zero. Copy probability is the vote
+from that one position. The final choice combines all copies with the
+vocabulary. The unknown token is excluded from choosing the winner.
+The live command uses ex76 and the dependencies from `just cc-data`.
+The other two commands read saved results.
+
+[Ex80e](ex80e/NOTES.md) and [ex80f](ex80f/NOTES.md) separated the
+space a head reads from the one it writes. The broad first-layer
+head reconstructed held-out differences with 2.01% relative squared
+error at rank 24. The pointer has a related but distinct problem.
+It pairs a query with a split key to score an earlier position.
+
+[Ex80g](ex80g/NOTES.md) kept 24 paired pointer directions. With intact
+upstream states it retained 97.64% of winning positions and 99.24% of
+final choices. The C simulator fits the same construction separately
+on its 768 calibration histories. In the full intertwined path, top
+agreement changed from 94.17% to 94.02% on 12,288 shared prefixes.
+The discrete path keeps its copy rules and full fallback at 86.33%.
+
+[Ex80i](ex80i/NOTES.md) traced the third direction to the character
+preceding a candidate. Replacing 也 with a pronoun shifted that
+direction's contribution by +.539 logits on average. The whole
+pointer shifted by −.847. The direction counteracted part of the
+preference for a matching predecessor. Its effect varied by pronoun.
+Axis numbers belong to the ex80g basis. They need not carry over to
+the separately calibrated C implementation.
+
+[Ex80h](ex80h/NOTES.md) replayed 54 established repetitions. Greedy
+Daughter ended in a loop every time. Sampling at .85 ended in a loop
+481 times in 1,728 replays, including 246 that broke the initial pattern
+first. This is conditional on an existing repetition. It gives no
+general guarantee that retiring a copy vote prevents a terminal loop.
+
+
 Daughter uses an overlapping descriptor for each character twice.
 The input projection helps the model recognize associations and the
 output projection helps it express them. The same character has distinct
@@ -88,7 +134,7 @@ predictions on ordinary poetry, including 34 for 晚.
 The C simulator now calls the learned pointer on its approximate
 normalized states only when the last three tokens match in discrete
 mode. The copy rules resume after a different token. Intertwined stays
-the default and always uses the learned pointer. No change was made to
+the default and uses a rank-24 approximation of the learned pointer. No change was made to
 the shared descriptors or to the rank-64 projection.
 
 | Output | Exact | Discrete before | Discrete now |

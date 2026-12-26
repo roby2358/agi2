@@ -1,11 +1,13 @@
 """Use the same saved probes in the workbench and the smaller REPLs."""
 
+import pointer_view
 from ex80a import repl as checkpoint
 from ex80b import repl as simulation
 
 from ex80c import repl as correction
 
 HELP = (
+    "/copy24 ~PROMPT  /axis N  /loops  "
     "/steer PROMPT [TARGET]  /daughter  /tang  /switches  /streaks  "
     "/descriptors CHAR|ROW  /effects  /writes  /persistence  "
     "/themes  /pairs  /alignment  /edits  /cues  /repeat  /ablate  /before  /moon"
@@ -14,6 +16,8 @@ HELP = (
 
 def report(text):
     command, _, arg = text.partition(" ")
+    if pointer_view.report(command, arg):
+        return True
     if command == "/steer":
         from steering import show
 

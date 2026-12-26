@@ -23,6 +23,57 @@ Python dependencies are NumPy, SciPy and tokenizers. The justfile runs
 These environments share the lockfile and keep separate installations. Weights and all unfiltered draws
 are local in `build/`. See [results.json](results.json) for measurements.
 
+## Try a catalog
+
+```text
+/seed 97
+/catalog i hear the
+/catalog-of i see the
+```
+
+Each command repeats the supplied opening for six lines. It appends
+“the” if needed. The first uses “the X Y-ing” and the second uses
+“the X of the Y”. In a fresh session the first command above gives
+
+> i hear the old rising,<br>
+> i hear the face leaving,<br>
+> i hear the world flowing,<br>
+> i hear the voice going,<br>
+> i hear the life emerging,<br>
+> i hear the camp ascending.
+
+The frame is supplied by the command. The two words in each line are
+selected by the looped model under a constraint. Both slots retire their
+selected words for the remainder of this catalog. Ordinary prompts still
+use the lexical head. The catalog uses the whole-unit D vocabulary
+and [ex97e](ex97e/NOTES.md)'s future write regardless of `/model`.
+Run `just cc-catalog` if those files are missing. The first use compiles
+the slot maps in memory from the construction split.
+
+### What is compiled
+
+[Ex97f](ex97f/NOTES.md) showed that greedy generation could absorb
+a token-level intervention into a longer refrain. Here the repeated
+opening is intentional. We vary the relationship completing each line.
+
+We count two-slot patterns in training poems. We require evidence for
+a noun-like slot after “the” at a phrase boundary. For the action
+slot we use an -ing ending and exclude some obvious false matches.
+These are spelling and context heuristics. “The face leaving” shows
+why they do not guarantee an apt image.
+
+For descriptor rows X and Y and count matrix C, factor Xᵀ C Y as
+U S Vᵀ. A first word reads through U and a second expresses through V.
+The score is the dot product of their projected descriptors. These are
+paired statistical maps, with no claim of an exact intertwining identity.
+The first slot uses model log probability plus log(1 + count).
+The second uses model log probability plus five times the paired score.
+The multiplier is a design choice. Both slots use Gumbel sampling.
+The mask excludes pairs already counted in this frame and words already
+used in either slot or the opening. The rest of each line is fixed.
+This constrains reuse within one catalog. It does not solve looping
+in unconstrained generation.
+
 ## Look at the language first
 
 Here is part of “I Hear America Singing” from

@@ -30,13 +30,25 @@ def main():
     model = load("loop")
     rng = np.random.default_rng(97)
     length = 96
+    catalogs = {}
     print("+ Whitman · lexical head · Enter a line or /help")
     for raw in iter(lambda: input("> " if sys.stdin.isatty() else ""), "/quit"):
         cmd, _, arg = raw.partition(" ")
         if cmd == "/help":
             print(
-                "+ /model loop|untied|local|noff   /length N   /seed N   /inspect TEXT   /lexicon WORD   /quit"
+                "+ /model loop|untied|local|noff   /length N   /seed N   /inspect TEXT   /lexicon WORD   /catalog OPENING   /catalog-of OPENING   /quit"
             )
+        elif cmd in ("/catalog", "/catalog-of"):
+            from catalog import Catalog
+
+            try:
+                if cmd not in catalogs:
+                    catalogs[cmd] = Catalog(cmd)
+                print(catalogs[cmd].draw(arg, rng))
+            except FileNotFoundError:
+                print("+ Run just cc-catalog first.")
+            except ValueError as err:
+                print("+", err)
         elif cmd == "/model" and arg in ("loop", "untied", "local", "noff"):
             model = load(arg)
             print("+", arg)

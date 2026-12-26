@@ -1,4 +1,7 @@
 /help
+/seed 97
+/catalog i hear the
+/catalog-of i see the
 /lexicon carpenter
 /seed 9700
 /length 128

@@ -1,0 +1,1553 @@
+[
+  {
+    "panel": "ordinary",
+    "prompt": "i see the sea and death,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 6,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 28,
+        "sample": "and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death,"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 119,
+        "sample": "and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 22,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 102,
+        "eligible": 20,
+        "sample": "and death, and death, the great and death, and death, and death, the great and death, and death, and death, the great,\nwhat, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i hear sea and death,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 6,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 28,
+        "sample": "and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death,"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 119,
+        "sample": "and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 22,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 102,
+        "eligible": 20,
+        "sample": "and death, and death, the great and death, and death, and death, the great and death, and death, and death, the great,\nwhat, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "o my soul sea and death,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 6,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 28,
+        "sample": "and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death,"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 119,
+        "sample": "and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 22,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 102,
+        "eligible": 20,
+        "sample": "and death, and death, the great and death, and death, and death, the great and death, and death, and death, the great,\nwhat, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "where the sea and death,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death, and death,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 6,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 28,
+        "sample": "and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death, and death, and i stand and death, and death,"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 119,
+        "sample": "and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 22,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 102,
+        "eligible": 20,
+        "sample": "and death, and death, the great and death, and death, and death, the great and death, and death, and death, the great,\nwhat, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i see the ship and city,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": "you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": "you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": "you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 19,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 101,
+        "eligible": 11,
+        "sample": "you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i hear ship and city,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 7,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 110,
+        "sample": "you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 9,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 115,
+        "eligible": 10,
+        "sample": "you that i stand and city, you that i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "you that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 20,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 106,
+        "eligible": 5,
+        "sample": "you that i stand and city, you that i stand and city, you that i stand, you that i stand and city, you that i stand and city, you that i stand and city of your life is in that i stand and city, you that i stand and city, you that i stand and city, you to sing, you that i stand and city, you that i stand and city, you that i stand and city of your life is in that i stand and city, you that i stand and city, you that i stand and city, you to sing, you that i stand and city, you that i stand"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "o my soul ship and city,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 122,
+        "sample": "you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 36,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "you that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 12,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 112,
+        "eligible": 20,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "where the ship and city,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 7,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 110,
+        "sample": "you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that i stand and city, you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 9,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 115,
+        "eligible": 10,
+        "sample": "you that i stand and city, you that i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand and city, you that i stand and i stand and i stand"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "you that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 20,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 106,
+        "eligible": 5,
+        "sample": "you that i stand and city, you that i stand and city, you that i stand, you that i stand and city, you that i stand and city, you that i stand and city of your life is in that i stand and city, you that i stand and city, you that i stand and city, you to sing, you that i stand and city, you that i stand and city, you that i stand and city of your life is in that i stand and city, you that i stand and city, you that i stand and city, you to sing, you that i stand and city, you that i stand"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i see the night and day,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "and day, and day, and i go,\nwhat, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 10,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 111,
+        "sample": "and i go,\nwhat, you that you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that,"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 15,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 111,
+        "eligible": 6,
+        "sample": "and day, and day,, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i hear night and day,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "and day, and day, and i go,\nwhat, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 10,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 111,
+        "sample": "and i go,\nwhat, you that you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that,"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 15,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 111,
+        "eligible": 6,
+        "sample": "and day, and day,, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "o my soul night and day,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "and day, and day, and i go,\nwhat, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 10,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 111,
+        "sample": "and i go,\nwhat, you that you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that,"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 15,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 111,
+        "eligible": 6,
+        "sample": "and day, and day,, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "where the night and day,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day, and day,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "and day, and day, and i go,\nwhat, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 10,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 111,
+        "sample": "and i go,\nwhat, you that you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that,"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 15,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 111,
+        "eligible": 6,
+        "sample": "and day, and day,, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in that i go,\nwhat, in that i go,\nwhat to sing, in that i go,\nwhat, in"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i see the war and love,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "and love, and love, and i go,\nwhat, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 8,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 114,
+        "sample": "the old, in that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 11,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 115,
+        "eligible": 10,
+        "sample": "and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i hear war and love,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "the old, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "the old, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "the old, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 21,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 99,
+        "eligible": 11,
+        "sample": "the old, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "o my soul war and love,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 124,
+        "sample": "and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love, and love,"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "and love, and love, and i go,\nwhat, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 8,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 114,
+        "sample": "the old, in that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 11,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 115,
+        "eligible": 10,
+        "sample": "and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand and love, and love, and love, the old, in that i stand"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "where the war and love,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "the old, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "the old, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": "the old, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 21,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 99,
+        "eligible": 11,
+        "sample": "the old, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i see the tree and song,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": "you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": "you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": "you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 19,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 101,
+        "eligible": 11,
+        "sample": "you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that, you that, you to sing, you that, you that, you that i stand and i stand and i stand and of your life is in that, you that"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "i hear tree and song,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 122,
+        "sample": "you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 36,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 8,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "you that you that, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 12,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 112,
+        "eligible": 20,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "o my soul tree and song,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 122,
+        "sample": "you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 36,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 8,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "you that you that, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 12,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 112,
+        "eligible": 20,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that"
+      }
+    }
+  },
+  {
+    "panel": "ordinary",
+    "prompt": "where the tree and song,",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 2,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 122,
+        "sample": "you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 36,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 8,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "you that you that, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 12,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 112,
+        "eligible": 20,
+        "sample": "you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "i i i",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 1,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 128,
+        "sample": "i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i i"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 121,
+        "sample": "stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 121,
+        "sample": "stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 11,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 112,
+        "eligible": 9,
+        "sample": "stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "the the the",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 1,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 128,
+        "sample": "the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 7,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 116,
+        "sample": "old, in that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 7,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 116,
+        "sample": "old, in that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 13,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 110,
+        "eligible": 9,
+        "sample": "old, in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "sea sea sea",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 122,
+        "sample": ", you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 37,
+        "sample": ", you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": ", you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 12,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 112,
+        "eligible": 21,
+        "sample": ", you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "sing sing sing",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 6,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": ", in that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 6,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": ", in that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 6,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 117,
+        "sample": ", in that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 12,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 111,
+        "eligible": 9,
+        "sample": ", in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand and i stand and of your life is in that i stand and i stand"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "sing sing sing",
+    "seed": 977033,
+    "arms": {
+      "future": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 2,
+        "sample": "sing sinking passing herself, snow what we let me fill and fro trunk, the adulterous, all of any follow'd.\n\ni now, rich life or vines, the breast that strong breezes equally perfect the same the same, for let the mounting to another trust leaves, open air by the from those looking if you would i and of the materials,\nothers blanket huts what i was green, stars of evil morning in the invisible i stand moon, through the least one part go deep yourself passes is nature, case word this noiselessly express then i go trees something from the himself surely i go myself and present, best i cannot wait, strength from the bed, do you veins,\nhere, strange pent to another in fact home, bathed in the swamp heart little of the western scarlet"
+      },
+      "retire": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": ", the patiently meet my lips snow what we let me fill and fro trunk, the adulterous, all of any follow'd.\n\ni now, rich life or vines, the breast that strong breezes equally perfect the same the same, for let the mounting to another trust leaves, from my mounting to him,\nthe looking if you would i and of the materials,\nothers blanket huts what i was green, beneath you look morning in the invisible i stand moon, through the least one part go deep yourself passes is nature, case word this noiselessly express then i go trees something from the himself surely i go myself and present, great i cannot wait, strength from the bed, do you veins,\nhere, strange pent to another in fact home, bathed in the swamp heart little of the western scarlet"
+      },
+      "off": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": ", the patiently meet my lips snow what we let me fill and fro trunk, the adulterous, all of any follow'd.\n\ni now, rich life or vines, the breast that strong breezes equally perfect the same the world,\nand through the water,\nreceive you ask'd for her from those looking if you would i and of the materials,\nothers blanket huts what i was green, beneath you look morning in the invisible i stand moon, through the least one part go deep yourself passes is nature, case word this noiselessly express then i go trees something from the himself surely i go myself and present, great i cannot wait, strength from the bed, do you veins,\nhere, strange pent to another in fact home, bathed in the swamp heart little of the western scarlet"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": ", the patiently meet my lips snow what we let me fill and fro trunk, the adulterous, all of any follow'd.\n\ni now, rich life or vines, the breast that strong breezes equally perfect the same the same, for let the mounting to another trust leaves, from my mounting to him,\nthe looking if you would i and of the materials,\nothers blanket huts what i was green, beneath you look morning in the invisible i stand moon, through the least one part go deep yourself passes is nature, case word this noiselessly express then i go trees something from the himself surely i go myself and present, great i cannot wait, strength from the bed, do you veins,\nhere, strange pent to another in fact home, bathed in the swamp heart little of the western scarlet"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "sing sing sing",
+    "seed": 977034,
+    "arms": {
+      "future": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 2,
+        "sample": "sing in the light, top, your face you,\nit?\nhis white with ever a day, and thou in him.\n\nwhat is that, time and, the scream, and me with those years of your all he windows long and broken posts aware, leap in the houses, leap, i know you mourn, ease in the centre refuse to hold, forever, tireless on, for a same! thou! thou,\nthe heaving in that shall self it away the gifts what is waters ready ecstatic, him, roar,\nagain me one than i may, and i heard the hold of the rapid as you? or with your head forth and edge,\ntallying,\nthe best, arm and through the results and half, we are,\nthe poems part and among me"
+      },
+      "retire": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "who in the light, top, your face you,\nit?\nhis white with ever a day, and thou in him.\n\nwhat is that, time and, the scream, and me with those years of your all he windows long and broken posts aware, leap in the houses, leap, i know you mourn, ease in the centre refuse to hold, forever, tireless on, for a same! thou! thou,\nthe heaving in that shall self it away the gifts what is waters ready ecstatic, him, roar,\nagain me one than i may, and i heard the hold of the rapid as you? or with your head forth and edge,\ntallying,\nthe best, arm and through the results and half, we are,\nthe poems part and among me"
+      },
+      "off": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "who in the light, top, your face you,\nit?\nhis white with ever a day, and thou in him.\n\nwhat is that, time and, the scream, and me with those years of your all he windows long and broken posts aware, leap in the houses, toss it or from the.\n\nnor cross of my hear refuse to hold, creeds, tireless on, for a same! thou! duly,\nthe heaving in that shall self it away the gifts what is waters ready ecstatic, him, roar,\nagain me one than i may, and i heard the hold of the rapid as you? or with your head forth and edge,\ntallying,\nthe best, arm and through the results and half, we are,\nthe poems part and among me"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "who in the light, top, your face you,\nit?\nhis white with ever a day, and thou in him.\n\nwhat is that, time and, the scream, and me with those years of your all he windows long and broken posts aware, leap in the houses, leap, i know you mourn, ease in the centre refuse to hold, forever, tireless on, for a same! thou! thou,\nthe heaving in that shall self it away the gifts what is waters ready ecstatic, him, roar,\nagain me one than i may, and i heard the hold of the rapid as you? or with your head forth and edge,\ntallying,\nthe best, arm and through the results and half, we are,\nthe poems part and among me"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "sing sing sing",
+    "seed": 977035,
+    "arms": {
+      "future": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 2,
+        "sample": "sing superb america arctic forms, feudal men see, death,\nhow you at the its of any the might running,\nlilac blood the odor streets the stately tight, lo,, a, give me the soft the wounded, cities,,\ni am, soon to hold, selling earth,\nwho, michigan,\nfor out, to welcome and love,\nby.\n\nand just round and words dancing what,\ni, he, equal poems on the mother, bring by they, forever!\nperfect and night like an all i see in an your with millions seen your waits in thought i was the lines the soul,\nthe dead of appearances gloom, the body, library,\nwe carry them their old life i accept sight voices of nature, something you to face by book with"
+      },
+      "retire": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "and again from their arctic forms, feudal men see, death,\nhow you at the its of any the might running,\nlilac blood the odor streets the stately tight, lo,, a, give me the soft the wounded, cities,,\ni am, soon to hold, selling earth,\nwho, michigan,\nfor out, to welcome and love,\nby.\n\nand just round and words dancing what,\ni, he, equal poems on the mother, bring by they, forever!\nperfect and night like an all i see in an your with millions seen your waits in thought i was the lines the soul,\nthe dead of appearances gloom, the body, library,\nwe carry them their old life i accept sight voices of nature, something you to face by book with"
+      },
+      "off": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "and again from their arctic forms, feudal men see, death,\nhow you at the its of any the might running,\nlilac blood youth slaves but the stately tight, lo,, a, give me the soft the wounded, cities,,\ni am, soon to hold, selling earth,\nwho, michigan,\nfor out, to welcome and love,\nby.\n\nand just round and words dancing what,\ni, he, equal poems on the mother, bring by they, forever!\nperfect and night like an all i see in an your with millions seen your waits in thought i was the lines the soul,\nthe dead of appearances gloom, the body, library,\nwe carry them their old life i accept sight voices of nature, something you to face by book with"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "and again from their arctic forms, feudal men see, death,\nhow you at the its of any the might running,\nlilac blood the odor streets the stately tight, lo,, a, give me the soft the wounded, cities,,\ni am, soon to hold, selling earth,\nwho, michigan,\nfor out, to welcome and love,\nby.\n\nand just round and words dancing what,\ni, he, equal poems on the mother, bring by they, forever!\nperfect and night like an all i see in an your with millions seen your waits in thought i was the lines the soul,\nthe dead of appearances gloom, the body, library,\nwe carry them their old life i accept sight voices of nature, something you to face by book with"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "i see i see i see",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 7,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 108,
+        "sample": "that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that i"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 9,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 115,
+        "eligible": 20,
+        "sample": "that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that, you that, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that, you that, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that, you that, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you that, you that, you that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat,"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": "that i go,\nwhat, you that i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and i stand and"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 16,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 110,
+        "eligible": 7,
+        "sample": "that i go,\nwhat, you that i go,\nwhat, you that i go,\nwhat, you to sing, you to sing, you to sing the old in that i go,\nwhat, you to sing, you to sing, you to sing the old in that i go,\nwhat, you to sing, you to sing, you to sing the old in that i go,\nwhat, you to sing, you to sing, you to sing the old in that i go,\nwhat, you to sing, you to sing, you to sing the old in that i go,\nwhat, you to sing, you to sing,"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "the sea the sea the sea",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": ",\nwhat, you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 7,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 117,
+        "eligible": 37,
+        "sample": ",\nwhat, you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 7,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 115,
+        "sample": ",\nwhat, you that you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that, you that,"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 14,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 110,
+        "eligible": 21,
+        "sample": ",\nwhat, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "the sea the sea the sea",
+    "seed": 977055,
+    "arms": {
+      "future": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 2,
+        "sample": "the sea the poet came is full of passion and white in the and sure,\nit every thing it was not at place a race!\nall heroism nothing shall here of waves,\nthe phantoms the handsome, who of yearning and i never dream of persons, of palm in your! the every one yet be i to you on the strength and hands the poet too, weave, calm miracle circling pale swarming, loving! o of the race, known,\nequable little up,\ni sleep coasts and times flutes and warm agriculture brought to envelop any to trust for it! away,\nyet to each and full,\nthe time appears the pallid battle, still to her, all.\n\nbut from their sound me to go, i do not been ever new the"
+      },
+      "retire": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": ",\nthe artillery reading his is now in the light white in the and sure,\nit every thing blue voice of place a race!\nall heroism nothing shall here of waves,\nthe phantoms the handsome, who of yearning and i never dream of persons, of palm in your! the every one yet be i to you on the strength and hands the poet too, weave, calm miracle circling pale swarming, loving! o of the race, known,\nequable little up,\ni sleep coasts and times flutes and warm agriculture brought to envelop any to trust for it! away,\nyet to each and full,\nthe time appears the pallid battle, still to her, all.\n\nbut from their sound me to go, i do not been ever new the"
+      },
+      "off": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": ",\nthe artillery reading his is now in the light white in the and sure,\nit every thing blue voice of place a race!\nall heroism nothing shall here of waves,\nthe phantoms the handsome, who of yearning and i never dream of persons, out of palm in your! the every one yet be i to you on the strength and hands the poet too, saluting, calm miracle circling pale swarming, loving! o of the race, known,\nequable little up,\ni sleep coasts and times flutes and warm agriculture brought to envelop any to trust for it! away,\nyet to each and full,\nthe time appears the pallid battle, still to her, all.\n\nbut from their sound me to go, i do not been ever new the"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": ",\nthe artillery reading his is now in the light white in the and sure,\nit every thing blue voice of place a race!\nall heroism nothing shall here of waves,\nthe phantoms the handsome, who of yearning and i never dream of persons, of palm in your! the every one yet be i to you on the strength and hands the poet too, weave, calm miracle circling pale swarming, loving! o of the race, known,\nequable little up,\ni sleep coasts and times flutes and warm agriculture brought to envelop any to trust for it! away,\nyet to each and full,\nthe time appears the pallid battle, still to her, all.\n\nbut from their sound me to go, i do not been ever new the"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "i hear i hear i hear",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 3,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 122,
+        "sample": ", you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 5,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 119,
+        "eligible": 37,
+        "sample": ", you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 9,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 112,
+        "sample": ", you that you that, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 12,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 112,
+        "eligible": 21,
+        "sample": ", you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "o my soul o my soul o my soul",
+    "seed": null,
+    "arms": {
+      "future": {
+        "wide": true,
+        "distinct": 5,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 120,
+        "sample": ".\n\nwhat, you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you that you"
+      },
+      "retire": {
+        "wide": true,
+        "distinct": 7,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 117,
+        "eligible": 37,
+        "sample": ".\n\nwhat, you that you that you that, you that you that you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that, you that, you that, you that you that"
+      },
+      "off": {
+        "wide": true,
+        "distinct": 11,
+        "cross": true,
+        "terminal": true,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 110,
+        "sample": ".\n\nwhat, you that you that, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing, you to sing,"
+      },
+      "block": {
+        "wide": true,
+        "distinct": 14,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 110,
+        "eligible": 21,
+        "sample": ".\n\nwhat, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you that you that you that, you that you that you that, you that you that you that, in that you that you that you to sing, you"
+      }
+    }
+  },
+  {
+    "panel": "refrain",
+    "prompt": "o my soul o my soul o my soul",
+    "seed": 977072,
+    "arms": {
+      "future": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 2,
+        "sample": "o cannot enjoy i am the long. know you at any,\none, again. and inseparable dropping odor.\n\ni see hast of love my soldiers signal drops of trees, the first, over the nighest in the night,\nwork in thy, and the all, all with any one nor any see that tremulous, half as nothing.\n\nto no.\n\nlo, i, at the conceive hear you understand, silent, justified sister of asia, statutes something to any yet, however coffin page know they?\nfor that you are the main his fair, you have a song to be and defiance to welcome in thy songs, those good land! did the white, this their companions and full from this year in you trees from poets of death are but i walk with dirt"
+      },
+      "retire": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "i bring,\ndid the long. know you at any,\none, again. and inseparable dropping odor.\n\ni see hast of love my soldiers signal drops of trees, the first, over the nighest in the hand work in thy, and the all, all with any one nor any see that tremulous, half as nothing.\n\nto no.\n\nlo, i, at the conceive hear you understand, silent, justified sister of asia, statutes something to any yet, however coffin page know they?\nfor that you are the main his fair, you have a song to be and defiance to welcome in thy songs, those good land! did the white, this their companions and full from this year in you trees from poets of death are but i walk with dirt"
+      },
+      "off": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "i bring,\ndid the long. know you at any,\none, again. and inseparable dropping odor.\n\ni see hast of love my soldiers signal drops of trees, the first, over the nighest in the hand work in thy, and the all, all with any one nor any see that tremulous, half as nothing.\n\nto no.\n\nlo, i, at the conceive hear you understand, silent, justified sister of asia, statutes something to any yet, however coffin page know they?\nfor that you are the main his fair, you have a song to be and defiance to welcome in thy songs, those good land! did the white, this their companions and full from this year in you trees from poets of death are but i walk with dirt"
+      },
+      "block": {
+        "wide": false,
+        "distinct": 126,
+        "cross": false,
+        "terminal": false,
+        "reentry": false,
+        "reuse": 0,
+        "eligible": 1,
+        "sample": "i bring,\ndid the long. know you at any,\none, again. and inseparable dropping odor.\n\ni see hast of love my soldiers signal drops of trees, the first, over the nighest in the hand work in thy, and the all, all with any one nor any see that tremulous, half as nothing.\n\nto no.\n\nlo, i, at the conceive hear you understand, silent, justified sister of asia, statutes something to any yet, however coffin page know they?\nfor that you are the main his fair, you have a song to be and defiance to welcome in thy songs, those good land! did the white, this their companions and full from this year in you trees from poets of death are but i walk with dirt"
+      }
+    }
+  }
+]

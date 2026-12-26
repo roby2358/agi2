@@ -2,7 +2,10 @@ py := "uv run --locked python"
 export OPENBLAS_NUM_THREADS := "1"
 export RAYON_NUM_THREADS := "1"
 
-cc-build:
+cc-catalog:
+    just --justfile ex97e/justfile cc-build
+
+cc-build: cc-catalog
     {{py}} compile_model.py
     {{py}} lexical.py
 
@@ -13,7 +16,7 @@ cc-run:
 cc-lexical:
     {{py}} measure.py
 
-test:
+test: cc-catalog
     {{py}} -m unittest discover -s test
 
 repl:

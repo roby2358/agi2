@@ -1,0 +1,6 @@
+/scores
+/mode all
+i see the sea and death,
+/mode retire
+/seed 976001
+i see the sea and death,

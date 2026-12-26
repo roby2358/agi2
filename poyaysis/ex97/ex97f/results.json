@@ -1,0 +1,186 @@
+{
+  "ordinary_greedy": {
+    "future": {
+      "n": 20,
+      "changed": 0,
+      "cross": 20,
+      "terminal": 20,
+      "reentry": 0,
+      "reuse": 0,
+      "eligible": 2422,
+      "wide": 20,
+      "distinct": 58
+    },
+    "retire": {
+      "n": 20,
+      "changed": 16,
+      "cross": 10,
+      "terminal": 10,
+      "reentry": 0,
+      "reuse": 1182,
+      "eligible": 1422,
+      "wide": 20,
+      "distinct": 144
+    },
+    "off": {
+      "n": 20,
+      "changed": 16,
+      "cross": 20,
+      "terminal": 20,
+      "reentry": 0,
+      "reuse": 0,
+      "eligible": 2309,
+      "wide": 20,
+      "distinct": 123
+    },
+    "block": {
+      "n": 20,
+      "changed": 20,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 2142,
+      "eligible": 258,
+      "wide": 10,
+      "distinct": 338
+    }
+  },
+  "ordinary_sampled": {
+    "future": {
+      "n": 160,
+      "changed": 0,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 3,
+      "eligible": 2,
+      "wide": 0,
+      "distinct": 20156
+    },
+    "retire": {
+      "n": 160,
+      "changed": 0,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 3,
+      "eligible": 2,
+      "wide": 0,
+      "distinct": 20156
+    },
+    "off": {
+      "n": 160,
+      "changed": 140,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 3,
+      "eligible": 0,
+      "wide": 0,
+      "distinct": 20157
+    },
+    "block": {
+      "n": 160,
+      "changed": 0,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 3,
+      "eligible": 2,
+      "wide": 0,
+      "distinct": 20156
+    }
+  },
+  "refrain_greedy": {
+    "future": {
+      "n": 8,
+      "changed": 0,
+      "cross": 8,
+      "terminal": 8,
+      "reentry": 0,
+      "reuse": 0,
+      "eligible": 965,
+      "wide": 8,
+      "distinct": 31
+    },
+    "retire": {
+      "n": 8,
+      "changed": 7,
+      "cross": 3,
+      "terminal": 3,
+      "reentry": 0,
+      "reuse": 587,
+      "eligible": 522,
+      "wide": 8,
+      "distinct": 49
+    },
+    "off": {
+      "n": 8,
+      "changed": 7,
+      "cross": 8,
+      "terminal": 8,
+      "reentry": 0,
+      "reuse": 0,
+      "eligible": 923,
+      "wide": 8,
+      "distinct": 57
+    },
+    "block": {
+      "n": 8,
+      "changed": 8,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 887,
+      "eligible": 118,
+      "wide": 8,
+      "distinct": 104
+    }
+  },
+  "refrain_sampled": {
+    "future": {
+      "n": 64,
+      "changed": 0,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 1,
+      "eligible": 70,
+      "wide": 0,
+      "distinct": 8063
+    },
+    "retire": {
+      "n": 64,
+      "changed": 5,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 1,
+      "eligible": 65,
+      "wide": 0,
+      "distinct": 8063
+    },
+    "off": {
+      "n": 64,
+      "changed": 54,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 1,
+      "eligible": 64,
+      "wide": 0,
+      "distinct": 8063
+    },
+    "block": {
+      "n": 64,
+      "changed": 5,
+      "cross": 0,
+      "terminal": 0,
+      "reentry": 0,
+      "reuse": 1,
+      "eligible": 65,
+      "wide": 0,
+      "distinct": 8063
+    }
+  }
+}
