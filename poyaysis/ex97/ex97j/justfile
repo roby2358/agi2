@@ -1,0 +1,3 @@
+export OPENBLAS_NUM_THREADS := "1"
+cc-run:
+    uv run --locked python run.py

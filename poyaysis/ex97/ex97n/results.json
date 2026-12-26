@@ -1,0 +1,14 @@
+{
+  "anchor": {
+    "margin": 0.0005082501878481255,
+    "fresh_tokens": 11.25,
+    "duplicate_triples": 0.0,
+    "scored": 16
+  },
+  "rotated": {
+    "margin": -0.017827715197159984,
+    "fresh_tokens": 11.1875,
+    "duplicate_triples": 0.0,
+    "scored": 16
+  }
+}

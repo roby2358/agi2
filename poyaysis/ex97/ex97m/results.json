@@ -1,0 +1,14 @@
+{
+  "future": {
+    "margin": -0.021871059897673652,
+    "fresh_tokens": 11.5,
+    "duplicate_triples": 0.0,
+    "scored": 16
+  },
+  "fuzzy": {
+    "margin": -0.010671548343196599,
+    "fresh_tokens": 11.4375,
+    "duplicate_triples": 0.0,
+    "scored": 16
+  }
+}

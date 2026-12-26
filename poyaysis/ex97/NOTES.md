@@ -23,6 +23,76 @@ Python dependencies are NumPy, SciPy and tokenizers. The justfile runs
 These environments share the lockfile and keep separate installations. Weights and all unfiltered draws
 are local in `build/`. See [results.json](results.json) for measurements.
 
+## Ten soundings for meaning
+
+Whitman can favor words associated with a scene. Keeping track of what
+happens in the scene remains open. The [experimental solver](ex97p/repl.py)
+runs alongside ex97e's future model. The parent REPL stays unchanged.
+
+```sh
+just cc-catalog
+cd ex97p
+cat example.txt | ./repl.py
+just test
+```
+
+Try `/solve i see the sea` and `/solve i see the city`. For the sea,
+“deck” rises from .019% to .248%. For the city, “streets” rises from
+.064% to .236%. In both cases “i see” leads the content list. The
+tokenizer treats “i see the” as one unit, and the association rule
+can reward echoes of its words. The list omits punctuation and
+function-only tokens, which can still win the next draw.
+
+| Study | What we learned |
+|---|---|
+| [g](ex97g/NOTES.md) | Even after removing cue IDs, nearby lines share some vocabulary associations. |
+| [h](ex97h/NOTES.md) | Discounted twelve-line counts won 58.9% against same-poem foils. |
+| [i](ex97i/NOTES.md) | A 48-group approximate intertwiner reduced retrieval to chance. |
+| [j](ex97j/NOTES.md) | A two-step walk offered a weak clue for missing links. |
+| [k](ex97k/NOTES.md) | A single fuzzy vote improved fresh predictions on the exploratory panel. |
+| [l](ex97l/NOTES.md) | Voting repeatedly weakened that gain. |
+| [m](ex97m/NOTES.md) | Better predictions failed to carry the opening reliably into the second half. |
+| [n](ex97n/NOTES.md) | Giving the opening a permanent vote brought late specificity close to zero. |
+| [o](ex97o/NOTES.md) | Extra phrase counts hurt prediction, even alongside the semantic rule. |
+| [p](ex97p/NOTES.md) | On separate poems the gain over future disappeared. New draws showed a small topical shift. |
+
+### What the solver computes
+
+The [shared implementation](ex97g/soundings.py) counts distinct content
+token IDs in nonoverlapping blocks of twelve lines within each construction
+poem. For a pair observed in c of N blocks, with individual counts a and b,
+the link is max(0, log(Nc/ab)) times c/(c+3). Missing and self links are
+zero. For each content candidate, average its links to distinct content
+cues in the last 24 tokens and cap the result at one. Call this support s.
+
+Multiply its transformer probability by exp(4(s−1)), then rescale the
+content pool to its previous mass. With no cues the rule abstains. This
+is a soft constraint on the combined vocabulary and copy distribution.
+It uses corpus tallies, with no gradient updates. The failed group map
+from i plays no role in this decoder.
+
+### Reading the evidence
+
+Run `just cc-run` in each study directory. The D tokenizer discards rare
+words. Line studies keep known content across gaps. Prediction studies
+stop at those gaps, so they disproportionately measure familiar language.
+“Fresh” means an unseen token ID in the visible prefix, which can still
+contain familiar words. Draw files store all sampled suffixes and token
+IDs. The poems in POEM.md were written before each measurement and are
+separate from these draws.
+
+The last panel compares the same target at the same prefix across arms.
+A positive gain means lower surprise. The 19 confirmation poems were
+reserved within this series. Earlier ex97 studies have used the broader
+held corpus. Generation uses paired Gumbel noise and scores the second
+half of each suffix against eight opening descriptors. Reusing the same
+openings limits generalization. Neither test requires an action to make
+sense for a particular actor.
+
+A sharper next test would keep the words fixed and swap who does what.
+Can the model distinguish “the sailor mends the sail” from “the sail
+mends the sailor” after a delay? A bag of cue IDs alone cannot.
+
 ## Separate copy selection from copy strength
 
 Try the same lexical prompt three times.

@@ -1,0 +1,7 @@
+export OPENBLAS_NUM_THREADS := "1"
+cc-run:
+    uv run --locked python run.py
+repl:
+    ./repl.py
+test:
+    uv run --locked python -m unittest discover -s test

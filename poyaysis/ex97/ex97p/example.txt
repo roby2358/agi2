@@ -1,0 +1,7 @@
+/solve i see the sea
+/solve i see the city
+/mode future
+i see the sea
+/mode fuzzy
+i see the sea
+/quit

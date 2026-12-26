@@ -1,0 +1,36 @@
+{
+  "panel": {
+    "all": {
+      "n": 522,
+      "poems": 18,
+      "baseline_bits": 9.714617200068412,
+      "gain_bits": {
+        "phrase": -0.20097741646900796,
+        "combined": -0.19179023287017466
+      }
+    },
+    "fresh": {
+      "n": 214,
+      "poems": 18,
+      "baseline_bits": 12.759750469984352,
+      "gain_bits": {
+        "phrase": -0.07816825774871494,
+        "combined": -0.05232890314345303
+      }
+    }
+  },
+  "draws": {
+    "phrase": {
+      "margin": -0.01021049861570936,
+      "fresh_tokens": 11.0625,
+      "duplicate_triples": 0.0,
+      "scored": 16
+    },
+    "combined": {
+      "margin": -0.004129059731909946,
+      "fresh_tokens": 11.5,
+      "duplicate_triples": 0.0,
+      "scored": 16
+    }
+  }
+}
