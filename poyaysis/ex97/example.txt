@@ -10,4 +10,11 @@ i see
 /model untied
 /seed 9700
 i see
+/model loop
+/inspect i hear the sea, i hear the wind,
+/copy boundary 1
+/inspect i hear the sea, i hear the wind,
+/copy boundary 0.25
+/inspect i hear the sea, i hear the wind,
+/copy native 1
 /quit

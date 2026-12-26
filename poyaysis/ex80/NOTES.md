@@ -2,6 +2,27 @@
 
 ## Current findings · What the simulator preserves
 
+### Where the pointer looks and how much it copies
+
+[Ex80j](ex80j/NOTES.md) removed one paired direction at a time from
+the intact model. On 6,048 shared prefixes, removing direction 1
+changed 1,900 source positions. Removing direction 2 changed 593 final
+characters. In 461 of those 593 cases the top source stayed put.
+
+Try `/axis 2 ~你唱我也` for a live comparison. The model can change
+the proportion assigned to each visible source, the total probability
+of copying, or both. “Shares only” keeps the original total and uses
+the altered proportions. “Mass only” keeps the original proportions
+and uses the altered total. These interventions can overlap. Use
+`/axis 1` for cached counts and `/probe boundary` for contrasts on
+different characters from the same group. Enter `/probe` to list groups.
+
+On the same 6,048 inputs the simulator's independently fitted rank-24
+pointer gave similar results. Removing its direction 1 changed 1,885
+source positions. Removing direction 2 changed 613 final characters.
+The independent measurements support these broad descriptions of
+the first two axes. They do not identify all axes across fits.
+
 ### Inspecting a copy decision
 
 In the ex80 REPL, try these commands.

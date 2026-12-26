@@ -1,13 +1,12 @@
 """Compile a bounded lexical language into a causal head and ReLU maps."""
 
-
 import numpy as np
 from scipy.sparse import csr_matrix
-from scipy.special import softmax
+from scipy.special import softmax, logsumexp, expit
 from tokenizers import Tokenizer
 
 from corpus import BUILD, SPECIAL, START, V, split, words
-from model import T, distribution
+from model import T, distribution, vote_logits
 
 WIDTH = (V - 1).bit_length()
 
@@ -108,12 +107,37 @@ def load_head(tok):
         return LexicalHead(weights)
 
 
-def draw(prompt, model, head, rng, length):
+def votes(history, model, legal, policy="native", odds=1.0):
+    """Pool only legal votes. Position selection cannot change total copy weight."""
+    ids = np.array(history[-T:])
+    scores, copy, maps = vote_logits(ids[None, :], model, True, True)
+    vocab = np.where(legal, scores[0, 0], -np.inf).astype(float)
+    sources = np.where(legal[ids], copy[0, 0], -np.inf).astype(float)
+    shares = np.zeros_like(sources)
+    mass = 0.0
+    if np.isfinite(sources).any():
+        if odds:
+            mass = float(expit(logsumexp(sources) - logsumexp(vocab) + np.log(odds)))
+        if policy == "boundary" and ids[-1] < len(SPECIAL):
+            # At a break, prefer what followed a break over another break.
+            marks = ids < len(SPECIAL)
+            opener = np.r_[False, marks[:-1]] & ~marks
+            sources += np.log(2.0) * (opener.astype(float) - marks)
+        shares = softmax(sources)
+    p = softmax(vocab) * (1 - mass)
+    np.add.at(p, ids, mass * shares)
+    return p, maps, mass, shares
+
+
+def draw(prompt, model, head, rng, length, policy="native", odds=1.0):
     ids = list(prompt)
     for step in range(length + len(head.attention)):
-        p, _ = distribution(np.array([ids[-T:]]), model, True, True)
         legal = head.allowed(ids)
-        scores = np.log(p[0, 0] + 1e-35) + rng.gumbel(size=V)
+        if policy == "native" and odds == 1:
+            p = distribution(np.array([ids[-T:]]), model, True, True)[0][0, 0]
+        else:
+            p = votes(ids, model, legal, policy, odds)[0]
+        scores = np.log(p + 1e-35) + rng.gumbel(size=V)
         token = int(np.argmax(np.where(legal, scores, -np.inf)))
         ids.append(token)
         if step + 1 >= length and head.values[token, -1]:

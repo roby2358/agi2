@@ -1,0 +1,11 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "build/deps:.:ex80g:ex80j"
+cc-run: cc-directions cc-partitions
+cc-partitions:
+    cd .. && uv run --locked python ex80j/partitions.py
+cc-directions:
+    cd .. && uv run --locked python ex80j/directions.py
+test:
+    cd .. && uv run --locked python -m unittest discover -s ex80j/test
+repl:
+    ./repl.py

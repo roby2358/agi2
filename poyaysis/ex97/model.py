@@ -46,15 +46,22 @@ def forward(ids, model):
     return norm(x), attention
 
 
-def distribution(ids, model, pointer, last):
+def vote_logits(ids, model, pointer, last):
     x, maps = forward(ids, model)
     pick = slice(-1, None) if last else slice(None)
     scores = x[:, pick] @ model["read"] + model["bias"]
     scores[..., START] = -np.inf
     if not pointer:
-        return softmax(scores, axis=-1), maps
+        return scores, None, maps
     copy = split_scores(x, *model["pointer"], WIDE)[:, pick] - 8.0
     copy = np.where(ids[:, None, :] == START, -np.inf, copy)
+    return scores, copy, maps
+
+
+def distribution(ids, model, pointer, last):
+    scores, copy, maps = vote_logits(ids, model, pointer, last)
+    if copy is None:
+        return softmax(scores, axis=-1), maps
     joint = softmax(np.concatenate([scores, copy], axis=-1), axis=-1)
     p = joint[..., : scores.shape[-1]]
     np.add.at(

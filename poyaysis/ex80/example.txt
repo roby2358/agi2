@@ -1,3 +1,5 @@
+/probe boundary
+/axis 2 ~你唱我也
 /axis 3
 /loops
 /copy24 ~你唱我也

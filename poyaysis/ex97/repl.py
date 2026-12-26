@@ -5,9 +5,9 @@ import sys
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
 import numpy as np
-from lexical import draw, load_head, tokenizer
+from lexical import draw, load_head, tokenizer, votes
 from corpus import BUILD, START, encode, decode
-from model import T, distribution, load
+from model import T, load
 
 
 def inspect(tok, head, word):
@@ -31,13 +31,32 @@ def main():
     rng = np.random.default_rng(97)
     length = 96
     catalogs = {}
+    policy, odds = "native", 1.0
     print("+ Whitman · lexical head · Enter a line or /help")
     for raw in iter(lambda: input("> " if sys.stdin.isatty() else ""), "/quit"):
         cmd, _, arg = raw.partition(" ")
         if cmd == "/help":
             print(
-                "+ /model loop|untied|local|noff   /length N   /seed N   /inspect TEXT   /lexicon WORD   /catalog OPENING   /catalog-of OPENING   /quit"
+                "+ /model loop|untied|local|noff   /length N   /seed N   /inspect TEXT   /lexicon WORD   /copy native|boundary ODDS   /catalog OPENING   /catalog-of OPENING   /quit"
             )
+        elif cmd == "/copy":
+            if arg:
+                try:
+                    name, value = arg.split()
+                    value = float(value)
+                    if (
+                        name not in ("native", "boundary")
+                        or not np.isfinite(value)
+                        or value < 0
+                    ):
+                        raise ValueError
+                    policy, odds = name, value
+                except ValueError:
+                    print(
+                        "+ Use /copy native|boundary ODDS with a finite nonnegative multiplier."
+                    )
+                    continue
+            print(f"+ Lexical copy {policy}, odds ×{odds:g}")
         elif cmd in ("/catalog", "/catalog-of"):
             from catalog import Catalog
 
@@ -62,21 +81,25 @@ def main():
             except ValueError:
                 print("+ This prefix is outside the construction lexicon.")
         elif cmd == "/inspect":
-            ids = np.array([encode(tok, arg)[-T:]])
-            p, maps = distribution(ids, model, True, True)
-            p *= head.allowed(ids[0])
-            p /= p.sum()
+            ids = encode(tok, arg)[-T:]
+            p, maps, mass, shares = votes(ids, model, head.allowed(ids), policy, odds)
+            print(f"+ Copy mass {mass:.3%} · {policy} · odds ×{odds:g}")
+            if mass:
+                j = int(shares.argmax())
+                print(
+                    f"+ Leading source {j} {tok.id_to_token(ids[j])} · {shares[j]:.2%} of copy votes"
+                )
             for i, a in enumerate(maps):
                 j = int(a[0, -1].argmax())
                 print(
-                    f"+ pass {i//2+1} head {i%2} reads {tok.id_to_token(int(ids[0,j]))} at {j} ({a[0,-1,j]:.1%})"
+                    f"+ pass {i//2+1} head {i%2} reads {tok.id_to_token(int(ids[j]))} at {j} ({a[0,-1,j]:.1%})"
                 )
-            for i in p[0, -1].argsort()[-5:][::-1]:
-                print(f"+ {tok.id_to_token(int(i))} {p[0,-1,i]:.2%}")
+            for i in p.argsort()[-5:][::-1]:
+                print(f"+ {tok.id_to_token(int(i))} {p[i]:.2%}")
         elif cmd.startswith("/"):
             print("+ Try /help")
         else:
-            ids = draw(encode(tok, raw), model, head, rng, length)
+            ids = draw(encode(tok, raw), model, head, rng, length, policy, odds)
             print(decode(tok, ids))
 
 

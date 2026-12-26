@@ -23,6 +23,43 @@ Python dependencies are NumPy, SciPy and tokenizers. The justfile runs
 These environments share the lockfile and keep separate installations. Weights and all unfiltered draws
 are local in `build/`. See [results.json](results.json) for measurements.
 
+## Separate copy selection from copy strength
+
+Try the same lexical prompt three times.
+
+```text
+/inspect i hear the sea, i hear the wind,
+/copy boundary 1
+/inspect i hear the sea, i hear the wind,
+/copy boundary 0.25
+/inspect i hear the sea, i hear the wind,
+/copy native 1
+```
+
+With the local loop build the leading source was the second “i”.
+Its share of copy votes rose from 66.88% to 81.29% while total copy
+probability held at .779%. Quartering the odds left that share intact
+and reduced total copy probability to .196%.
+
+[Ex80j](../ex80/ex80j/NOTES.md) motivated two independent controls.
+`native` uses the original source distribution. `boundary` acts only
+when the last visible token is a break. At that point it doubles the
+relative weight of tokens immediately following breaks, halves the
+weight of breaks themselves, and renormalizes across legal sources.
+Breaks include the start marker, newline, comma, period, exclamation
+and question mark. This is a hand-coded analogue of the boundary
+observation. Whitman uses its own subword tokens and weights.
+
+The number multiplies the odds of copying versus generating, after
+the lexical mask. Zero disables copying. One preserves the total.
+The decoder distribution stays fixed within its share. A source can
+be a word fragment. Repeated occurrences pool their votes. These
+settings apply to ordinary generation and `/inspect`. The two catalog
+commands retain their own model and constraints. Type `/copy` to check
+the setting. The default `native 1` keeps the original generation path.
+This is a control for exploring the mechanism. We have not established
+an improvement in poetic quality.
+
 ## Try a catalog
 
 ```text

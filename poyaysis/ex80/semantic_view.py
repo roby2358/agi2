@@ -7,7 +7,7 @@ from ex80b import repl as simulation
 from ex80c import repl as correction
 
 HELP = (
-    "/copy24 ~PROMPT  /axis N  /loops  "
+    "/copy24 ~PROMPT  /axis N [~PROMPT]  /probe NAME  /loops  "
     "/steer PROMPT [TARGET]  /daughter  /tang  /switches  /streaks  "
     "/descriptors CHAR|ROW  /effects  /writes  /persistence  "
     "/themes  /pairs  /alignment  /edits  /cues  /repeat  /ablate  /before  /moon"

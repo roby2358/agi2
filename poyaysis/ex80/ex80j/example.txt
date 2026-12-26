@@ -1,0 +1,6 @@
+/scores
+/axis 1
+/probe boundary
+/axis 2
+/axis 7
+/axis 24
