@@ -1,0 +1,9 @@
+/help
+/groups 26
+/groups 舟
+/pairs
+/effects
+/writes
+/alignment
+/persistence
+/quit
