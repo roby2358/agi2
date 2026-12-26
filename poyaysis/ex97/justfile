@@ -4,9 +4,14 @@ export RAYON_NUM_THREADS := "1"
 
 cc-build:
     {{py}} compile_model.py
+    {{py}} lexical.py
 
 cc-run:
     {{py}} evaluate.py
+    {{py}} measure.py
+
+cc-lexical:
+    {{py}} measure.py
 
 test:
     {{py}} -m unittest discover -s test

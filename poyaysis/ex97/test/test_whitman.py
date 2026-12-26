@@ -30,6 +30,10 @@ Next
             self.assertTrue(all(l == l.strip() for l in poem.splitlines()))
             self.assertNotIn("the centenarian.\ngive me your hand", poem)
 
+    def test_word_ending_ids(self):
+        endings = [self.tok.id_to_token(i) for i in range(34, 57)]
+        self.assertEqual(endings, [c + "</w>" for c in "etsldygranohwcpkbxmuizf"])
+
     def test_text(self):
         s = "i hear america singing,\n\nthe mason pass'd."
         self.assertEqual(self.tok.get_vocab_size(), V)

@@ -1,8 +1,0 @@
-/help
-/inspect carpenter
-/seed 9700
-i see
-/mode original
-/seed 9700
-i see
-/quit

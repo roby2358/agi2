@@ -1,4 +1,5 @@
 /help
+/lexicon carpenter
 /seed 9700
 /length 128
 i see

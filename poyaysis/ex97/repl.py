@@ -5,24 +5,37 @@ import sys
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
 import numpy as np
-from tokenizers import Tokenizer
-from corpus import BUILD, encode, decode
-from model import T, distribution, generate, load
+from lexical import draw, load_head, tokenizer
+from corpus import BUILD, START, encode, decode
+from model import T, distribution, load
+
+
+def inspect(tok, head, word):
+    ids = [START]
+    for piece in tok.encode(word).ids:
+        ids.append(piece)
+        legal = np.flatnonzero(head.allowed(ids))
+        names = " ".join(tok.id_to_token(int(t)) for t in legal[:12])
+        print(
+            f"+ {tok.id_to_token(piece)} → {len(legal)} choices · {names}"
+            + (" …" if len(legal) > 12 else "")
+        )
 
 
 def main():
-    if not (BUILD / "loop.npz").exists():
+    if not all((BUILD / name).exists() for name in ("loop.npz", "head.npz")):
         raise SystemExit("Run just cc-build first.")
-    tok = Tokenizer.from_file(str(BUILD / "tokens.json"))
+    tok = tokenizer()
+    head = load_head(tok)
     model = load("loop")
     rng = np.random.default_rng(97)
     length = 96
-    print("+ Whitman · Enter a line or /help")
+    print("+ Whitman · lexical head · Enter a line or /help")
     for raw in iter(lambda: input("> " if sys.stdin.isatty() else ""), "/quit"):
         cmd, _, arg = raw.partition(" ")
         if cmd == "/help":
             print(
-                "+ /model loop|untied|local|noff   /length N   /seed N   /inspect TEXT   /quit"
+                "+ /model loop|untied|local|noff   /length N   /seed N   /inspect TEXT   /lexicon WORD   /quit"
             )
         elif cmd == "/model" and arg in ("loop", "untied", "local", "noff"):
             model = load(arg)
@@ -31,9 +44,16 @@ def main():
             length = int(arg)
         elif cmd == "/seed" and arg.isdigit():
             rng = np.random.default_rng(int(arg))
+        elif cmd == "/lexicon" and arg:
+            try:
+                inspect(tok, head, arg.lower())
+            except ValueError:
+                print("+ This prefix is outside the construction lexicon.")
         elif cmd == "/inspect":
             ids = np.array([encode(tok, arg)[-T:]])
             p, maps = distribution(ids, model, True, True)
+            p *= head.allowed(ids[0])
+            p /= p.sum()
             for i, a in enumerate(maps):
                 j = int(a[0, -1].argmax())
                 print(
@@ -44,7 +64,7 @@ def main():
         elif cmd.startswith("/"):
             print("+ Try /help")
         else:
-            ids = generate(encode(tok, raw), model, rng, length, True)
+            ids = draw(encode(tok, raw), model, head, rng, length)
             print(decode(tok, ids))
 
 

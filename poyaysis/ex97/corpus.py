@@ -2,6 +2,7 @@
 
 from collections import Counter
 from pathlib import Path
+import json
 import random
 import re
 
@@ -78,6 +79,13 @@ def vocabulary(train):
     tok.train_from_iterator(
         (w for w, n in counts.items() for _ in range(n)), trainer=trainer
     )
+    # The trainer assigns single-letter word endings in hash order.
+    # Keep the initial experiment's IDs for the random sketch and seeded draws.
+    config = json.loads(tok.to_str())
+    vocab = config["model"]["vocab"]
+    endings = [c + "</w>" for c in "etsldygranohwcpkbxmuizf" if c + "</w>" in vocab]
+    vocab.update(zip(endings, sorted(vocab[t] for t in endings)))
+    tok = Tokenizer.from_str(json.dumps(config))
     tok.save(str(BUILD / "tokens.json"))
     return tok
 

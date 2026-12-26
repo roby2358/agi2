@@ -1,19 +1,14 @@
 """Compile a bounded lexical language into a causal head and ReLU maps."""
 
-import sys
-from pathlib import Path
 
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.special import softmax
 from tokenizers import Tokenizer
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent / "ex97"))
 from corpus import BUILD, SPECIAL, START, V, split, words
 from model import T, distribution
 
-OUT = ROOT / "build"
 WIDTH = (V - 1).bit_length()
 
 
@@ -107,7 +102,7 @@ class LexicalHead:
 
 
 def load_head(tok):
-    with np.load(OUT / "head.npz") as weights:
+    with np.load(BUILD / "head.npz") as weights:
         if list(weights["vocabulary"]) != [tok.id_to_token(i) for i in range(V)]:
             raise ValueError("Token IDs changed. Run just cc-build.")
         return LexicalHead(weights)
@@ -130,8 +125,8 @@ if __name__ == "__main__":
     tok = tokenizer()
     sequences, legal = language(tok)
     weights = compile_head(tok, legal)
-    OUT.mkdir(exist_ok=True)
-    np.savez_compressed(OUT / "head.npz", **weights)
+    BUILD.mkdir(exist_ok=True)
+    np.savez_compressed(BUILD / "head.npz", **weights)
     print(
         len(sequences),
         "words,",

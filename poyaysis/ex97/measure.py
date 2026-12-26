@@ -2,8 +2,8 @@
 
 import json
 import numpy as np
-from lexical import OUT, ROOT, draw, language, load_head, tokenizer
-from corpus import START, V, decode, encode, split, words
+from lexical import draw, language, load_head, tokenizer
+from corpus import BUILD, ROOT, START, V, decode, encode, split, words
 from evaluate import PROMPTS, Style
 from model import T, generate, load
 
@@ -59,11 +59,11 @@ def main():
                     w in style.lexicon for w in words(decode(tok, ids[len(prompt) :]))
                 )
             samples.append(decode(tok, ids))
-        (OUT / (name + ".txt")).write_text("\n\n---\n\n".join(samples) + "\n")
+        (BUILD / (name + ".txt")).write_text("\n\n---\n\n".join(samples) + "\n")
         complete = ["\n".join(s.split("\n")[1:-1]) for s in samples]
         results[name] = style.report(complete)
         print(name, results[name], flush=True)
-    (ROOT / "results.json").write_text(json.dumps(results, indent=2) + "\n")
+    (ROOT / "lexical_results.json").write_text(json.dumps(results, indent=2) + "\n")
 
 
 if __name__ == "__main__":
