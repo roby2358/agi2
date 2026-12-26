@@ -1,0 +1,2315 @@
+{
+  "tokens": 99239,
+  "slots": {
+    "1:0": {
+      "seen": 4084,
+      "shared": 3980,
+      "hits": 86931,
+      "observations": 87083
+    },
+    "0:1": {
+      "seen": 4083,
+      "shared": 3996,
+      "hits": 86946,
+      "observations": 87083
+    },
+    "2:0": {
+      "seen": 55152,
+      "shared": 9985,
+      "hits": 31165,
+      "observations": 77364
+    },
+    "1:1": {
+      "seen": 59528,
+      "shared": 5653,
+      "hits": 22162,
+      "observations": 77364
+    },
+    "0:2": {
+      "seen": 55388,
+      "shared": 9937,
+      "hits": 30787,
+      "observations": 77364
+    },
+    "3:0": {
+      "seen": 66378,
+      "shared": 1584,
+      "hits": 3624,
+      "observations": 68902
+    },
+    "2:1": {
+      "seen": 67602,
+      "shared": 606,
+      "hits": 1351,
+      "observations": 68902
+    },
+    "1:2": {
+      "seen": 67668,
+      "shared": 572,
+      "hits": 1227,
+      "observations": 68902
+    },
+    "0:3": {
+      "seen": 66417,
+      "shared": 1557,
+      "hits": 3532,
+      "observations": 68902
+    },
+    "4:0": {
+      "seen": 61115,
+      "shared": 286,
+      "hits": 620,
+      "observations": 61651
+    },
+    "3:1": {
+      "seen": 61337,
+      "shared": 81,
+      "hits": 170,
+      "observations": 61651
+    },
+    "2:2": {
+      "seen": 61369,
+      "shared": 45,
+      "hits": 102,
+      "observations": 61651
+    },
+    "1:3": {
+      "seen": 61333,
+      "shared": 85,
+      "hits": 179,
+      "observations": 61651
+    },
+    "0:4": {
+      "seen": 61122,
+      "shared": 278,
+      "hits": 593,
+      "observations": 61651
+    },
+    "5:0": {
+      "seen": 55144,
+      "shared": 97,
+      "hits": 213,
+      "observations": 55354
+    },
+    "4:1": {
+      "seen": 55230,
+      "shared": 18,
+      "hits": 40,
+      "observations": 55354
+    },
+    "3:2": {
+      "seen": 55235,
+      "shared": 14,
+      "hits": 29,
+      "observations": 55354
+    },
+    "2:3": {
+      "seen": 55235,
+      "shared": 12,
+      "hits": 29,
+      "observations": 55354
+    },
+    "1:4": {
+      "seen": 55230,
+      "shared": 17,
+      "hits": 37,
+      "observations": 55354
+    },
+    "0:5": {
+      "seen": 55151,
+      "shared": 91,
+      "hits": 196,
+      "observations": 55354
+    }
+  },
+  "roles": {
+    "A": {
+      "verb_contrast": -0.04044120016930375,
+      "margin": 0.19433076908835947,
+      "groups": {
+        "sailor farmer soldier captain": 0.1295159800691049,
+        "ship boat vessel steamer": 0.192623931305511,
+        "mother father child son daughter": 0.33181894707032644,
+        "sea river ocean lake": 0.11601006452763712,
+        "hand arm foot head face": 0.17944827102912259,
+        "sun moon stars sky": 0.35161620158876605,
+        "red white blue green": 0.37010544030810766,
+        "hear see feel know": 0.11433868843545657,
+        "sing speak tell cry": -0.04834629115339797,
+        "morning evening night day": 0.20617645770296048
+      },
+      "neighbors": {
+        "sailor": [
+          "bush",
+          "vain",
+          "aching",
+          "drawn",
+          "pilot",
+          "challenge"
+        ],
+        "farmer": [
+          "big",
+          "bars",
+          "fetch",
+          "advances",
+          "loafe",
+          "ploughing"
+        ],
+        "soldier": [
+          "vigil",
+          "traveler",
+          "eastward",
+          "upward",
+          "aloft",
+          "plenteous"
+        ],
+        "captain": [
+          "tears",
+          "running",
+          "slopes",
+          "cluster",
+          "cold",
+          "wounds"
+        ],
+        "ship": [
+          "speeds",
+          "safe",
+          "aboard",
+          "sail",
+          "sails",
+          "waves"
+        ],
+        "boat": [
+          "act",
+          "beach",
+          "pilot",
+          "let",
+          "army",
+          "breathing"
+        ],
+        "vessel": [
+          "keel",
+          "exulting",
+          "daring",
+          "commanding",
+          "bleeding",
+          "restless"
+        ],
+        "mother": [
+          "side",
+          "wife",
+          "father",
+          "husband",
+          "stand",
+          "lovingly"
+        ],
+        "father": [
+          "shoulders",
+          "child",
+          "neck",
+          "mother",
+          "son",
+          "arms"
+        ],
+        "child": [
+          "father",
+          "head",
+          "little",
+          "face",
+          "boy",
+          "hair"
+        ],
+        "son": [
+          "father",
+          "feet",
+          "brawny",
+          "grave",
+          "ears",
+          "vigil"
+        ],
+        "daughter": [
+          "obedient",
+          "unfolded",
+          "inimitable",
+          "broadcloth",
+          "state",
+          "chin"
+        ],
+        "sea": [
+          "shores",
+          "two",
+          "strong",
+          "land",
+          "long",
+          "winds"
+        ],
+        "river": [
+          "distance",
+          "picturesque",
+          "battles",
+          "approaching",
+          "beautiful",
+          "expression"
+        ],
+        "ocean": [
+          "safe",
+          "streams",
+          "winds",
+          "waves",
+          "mountain",
+          "air"
+        ],
+        "lake": [
+          "shout",
+          "hook",
+          "flock",
+          "hiss",
+          "undulating",
+          "keeper"
+        ],
+        "hand": [
+          "till",
+          "holds",
+          "arms",
+          "hair",
+          "grown",
+          "hands"
+        ],
+        "arm": [
+          "sleeping",
+          "forehead",
+          "kisses",
+          "joints",
+          "rude",
+          "fell"
+        ],
+        "foot": [
+          "autumn",
+          "gave",
+          "clothes",
+          "neck",
+          "trunk",
+          "head"
+        ],
+        "head": [
+          "breast",
+          "foot",
+          "child",
+          "wind",
+          "eye",
+          "pale"
+        ],
+        "face": [
+          "lips",
+          "white",
+          "ground",
+          "boy",
+          "close",
+          "pale"
+        ],
+        "sun": [
+          "stars",
+          "happy",
+          "round",
+          "serene",
+          "above",
+          "suns"
+        ],
+        "moon": [
+          "wondrous",
+          "stars",
+          "house",
+          "ghastly",
+          "star",
+          "silvery"
+        ],
+        "stars": [
+          "sun",
+          "moon",
+          "emerge",
+          "light",
+          "air",
+          "forenoon"
+        ],
+        "sky": [
+          "clouds",
+          "below",
+          "vast",
+          "transparent",
+          "athwart",
+          "countless"
+        ],
+        "red": [
+          "black",
+          "transparent",
+          "passage",
+          "gray",
+          "rain",
+          "white"
+        ],
+        "white": [
+          "yellow",
+          "cotton",
+          "red",
+          "gray",
+          "face",
+          "saw"
+        ],
+        "blue": [
+          "clothed",
+          "curling",
+          "mariners",
+          "dust",
+          "purple",
+          "white"
+        ],
+        "green": [
+          "delicate",
+          "purple",
+          "moist",
+          "stillness",
+          "light",
+          "blossoms"
+        ],
+        "hear": [
+          "lift",
+          "bells",
+          "laughing",
+          "won",
+          "yield",
+          "restless"
+        ],
+        "see": [
+          "others",
+          "well",
+          "looking",
+          "really",
+          "longer",
+          "fall"
+        ],
+        "feel": [
+          "dearest",
+          "nighest",
+          "awhile",
+          "brother",
+          "fluttering",
+          "softly"
+        ],
+        "know": [
+          "nothing",
+          "much",
+          "guess",
+          "yourself",
+          "answer",
+          "love"
+        ],
+        "sing": [
+          "song",
+          "america",
+          "songs",
+          "great",
+          "soldiers",
+          "life"
+        ],
+        "speak": [
+          "blind",
+          "eye",
+          "touch",
+          "better",
+          "awhile",
+          "superior"
+        ],
+        "tell": [
+          "never",
+          "cannot",
+          "wish",
+          "leave",
+          "fail",
+          "better"
+        ],
+        "cry": [
+          "foreign",
+          "hangs",
+          "scan",
+          "aid",
+          "threatening",
+          "hides"
+        ],
+        "morning": [
+          "winter",
+          "sundown",
+          "forenoon",
+          "freshness",
+          "sudden",
+          "keep"
+        ],
+        "evening": [
+          "sometimes",
+          "shades",
+          "softness",
+          "next",
+          "dogs",
+          "stock"
+        ],
+        "night": [
+          "rise",
+          "heart",
+          "around",
+          "close",
+          "day",
+          "late"
+        ],
+        "day": [
+          "even",
+          "delicious",
+          "wonderful",
+          "forth",
+          "thought",
+          "loved"
+        ]
+      },
+      "empty": 6
+    },
+    "B1": {
+      "verb_contrast": 0.11336854062014035,
+      "margin": 0.23424489621292785,
+      "groups": {
+        "sailor farmer soldier captain": 0.2720537888806233,
+        "ship boat vessel steamer": 0.11689029888918957,
+        "mother father child son daughter": 0.07565834411051944,
+        "sea river ocean lake": 0.18912405002925772,
+        "hand arm foot head face": 0.1670484539773242,
+        "sun moon stars sky": 0.19561736080758088,
+        "red white blue green": 0.08201486994295115,
+        "hear see feel know": 0.46067063808877395,
+        "sing speak tell cry": 0.5461270601223375,
+        "morning evening night day": 0.23724409728072104
+      },
+      "neighbors": {
+        "sailor": [
+          "seed",
+          "difference",
+          "corpse",
+          "group",
+          "exquisite",
+          "cotton"
+        ],
+        "farmer": [
+          "continual",
+          "crash",
+          "floor",
+          "twittering",
+          "litter",
+          "bull"
+        ],
+        "soldier": [
+          "voice",
+          "ship",
+          "nation",
+          "belongings",
+          "poem",
+          "captain"
+        ],
+        "captain": [
+          "mate",
+          "meals",
+          "style",
+          "darlings",
+          "pen",
+          "hat"
+        ],
+        "ship": [
+          "soldier",
+          "voice",
+          "song",
+          "poem",
+          "nimbus",
+          "nation"
+        ],
+        "boat": [
+          "bold",
+          "house",
+          "poem",
+          "memory",
+          "room",
+          "countenance"
+        ],
+        "vessel": [
+          "fluttering",
+          "blossoming",
+          "atmosphere",
+          "main",
+          "suez",
+          "farthest"
+        ],
+        "mother": [
+          "spirit",
+          "body",
+          "lover",
+          "contest",
+          "cradle",
+          "life"
+        ],
+        "father": [
+          "pacific",
+          "family",
+          "great",
+          "female",
+          "hill",
+          "round"
+        ],
+        "child": [
+          "transparent",
+          "staff",
+          "phantom",
+          "man",
+          "higher",
+          "deed"
+        ],
+        "son": [
+          "horizon",
+          "shifting",
+          "fires",
+          "usual",
+          "steps",
+          "problems"
+        ],
+        "daughter": [
+          "glad",
+          "arches",
+          "backbone",
+          "fish",
+          "departing",
+          "arkansas"
+        ],
+        "sea": [
+          "night",
+          "fields",
+          "openings",
+          "presence",
+          "vault",
+          "pageant"
+        ],
+        "river": [
+          "light",
+          "houses",
+          "mannahatta",
+          "past",
+          "wind",
+          "ocean"
+        ],
+        "ocean": [
+          "living",
+          "future",
+          "past",
+          "circle",
+          "butcher",
+          "universe"
+        ],
+        "lake": [
+          "grace",
+          "bridges",
+          "mercy",
+          "brahma",
+          "rice",
+          "europe"
+        ],
+        "hand": [
+          "sake",
+          "fever",
+          "lips",
+          "least",
+          "arctic",
+          "eidolon"
+        ],
+        "arm": [
+          "brother",
+          "ease",
+          "warlike",
+          "speculations",
+          "flesh",
+          "hips"
+        ],
+        "foot": [
+          "primal",
+          "range",
+          "babes",
+          "clear",
+          "gain",
+          "knife"
+        ],
+        "head": [
+          "strata",
+          "following",
+          "lives",
+          "womb",
+          "eternal",
+          "road"
+        ],
+        "face": [
+          "shape",
+          "babes",
+          "primal",
+          "separate",
+          "work",
+          "sound"
+        ],
+        "sun": [
+          "tempest",
+          "door",
+          "northern",
+          "wake",
+          "dirt",
+          "same"
+        ],
+        "moon": [
+          "unnamed",
+          "brine",
+          "growth",
+          "arrogant",
+          "reflection",
+          "hammers"
+        ],
+        "stars": [
+          "grass",
+          "trees",
+          "mountains",
+          "wild",
+          "artificial",
+          "men"
+        ],
+        "sky": [
+          "streets",
+          "ground",
+          "essence",
+          "centre",
+          "western",
+          "edge"
+        ],
+        "red": [
+          "visions",
+          "musical",
+          "ears",
+          "elder",
+          "invisible",
+          "maize"
+        ],
+        "white": [
+          "little",
+          "rich",
+          "silent",
+          "deep",
+          "last",
+          "slaughter"
+        ],
+        "blue": [
+          "low",
+          "good",
+          "perfect",
+          "fierce",
+          "sweat",
+          "sight"
+        ],
+        "green": [
+          "engines",
+          "cycles",
+          "ore",
+          "cars",
+          "lofty",
+          "hay"
+        ],
+        "hear": [
+          "reach",
+          "ascend",
+          "discover",
+          "say",
+          "know",
+          "wear"
+        ],
+        "see": [
+          "descend",
+          "mark",
+          "know",
+          "loosen",
+          "swear",
+          "announce"
+        ],
+        "feel": [
+          "accept",
+          "grew",
+          "worship",
+          "wish",
+          "stand",
+          "knew"
+        ],
+        "know": [
+          "believe",
+          "swear",
+          "announce",
+          "tread",
+          "reject",
+          "hear"
+        ],
+        "sing": [
+          "bestow",
+          "fold",
+          "salute",
+          "try",
+          "join",
+          "suspect"
+        ],
+        "speak": [
+          "write",
+          "dare",
+          "scan",
+          "yield",
+          "dedicate",
+          "rate"
+        ],
+        "tell": [
+          "teach",
+          "plant",
+          "fold",
+          "allow",
+          "meet",
+          "try"
+        ],
+        "cry": [
+          "sign",
+          "sang",
+          "met",
+          "translate",
+          "perceive",
+          "pray"
+        ],
+        "morning": [
+          "centre",
+          "middle",
+          "darkness",
+          "regions",
+          "beach",
+          "presence"
+        ],
+        "evening": [
+          "numberless",
+          "pavement",
+          "hymns",
+          "splendid",
+          "murmur",
+          "moss"
+        ],
+        "night": [
+          "sea",
+          "fields",
+          "tempest",
+          "placid",
+          "door",
+          "forest"
+        ],
+        "day": [
+          "brawny",
+          "kiss",
+          "lightning",
+          "war",
+          "music",
+          "wind"
+        ]
+      },
+      "empty": 9
+    },
+    "C1": {
+      "verb_contrast": 0.09053282165841947,
+      "margin": 0.22097684525970646,
+      "groups": {
+        "sailor farmer soldier captain": 0.17553317728211026,
+        "ship boat vessel steamer": -0.061927461748247065,
+        "mother father child son daughter": 0.3124803962511411,
+        "sea river ocean lake": 0.13270469254522402,
+        "hand arm foot head face": 0.1409569464080469,
+        "sun moon stars sky": 0.3011982889740925,
+        "red white blue green": 0.20739750265033138,
+        "hear see feel know": 0.4529799650346482,
+        "sing speak tell cry": 0.35035351337272663,
+        "morning evening night day": 0.19809143182699104
+      },
+      "neighbors": {
+        "sailor": [
+          "cotton",
+          "hot",
+          "fluid",
+          "visible",
+          "mayor",
+          "sunny"
+        ],
+        "farmer": [
+          "myth",
+          "sign",
+          "wrestle",
+          "crash",
+          "musicians",
+          "barren"
+        ],
+        "soldier": [
+          "city",
+          "country",
+          "pent",
+          "torches",
+          "cries",
+          "ship"
+        ],
+        "captain": [
+          "mate",
+          "hat",
+          "lover",
+          "neighbors",
+          "eye",
+          "brother"
+        ],
+        "ship": [
+          "city",
+          "centre",
+          "maker",
+          "house",
+          "beginning",
+          "greatness"
+        ],
+        "boat": [
+          "flapping",
+          "machines",
+          "commonest",
+          "proud",
+          "triumphant",
+          "meanness"
+        ],
+        "vessel": [
+          "farthest",
+          "primitive",
+          "main",
+          "crop",
+          "chemist",
+          "british"
+        ],
+        "mother": [
+          "race",
+          "past",
+          "kiss",
+          "ground",
+          "seas",
+          "bed"
+        ],
+        "father": [
+          "child",
+          "south",
+          "boy",
+          "bank",
+          "faith",
+          "month"
+        ],
+        "child": [
+          "father",
+          "air",
+          "south",
+          "boy",
+          "wife",
+          "bank"
+        ],
+        "son": [
+          "best",
+          "refrain",
+          "seas",
+          "blanket",
+          "islands",
+          "procession"
+        ],
+        "daughter": [
+          "aching",
+          "facades",
+          "mast",
+          "pondering",
+          "vault",
+          "mistress"
+        ],
+        "sea": [
+          "friend",
+          "flames",
+          "parts",
+          "tools",
+          "scenes",
+          "miracles"
+        ],
+        "river": [
+          "coffin",
+          "snake",
+          "cannon",
+          "lord",
+          "fading",
+          "true"
+        ],
+        "ocean": [
+          "truths",
+          "mississippi",
+          "limpid",
+          "butcher",
+          "world",
+          "frivolous"
+        ],
+        "lake": [
+          "priests",
+          "parents",
+          "australia",
+          "active",
+          "rice",
+          "philosophs"
+        ],
+        "hand": [
+          "miracle",
+          "hero",
+          "dawn",
+          "necks",
+          "next",
+          "continent"
+        ],
+        "arm": [
+          "sane",
+          "dropping",
+          "iron",
+          "choked",
+          "plays",
+          "kentucky"
+        ],
+        "foot": [
+          "define",
+          "go",
+          "prove",
+          "bequeath",
+          "return",
+          "blend"
+        ],
+        "head": [
+          "womb",
+          "fate",
+          "doors",
+          "brigade",
+          "grandeur",
+          "mariners"
+        ],
+        "face": [
+          "sight",
+          "roots",
+          "song",
+          "show",
+          "thought",
+          "dreams"
+        ],
+        "sun": [
+          "swimmers",
+          "foolish",
+          "middle",
+          "glad",
+          "solemn",
+          "barn"
+        ],
+        "moon": [
+          "early",
+          "gun",
+          "happy",
+          "stars",
+          "dense",
+          "fare"
+        ],
+        "stars": [
+          "poor",
+          "wood",
+          "grass",
+          "moon",
+          "divine",
+          "sights"
+        ],
+        "sky": [
+          "future",
+          "past",
+          "box",
+          "axe",
+          "pacific",
+          "islands"
+        ],
+        "red": [
+          "endless",
+          "new",
+          "wild",
+          "white",
+          "peaceful",
+          "countless"
+        ],
+        "white": [
+          "countless",
+          "wild",
+          "red",
+          "rich",
+          "little",
+          "new"
+        ],
+        "blue": [
+          "oregon",
+          "low",
+          "certain",
+          "despair",
+          "sweeter",
+          "crimson"
+        ],
+        "green": [
+          "workmen",
+          "china",
+          "falling",
+          "passengers",
+          "beauty",
+          "cool"
+        ],
+        "hear": [
+          "troop",
+          "know",
+          "announce",
+          "say",
+          "reject",
+          "effuse"
+        ],
+        "see": [
+          "quite",
+          "bearing",
+          "amid",
+          "accepting",
+          "finding",
+          "possess"
+        ],
+        "feel": [
+          "know",
+          "announce",
+          "think",
+          "give",
+          "hear",
+          "launch"
+        ],
+        "know": [
+          "hear",
+          "announce",
+          "feel",
+          "troop",
+          "give",
+          "launch"
+        ],
+        "sing": [
+          "meet",
+          "corroborate",
+          "go",
+          "tell",
+          "ascend",
+          "leave"
+        ],
+        "speak": [
+          "remember",
+          "lead",
+          "resume",
+          "cover",
+          "answer",
+          "wish"
+        ],
+        "tell": [
+          "meet",
+          "become",
+          "wear",
+          "perceive",
+          "sing",
+          "go"
+        ],
+        "cry": [
+          "wreck",
+          "masters",
+          "suffering",
+          "strain",
+          "barns",
+          "places"
+        ],
+        "morning": [
+          "gale",
+          "beginning",
+          "clock",
+          "globe",
+          "first",
+          "universes"
+        ],
+        "evening": [
+          "dawn",
+          "auction",
+          "random",
+          "sundown",
+          "pressing",
+          "lies"
+        ],
+        "night": [
+          "wheels",
+          "men",
+          "day",
+          "fire",
+          "mighty",
+          "mannahatta"
+        ],
+        "day": [
+          "night",
+          "woods",
+          "life",
+          "public",
+          "afternoon",
+          "second"
+        ]
+      },
+      "empty": 4
+    },
+    "B": {
+      "verb_contrast": 0.06381348425022881,
+      "margin": 0.21999021184810075,
+      "groups": {
+        "sailor farmer soldier captain": 0.32881125158430297,
+        "ship boat vessel steamer": 0.049346066943275264,
+        "mother father child son daughter": 0.07662821502117248,
+        "sea river ocean lake": 0.13162020743070146,
+        "hand arm foot head face": 0.1183595781359869,
+        "sun moon stars sky": 0.2693767025654131,
+        "red white blue green": 0.09202521669837162,
+        "hear see feel know": 0.5167978144262912,
+        "sing speak tell cry": 0.4474097883101727,
+        "morning evening night day": 0.16952727736531958
+      },
+      "neighbors": {
+        "sailor": [
+          "group",
+          "difference",
+          "seed",
+          "corpse",
+          "spear",
+          "bean"
+        ],
+        "farmer": [
+          "triumphant",
+          "plans",
+          "mate",
+          "captain",
+          "course",
+          "breath"
+        ],
+        "soldier": [
+          "ship",
+          "food",
+          "reaching",
+          "mouth",
+          "hut",
+          "torches"
+        ],
+        "captain": [
+          "mate",
+          "breath",
+          "country",
+          "voice",
+          "plans",
+          "brain"
+        ],
+        "ship": [
+          "flock",
+          "nation",
+          "carol",
+          "soldier",
+          "song",
+          "child"
+        ],
+        "boat": [
+          "poem",
+          "lonesome",
+          "side",
+          "right",
+          "voice",
+          "name"
+        ],
+        "vessel": [
+          "sum",
+          "refrain",
+          "atmosphere",
+          "midnight",
+          "sierras",
+          "main"
+        ],
+        "mother": [
+          "spirit",
+          "breath",
+          "mate",
+          "way",
+          "body",
+          "brothers"
+        ],
+        "father": [
+          "antique",
+          "divine",
+          "corpse",
+          "family",
+          "asiatic",
+          "tale"
+        ],
+        "child": [
+          "hill",
+          "hundred",
+          "group",
+          "breed",
+          "chill",
+          "spear"
+        ],
+        "son": [
+          "farm",
+          "stalwart",
+          "next",
+          "white",
+          "second",
+          "spirit"
+        ],
+        "daughter": [
+          "brawn",
+          "italian",
+          "marine",
+          "gang",
+          "preacher",
+          "opera"
+        ],
+        "sea": [
+          "same",
+          "cool",
+          "white",
+          "sand",
+          "alert",
+          "sunrise"
+        ],
+        "river": [
+          "world",
+          "nearest",
+          "daybreak",
+          "future",
+          "merry",
+          "president"
+        ],
+        "ocean": [
+          "armies",
+          "guns",
+          "battle",
+          "whole",
+          "houses",
+          "people"
+        ],
+        "lake": [
+          "dismay",
+          "gold",
+          "slaves",
+          "desire",
+          "maternity",
+          "australia"
+        ],
+        "hand": [
+          "work",
+          "sake",
+          "side",
+          "dinner",
+          "brothers",
+          "latest"
+        ],
+        "arm": [
+          "vehement",
+          "deeds",
+          "angry",
+          "faces",
+          "impassive",
+          "sorrowful"
+        ],
+        "foot": [
+          "primal",
+          "range",
+          "merge",
+          "separate",
+          "drink",
+          "ease"
+        ],
+        "head": [
+          "strata",
+          "delicate",
+          "mocking",
+          "sailors",
+          "seas",
+          "least"
+        ],
+        "face": [
+          "wheel",
+          "shape",
+          "special",
+          "inure",
+          "ward",
+          "blend"
+        ],
+        "sun": [
+          "night",
+          "same",
+          "whole",
+          "ocean",
+          "houses",
+          "limpid"
+        ],
+        "moon": [
+          "wounded",
+          "waist",
+          "brine",
+          "teacher",
+          "round",
+          "unnamed"
+        ],
+        "stars": [
+          "grass",
+          "real",
+          "big",
+          "ideal",
+          "yellow",
+          "ears"
+        ],
+        "sky": [
+          "present",
+          "west",
+          "ground",
+          "northern",
+          "freshness",
+          "streets"
+        ],
+        "red": [
+          "slender",
+          "tender",
+          "forests",
+          "strong",
+          "flashing",
+          "branches"
+        ],
+        "white": [
+          "course",
+          "hair",
+          "voyage",
+          "son",
+          "boundless",
+          "farmer"
+        ],
+        "blue": [
+          "menacing",
+          "indifferent",
+          "cattle",
+          "teeth",
+          "lavish",
+          "strangers"
+        ],
+        "green": [
+          "smoke",
+          "snowy",
+          "foam",
+          "noble",
+          "soothing",
+          "interminable"
+        ],
+        "hear": [
+          "wear",
+          "tell",
+          "discover",
+          "reach",
+          "fold",
+          "believe"
+        ],
+        "see": [
+          "heard",
+          "loosen",
+          "know",
+          "toss",
+          "chanting",
+          "saw"
+        ],
+        "feel": [
+          "merely",
+          "envy",
+          "add",
+          "felt",
+          "accept",
+          "watch"
+        ],
+        "know": [
+          "proceed",
+          "reject",
+          "believe",
+          "announce",
+          "swear",
+          "launch"
+        ],
+        "sing": [
+          "leave",
+          "stand",
+          "suspect",
+          "teach",
+          "take",
+          "go"
+        ],
+        "speak": [
+          "scan",
+          "launch",
+          "rate",
+          "whisper",
+          "charge",
+          "fed"
+        ],
+        "tell": [
+          "follow",
+          "reach",
+          "give",
+          "remain",
+          "hear",
+          "make"
+        ],
+        "cry": [
+          "yankee",
+          "bow",
+          "deck",
+          "claim",
+          "surfaces",
+          "play"
+        ],
+        "morning": [
+          "right",
+          "west",
+          "ground",
+          "centre",
+          "afternoon",
+          "presence"
+        ],
+        "evening": [
+          "numberless",
+          "embrace",
+          "hymns",
+          "clearing",
+          "speeding",
+          "soft"
+        ],
+        "night": [
+          "sun",
+          "light",
+          "south",
+          "ocean",
+          "circle",
+          "great"
+        ],
+        "day": [
+          "war",
+          "wind",
+          "carol",
+          "road",
+          "people",
+          "night"
+        ]
+      },
+      "empty": 9
+    },
+    "C": {
+      "verb_contrast": 0.08655470719564562,
+      "margin": 0.2026567184168881,
+      "groups": {
+        "sailor farmer soldier captain": 0.026316904019708116,
+        "ship boat vessel steamer": 0.08167161741002327,
+        "mother father child son daughter": 0.2846678521215393,
+        "sea river ocean lake": 0.11469391749852469,
+        "hand arm foot head face": 0.16542091507219703,
+        "sun moon stars sky": 0.1829134842350614,
+        "red white blue green": 0.20429206448171686,
+        "hear see feel know": 0.45439613861361056,
+        "sing speak tell cry": 0.44307274030118116,
+        "morning evening night day": 0.06912155041531885
+      },
+      "neighbors": {
+        "sailor": [
+          "coarse",
+          "mayor",
+          "greed",
+          "mocking",
+          "gross",
+          "brave"
+        ],
+        "farmer": [
+          "proofs",
+          "musicians",
+          "niagara",
+          "pork",
+          "fair",
+          "book"
+        ],
+        "soldier": [
+          "chants",
+          "embrace",
+          "comrade",
+          "pent",
+          "numberless",
+          "outlet"
+        ],
+        "captain": [
+          "mate",
+          "darkness",
+          "sons",
+          "blow",
+          "hat",
+          "dear"
+        ],
+        "ship": [
+          "teacher",
+          "processions",
+          "strata",
+          "house",
+          "cloud",
+          "flag"
+        ],
+        "boat": [
+          "proud",
+          "neck",
+          "mountain",
+          "face",
+          "language",
+          "east"
+        ],
+        "vessel": [
+          "farthest",
+          "muffled",
+          "appointed",
+          "sum",
+          "main",
+          "preparations"
+        ],
+        "mother": [
+          "spirit",
+          "maker",
+          "axe",
+          "house",
+          "breath",
+          "journey"
+        ],
+        "father": [
+          "peaks",
+          "purchase",
+          "deck",
+          "swamps",
+          "groups",
+          "belly"
+        ],
+        "child": [
+          "face",
+          "knife",
+          "sunset",
+          "name",
+          "neck",
+          "boat"
+        ],
+        "son": [
+          "race",
+          "song",
+          "expression",
+          "crowd",
+          "name",
+          "tree"
+        ],
+        "daughter": [
+          "clipper",
+          "utterance",
+          "belongings",
+          "opera",
+          "pageants",
+          "preacher"
+        ],
+        "sea": [
+          "bay",
+          "fields",
+          "ones",
+          "throat",
+          "waters",
+          "coast"
+        ],
+        "river": [
+          "rocks",
+          "mannahatta",
+          "south",
+          "horse",
+          "measure",
+          "poor"
+        ],
+        "ocean": [
+          "wood",
+          "rest",
+          "lord",
+          "square",
+          "war",
+          "mighty"
+        ],
+        "lake": [
+          "oxen",
+          "georgia",
+          "orbic",
+          "politics",
+          "england",
+          "dismay"
+        ],
+        "hand": [
+          "head",
+          "hues",
+          "coasts",
+          "blossoms",
+          "spear",
+          "kiss"
+        ],
+        "arm": [
+          "neck",
+          "diversity",
+          "blowing",
+          "near",
+          "corn",
+          "eating"
+        ],
+        "foot": [
+          "drink",
+          "define",
+          "sleep",
+          "bequeath",
+          "special",
+          "blend"
+        ],
+        "head": [
+          "hand",
+          "womb",
+          "sobs",
+          "rosy",
+          "stately",
+          "season"
+        ],
+        "face": [
+          "work",
+          "child",
+          "boat",
+          "range",
+          "actor",
+          "shape"
+        ],
+        "sun": [
+          "mountain",
+          "dying",
+          "boy",
+          "country",
+          "darkness",
+          "foolish"
+        ],
+        "moon": [
+          "direct",
+          "wounded",
+          "fathomless",
+          "last",
+          "final",
+          "waist"
+        ],
+        "stars": [
+          "fire",
+          "mannahatta",
+          "wonder",
+          "drunkards",
+          "liberty",
+          "gold"
+        ],
+        "sky": [
+          "streets",
+          "last",
+          "trees",
+          "future",
+          "army",
+          "sunset"
+        ],
+        "red": [
+          "black",
+          "strong",
+          "endless",
+          "blue",
+          "large",
+          "yellow"
+        ],
+        "white": [
+          "wild",
+          "fluid",
+          "new",
+          "cool",
+          "crowded",
+          "gate"
+        ],
+        "blue": [
+          "red",
+          "sweat",
+          "hills",
+          "despair",
+          "firm",
+          "sights"
+        ],
+        "green": [
+          "sorrow",
+          "ice",
+          "health",
+          "beard",
+          "lovers",
+          "ankles"
+        ],
+        "hear": [
+          "give",
+          "pass",
+          "fold",
+          "sit",
+          "say",
+          "effuse"
+        ],
+        "see": [
+          "surround",
+          "indicates",
+          "mark",
+          "make",
+          "offer",
+          "tell"
+        ],
+        "feel": [
+          "give",
+          "sit",
+          "descend",
+          "took",
+          "lie",
+          "reject"
+        ],
+        "know": [
+          "say",
+          "supposed",
+          "fold",
+          "send",
+          "launch",
+          "dare"
+        ],
+        "sing": [
+          "join",
+          "help",
+          "allow",
+          "glance",
+          "stand",
+          "corroborate"
+        ],
+        "speak": [
+          "wish",
+          "leave",
+          "whisper",
+          "lead",
+          "begin",
+          "rate"
+        ],
+        "tell": [
+          "ask",
+          "penetrate",
+          "wear",
+          "translate",
+          "pierce",
+          "guess"
+        ],
+        "cry": [
+          "points",
+          "spirit",
+          "scream",
+          "bard",
+          "sense",
+          "strain"
+        ],
+        "morning": [
+          "best",
+          "drum",
+          "doors",
+          "themes",
+          "greatest",
+          "prairies"
+        ],
+        "evening": [
+          "manhood",
+          "people",
+          "paumanok",
+          "beings",
+          "thrift",
+          "paradise"
+        ],
+        "night": [
+          "white",
+          "light",
+          "sick",
+          "unseen",
+          "war",
+          "wild"
+        ],
+        "day": [
+          "beginning",
+          "earth",
+          "present",
+          "west",
+          "great",
+          "night"
+        ]
+      },
+      "empty": 4
+    },
+    "D": {
+      "verb_contrast": -0.016021336687752852,
+      "margin": 0.2164628911115351,
+      "groups": {
+        "sailor farmer soldier captain": 0.12448479221265692,
+        "ship boat vessel steamer": 0.06597070349921773,
+        "mother father child son daughter": 0.28563011086589,
+        "sea river ocean lake": 0.13706183892720225,
+        "hand arm foot head face": 0.2706278654201418,
+        "sun moon stars sky": 0.2122135820482247,
+        "red white blue green": 0.16181325867642202,
+        "hear see feel know": 0.3146218105188307,
+        "sing speak tell cry": 0.37215445869638847,
+        "morning evening night day": 0.22005049025037637
+      },
+      "neighbors": {
+        "sailor": [
+          "chemist",
+          "president",
+          "average",
+          "teeming",
+          "fading",
+          "wave"
+        ],
+        "farmer": [
+          "continual",
+          "despised",
+          "sunburnt",
+          "block",
+          "killing",
+          "result"
+        ],
+        "soldier": [
+          "embrace",
+          "strata",
+          "teacher",
+          "apparitions",
+          "accounts",
+          "sailors"
+        ],
+        "captain": [
+          "year",
+          "conquerors",
+          "stillness",
+          "almost",
+          "along",
+          "hun"
+        ],
+        "ship": [
+          "flag",
+          "teacher",
+          "strata",
+          "processions",
+          "race",
+          "notes"
+        ],
+        "boat": [
+          "boy",
+          "child",
+          "fire",
+          "wife",
+          "reality",
+          "overhead"
+        ],
+        "vessel": [
+          "farthest",
+          "preparations",
+          "muffled",
+          "contest",
+          "main",
+          "fluttering"
+        ],
+        "mother": [
+          "race",
+          "bay",
+          "house",
+          "bells",
+          "grave",
+          "laws"
+        ],
+        "father": [
+          "wreck",
+          "desk",
+          "bells",
+          "sick",
+          "running",
+          "arriving"
+        ],
+        "child": [
+          "boat",
+          "beach",
+          "rocks",
+          "boy",
+          "mother",
+          "sailor"
+        ],
+        "son": [
+          "epics",
+          "shirt",
+          "idea",
+          "chorus",
+          "types",
+          "farm"
+        ],
+        "daughter": [
+          "page",
+          "darlings",
+          "interior",
+          "machines",
+          "fence",
+          "entire"
+        ],
+        "sea": [
+          "bay",
+          "clouds",
+          "race",
+          "bells",
+          "mother",
+          "corpses"
+        ],
+        "river": [
+          "sun",
+          "past",
+          "sunset",
+          "storm",
+          "whole",
+          "mississippi"
+        ],
+        "ocean": [
+          "hands",
+          "corpse",
+          "war",
+          "blows",
+          "true",
+          "present"
+        ],
+        "lake": [
+          "mercy",
+          "flies",
+          "france",
+          "thyself",
+          "hunters",
+          "dismay"
+        ],
+        "hand": [
+          "head",
+          "bed",
+          "kiss",
+          "bottom",
+          "man",
+          "fields"
+        ],
+        "arm": [
+          "sane",
+          "religions",
+          "beard",
+          "neck",
+          "shells",
+          "form"
+        ],
+        "foot": [
+          "range",
+          "flutes",
+          "material",
+          "face",
+          "eat",
+          "sentiment"
+        ],
+        "head": [
+          "man",
+          "womb",
+          "hand",
+          "kiss",
+          "sentiment",
+          "hush"
+        ],
+        "face": [
+          "range",
+          "work",
+          "summons",
+          "flash",
+          "sentiment",
+          "palms"
+        ],
+        "sun": [
+          "river",
+          "sick",
+          "past",
+          "ferry",
+          "mountain",
+          "lights"
+        ],
+        "moon": [
+          "lakes",
+          "streets",
+          "waist",
+          "trenches",
+          "dense",
+          "meat"
+        ],
+        "stars": [
+          "fire",
+          "china",
+          "youth",
+          "wharves",
+          "apples",
+          "heat"
+        ],
+        "sky": [
+          "last",
+          "army",
+          "wind",
+          "future",
+          "brine",
+          "rooms"
+        ],
+        "red": [
+          "white",
+          "wild",
+          "large",
+          "perfect",
+          "new",
+          "light"
+        ],
+        "white": [
+          "wild",
+          "red",
+          "light",
+          "high",
+          "far",
+          "ships"
+        ],
+        "blue": [
+          "menacing",
+          "mist",
+          "hints",
+          "earnest",
+          "sweeter",
+          "dissatisfied"
+        ],
+        "green": [
+          "delicious",
+          "power",
+          "heat",
+          "beard",
+          "outward",
+          "tremulous"
+        ],
+        "hear": [
+          "fold",
+          "say",
+          "suspect",
+          "announce",
+          "reject",
+          "stood"
+        ],
+        "see": [
+          "indicates",
+          "amid",
+          "covering",
+          "welcoming",
+          "bearing",
+          "carrying"
+        ],
+        "feel": [
+          "became",
+          "dedicate",
+          "teach",
+          "stood",
+          "descend",
+          "accept"
+        ],
+        "know": [
+          "say",
+          "launch",
+          "carry",
+          "hear",
+          "absorb",
+          "find"
+        ],
+        "sing": [
+          "follow",
+          "bestow",
+          "lie",
+          "get",
+          "go",
+          "remain"
+        ],
+        "speak": [
+          "perceive",
+          "answer",
+          "yield",
+          "guess",
+          "raise",
+          "join"
+        ],
+        "tell": [
+          "join",
+          "perceive",
+          "wear",
+          "yield",
+          "bring",
+          "translate"
+        ],
+        "cry": [
+          "sake",
+          "clipper",
+          "bearers",
+          "trills",
+          "lawless",
+          "incalculable"
+        ],
+        "morning": [
+          "globe",
+          "breakers",
+          "surface",
+          "greatest",
+          "best",
+          "gliding"
+        ],
+        "evening": [
+          "friendship",
+          "home",
+          "field",
+          "laborers",
+          "islands",
+          "trees"
+        ],
+        "night": [
+          "day",
+          "creation",
+          "wheels",
+          "high",
+          "limpid",
+          "real"
+        ],
+        "day": [
+          "night",
+          "true",
+          "great",
+          "present",
+          "war",
+          "antique"
+        ]
+      },
+      "empty": 4
+    }
+  },
+  "prediction": {
+    "order": [
+      "A",
+      "B1",
+      "C1",
+      "B",
+      "C",
+      "D"
+    ],
+    "all": {
+      "bits": [
+        9.693744440130978,
+        9.695902129176908,
+        9.736834692057702,
+        9.691806374260834,
+        9.747661224417472,
+        9.744439345888177
+      ],
+      "gain": {
+        "groups": 36,
+        "positions": 889,
+        "mean": [
+          0.0,
+          -0.002157689045910965,
+          -0.04309025192671681,
+          0.0019380658701553168,
+          -0.05391678428647744,
+          -0.05069490575719865
+        ],
+        "limits": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.020870951616567317,
+            0.016715788292714532
+          ],
+          [
+            -0.07297176705626544,
+            -0.01671177879598504
+          ],
+          [
+            -0.018627186070796317,
+            0.020108612820338725
+          ],
+          [
+            -0.08026771393108477,
+            -0.03369427199132313
+          ],
+          [
+            -0.06986026699977677,
+            -0.029865579201347196
+          ]
+        ]
+      }
+    },
+    "fresh": {
+      "bits": [
+        12.534805486646778,
+        12.575810328588656,
+        12.614113303964206,
+        12.578880604661299,
+        12.6108306630521,
+        12.606374201885785
+      ],
+      "gain": {
+        "groups": 36,
+        "positions": 378,
+        "mean": [
+          0.0,
+          -0.041004841941878735,
+          -0.07930781731741061,
+          -0.0440751180145227,
+          -0.07602517640534316,
+          -0.07156871523901244
+        ],
+        "limits": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.06503628092489491,
+            -0.020292846740579174
+          ],
+          [
+            -0.10289036179484418,
+            -0.05447665362145448
+          ],
+          [
+            -0.06898191750395613,
+            -0.021221088739233562
+          ],
+          [
+            -0.09875361497267787,
+            -0.05786281769579572
+          ],
+          [
+            -0.0922997143813335,
+            -0.04613022948151292
+          ]
+        ]
+      }
+    }
+  }
+}

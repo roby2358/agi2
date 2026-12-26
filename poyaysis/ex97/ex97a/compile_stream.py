@@ -39,6 +39,11 @@ def embedding(labels, lift, ppmi):
 def compile_loop(codec, seqs):
     p, lift, ppmi = statistics(seqs, len(codec.labels))
     embed = embedding(codec.labels, lift, ppmi)
+    return compile_embedding(seqs, p, lift, embed)
+
+
+def compile_embedding(seqs, p, lift, embed):
+    """Compile the same loop and readout for a supplied embedding."""
     pointer = np.zeros((2, D, D), "f")
     pointer[0, :, :64] = np.eye(D)[:, :64]
     pointer[1] = 1.05 * pointer[0]

@@ -1,0 +1,7 @@
+/scores
+/solve i hear the birds
+/mode base
+i hear the birds
+/mode joint
+i hear the birds
+/quit

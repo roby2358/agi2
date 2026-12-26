@@ -1,0 +1,9 @@
+/scores
+/near sing
+/near sailor
+/near sea
+/mode A
+i see the sea
+/mode D
+i see the sea
+/quit
