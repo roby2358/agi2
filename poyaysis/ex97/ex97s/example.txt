@@ -1,0 +1,8 @@
+/scores
+/frames
+2
+3
+4
+/remove
+the _ of the
+/quit

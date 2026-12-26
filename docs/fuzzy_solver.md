@@ -1,5 +1,10 @@
 # A fuzzy solver for constructing meaning
 
+> We played his song across a sea of steel.\
+> He answered as the final echoes died.\
+> The needle struck its stop, but through the keel\
+> we felt his voice come rolling with the tide.
+
 **Treat the corpus as a collection of worked examples of meaning construction.**
 
 A writer shows us how to carry an idea forward. Each word preserves some
@@ -33,6 +38,33 @@ Our research objective is to
 
 To make “smallest” meaningful, we have to count what each operation
 stores. Calling a lookup table one operation can hide an entire library.
+
+## We hear the whale’s song. Can we build a whale that sings it?
+
+A recording gives us the song. From many recordings we might learn
+where a phrase can vary, how long a note can last, and when a familiar
+sequence returns. How much of the singer’s anatomy can we infer from
+those choices? Could we build a whale that sings a song of its own?
+
+For our Whitman, the question becomes **what does he have to sing
+about?** When a child asks Whitman what the grass is, the poet keeps
+turning the grass over in his mind. It becomes a handkerchief, a child,
+a hieroglyphic, the hair of graves. Each image offers another answer
+to the same question. The question holds the passage together even
+when the images have little in common.
+
+We propose giving the model a **persistent semantic state**. In this
+passage it might hold the child’s question, the object in the poet’s
+hand, and the guesses he has already made. A new line could change
+what the poet sees in the grass while leaving the question open.
+Several different sentences could express the same guess.
+
+A looped transformer gives us a way to test that idea. On each pass
+it could propose a change to the state, check which relationships
+survive, and use the surviving possibilities to guide the next line.
+The fuzzy solver would let several readings of the grass coexist.
+We could then hold the opening words fixed, change the question in
+the state, and see whether the poem develops differently.
 
 ## What carries the idea forward?
 
@@ -160,6 +192,12 @@ the birds disappear without leaving a trace.
   74.73%. A stronger substitution vote alone matched that result.
   After “i hear the birds”, four comma-led choices took about 71% of
   the joint probability. The birds still disappeared.
+- [Ex97s](../poyaysis/ex97/ex97s/NOTES.md) recovered 3,379 usable
+  constructions of four or more words. One yielded “singing at the
+  close of the day”, a phrase absent from the corpus. The projection
+  did no better than simple similarity at recovering unseen fillers.
+  We could assemble a phrase. What would give the singer a reason
+  to sing at that hour?
 - [Ex80k](../poyaysis/ex80/ex80k/NOTES.md) showed how Daughter's
   contextual state can favor an absent character through its descriptor
   readout. That gives us a mechanism for proposing new words. Whether

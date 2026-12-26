@@ -1,0 +1,533 @@
+{
+  "widths": {
+    "2": 9453,
+    "3": 17866,
+    "4": 6618,
+    "5": 1154,
+    "6": 178,
+    "7": 28,
+    "8": 7,
+    "9": 1,
+    "10": 0,
+    "11": 0,
+    "12": 0
+  },
+  "shuffled": {
+    "2": 9992,
+    "3": 18470,
+    "4": 3018,
+    "5": 112,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+  },
+  "usable": {
+    "2": 3348,
+    "3": 6778,
+    "4": 2789,
+    "5": 508,
+    "6": 75,
+    "7": 6,
+    "8": 1
+  },
+  "held": {
+    "counts": {
+      "eligible_words": 3574,
+      "framed": 329,
+      "4": 227,
+      "seen": 65,
+      "5": 34,
+      "6": 3
+    },
+    "donor_coverage": [
+      0.8143939393939394,
+      0.6639784946236567
+    ],
+    "order": [
+      "cosine",
+      "raw",
+      "projected",
+      "shuffled"
+    ],
+    "scores": {
+      "groups": 32,
+      "positions": 264,
+      "mean": [
+        0.6480938416422285,
+        0.6445503421309869,
+        0.6151026392961876,
+        0.512218963831867,
+        0.08712121212121213,
+        0.09848484848484848,
+        0.07575757575757576,
+        0.030303030303030304
+      ],
+      "limits": [
+        [
+          0.6076782904349781,
+          0.677421558258417
+        ],
+        [
+          0.5995329775560065,
+          0.6757515937508549
+        ],
+        [
+          0.5829763755482761,
+          0.6432180418942395
+        ],
+        [
+          0.4709540732640788,
+          0.5402998287040314
+        ],
+        [
+          0.06217348579596212,
+          0.10606060606060606
+        ],
+        [
+          0.07389092588446038,
+          0.11724194091879142
+        ],
+        [
+          0.038458188153310105,
+          0.11250206953642385
+        ],
+        [
+          0.008262769272456307,
+          0.04577707068096654
+        ]
+      ]
+    },
+    "advantage": {
+      "groups": 32,
+      "positions": 264,
+      "mean": [
+        -0.032991202346041054,
+        -0.029447702834799604,
+        0.10288367546432062
+      ],
+      "limits": [
+        [
+          -0.061784217841722514,
+          0.002653628205410893
+        ],
+        [
+          -0.0582244644462199,
+          0.009464928732183053
+        ],
+        [
+          0.05903593901041851,
+          0.1555442815249267
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "frame": "the most _ and",
+        "actual": "copious",
+        "best": [
+          "fine",
+          "fine",
+          "fine",
+          "busy"
+        ]
+      },
+      {
+        "frame": "those of the _",
+        "actual": "open",
+        "best": [
+          "living",
+          "living",
+          "living",
+          "thousand"
+        ]
+      },
+      {
+        "frame": "what is the _",
+        "actual": "part",
+        "best": [
+          "first",
+          "first",
+          "fields",
+          "fields"
+        ]
+      },
+      {
+        "frame": "the _ and the",
+        "actual": "wicked",
+        "best": [
+          "amplitude",
+          "amplitude",
+          "amplitude",
+          "africa"
+        ]
+      },
+      {
+        "frame": "_ of my soul",
+        "actual": "mouth",
+        "best": [
+          "bare",
+          "bare",
+          "hearts",
+          "brood"
+        ]
+      },
+      {
+        "frame": "_ of my soul",
+        "actual": "eyes",
+        "best": [
+          "strong",
+          "strong",
+          "strong",
+          "light"
+        ]
+      },
+      {
+        "frame": "the _ of things",
+        "actual": "triumph",
+        "best": [
+          "amplest",
+          "amplest",
+          "amplest",
+          "accounts"
+        ]
+      },
+      {
+        "frame": "in the _ and",
+        "actual": "satisfaction",
+        "best": [
+          "bath",
+          "bath",
+          "bath",
+          "add"
+        ]
+      },
+      {
+        "frame": "in the _ and",
+        "actual": "strength",
+        "best": [
+          "coffin",
+          "coffin",
+          "garden",
+          "fingers"
+        ]
+      },
+      {
+        "frame": "in the _ and",
+        "actual": "grandeur",
+        "best": [
+          "arena",
+          "arena",
+          "arena",
+          "acts"
+        ]
+      },
+      {
+        "frame": "_ by the hand",
+        "actual": "something",
+        "best": [
+          "hands",
+          "hands",
+          "silent",
+          "along"
+        ]
+      },
+      {
+        "frame": "men and women i _",
+        "actual": "love",
+        "best": [
+          "know",
+          "know",
+          "man",
+          "many"
+        ]
+      },
+      {
+        "frame": "how i _ you",
+        "actual": "celebrate",
+        "best": [
+          "aloft",
+          "aloft",
+          "columbia",
+          "calls"
+        ]
+      },
+      {
+        "frame": "and how the _",
+        "actual": "sun",
+        "best": [
+          "past",
+          "past",
+          "past",
+          "land"
+        ]
+      },
+      {
+        "frame": "_ on and on",
+        "actual": "dart",
+        "best": [
+          "advanced",
+          "advanced",
+          "apart",
+          "area"
+        ]
+      },
+      {
+        "frame": "each of the _",
+        "actual": "trees",
+        "best": [
+          "children",
+          "children",
+          "children",
+          "red"
+        ]
+      },
+      {
+        "frame": "to the _ and",
+        "actual": "brain",
+        "best": [
+          "door",
+          "door",
+          "door",
+          "drums"
+        ]
+      },
+      {
+        "frame": "_ of the earth and",
+        "actual": "beauty",
+        "best": [
+          "beauty",
+          "beauty",
+          "curious",
+          "bird"
+        ]
+      },
+      {
+        "frame": "all the _ of the earth",
+        "actual": "growths",
+        "best": [
+          "growths",
+          "growths",
+          "absorbing",
+          "absorbing"
+        ]
+      },
+      {
+        "frame": "_ in the morning",
+        "actual": "forth",
+        "best": [
+          "look",
+          "look",
+          "look",
+          "look"
+        ]
+      }
+    ]
+  },
+  "transfers": [
+    {
+      "frame": "is the _ of a man or woman",
+      "poems": 2,
+      "fillers": [
+        "time",
+        "meat"
+      ],
+      "proposed": "is the strength of a man or woman",
+      "source": "of _ and",
+      "shared": "time",
+      "options": 1717,
+      "error": 0.10044030225734303
+    },
+    {
+      "frame": "_ at the close of the day",
+      "poems": 2,
+      "fillers": [
+        "boy",
+        "heard"
+      ],
+      "proposed": "singing at the close of the day",
+      "source": "of the _",
+      "shared": "boy",
+      "options": 812,
+      "error": 0.09079380172091528
+    },
+    {
+      "frame": "_ in the midst of the crowd",
+      "poems": 2,
+      "fillers": [
+        "pier",
+        "call"
+      ],
+      "proposed": "celebrate in the midst of the crowd",
+      "source": "_ any thing",
+      "shared": "call",
+      "options": 1206,
+      "error": 0.109424176758606
+    },
+    {
+      "frame": "i swear i begin to see _",
+      "poems": 2,
+      "fillers": [
+        "love",
+        "little"
+      ],
+      "proposed": "i swear i begin to see savage",
+      "source": "o _ and",
+      "shared": "love",
+      "options": 1877,
+      "error": 0.0953643299107372
+    },
+    {
+      "frame": "is the _ of a man or",
+      "poems": 2,
+      "fillers": [
+        "time",
+        "meat"
+      ],
+      "proposed": "is the dull of a man or",
+      "source": "of the _",
+      "shared": "time",
+      "options": 1718,
+      "error": 0.11564002499452494
+    },
+    {
+      "frame": "the _ in the midst of the",
+      "poems": 2,
+      "fillers": [
+        "pier",
+        "soprano"
+      ],
+      "proposed": "the busy in the midst of the",
+      "source": "_ in the",
+      "shared": "pier",
+      "options": 375,
+      "error": 0.16085274618191447
+    },
+    {
+      "frame": "the _ of a man or woman",
+      "poems": 2,
+      "fillers": [
+        "time",
+        "meat"
+      ],
+      "proposed": "the dull of a man or woman",
+      "source": "of the _",
+      "shared": "time",
+      "options": 1717,
+      "error": 0.11477862571757468
+    },
+    {
+      "frame": "all the _ of the world",
+      "poems": 5,
+      "fillers": [
+        "workmen",
+        "gifts",
+        "shows",
+        "pulses"
+      ],
+      "proposed": "all the measure of the world",
+      "source": "the _ of",
+      "shared": "workmen",
+      "options": 1274,
+      "error": 0.12171912921610294
+    },
+    {
+      "frame": "in the midst of the _",
+      "poems": 5,
+      "fillers": [
+        "conflict",
+        "crowd",
+        "night",
+        "sea"
+      ],
+      "proposed": "in the midst of the limbs",
+      "source": "of the _",
+      "shared": "conflict",
+      "options": 1972,
+      "error": 0.09083826226119508
+    },
+    {
+      "frame": "of the _ of the earth",
+      "poems": 5,
+      "fillers": [
+        "theory",
+        "surface",
+        "railroads",
+        "rest",
+        "truths"
+      ],
+      "proposed": "of the buffalo of the earth",
+      "source": "of the _",
+      "shared": "theory",
+      "options": 1703,
+      "error": 0.10404463563168789
+    }
+  ],
+  "removal": [
+    {
+      "pattern": "is the _ of a man or woman",
+      "frames": 1,
+      "fillers": 2
+    },
+    {
+      "pattern": "is _ _ of a man or woman",
+      "frames": 1,
+      "fillers": 2
+    },
+    {
+      "pattern": "is _ _ _ a man or woman",
+      "frames": 1,
+      "fillers": 2
+    },
+    {
+      "pattern": "_ _ _ _ a man or woman",
+      "frames": 1,
+      "fillers": 2
+    },
+    {
+      "pattern": "_ _ _ _ _ man or woman",
+      "frames": 1,
+      "fillers": 2
+    },
+    {
+      "pattern": "_ _ _ _ _ _ or woman",
+      "frames": 1,
+      "fillers": 2
+    },
+    {
+      "pattern": "_ _ _ _ _ _ _ woman",
+      "frames": 1,
+      "fillers": 2
+    },
+    {
+      "pattern": "_ _ _ _ _ _ _ _",
+      "frames": 1,
+      "fillers": 2
+    }
+  ],
+  "popular_removal": [
+    {
+      "pattern": "the _ of the",
+      "frames": 1,
+      "fillers": 255
+    },
+    {
+      "pattern": "_ _ of the",
+      "frames": 36,
+      "fillers": 326
+    },
+    {
+      "pattern": "_ _ _ the",
+      "frames": 158,
+      "fillers": 638
+    },
+    {
+      "pattern": "_ _ _ _",
+      "frames": 623,
+      "fillers": 1154
+    }
+  ]
+}

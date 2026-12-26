@@ -1,0 +1,10 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "../ex97g:../ex97q:../ex97a:.."
+cc-build:
+    test -f ../ex97q/build/B1.npz && test -f ../ex97q/build/A.npz || just --justfile ../ex97q/justfile cc-run
+cc-run: cc-build
+    uv run --locked python factory.py
+test: cc-build
+    uv run --locked python -m unittest discover -s test
+repl:
+    ./repl.py
