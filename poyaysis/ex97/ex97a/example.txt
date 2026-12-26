@@ -1,0 +1,10 @@
+/scores
+/themes
+/tokens i see the moon shining on the waters of the river
+/tokens i hear america singing, the varied carols i hear,
+/length 48
+i see
+/model D
+/seed 9701
+i hear
+/quit
