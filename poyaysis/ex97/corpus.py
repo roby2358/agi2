@@ -67,7 +67,7 @@ def words(text):
     return re.findall("[a-z]+(?:'[a-z]+)*", text)
 
 
-def vocabulary(train):
+def fit_vocabulary(train):
     counts = Counter(w for poem in train for w in words(poem))
     tok = Tokenizer(models.BPE(unk_token="<unk>"))
     trainer = trainers.BpeTrainer(
@@ -85,7 +85,11 @@ def vocabulary(train):
     vocab = config["model"]["vocab"]
     endings = [c + "</w>" for c in "etsldygranohwcpkbxmuizf" if c + "</w>" in vocab]
     vocab.update(zip(endings, sorted(vocab[t] for t in endings)))
-    tok = Tokenizer.from_str(json.dumps(config))
+    return Tokenizer.from_str(json.dumps(config))
+
+
+def vocabulary(train):
+    tok = fit_vocabulary(train)
     tok.save(str(BUILD / "tokens.json"))
     return tok
 

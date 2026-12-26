@@ -1,0 +1,14 @@
+/ranks
+/rank 8
+/scores
+/groups
+father
+sea
+/pieces
+wh
+ale</w>
+/rank 64
+/scores
+/groups
+ale</w>
+/exit

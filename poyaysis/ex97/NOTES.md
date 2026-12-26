@@ -8,11 +8,12 @@ lines while changing the image each time. A new catalog of ordinary
 people at work would be a good result. Reproducing a passage from
 *Leaves of Grass* would tell us little.
 
-**Current result** — The two-pass transformer now includes a compiled
-lexical attention head. All generated words belong to the construction
-lexicon. Syntax and continuity across lines remain open. The initial
-measurements below describe the loop before the lexical constraint.
-See [the lexical iteration](#lexical-iteration) for the current results.
+**Current Whitman** uses one tied loop with three 64-dimensional attention
+heads. Short learns from 1–2 BPE tokens, middle from 1–5 and the pair head from
+directed token pairs at distances 1–256 using smoothed positive PMI.
+All share the original 2,048-token vocabulary. The lexical
+constraint keeps generated words in the construction lexicon. Cross-line
+continuity remains open.
 
 Run `just cc-build`, then `./repl.py` or `cat example.txt | ./repl.py`.
 The executable invokes uv directly. No environment activation is required.
@@ -23,11 +24,228 @@ Python dependencies are NumPy, SciPy and tokenizers. The justfile runs
 These environments share the lockfile and keep separate installations. Weights and all unfiltered draws
 are local in `build/`. See [results.json](results.json) for measurements.
 
+## Current core
+
+Rebuild after updating with `just cc-build`. The ordinary prompt,
+`/inspect`, and evaluation all load the same loop.npz. Try
+`/inspect i hear the birds`. The short head reads “the” with 57.3%
+of its mass. The middle head gives “birds” 35.9% on pass one and
+36.9% on pass two. The pair head reads
+“hear” with 41.4%. The raw pair head previously chose “the” with
+70.5%. These percentages describe positions in the prefix
+before the output layer.
+
+### The middle head remembers two things
+
+The middle head keeps a stable direction for the opening and a moving
+direction for recent phrases. It uses the existing first-pass query, keys
+and positional weights over the last five positions on the line,
+renormalized locally. It takes a weighted mean of topical vectors.
+The same coordinates score locations in the second pass and proposed
+continuations. No fourth head or separately trained decoder is involved.
+
+Compile 64 coordinates from the corpus's positive PMI matrix over
+distances 2–16. Center the embedding columns and normalize each row.
+For token frequency p, choose salience s = min(1, √(.001/p)).
+Use s times the unit vector for matches and s² times it for the phrase
+value. This reduces the influence of common tokens. Punctuation and
+special markers have zero topical value. A BPE fragment can still
+get a high match. Try `/inspect i remember the sea` and look for
+`remem`. The printed matches show compatibility before the vocabulary
+readout, so they can differ from the most likely next tokens.
+
+For phrase value h at step t, accumulate two 64-dimensional sums.
+
+- The opening adds h through the end of the supplied prompt, capped at
+  the first newline or 16 BPE tokens. Without an explicit prompt, as
+  in held-out scoring, use the first line up to the same cap.
+- The moving sum updates as r(t) = .96 r(t−1) + h. It crosses newlines.
+
+Normalize the two sums separately, then normalize their sum. The equal
+weight, decay and cap are design choices. Positions never consult future
+tokens. Long generations recompute the state from the prefix before
+slicing the 257-position attention window. This preserves the opening
+at the cost of extra computation. Every prompt starts fresh.
+
+The second middle pass adds the dot product of that direction and each
+visible token's topical vector to attention logits. The same direction
+adjusts vocabulary logits. Restore the pre-adjustment vocabulary mass
+before the joint copy softmax. Attention can still affect the copy
+pointer through the residual, and lexical masking can change the final
+mass. The original linear readout stays fixed throughout the comparison.
+
+### Does the middle head help?
+
+Run `just cc-persistence` after `just cc-build`. See the [matched
+draws](persistence_results.json) and [full evaluation](results.json).
+
+| Middle head | Held bits ↓ | Late prompt margin ↑ |
+|---|---:|---:|
+| Writes and state disabled | 7.62039 | .00076 |
+| Original middle head | 7.50472 | .00282 |
+| Moving state alone | **7.47708** | .00363 |
+| Both states, attention adjustment alone | 7.50183 | −.00046 |
+| Both states, attention and vocabulary | 7.48673 | **.00549** |
+
+Bits cover 16,159 targets from 38 held poems. For the margin, use eight
+openings and three matched random seeds per opening. Generate 96 BPE
+tokens and finish the last word. Discard the entire prompt line and
+take the latter half of the remaining nonempty lines, rounding up.
+Remove words in any of the openings. Use the separate line co-occurrence
+profiles in evaluate.py to measure similarity to the intended opening
+minus average similarity to the other seven. All 24 comparisons were
+scorable. The three seeds are reused across prompts.
+
+The opening helped relative to the moving state alone in 10 draws,
+hurt in 4 and tied in 10. Compared with the original middle head,
+the full revision won 9, lost 7 and tied 8. The average is encouraging
+but inconsistent. For “i remember the sea” two of three margins were
+unchanged. In a separate 32-draw lexical check, adjacent-line similarity
+was .1028 against a shuffled mean of .1031. No sustained narrative or
+general gain in coherence has been established. We kept both states
+to prioritize the relationship to the opening.
+
+### Directed pairs
+
+For every poem, add one to A[source, destination] for each ordered
+pair of BPE positions separated by 1 through 256 tokens. For example,
+positions zero and six count even when all five intervening tokens
+differ from those of any other occurrence. Every lag has equal weight.
+Repeats count separately. Include newlines and punctuation, skip the
+start marker and stop at poem boundaries. The 345 construction poems
+give 41,253,808 observations of 2,679,391 distinct directed pairs.
+
+At compilation, compute expected counts E under independence from the
+row and column totals of A. Add one to observed and expected counts
+before taking the ratio. This shrinks rare coincidences toward zero
+and makes unobserved pairs finite. Use natural logs for softmax.
+
+    E[i,j] = sum(A[i,:]) × sum(A[:,j]) / sum(A)
+    signed[i,j] = log((1 + A[i,j]) / (1 + E[i,j]))
+    positive[i,j] = max(0, signed[i,j])
+
+For example, nine encounters against an expectation of one give log(5).
+Ninety against ninety give zero. A below-expectation pair also gets
+zero in the positive rule. Clipping happens before factorization.
+The signed variant can downweight a source. Neither rule forbids
+any continuation. Counts accumulate incrementally. We refresh the
+marginals, scores and decomposition at export.
+
+For attention at the current destination, earlier positions supply the
+source keys. Transpose the positive score table, center its rows and
+take its leading 64 right singular vectors V. Use the transposed score
+table times V times 64^¼ for queries and 64^¼ V for keys. The scaled
+dot product approximates the centered score. Softmax compares visible
+earlier occurrences with equal weight at every lag. Repeated sources
+occupy distinct positions. With no history the pair head writes zero.
+The current token and up to 256 predecessors fit in 257 positions.
+
+### Choosing the scoring rule
+
+Run `just cc-pairs` for [the comparison](pair_results.json). Use the
+first 310 poems of the shuffled construction split to fit a separate
+BPE tokenizer, both suffix heads and the counts. For each pair rule
+calculate its rank-64 head and solve the vocabulary readout afresh.
+Score 37,235 BPE targets in the remaining 35 construction poems.
+No candidate checkpoint is saved.
+
+| Rule | Validation bits per token ↓ |
+|---|---:|
+| Raw log(1 + count) | 7.599952 |
+| Smoothed positive PMI | 7.596351 |
+| Smoothed signed PMI | 7.596797 |
+
+Positive PMI narrowly won this split. The difference from signed PMI
+is too small to establish a general preference. The ordinary build uses
+that fixed choice and recompiles once on all 345 construction poems.
+
+### Pair results before the persistent middle head
+
+Hold the vocabulary readout and pointer fixed and disable residual
+writes on both passes. Score all 16,159 held targets before lexical
+masking. The uniform control keeps the third value write and replaces
+its scores with zeros over the same eligible positions.
+
+| Active writes | Bits per held token ↓ |
+|---|---:|
+| None | 8.45087 |
+| Short + middle | 7.61679 |
+| Short + pair | 7.62039 |
+| Middle + pair | 7.58462 |
+| All three | 7.50472 |
+| Short + middle + uniform history | 7.50582 |
+
+Positive PMI improved held-out loss by 0.00337 bits per target over
+the raw model's 7.50808. The advantage over uniform attention with
+the same readout was only 0.00110. Replacing raw scores by uniform
+attention with the earlier readout scored 7.49882, still better.
+The control changes relative to the readout because each rule changes
+the states used in the linear solve. The evidence for improved semantic
+coherence remains weak.
+
+The previous third head matched contiguous 1–256-token suffixes.
+Only 191 held targets matched more than five tokens. It scored 7.50130
+with a 256-position window. The pair version replaces that lookup,
+dropping the reverse trie and the stored training stream. Its local
+checkpoint is about 135 MiB. We have no evidence of a predictive gain.
+
+### Incremental compilation
+
+Use the same BPE suffix observations as [ex97aa](ex97aa/NOTES.md).
+For every within-line successor, increment each available suffix row up
+to length five. Keep two sparse count collections by length range, 1–2
+and 3–5. Each update subtracts the old cross-products of changed
+log(1 + count) rows and adds the new ones. We ingest 32 poems at a
+time. Adding complete lines separately gives the same statistics.
+This retains exact counts and two vocabulary-square Gram matrices.
+The compiler runs in memory and exports an inference checkpoint.
+Appending to a saved model and adapting during conversation remain open.
+
+The short basis comes from centering the first Gram matrix. The middle
+basis uses the centered sum. Take the leading 64 eigenvectors V for
+each at export. For log-count row x, store query 64^¼ xV and token
+keys 64^¼ V. A scaled dot product recovers the projected score xVVᵀ.
+Begin with the single-token query. For each longer matching suffix,
+blend its query into the running query with weight n/(n+8), where n is
+its occurrence count. This smoothing choice limits isolated examples.
+Unseen suffixes leave the previous query unchanged.
+
+Each head scores **visible positions** using their token keys and the
+positional rule for that head. The short and pair maps run
+twice. The middle map changes on pass two. All three read updated values. Value channels are
+64 wide with 40 active short, 27 active middle and 24 active pair
+channels. The pair head writes 0.35 times the attended topical values. The feed-forward mechanism, copy pointer
+and lexical constraint remain. Fit one new vocabulary readout by the
+original linear solve. No gradient descent or extra decoder model.
+
+### Previous two-head comparison
+
+On 16,159 held BPE targets from 38 poems, disable each head's output
+in both passes while keeping the readout and pointer fixed. Measure
+before the lexical constraint. These are ablations of one fitted model.
+
+| Active writes | Bits per token ↓ |
+|---|---:|
+| Neither | 7.8069 |
+| Short only | 7.6025 |
+| Wide only | 7.5586 |
+| Both | 7.4826 |
+
+Both writes help relative to disabling either. The previous split-key
+loop scored 7.4744. Directly adding both queries as features of the
+vocabulary solve scored 7.5555 and was dropped. The two-head loop used the better of these two designs. The old loop has a small predictive
+edge. These reused poems provide no evidence of improved poetic quality.
+
+The earlier [event memory](ex97y/NOTES.md) and catalog commands are
+available from `cd ex97y && just repl`. They use a different vocabulary
+and stay outside the main build. The remaining notes record earlier
+iterations, including controls no longer offered in the main REPL.
+
 ## Ten soundings for meaning
 
 Whitman can favor words associated with a scene. Keeping track of what
 happens in the scene remains open. The [experimental solver](ex97p/repl.py)
-runs alongside ex97e's future model. The parent REPL stays unchanged.
+runs alongside ex97e's future model. That solver remains a separate study.
 
 ```sh
 just cc-catalog
@@ -153,7 +371,7 @@ The frame is supplied by the command. The two words in each line are
 selected by the looped model under a constraint. Both slots retire their
 selected words for the remainder of this catalog. Ordinary prompts still
 use the lexical head. The catalog uses the whole-unit D vocabulary
-and [ex97e](ex97e/NOTES.md)'s future write regardless of `/model`.
+and [ex97e](ex97e/NOTES.md)'s future write in the ex97y REPL.
 Run `just cc-catalog` if those files are missing. The first use compiles
 the slot maps in memory from the construction split.
 
@@ -266,7 +484,7 @@ semantic groups. Whether those groups capture useful roles remains open.
 These figures describe the full source. Fit a fresh 2,048-token BPE
 vocabulary on the construction poems alone after splitting the corpus.
 
-## How we calculated the loop
+## How we calculated the original loop
 
 We used the source's unindented headings to separate poems. Six-space
 continuations join the previous line. We discard indentation, headings,
@@ -400,13 +618,13 @@ lexical state. The cost is a wide auxiliary network and a closed vocabulary.
 
 ### Using the lexical head
 
-Every REPL model uses the lexical head. Try `/lexicon carpenter`
+The main REPL uses the lexical head. Try `/lexicon carpenter`
 to see legal choices after each piece. Use `/inspect i see the`
 for attention and constrained probabilities. Generation finishes
 the word in progress at the requested token count.
 
 `just cc-lexical` regenerates [lexical_results.json](lexical_results.json)
-and matched samples in `build/`. The earlier loop serves as a control
+and matched samples in `build/`. The raw loop without the lexical constraint serves as a control
 in evaluation only. The main build compiles the head after the tokenizer.
 The tokenizer can assign single-letter word endings in hash order. We
 preserve the initial ID order for those endings so seeded draws and the

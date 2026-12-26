@@ -1,0 +1,9 @@
+from information import experiment
+from pathlib import Path
+import json
+
+r = experiment()
+Path(__file__).with_name("results.json").write_text(
+    json.dumps(r, indent=2, allow_nan=False) + "\n"
+)
+print(r)

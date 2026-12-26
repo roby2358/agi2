@@ -6,7 +6,7 @@ from scipy.special import softmax, logsumexp, expit
 from tokenizers import Tokenizer
 
 from corpus import BUILD, SPECIAL, START, V, split, words
-from model import T, distribution, vote_logits
+from model import distribution, vote_logits, generation_model, recent_window
 
 WIDTH = (V - 1).bit_length()
 
@@ -109,7 +109,7 @@ def load_head(tok):
 
 def votes(history, model, legal, policy="native", odds=1.0):
     """Pool only legal votes. Position selection cannot change total copy weight."""
-    ids = np.array(history[-T:])
+    ids, model = recent_window(history, model)
     scores, copy, maps = vote_logits(ids[None, :], model, True, True)
     vocab = np.where(legal, scores[0, 0], -np.inf).astype(float)
     sources = np.where(legal[ids], copy[0, 0], -np.inf).astype(float)
@@ -131,10 +131,12 @@ def votes(history, model, legal, policy="native", odds=1.0):
 
 def draw(prompt, model, head, rng, length, policy="native", odds=1.0):
     ids = list(prompt)
+    model = generation_model(model, prompt)
     for step in range(length + len(head.attention)):
         legal = head.allowed(ids)
         if policy == "native" and odds == 1:
-            p = distribution(np.array([ids[-T:]]), model, True, True)[0][0, 0]
+            h, active = recent_window(ids, model)
+            p = distribution(h[None], active, True, True)[0][0, 0]
         else:
             p = votes(ids, model, legal, policy, odds)[0]
         scores = np.log(p + 1e-35) + rng.gumbel(size=V)

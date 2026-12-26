@@ -1,0 +1,8 @@
+four
+next
+scores
+/equal
+four
+content
+scores
+/quit

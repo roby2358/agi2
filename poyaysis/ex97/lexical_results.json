@@ -6,29 +6,29 @@
   "max_state_error": 2.0250467969162855e-13,
   "held_unavailable": 411,
   "original": {
-    "words": 1832,
-    "known_pct": 74.07205240174673,
-    "words_per_line": 7.184313725490196,
-    "pairs": 223,
+    "words": 1622,
+    "known_pct": 73.85943279901356,
+    "words_per_line": 7.650943396226415,
+    "pairs": 180,
     "parallel": 0,
     "repeated": 0,
     "copied_8grams": 0,
-    "eligible": 99,
-    "cosine": 0.13429228161471943,
-    "shuffled_mean": 0.13545976757376837,
-    "shuffled95": 0.14272134461238023
+    "eligible": 68,
+    "cosine": 0.14941550083440913,
+    "shuffled_mean": 0.14724770033839332,
+    "shuffled95": 0.15629430202073152
   },
   "lexical": {
-    "words": 1464,
+    "words": 1474,
     "known_pct": 100.0,
-    "words_per_line": 7.664921465968586,
-    "pairs": 159,
-    "parallel": 1,
+    "words_per_line": 8.188888888888888,
+    "pairs": 148,
+    "parallel": 0,
     "repeated": 0,
     "copied_8grams": 0,
-    "eligible": 78,
-    "cosine": 0.1157746026967574,
-    "shuffled_mean": 0.11488986461067605,
-    "shuffled95": 0.1222743897221958
+    "eligible": 60,
+    "cosine": 0.10279777285739206,
+    "shuffled_mean": 0.10311493870034733,
+    "shuffled95": 0.1114100283769162
   }
 }

@@ -7,7 +7,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import numpy as np
 from lexical import draw, load_head, tokenizer, votes
 from corpus import BUILD, START, encode, decode
-from model import T, load
+from model import WINDOW, load, poem_state
 
 
 def inspect(tok, head, word):
@@ -23,21 +23,26 @@ def inspect(tok, head, word):
 
 
 def main():
-    if not all((BUILD / name).exists() for name in ("loop.npz", "head.npz")):
+    if not all(
+        (BUILD / name).exists() for name in ("tokens.json", "loop.npz", "head.npz")
+    ):
         raise SystemExit("Run just cc-build first.")
     tok = tokenizer()
     head = load_head(tok)
     model = load("loop")
+    if "topics" not in model:
+        raise SystemExit("Run just cc-build to compile the three 64-dimensional heads.")
     rng = np.random.default_rng(97)
     length = 96
-    catalogs = {}
     policy, odds = "native", 1.0
-    print("+ Whitman · lexical head · Enter a line or /help")
-    for raw in iter(lambda: input("> " if sys.stdin.isatty() else ""), "/quit"):
+    print(
+        f"+ Whitman · 3 × 64 · {model['pair_rule']} PMI · persistent middle head · Enter a line or /help"
+    )
+    for raw in iter(lambda: input("> " if sys.stdin.isatty() else ""), "/exit"):
         cmd, _, arg = raw.partition(" ")
         if cmd == "/help":
             print(
-                "+ /model loop|untied|local|noff   /length N   /seed N   /inspect TEXT   /lexicon WORD   /copy native|boundary ODDS   /catalog OPENING   /catalog-of OPENING   /quit"
+                "+ /length N   /seed N   /inspect TEXT   /lexicon WORD   /copy native|boundary ODDS   /exit"
             )
         elif cmd == "/copy":
             if arg:
@@ -57,20 +62,6 @@ def main():
                     )
                     continue
             print(f"+ Lexical copy {policy}, odds ×{odds:g}")
-        elif cmd in ("/catalog", "/catalog-of"):
-            from catalog import Catalog
-
-            try:
-                if cmd not in catalogs:
-                    catalogs[cmd] = Catalog(cmd)
-                print(catalogs[cmd].draw(arg, rng))
-            except FileNotFoundError:
-                print("+ Run just cc-catalog first.")
-            except ValueError as err:
-                print("+", err)
-        elif cmd == "/model" and arg in ("loop", "untied", "local", "noff"):
-            model = load(arg)
-            print("+", arg)
         elif cmd == "/length" and arg.isdigit() and 0 < int(arg) <= 2048:
             length = int(arg)
         elif cmd == "/seed" and arg.isdigit():
@@ -81,18 +72,39 @@ def main():
             except ValueError:
                 print("+ This prefix is outside the construction lexicon.")
         elif cmd == "/inspect":
-            ids = encode(tok, arg)[-T:]
-            p, maps, mass, shares = votes(ids, model, head.allowed(ids), policy, odds)
+            history = encode(tok, arg)
+            ids = history[-WINDOW:]
+            legal = head.allowed(ids)
+            p, maps, mass, shares = votes(history, model, legal, policy, odds)
+            trace = poem_state(np.array(history)[None], model)[0, -1]
+            score = model["topics"] @ trace
+            eligible = np.flatnonzero(legal & (score > 0))
+            best = eligible[np.argsort(-score[eligible])[:5]]
+            print(
+                "+ Middle theme matches",
+                *(f"{tok.id_to_token(int(i))} {score[i]:.2f}" for i in best),
+            )
             print(f"+ Copy mass {mass:.3%} · {policy} · odds ×{odds:g}")
             if mass:
                 j = int(shares.argmax())
                 print(
                     f"+ Leading source {j} {tok.id_to_token(ids[j])} · {shares[j]:.2%} of copy votes"
                 )
-            for i, a in enumerate(maps):
+            for name, a in zip(
+                (
+                    "Short 1–2",
+                    "Middle 1–5 · first",
+                    "Pair 1–256",
+                    "Middle 1–5 · second",
+                ),
+                [*maps[:3], maps[4]],
+            ):
+                if not a[0, -1].any():
+                    print(f"+ {name} has no earlier tokens")
+                    continue
                 j = int(a[0, -1].argmax())
                 print(
-                    f"+ pass {i//2+1} head {i%2} reads {tok.id_to_token(int(ids[j]))} at {j} ({a[0,-1,j]:.1%})"
+                    f"+ {name} reads {tok.id_to_token(int(ids[j]))} at {j} (lag {len(ids)-1-j}, {a[0,-1,j]:.1%})"
                 )
             for i in p.argsort()[-5:][::-1]:
                 print(f"+ {tok.id_to_token(int(i))} {p[i]:.2%}")

@@ -12,6 +12,20 @@
     "shuffled_mean": 0.16555969807376486,
     "shuffled95": 0.16776560184047562
   },
+  "pairs": {
+    "rule": "positive",
+    "total": 41253808,
+    "distinct": 2679391
+  },
+  "head_bits": {
+    "none": 8.450865468794845,
+    "short_long": 7.608836060894647,
+    "short_pair": 7.620386875725724,
+    "long_pair": 7.56448224182439,
+    "all": 7.486732632602946,
+    "prior_middle": 7.504718439005645,
+    "uniform_pair": 7.487852190322396
+  },
   "bigram": {
     "bpc": 2.245160830437443,
     "words": 1633,
@@ -41,73 +55,31 @@
     "shuffled95": 0.14671162317664838
   },
   "loop": {
-    "bpc": 2.351518730687853,
-    "words": 1832,
-    "known_pct": 74.07205240174673,
-    "words_per_line": 7.184313725490196,
-    "pairs": 223,
+    "bpc": 2.3554011255447804,
+    "words": 1622,
+    "known_pct": 73.85943279901356,
+    "words_per_line": 7.650943396226415,
+    "pairs": 180,
     "parallel": 0,
     "repeated": 0,
     "copied_8grams": 0,
-    "eligible": 99,
-    "cosine": 0.13429228161471943,
-    "shuffled_mean": 0.13545976757376837,
-    "shuffled95": 0.14272134461238023
-  },
-  "untied": {
-    "bpc": 2.345199665291423,
-    "words": 1797,
-    "known_pct": 74.56872565386756,
-    "words_per_line": 6.965116279069767,
-    "pairs": 226,
-    "parallel": 0,
-    "repeated": 0,
-    "copied_8grams": 0,
-    "eligible": 96,
-    "cosine": 0.1328439855715918,
-    "shuffled_mean": 0.13635003869501797,
-    "shuffled95": 0.14391572159541255
-  },
-  "local": {
-    "bpc": 2.332262160210174,
-    "words": 1823,
-    "known_pct": 75.47997805814592,
-    "words_per_line": 7.659663865546219,
-    "pairs": 206,
-    "parallel": 0,
-    "repeated": 0,
-    "copied_8grams": 0,
-    "eligible": 84,
-    "cosine": 0.14958238482498848,
-    "shuffled_mean": 0.14857912189492106,
-    "shuffled95": 0.15610291136559984
-  },
-  "noff": {
-    "bpc": 2.3458404956389765,
-    "words": 1781,
-    "known_pct": 74.34025828186412,
-    "words_per_line": 7.152610441767068,
-    "pairs": 217,
-    "parallel": 0,
-    "repeated": 0,
-    "copied_8grams": 0,
-    "eligible": 92,
-    "cosine": 0.13319687254480944,
-    "shuffled_mean": 0.13671656691935005,
-    "shuffled95": 0.14566738627095688
+    "eligible": 68,
+    "cosine": 0.14941550083440913,
+    "shuffled_mean": 0.14724770033839332,
+    "shuffled95": 0.15629430202073152
   },
   "no_pointer": {
-    "bpc": 2.386408651311806,
-    "words": 1792,
-    "known_pct": 74.55357142857143,
-    "words_per_line": 6.972762645914397,
-    "pairs": 225,
+    "bpc": 2.3829930073271366,
+    "words": 1645,
+    "known_pct": 73.06990881458967,
+    "words_per_line": 7.6157407407407405,
+    "pairs": 184,
     "parallel": 0,
     "repeated": 0,
     "copied_8grams": 0,
-    "eligible": 97,
-    "cosine": 0.1259060626542429,
-    "shuffled_mean": 0.12883824158299795,
-    "shuffled95": 0.13544486777641768
+    "eligible": 68,
+    "cosine": 0.13885160563338514,
+    "shuffled_mean": 0.13977736614896524,
+    "shuffled95": 0.15051314268704188
   }
 }

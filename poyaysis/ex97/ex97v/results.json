@@ -1,0 +1,417 @@
+{
+  "losses": {
+    "first": 1.0,
+    "second": 0.3826670542958513,
+    "last": 1.0,
+    "after_the": 0.07400058144377684,
+    "before_action": 0.38266705429585124
+  },
+  "selected": "after_the",
+  "panels": {
+    "known": {
+      "after_the": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "second": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "before_action": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "uniform": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.7071067811865477,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 1.0,
+        "wins": 1.0
+      }
+    },
+    "verb": {
+      "after_the": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "second": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "before_action": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "uniform": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.7071067811865477,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 1.0,
+        "wins": 1.0
+      }
+    },
+    "modal": {
+      "after_the": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "second": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "before_action": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.6689647316224497,
+        "max_error": 0.6689647316224497,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "uniform": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.7071067811865477,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 1.0,
+        "wins": 1.0
+      }
+    },
+    "front": {
+      "after_the": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "second": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.6689647316224497,
+        "max_error": 0.6689647316224497,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "before_action": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "uniform": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.7071067811865477,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 1.0,
+        "wins": 1.0
+      }
+    },
+    "outside": {
+      "after_the": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.45551982484746817,
+        "max_error": 0.6086052597375537,
+        "mass": 0.6455401388408478,
+        "wins": 1.0
+      },
+      "second": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.45551982484746817,
+        "max_error": 0.6086052597375537,
+        "mass": 0.6455401388408478,
+        "wins": 1.0
+      },
+      "before_action": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.45551982484746817,
+        "max_error": 0.6086052597375537,
+        "mass": 0.6455401388408478,
+        "wins": 1.0
+      },
+      "uniform": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.7071067811865476,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 1.0,
+        "wins": 1.0
+      }
+    },
+    "outside_front": {
+      "after_the": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.45551982484746817,
+        "max_error": 0.6086052597375537,
+        "mass": 0.6455401388408478,
+        "wins": 1.0
+      },
+      "second": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.6689647316224497,
+        "max_error": 0.6689647316224497,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "before_action": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.45551982484746817,
+        "max_error": 0.6086052597375537,
+        "mass": 0.6455401388408478,
+        "wins": 1.0
+      },
+      "uniform": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.7071067811865476,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 45,
+        "rows": 360,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 1.0,
+        "wins": 1.0
+      }
+    },
+    "combined": {
+      "after_the": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "second": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.6689647316224497,
+        "max_error": 0.6689647316224497,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "before_action": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.6689647316224497,
+        "max_error": 0.6689647316224497,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "uniform": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.7071067811865477,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 1.0,
+        "wins": 1.0
+      }
+    },
+    "distractor": {
+      "after_the": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.6689647316224497,
+        "max_error": 0.6689647316224497,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "second": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.6689647316224497,
+        "max_error": 0.6689647316224497,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "before_action": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 4.32401854211939e-16,
+        "max_error": 1.0743871314582232e-15,
+        "mass": 0.9500000000000001,
+        "wins": 1.0
+      },
+      "uniform": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.0,
+        "max_error": 0.0,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "position": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.7071067811865477,
+        "max_error": 1.414213562373095,
+        "mass": 0.5,
+        "wins": 0.5
+      },
+      "literal": {
+        "pairs": 28,
+        "rows": 224,
+        "mean_error": 0.7071067811865477,
+        "max_error": 0.7071067811865475,
+        "mass": 0.5,
+        "wins": 0.5
+      }
+    }
+  },
+  "action_swap": {
+    "attention_change": 0.0,
+    "hearing_mass_before": 0.9499999999999998,
+    "hearing_mass_after": 0.0500000000000002
+  }
+}

@@ -1,0 +1,7570 @@
+{
+  "vocab": 2048,
+  "standalone": 781,
+  "train": 176023,
+  "held": 14434,
+  "rows": [
+    {
+      "rank": 4,
+      "width": 1,
+      "contexts": 2026,
+      "shared": 1995,
+      "hits": 14433,
+      "one_token_bits": 10.005808422696802,
+      "bits": 10.005808422696802,
+      "recall10": 0.11666666666666664,
+      "pieces": {
+        "wh": [
+          "sail",
+          "vast</w>",
+          "children</w>",
+          "trees</w>",
+          "moun"
+        ],
+        "ale</w>": [
+          "ing",
+          "ard</w>",
+          "ering</w>",
+          "ents</w>",
+          "able</w>"
+        ],
+        "sail": [
+          "wh",
+          "pr",
+          "children</w>",
+          "days</w>",
+          "gran"
+        ],
+        "or</w>": [
+          "on</w>",
+          "as</w>",
+          "in</w>",
+          "is</w>",
+          "are</w>"
+        ],
+        "daugh": [
+          "steady</w>",
+          "slow</w>",
+          "mem",
+          "sounds</w>",
+          "spl"
+        ],
+        "ter</w>": [
+          "n</w>",
+          "der</w>",
+          "m</w>",
+          "ies</w>",
+          "ch</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7225210084033613,
+        "unfinished": 0.5838164251207729,
+        "balanced": 0.6531687167620671
+      },
+      "margin": 0.5603627364763438,
+      "groups": {
+        "ship boat vessel steamer": 0.31868150915153537,
+        "mother father child son daughter": 0.7505055610708512,
+        "sea river ocean lake": 0.862931912348877,
+        "hand arm foot head face": 0.6543117295104005,
+        "sun moon stars sky": 0.6206734816360979,
+        "red white blue green": 0.2020955598007771,
+        "hear see feel know": 0.6292946000724969,
+        "sing speak tell cry": 0.5651658165297531,
+        "morning evening night day": 0.43960445816630545
+      },
+      "neighbors": {
+        "ship": [
+          "mother",
+          "song",
+          "most",
+          "house",
+          "world"
+        ],
+        "boat": [
+          "dream",
+          "few",
+          "eye",
+          "hundred",
+          "brain"
+        ],
+        "mother": [
+          "song",
+          "world",
+          "house",
+          "voice",
+          "ship"
+        ],
+        "father": [
+          "wind",
+          "shape",
+          "smoke",
+          "gray",
+          "female"
+        ],
+        "child": [
+          "living",
+          "streets",
+          "future",
+          "summer",
+          "western"
+        ],
+        "son": [
+          "side",
+          "way",
+          "ears",
+          "word",
+          "ship"
+        ],
+        "sea": [
+          "great",
+          "air",
+          "thought",
+          "young",
+          "words"
+        ],
+        "river": [
+          "sky",
+          "best",
+          "shape",
+          "shore",
+          "past"
+        ],
+        "ocean": [
+          "shores",
+          "houses",
+          "book",
+          "limbs",
+          "brown"
+        ],
+        "hand": [
+          "soul",
+          "face",
+          "eyes",
+          "body",
+          "place"
+        ],
+        "arm": [
+          "most",
+          "work",
+          "rest",
+          "head",
+          "breast"
+        ],
+        "foot": [
+          "equal",
+          "small",
+          "distant",
+          "faith",
+          "tall"
+        ],
+        "head": [
+          "work",
+          "body",
+          "place",
+          "most",
+          "soul"
+        ],
+        "face": [
+          "hand",
+          "soul",
+          "eyes",
+          "sun",
+          "earth"
+        ],
+        "sun": [
+          "hands",
+          "eyes",
+          "earth",
+          "city",
+          "white"
+        ],
+        "moon": [
+          "strange",
+          "chant",
+          "summer",
+          "people",
+          "living"
+        ],
+        "stars": [
+          "trees",
+          "poems",
+          "south",
+          "wild",
+          "cities"
+        ],
+        "sky": [
+          "shape",
+          "shore",
+          "river",
+          "law",
+          "spirit"
+        ],
+        "red": [
+          "air",
+          "new",
+          "thought",
+          "young",
+          "white"
+        ],
+        "white": [
+          "city",
+          "earth",
+          "ships",
+          "hands",
+          "air"
+        ],
+        "blue": [
+          "sure",
+          "certain",
+          "identity",
+          "clean",
+          "politics"
+        ],
+        "green": [
+          "moving",
+          "play",
+          "going",
+          "thoughts",
+          "left"
+        ],
+        "hear": [
+          "none",
+          "take",
+          "am",
+          "bring",
+          "freedom"
+        ],
+        "see": [
+          "america",
+          "give",
+          "those",
+          "nothing",
+          "thee"
+        ],
+        "feel": [
+          "liberty",
+          "whom",
+          "loved",
+          "tell",
+          "evil"
+        ],
+        "know": [
+          "nothing",
+          "do",
+          "am",
+          "come",
+          "if"
+        ],
+        "sing": [
+          "us",
+          "an",
+          "our",
+          "its",
+          "a"
+        ],
+        "speak": [
+          "find",
+          "put",
+          "ready",
+          "tell",
+          "evil"
+        ],
+        "tell": [
+          "liberty",
+          "loved",
+          "feel",
+          "evil",
+          "whom"
+        ],
+        "morning": [
+          "globe",
+          "moment",
+          "crowd",
+          "thousand",
+          "right"
+        ],
+        "night": [
+          "day",
+          "far",
+          "long",
+          "strong",
+          "full"
+        ],
+        "day": [
+          "life",
+          "night",
+          "lands",
+          "long",
+          "far"
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "width": 1,
+      "contexts": 2026,
+      "shared": 1995,
+      "hits": 14433,
+      "one_token_bits": 9.6857429609481,
+      "bits": 9.6857429609481,
+      "recall10": 0.18333333333333332,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sail",
+          "sou",
+          "stu",
+          "dar"
+        ],
+        "ale</w>": [
+          "ing",
+          "ile</w>",
+          "um",
+          "ee",
+          "ering</w>"
+        ],
+        "sail": [
+          "wh",
+          "sou",
+          "moun",
+          "har",
+          "flo"
+        ],
+        "or</w>": [
+          "is</w>",
+          "as</w>",
+          "on</w>",
+          "are</w>",
+          "at</w>"
+        ],
+        "daugh": [
+          "ech",
+          "gir",
+          "hom",
+          "delic",
+          "sounds</w>"
+        ],
+        "ter</w>": [
+          "der</w>",
+          "n</w>",
+          "ses</w>",
+          "tion</w>",
+          "ded</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.760672268907563,
+        "unfinished": 0.6016908212560387,
+        "balanced": 0.6811815450818008
+      },
+      "margin": 0.6324783829090724,
+      "groups": {
+        "ship boat vessel steamer": 0.40534666733686453,
+        "mother father child son daughter": 0.6829785350713347,
+        "sea river ocean lake": 0.8384898394087262,
+        "hand arm foot head face": 0.34716548915551515,
+        "sun moon stars sky": 0.6209914556892023,
+        "red white blue green": 0.39247585879364205,
+        "hear see feel know": 0.914280787291592,
+        "sing speak tell cry": 1.0029268819156376,
+        "morning evening night day": 0.4876499315191379
+      },
+      "neighbors": {
+        "ship": [
+          "house",
+          "world",
+          "mother",
+          "race",
+          "song"
+        ],
+        "boat": [
+          "hundred",
+          "poem",
+          "cause",
+          "few",
+          "ring"
+        ],
+        "mother": [
+          "world",
+          "past",
+          "song",
+          "spirit",
+          "same"
+        ],
+        "father": [
+          "neck",
+          "western",
+          "moon",
+          "child",
+          "future"
+        ],
+        "child": [
+          "father",
+          "moon",
+          "western",
+          "house",
+          "neck"
+        ],
+        "son": [
+          "way",
+          "ground",
+          "same",
+          "early",
+          "mother"
+        ],
+        "sea": [
+          "eyes",
+          "land",
+          "songs",
+          "city",
+          "body"
+        ],
+        "river": [
+          "law",
+          "ocean",
+          "prairies",
+          "past",
+          "mother"
+        ],
+        "ocean": [
+          "law",
+          "prairies",
+          "storm",
+          "beach",
+          "limbs"
+        ],
+        "hand": [
+          "leaves",
+          "head",
+          "past",
+          "little",
+          "heart"
+        ],
+        "arm": [
+          "most",
+          "east",
+          "poor",
+          "silent",
+          "sick"
+        ],
+        "foot": [
+          "spring",
+          "distant",
+          "arms",
+          "other",
+          "use"
+        ],
+        "head": [
+          "little",
+          "heart",
+          "soul",
+          "past",
+          "song"
+        ],
+        "face": [
+          "place",
+          "body",
+          "soul",
+          "sea",
+          "sound"
+        ],
+        "sun": [
+          "days",
+          "true",
+          "earth",
+          "fields",
+          "waters"
+        ],
+        "moon": [
+          "future",
+          "father",
+          "growth",
+          "child",
+          "western"
+        ],
+        "stars": [
+          "air",
+          "grass",
+          "new",
+          "water",
+          "wild"
+        ],
+        "sky": [
+          "spirit",
+          "race",
+          "whole",
+          "world",
+          "same"
+        ],
+        "red": [
+          "new",
+          "black",
+          "ships",
+          "young",
+          "wild"
+        ],
+        "white": [
+          "air",
+          "present",
+          "hands",
+          "stars",
+          "songs"
+        ],
+        "blue": [
+          "superb",
+          "youth",
+          "souls",
+          "comrades",
+          "horses"
+        ],
+        "green": [
+          "voices",
+          "graves",
+          "souls",
+          "shining",
+          "growing"
+        ],
+        "hear": [
+          "go",
+          "leave",
+          "feel",
+          "take",
+          "think"
+        ],
+        "see": [
+          "give",
+          "know",
+          "make",
+          "do",
+          "pass"
+        ],
+        "feel": [
+          "tell",
+          "leave",
+          "hear",
+          "lie",
+          "sit"
+        ],
+        "know": [
+          "see",
+          "go",
+          "do",
+          "have",
+          "come"
+        ],
+        "sing": [
+          "go",
+          "hear",
+          "think",
+          "leave",
+          "know"
+        ],
+        "speak": [
+          "tell",
+          "lie",
+          "follow",
+          "meet",
+          "fill"
+        ],
+        "tell": [
+          "feel",
+          "speak",
+          "leave",
+          "lie",
+          "find"
+        ],
+        "morning": [
+          "right",
+          "master",
+          "grave",
+          "globe",
+          "feet"
+        ],
+        "night": [
+          "life",
+          "war",
+          "time",
+          "words",
+          "young"
+        ],
+        "day": [
+          "other",
+          "time",
+          "life",
+          "night",
+          "sea"
+        ]
+      }
+    },
+    {
+      "rank": 16,
+      "width": 1,
+      "contexts": 2026,
+      "shared": 1995,
+      "hits": 14433,
+      "one_token_bits": 9.534808624898503,
+      "bits": 9.534808624898503,
+      "recall10": 0.20740740740740737,
+      "pieces": {
+        "wh": [
+          "sail",
+          "moun",
+          "flo",
+          "sou",
+          "cr"
+        ],
+        "ale</w>": [
+          "ing",
+          "um",
+          "ee",
+          "ile</w>",
+          "ent</w>"
+        ],
+        "sail": [
+          "wh",
+          "moun",
+          "sou",
+          "flo",
+          "han"
+        ],
+        "or</w>": [
+          "and</w>",
+          "as</w>",
+          "than</w>",
+          "le",
+          "is</w>"
+        ],
+        "daugh": [
+          "prepar",
+          "rich</w>",
+          "mon",
+          "swimm",
+          "bru"
+        ],
+        "ter</w>": [
+          "te",
+          "ty</w>",
+          "ting</w>",
+          "ch'd</w>",
+          "ted</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7658823529411765,
+        "unfinished": 0.5770531400966183,
+        "balanced": 0.6714677465188974
+      },
+      "margin": 0.5902412955348858,
+      "groups": {
+        "ship boat vessel steamer": 0.5870876580232443,
+        "mother father child son daughter": 0.6038920534385058,
+        "sea river ocean lake": 0.6451615002219783,
+        "hand arm foot head face": 0.2589893848450282,
+        "sun moon stars sky": 0.6164827189452265,
+        "red white blue green": 0.3685082960163277,
+        "hear see feel know": 0.9113780264062882,
+        "sing speak tell cry": 0.8754561894788938,
+        "morning evening night day": 0.4452158324384797
+      },
+      "neighbors": {
+        "ship": [
+          "song",
+          "house",
+          "child",
+          "race",
+          "book"
+        ],
+        "boat": [
+          "poem",
+          "hundred",
+          "book",
+          "few",
+          "thoughts"
+        ],
+        "mother": [
+          "race",
+          "head",
+          "city",
+          "way",
+          "spirit"
+        ],
+        "father": [
+          "western",
+          "varied",
+          "growth",
+          "shores",
+          "strange"
+        ],
+        "child": [
+          "house",
+          "ship",
+          "song",
+          "race",
+          "gray"
+        ],
+        "son": [
+          "ship",
+          "race",
+          "river",
+          "song",
+          "mother"
+        ],
+        "sea": [
+          "woods",
+          "young",
+          "air",
+          "night",
+          "present"
+        ],
+        "river": [
+          "law",
+          "world",
+          "first",
+          "storm",
+          "teeming"
+        ],
+        "ocean": [
+          "prairies",
+          "beach",
+          "ground",
+          "same",
+          "universe"
+        ],
+        "hand": [
+          "voice",
+          "friend",
+          "head",
+          "mother",
+          "song"
+        ],
+        "arm": [
+          "joys",
+          "wife",
+          "neck",
+          "brother",
+          "loving"
+        ],
+        "foot": [
+          "heaven",
+          "return",
+          "spring",
+          "use",
+          "sound"
+        ],
+        "head": [
+          "body",
+          "soul",
+          "city",
+          "mother",
+          "heart"
+        ],
+        "face": [
+          "voice",
+          "song",
+          "body",
+          "head",
+          "city"
+        ],
+        "sun": [
+          "woods",
+          "earth",
+          "states",
+          "grass",
+          "fields"
+        ],
+        "moon": [
+          "sky",
+          "modern",
+          "streets",
+          "female",
+          "flowing"
+        ],
+        "stars": [
+          "air",
+          "grass",
+          "mountains",
+          "waters",
+          "dark"
+        ],
+        "sky": [
+          "moon",
+          "streets",
+          "female",
+          "modern",
+          "flowing"
+        ],
+        "red": [
+          "new",
+          "young",
+          "black",
+          "white",
+          "swift"
+        ],
+        "white": [
+          "young",
+          "black",
+          "wild",
+          "red",
+          "fire"
+        ],
+        "blue": [
+          "youth",
+          "superb",
+          "comrades",
+          "lovers",
+          "gold"
+        ],
+        "green": [
+          "horses",
+          "power",
+          "materials",
+          "birds",
+          "graves"
+        ],
+        "hear": [
+          "leave",
+          "feel",
+          "bring",
+          "say",
+          "know"
+        ],
+        "see": [
+          "give",
+          "know",
+          "take",
+          "hear",
+          "make"
+        ],
+        "feel": [
+          "hear",
+          "leave",
+          "tell",
+          "follow",
+          "lie"
+        ],
+        "know": [
+          "go",
+          "see",
+          "hear",
+          "leave",
+          "take"
+        ],
+        "sing": [
+          "am",
+          "hear",
+          "take",
+          "go",
+          "walk"
+        ],
+        "speak": [
+          "feel",
+          "listen",
+          "meet",
+          "tell",
+          "think"
+        ],
+        "tell": [
+          "leave",
+          "feel",
+          "follow",
+          "say",
+          "stop"
+        ],
+        "morning": [
+          "poet",
+          "road",
+          "general",
+          "flag",
+          "globe"
+        ],
+        "night": [
+          "air",
+          "sea",
+          "light",
+          "stars",
+          "joy"
+        ],
+        "day": [
+          "other",
+          "battle",
+          "music",
+          "land",
+          "sea"
+        ]
+      }
+    },
+    {
+      "rank": 32,
+      "width": 1,
+      "contexts": 2026,
+      "shared": 1995,
+      "hits": 14433,
+      "one_token_bits": 9.35589061137892,
+      "bits": 9.35589061137892,
+      "recall10": 0.23888888888888887,
+      "pieces": {
+        "wh": [
+          "sail",
+          "sou",
+          "moun",
+          "swa",
+          "cr"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "ere</w>",
+          "ples</w>",
+          "ound</w>",
+          "ons</w>"
+        ],
+        "sail": [
+          "flo",
+          "sou",
+          "han",
+          "moun",
+          "wh"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "after</w>",
+          "res",
+          "is</w>",
+          "as</w>"
+        ],
+        "daugh": [
+          "rich</w>",
+          "mothers</w>",
+          "ships</w>",
+          "swimm",
+          "unseen</w>"
+        ],
+        "ter</w>": [
+          "ters</w>",
+          "ting</w>",
+          "ted</w>",
+          "ch'd</w>",
+          "ching</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7694117647058824,
+        "unfinished": 0.5480676328502415,
+        "balanced": 0.6587396987780619
+      },
+      "margin": 0.5155227846854894,
+      "groups": {
+        "ship boat vessel steamer": 0.5769248740436419,
+        "mother father child son daughter": 0.33685281987157545,
+        "sea river ocean lake": 0.44015287573800377,
+        "hand arm foot head face": 0.45838815396565397,
+        "sun moon stars sky": 0.599901452483839,
+        "red white blue green": 0.2043110157300024,
+        "hear see feel know": 0.8840793310370106,
+        "sing speak tell cry": 0.7421475683873795,
+        "morning evening night day": 0.39694697091229747
+      },
+      "neighbors": {
+        "ship": [
+          "song",
+          "house",
+          "child",
+          "book",
+          "poem"
+        ],
+        "boat": [
+          "poem",
+          "book",
+          "voice",
+          "hundred",
+          "hair"
+        ],
+        "mother": [
+          "spirit",
+          "way",
+          "body",
+          "soul",
+          "race"
+        ],
+        "father": [
+          "western",
+          "wife",
+          "shores",
+          "future",
+          "present"
+        ],
+        "child": [
+          "song",
+          "ship",
+          "house",
+          "strange",
+          "wide"
+        ],
+        "son": [
+          "mother",
+          "way",
+          "spirit",
+          "shores",
+          "body"
+        ],
+        "sea": [
+          "night",
+          "young",
+          "past",
+          "shape",
+          "present"
+        ],
+        "river": [
+          "rest",
+          "world",
+          "tree",
+          "storm",
+          "prairies"
+        ],
+        "ocean": [
+          "prairies",
+          "armies",
+          "beach",
+          "universe",
+          "same"
+        ],
+        "hand": [
+          "voice",
+          "spirit",
+          "thoughts",
+          "way",
+          "head"
+        ],
+        "arm": [
+          "ear",
+          "ears",
+          "brother",
+          "neck",
+          "lips"
+        ],
+        "foot": [
+          "sail",
+          "parts",
+          "work",
+          "shore",
+          "arms"
+        ],
+        "head": [
+          "body",
+          "breast",
+          "heart",
+          "soul",
+          "way"
+        ],
+        "face": [
+          "voice",
+          "name",
+          "work",
+          "head",
+          "heart"
+        ],
+        "sun": [
+          "earth",
+          "woods",
+          "waters",
+          "present",
+          "states"
+        ],
+        "moon": [
+          "sky",
+          "streets",
+          "modern",
+          "present",
+          "fields"
+        ],
+        "stars": [
+          "grass",
+          "waters",
+          "woods",
+          "air",
+          "winds"
+        ],
+        "sky": [
+          "streets",
+          "moon",
+          "female",
+          "whole",
+          "modern"
+        ],
+        "red": [
+          "new",
+          "black",
+          "swift",
+          "wild",
+          "strong"
+        ],
+        "white": [
+          "sun",
+          "blood",
+          "body",
+          "present",
+          "hands"
+        ],
+        "blue": [
+          "tall",
+          "below",
+          "many",
+          "sweet",
+          "naked"
+        ],
+        "green": [
+          "horses",
+          "materials",
+          "power",
+          "graves",
+          "birds"
+        ],
+        "hear": [
+          "feel",
+          "say",
+          "see",
+          "bring",
+          "know"
+        ],
+        "see": [
+          "give",
+          "feel",
+          "hear",
+          "know",
+          "take"
+        ],
+        "feel": [
+          "hear",
+          "see",
+          "behold",
+          "tell",
+          "say"
+        ],
+        "know": [
+          "hear",
+          "see",
+          "say",
+          "pass",
+          "do"
+        ],
+        "sing": [
+          "tell",
+          "see",
+          "follow",
+          "make",
+          "leave"
+        ],
+        "speak": [
+          "tell",
+          "meet",
+          "follow",
+          "think",
+          "feel"
+        ],
+        "tell": [
+          "follow",
+          "speak",
+          "stop",
+          "feel",
+          "leave"
+        ],
+        "morning": [
+          "poet",
+          "general",
+          "road",
+          "flag",
+          "globe"
+        ],
+        "night": [
+          "sea",
+          "female",
+          "air",
+          "women",
+          "modern"
+        ],
+        "day": [
+          "part",
+          "other",
+          "woman",
+          "battle",
+          "sea"
+        ]
+      }
+    },
+    {
+      "rank": 64,
+      "width": 1,
+      "contexts": 2026,
+      "shared": 1995,
+      "hits": 14433,
+      "one_token_bits": 9.19415486842085,
+      "bits": 9.19415486842085,
+      "recall10": 0.21481481481481482,
+      "pieces": {
+        "wh": [
+          "swa",
+          "sail",
+          "poor</w>",
+          "fru",
+          "moun"
+        ],
+        "ale</w>": [
+          "ples</w>",
+          "ere</w>",
+          "ile</w>",
+          "end",
+          "ain</w>"
+        ],
+        "sail": [
+          "sou",
+          "flo",
+          "wh",
+          "large</w>",
+          "poor</w>"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "or'd</w>",
+          "who</w>",
+          "ement</w>",
+          "po"
+        ],
+        "daugh": [
+          "pat",
+          "unseen</w>",
+          "endless</w>",
+          "trees</w>",
+          "stars</w>"
+        ],
+        "ter</w>": [
+          "ters</w>",
+          "ting</w>",
+          "ter'd</w>",
+          "ch'd</w>",
+          "ted</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7648739495798319,
+        "unfinished": 0.5065217391304347,
+        "balanced": 0.6356978443551333
+      },
+      "margin": 0.42253356871266184,
+      "groups": {
+        "ship boat vessel steamer": 0.4924906514224518,
+        "mother father child son daughter": 0.23910393404422045,
+        "sea river ocean lake": 0.3410239685427599,
+        "hand arm foot head face": 0.3303124558956864,
+        "sun moon stars sky": 0.518753369832447,
+        "red white blue green": 0.12218496800619273,
+        "hear see feel know": 0.8157415460480494,
+        "sing speak tell cry": 0.6120594982813224,
+        "morning evening night day": 0.3311317263408262
+      },
+      "neighbors": {
+        "ship": [
+          "song",
+          "book",
+          "house",
+          "child",
+          "poem"
+        ],
+        "boat": [
+          "poem",
+          "hair",
+          "hundred",
+          "voice",
+          "book"
+        ],
+        "mother": [
+          "spirit",
+          "soul",
+          "shores",
+          "comrade",
+          "thoughts"
+        ],
+        "father": [
+          "western",
+          "wife",
+          "growth",
+          "varied",
+          "shores"
+        ],
+        "child": [
+          "song",
+          "strange",
+          "moment",
+          "poem",
+          "house"
+        ],
+        "son": [
+          "rest",
+          "rivers",
+          "mother",
+          "way",
+          "race"
+        ],
+        "sea": [
+          "night",
+          "young",
+          "present",
+          "woods",
+          "shape"
+        ],
+        "river": [
+          "rest",
+          "wood",
+          "prairies",
+          "rivers",
+          "world"
+        ],
+        "ocean": [
+          "prairies",
+          "armies",
+          "beach",
+          "universe",
+          "same"
+        ],
+        "hand": [
+          "spirit",
+          "voice",
+          "thoughts",
+          "mother",
+          "bed"
+        ],
+        "arm": [
+          "low",
+          "ear",
+          "east",
+          "old",
+          "fuse"
+        ],
+        "foot": [
+          "shore",
+          "work",
+          "arms",
+          "bay",
+          "name"
+        ],
+        "head": [
+          "breast",
+          "name",
+          "way",
+          "eyes",
+          "body"
+        ],
+        "face": [
+          "voice",
+          "name",
+          "body",
+          "bay",
+          "right"
+        ],
+        "sun": [
+          "present",
+          "earth",
+          "woods",
+          "winds",
+          "water"
+        ],
+        "moon": [
+          "sky",
+          "streets",
+          "growth",
+          "flowing",
+          "shadows"
+        ],
+        "stars": [
+          "grass",
+          "mountains",
+          "trees",
+          "mothers",
+          "wild"
+        ],
+        "sky": [
+          "streets",
+          "moon",
+          "whole",
+          "shadows",
+          "fields"
+        ],
+        "red": [
+          "black",
+          "sweet",
+          "new",
+          "full",
+          "perfect"
+        ],
+        "white": [
+          "fire",
+          "blood",
+          "hands",
+          "sun",
+          "present"
+        ],
+        "blue": [
+          "black",
+          "sweet",
+          "broad",
+          "below",
+          "huge"
+        ],
+        "green": [
+          "horses",
+          "materials",
+          "graves",
+          "smoke",
+          "power"
+        ],
+        "hear": [
+          "feel",
+          "behold",
+          "say",
+          "see",
+          "bring"
+        ],
+        "see": [
+          "feel",
+          "give",
+          "hear",
+          "say",
+          "take"
+        ],
+        "feel": [
+          "hear",
+          "behold",
+          "see",
+          "tell",
+          "give"
+        ],
+        "know": [
+          "say",
+          "see",
+          "hear",
+          "pass",
+          "think"
+        ],
+        "sing": [
+          "tell",
+          "see",
+          "take",
+          "make",
+          "follow"
+        ],
+        "speak": [
+          "tell",
+          "think",
+          "feel",
+          "follow",
+          "meet"
+        ],
+        "tell": [
+          "follow",
+          "feel",
+          "speak",
+          "walk",
+          "see"
+        ],
+        "morning": [
+          "flag",
+          "general",
+          "globe",
+          "poet",
+          "idea"
+        ],
+        "night": [
+          "sea",
+          "female",
+          "modern",
+          "present",
+          "woods"
+        ],
+        "day": [
+          "part",
+          "other",
+          "night",
+          "man",
+          "woman"
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "width": 2,
+      "contexts": 58569,
+      "shared": 19276,
+      "hits": 10639,
+      "one_token_bits": 9.926351684843128,
+      "bits": 10.52872894613638,
+      "recall10": 0.11666666666666667,
+      "pieces": {
+        "wh": [
+          "buil",
+          "sm",
+          "tur",
+          "tri",
+          "at"
+        ],
+        "ale</w>": [
+          "sent</w>",
+          "ations</w>",
+          "ely</w>",
+          "lov",
+          "et</w>"
+        ],
+        "sail": [
+          "u",
+          "wi",
+          "tran",
+          "tri",
+          "sm"
+        ],
+        "or</w>": [
+          "is</w>",
+          "are</w>",
+          "on</w>",
+          "with</w>",
+          "at</w>"
+        ],
+        "daugh": [
+          "stre",
+          "live</w>",
+          "musi",
+          "steady</w>",
+          "stal"
+        ],
+        "ter</w>": [
+          "ches</w>",
+          "ce</w>",
+          "w</w>",
+          "ck</w>",
+          "n</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7278991596638655,
+        "unfinished": 0.5992753623188406,
+        "balanced": 0.6635872609913531
+      },
+      "margin": 0.5580132025702925,
+      "groups": {
+        "ship boat vessel steamer": -0.1405477382529982,
+        "mother father child son daughter": 0.8482897847680451,
+        "sea river ocean lake": 0.9866954387731394,
+        "hand arm foot head face": 0.6748683299287601,
+        "sun moon stars sky": 0.6875973295684966,
+        "red white blue green": 0.3152196195572738,
+        "hear see feel know": 0.42432886706112766,
+        "sing speak tell cry": 0.5652415013404354,
+        "morning evening night day": 0.6604256903883533
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "house",
+          "mother",
+          "first",
+          "song"
+        ],
+        "boat": [
+          "act",
+          "dream",
+          "few",
+          "ones",
+          "hundred"
+        ],
+        "mother": [
+          "song",
+          "world",
+          "heart",
+          "ship",
+          "race"
+        ],
+        "father": [
+          "wife",
+          "dying",
+          "gray",
+          "deep",
+          "same"
+        ],
+        "child": [
+          "moon",
+          "best",
+          "show",
+          "strange",
+          "gray"
+        ],
+        "son": [
+          "flowing",
+          "limbs",
+          "neck",
+          "crowd",
+          "door"
+        ],
+        "sea": [
+          "land",
+          "air",
+          "faces",
+          "days",
+          "light"
+        ],
+        "river": [
+          "sky",
+          "wind",
+          "streets",
+          "same",
+          "breast"
+        ],
+        "ocean": [
+          "known",
+          "ground",
+          "brown",
+          "whole",
+          "storm"
+        ],
+        "hand": [
+          "eyes",
+          "waves",
+          "days",
+          "soul",
+          "earth"
+        ],
+        "arm": [
+          "sounds",
+          "chant",
+          "wife",
+          "strange",
+          "solemn"
+        ],
+        "foot": [
+          "myriads",
+          "horses",
+          "distant",
+          "youth",
+          "ages"
+        ],
+        "head": [
+          "little",
+          "waters",
+          "states",
+          "past",
+          "waves"
+        ],
+        "face": [
+          "divine",
+          "high",
+          "great",
+          "thought",
+          "soul"
+        ],
+        "sun": [
+          "light",
+          "earth",
+          "days",
+          "white",
+          "hands"
+        ],
+        "moon": [
+          "best",
+          "future",
+          "western",
+          "child",
+          "open"
+        ],
+        "stars": [
+          "red",
+          "white",
+          "light",
+          "wild",
+          "dark"
+        ],
+        "sky": [
+          "river",
+          "wind",
+          "same",
+          "streets",
+          "word"
+        ],
+        "red": [
+          "dark",
+          "wild",
+          "stars",
+          "white",
+          "last"
+        ],
+        "white": [
+          "red",
+          "north",
+          "light",
+          "wild",
+          "stars"
+        ],
+        "blue": [
+          "youth",
+          "souls",
+          "superb",
+          "myriads",
+          "sure"
+        ],
+        "green": [
+          "deck",
+          "room",
+          "three",
+          "shapes",
+          "graves"
+        ],
+        "hear": [
+          "let",
+          "sing",
+          "am",
+          "take",
+          "would"
+        ],
+        "see": [
+          "give",
+          "always",
+          "yet",
+          "make",
+          "never"
+        ],
+        "feel": [
+          "ye",
+          "loved",
+          "surely",
+          "often",
+          "advance"
+        ],
+        "know": [
+          "then",
+          "do",
+          "now",
+          "give",
+          "how"
+        ],
+        "sing": [
+          "take",
+          "let",
+          "if",
+          "then",
+          "hear"
+        ],
+        "speak": [
+          "tell",
+          "listen",
+          "follow",
+          "fully",
+          "found"
+        ],
+        "tell": [
+          "speak",
+          "duly",
+          "listen",
+          "put",
+          "thine"
+        ],
+        "morning": [
+          "globe",
+          "shores",
+          "grave",
+          "breath",
+          "crowd"
+        ],
+        "night": [
+          "years",
+          "beautiful",
+          "words",
+          "old",
+          "women"
+        ],
+        "day": [
+          "years",
+          "night",
+          "men",
+          "life",
+          "perfect"
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "width": 2,
+      "contexts": 58569,
+      "shared": 19276,
+      "hits": 10639,
+      "one_token_bits": 9.692629642531383,
+      "bits": 10.460018045120714,
+      "recall10": 0.13518518518518519,
+      "pieces": {
+        "wh": [
+          "moun",
+          "bear",
+          "sou",
+          "silent</w>",
+          "vast</w>"
+        ],
+        "ale</w>": [
+          "ing",
+          "able</w>",
+          "ents</w>",
+          "ely</w>",
+          "ard</w>"
+        ],
+        "sail": [
+          "har",
+          "bear",
+          "passing</w>",
+          "chan",
+          "han"
+        ],
+        "or</w>": [
+          "as</w>",
+          "on</w>",
+          "at</w>",
+          "with</w>",
+          "by</w>"
+        ],
+        "daugh": [
+          "bru",
+          "blo",
+          "gir",
+          "factor",
+          "ech"
+        ],
+        "ter</w>": [
+          "der</w>",
+          "ies</w>",
+          "m</w>",
+          "n</w>",
+          "ess</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7295798319327731,
+        "unfinished": 0.5973429951690822,
+        "balanced": 0.6634614135509276
+      },
+      "margin": 0.6216767017437524,
+      "groups": {
+        "ship boat vessel steamer": 0.2995656101638181,
+        "mother father child son daughter": 0.7642598423297877,
+        "sea river ocean lake": 0.9697146510683021,
+        "hand arm foot head face": 0.47218157546210404,
+        "sun moon stars sky": 0.6930406416271208,
+        "red white blue green": 0.24683660007646327,
+        "hear see feel know": 0.7421272478475204,
+        "sing speak tell cry": 0.7853942766422944,
+        "morning evening night day": 0.6219698704763617
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "house",
+          "first",
+          "race"
+        ],
+        "boat": [
+          "few",
+          "boy",
+          "eye",
+          "hundred",
+          "poem"
+        ],
+        "mother": [
+          "world",
+          "house",
+          "ship",
+          "race",
+          "song"
+        ],
+        "father": [
+          "wind",
+          "dying",
+          "rocks",
+          "child",
+          "shape"
+        ],
+        "child": [
+          "poor",
+          "gray",
+          "father",
+          "strange",
+          "winds"
+        ],
+        "son": [
+          "way",
+          "side",
+          "ground",
+          "ears",
+          "same"
+        ],
+        "sea": [
+          "white",
+          "air",
+          "new",
+          "city",
+          "red"
+        ],
+        "river": [
+          "same",
+          "voice",
+          "world",
+          "mother",
+          "sky"
+        ],
+        "ocean": [
+          "storm",
+          "limbs",
+          "prairies",
+          "name",
+          "general"
+        ],
+        "hand": [
+          "waves",
+          "earth",
+          "fields",
+          "head",
+          "states"
+        ],
+        "arm": [
+          "gray",
+          "western",
+          "best",
+          "most",
+          "rivers"
+        ],
+        "foot": [
+          "blue",
+          "equal",
+          "heaven",
+          "myriads",
+          "forests"
+        ],
+        "head": [
+          "past",
+          "sun",
+          "mother",
+          "future",
+          "heart"
+        ],
+        "face": [
+          "sea",
+          "air",
+          "body",
+          "north",
+          "days"
+        ],
+        "sun": [
+          "earth",
+          "north",
+          "real",
+          "water",
+          "soul"
+        ],
+        "moon": [
+          "western",
+          "living",
+          "modern",
+          "dying",
+          "streets"
+        ],
+        "stars": [
+          "dark",
+          "wild",
+          "white",
+          "air",
+          "large"
+        ],
+        "sky": [
+          "same",
+          "whole",
+          "shape",
+          "future",
+          "past"
+        ],
+        "red": [
+          "white",
+          "new",
+          "sea",
+          "stars",
+          "young"
+        ],
+        "white": [
+          "sea",
+          "city",
+          "air",
+          "place",
+          "stars"
+        ],
+        "blue": [
+          "superb",
+          "equal",
+          "foot",
+          "birds",
+          "forests"
+        ],
+        "green": [
+          "graves",
+          "growing",
+          "friends",
+          "souls",
+          "voices"
+        ],
+        "hear": [
+          "think",
+          "take",
+          "go",
+          "give",
+          "bring"
+        ],
+        "see": [
+          "give",
+          "know",
+          "make",
+          "do",
+          "pass"
+        ],
+        "feel": [
+          "tell",
+          "behold",
+          "leave",
+          "depart",
+          "say"
+        ],
+        "know": [
+          "do",
+          "go",
+          "see",
+          "come",
+          "am"
+        ],
+        "sing": [
+          "let",
+          "think",
+          "go",
+          "come",
+          "see"
+        ],
+        "speak": [
+          "follow",
+          "lie",
+          "depart",
+          "listen",
+          "tell"
+        ],
+        "tell": [
+          "feel",
+          "speak",
+          "depart",
+          "find",
+          "say"
+        ],
+        "morning": [
+          "breath",
+          "door",
+          "right",
+          "globe",
+          "crowd"
+        ],
+        "night": [
+          "new",
+          "words",
+          "war",
+          "young",
+          "woman"
+        ],
+        "day": [
+          "life",
+          "night",
+          "time",
+          "war",
+          "other"
+        ]
+      }
+    },
+    {
+      "rank": 16,
+      "width": 2,
+      "contexts": 58569,
+      "shared": 19276,
+      "hits": 10639,
+      "one_token_bits": 9.526089829541636,
+      "bits": 10.385923929026145,
+      "recall10": 0.22777777777777775,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sou",
+          "sail",
+          "cr",
+          "sw"
+        ],
+        "ale</w>": [
+          "ing",
+          "um",
+          "ee",
+          "ile</w>",
+          "oo"
+        ],
+        "sail": [
+          "har",
+          "han",
+          "wh",
+          "dar",
+          "like</w>"
+        ],
+        "or</w>": [
+          "is</w>",
+          "le",
+          "ors</w>",
+          "has</w>",
+          "than</w>"
+        ],
+        "daugh": [
+          "ech",
+          "swimm",
+          "hus",
+          "anti",
+          "varied</w>"
+        ],
+        "ter</w>": [
+          "ted</w>",
+          "ks</w>",
+          "der</w>",
+          "n'd</w>",
+          "ting</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7636974789915967,
+        "unfinished": 0.5980676328502416,
+        "balanced": 0.6808825559209191
+      },
+      "margin": 0.6344563676754158,
+      "groups": {
+        "ship boat vessel steamer": 0.40857259534374735,
+        "mother father child son daughter": 0.6886403038087395,
+        "sea river ocean lake": 0.8998825087854373,
+        "hand arm foot head face": 0.19832944806260663,
+        "sun moon stars sky": 0.6745233394264819,
+        "red white blue green": 0.3080633655462263,
+        "hear see feel know": 0.9339533710786192,
+        "sing speak tell cry": 0.971884678164893,
+        "morning evening night day": 0.6262576988619909
+      },
+      "neighbors": {
+        "ship": [
+          "house",
+          "song",
+          "race",
+          "mother",
+          "voice"
+        ],
+        "boat": [
+          "poem",
+          "hundred",
+          "few",
+          "thoughts",
+          "stands"
+        ],
+        "mother": [
+          "world",
+          "race",
+          "river",
+          "spirit",
+          "past"
+        ],
+        "father": [
+          "western",
+          "future",
+          "prairies",
+          "dying",
+          "growth"
+        ],
+        "child": [
+          "gray",
+          "house",
+          "dying",
+          "song",
+          "father"
+        ],
+        "son": [
+          "way",
+          "general",
+          "ground",
+          "mother",
+          "ship"
+        ],
+        "sea": [
+          "body",
+          "earth",
+          "rest",
+          "woods",
+          "sun"
+        ],
+        "river": [
+          "mother",
+          "ocean",
+          "world",
+          "prairies",
+          "past"
+        ],
+        "ocean": [
+          "brown",
+          "whole",
+          "universe",
+          "prairies",
+          "ground"
+        ],
+        "hand": [
+          "heart",
+          "voice",
+          "friend",
+          "song",
+          "sight"
+        ],
+        "arm": [
+          "sounds",
+          "east",
+          "wars",
+          "yellow",
+          "objects"
+        ],
+        "foot": [
+          "heaven",
+          "spring",
+          "himself",
+          "arms",
+          "birth"
+        ],
+        "head": [
+          "heart",
+          "city",
+          "body",
+          "soul",
+          "mother"
+        ],
+        "face": [
+          "place",
+          "body",
+          "city",
+          "soul",
+          "sea"
+        ],
+        "sun": [
+          "water",
+          "woods",
+          "grass",
+          "fields",
+          "earth"
+        ],
+        "moon": [
+          "streets",
+          "future",
+          "modern",
+          "western",
+          "present"
+        ],
+        "stars": [
+          "air",
+          "wild",
+          "water",
+          "grass",
+          "white"
+        ],
+        "sky": [
+          "streets",
+          "whole",
+          "future",
+          "moon",
+          "western"
+        ],
+        "red": [
+          "new",
+          "white",
+          "young",
+          "black",
+          "wild"
+        ],
+        "white": [
+          "water",
+          "stars",
+          "north",
+          "young",
+          "red"
+        ],
+        "blue": [
+          "comrades",
+          "superb",
+          "youth",
+          "peace",
+          "birds"
+        ],
+        "green": [
+          "souls",
+          "graves",
+          "home",
+          "materials",
+          "heads"
+        ],
+        "hear": [
+          "feel",
+          "know",
+          "see",
+          "think",
+          "say"
+        ],
+        "see": [
+          "know",
+          "hear",
+          "pass",
+          "give",
+          "make"
+        ],
+        "feel": [
+          "hear",
+          "leave",
+          "tell",
+          "lie",
+          "find"
+        ],
+        "know": [
+          "see",
+          "hear",
+          "go",
+          "think",
+          "pass"
+        ],
+        "sing": [
+          "go",
+          "know",
+          "hear",
+          "say",
+          "leave"
+        ],
+        "speak": [
+          "follow",
+          "tell",
+          "listen",
+          "meet",
+          "wait"
+        ],
+        "tell": [
+          "leave",
+          "feel",
+          "find",
+          "say",
+          "follow"
+        ],
+        "morning": [
+          "right",
+          "poet",
+          "globe",
+          "road",
+          "grave"
+        ],
+        "night": [
+          "war",
+          "old",
+          "young",
+          "woman",
+          "sea"
+        ],
+        "day": [
+          "other",
+          "work",
+          "night",
+          "land",
+          "eyes"
+        ]
+      }
+    },
+    {
+      "rank": 32,
+      "width": 2,
+      "contexts": 58569,
+      "shared": 19276,
+      "hits": 10639,
+      "one_token_bits": 9.400599708250182,
+      "bits": 10.318626156518278,
+      "recall10": 0.28148148148148144,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sou",
+          "flo",
+          "sail",
+          "cr"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "ee",
+          "ates</w>",
+          "ec",
+          "ing"
+        ],
+        "sail": [
+          "flo",
+          "sou",
+          "wh",
+          "moun",
+          "han"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "singing</w>",
+          "but</w>",
+          "or",
+          "to"
+        ],
+        "daugh": [
+          "rich</w>",
+          "hus",
+          "bru",
+          "wars</w>",
+          "pat"
+        ],
+        "ter</w>": [
+          "ted</w>",
+          "ting</w>",
+          "ters</w>",
+          "ty</w>",
+          "tly</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.767563025210084,
+        "unfinished": 0.5823671497584542,
+        "balanced": 0.6749650874842691
+      },
+      "margin": 0.6338621091545339,
+      "groups": {
+        "ship boat vessel steamer": 0.5369934983315062,
+        "mother father child son daughter": 0.5085038414902269,
+        "sea river ocean lake": 0.8168303148199607,
+        "hand arm foot head face": 0.45660962728305965,
+        "sun moon stars sky": 0.7065608886410114,
+        "red white blue green": 0.2677717641095638,
+        "hear see feel know": 0.9150745341078067,
+        "sing speak tell cry": 0.8480921973146932,
+        "morning evening night day": 0.6483223162929761
+      },
+      "neighbors": {
+        "ship": [
+          "house",
+          "song",
+          "race",
+          "child",
+          "little"
+        ],
+        "boat": [
+          "poem",
+          "book",
+          "hundred",
+          "hair",
+          "comrade"
+        ],
+        "mother": [
+          "race",
+          "soul",
+          "spirit",
+          "body",
+          "city"
+        ],
+        "father": [
+          "western",
+          "wife",
+          "shores",
+          "gray",
+          "real"
+        ],
+        "child": [
+          "song",
+          "ship",
+          "teeming",
+          "house",
+          "real"
+        ],
+        "son": [
+          "mother",
+          "race",
+          "ears",
+          "spirit",
+          "right"
+        ],
+        "sea": [
+          "woods",
+          "past",
+          "night",
+          "present",
+          "sun"
+        ],
+        "river": [
+          "world",
+          "prairies",
+          "living",
+          "storm",
+          "same"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "beach",
+          "same",
+          "ground"
+        ],
+        "hand": [
+          "voice",
+          "head",
+          "friend",
+          "heart",
+          "eyes"
+        ],
+        "arm": [
+          "brother",
+          "lips",
+          "neck",
+          "lover",
+          "songs"
+        ],
+        "foot": [
+          "arms",
+          "parts",
+          "birth",
+          "another",
+          "return"
+        ],
+        "head": [
+          "heart",
+          "voice",
+          "breast",
+          "spirit",
+          "hand"
+        ],
+        "face": [
+          "voice",
+          "heart",
+          "body",
+          "place",
+          "soul"
+        ],
+        "sun": [
+          "earth",
+          "grass",
+          "woods",
+          "present",
+          "future"
+        ],
+        "moon": [
+          "streets",
+          "modern",
+          "sky",
+          "present",
+          "shadows"
+        ],
+        "stars": [
+          "grass",
+          "sun",
+          "wild",
+          "waters",
+          "mountains"
+        ],
+        "sky": [
+          "streets",
+          "moon",
+          "past",
+          "female",
+          "whole"
+        ],
+        "red": [
+          "black",
+          "young",
+          "new",
+          "white",
+          "wild"
+        ],
+        "white": [
+          "fire",
+          "young",
+          "red",
+          "stars",
+          "wild"
+        ],
+        "blue": [
+          "superb",
+          "lovers",
+          "youth",
+          "gold",
+          "iron"
+        ],
+        "green": [
+          "materials",
+          "horses",
+          "power",
+          "graves",
+          "growing"
+        ],
+        "hear": [
+          "feel",
+          "see",
+          "say",
+          "know",
+          "think"
+        ],
+        "see": [
+          "hear",
+          "know",
+          "think",
+          "feel",
+          "give"
+        ],
+        "feel": [
+          "hear",
+          "think",
+          "bring",
+          "keep",
+          "sit"
+        ],
+        "know": [
+          "see",
+          "hear",
+          "think",
+          "say",
+          "pass"
+        ],
+        "sing": [
+          "see",
+          "tell",
+          "hear",
+          "say",
+          "leave"
+        ],
+        "speak": [
+          "follow",
+          "feel",
+          "tell",
+          "listen",
+          "meet"
+        ],
+        "tell": [
+          "follow",
+          "leave",
+          "feel",
+          "say",
+          "speak"
+        ],
+        "morning": [
+          "globe",
+          "road",
+          "singer",
+          "general",
+          "universe"
+        ],
+        "night": [
+          "sea",
+          "air",
+          "woods",
+          "mountains",
+          "past"
+        ],
+        "day": [
+          "other",
+          "night",
+          "woman",
+          "sea",
+          "battle"
+        ]
+      }
+    },
+    {
+      "rank": 64,
+      "width": 2,
+      "contexts": 58569,
+      "shared": 19276,
+      "hits": 10639,
+      "one_token_bits": 9.240118936286937,
+      "bits": 10.22652993038892,
+      "recall10": 0.28148148148148144,
+      "pieces": {
+        "wh": [
+          "swa",
+          "moun",
+          "fru",
+          "poor</w>",
+          "sou"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "ere</w>",
+          "ples</w>",
+          "ain</w>",
+          "ec"
+        ],
+        "sail": [
+          "flo",
+          "han",
+          "moun",
+          "sou",
+          "wh"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "or'd</w>",
+          "singing</w>",
+          "who</w>",
+          "after</w>"
+        ],
+        "daugh": [
+          "hus",
+          "wars</w>",
+          "swimm",
+          "endless</w>",
+          "sing"
+        ],
+        "ter</w>": [
+          "ters</w>",
+          "ting</w>",
+          "ch'd</w>",
+          "ch</w>",
+          "ted</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.767563025210084,
+        "unfinished": 0.5285024154589372,
+        "balanced": 0.6480327203345106
+      },
+      "margin": 0.5583537029377558,
+      "groups": {
+        "ship boat vessel steamer": 0.5732116708465175,
+        "mother father child son daughter": 0.35051755232698767,
+        "sea river ocean lake": 0.6577987163205478,
+        "hand arm foot head face": 0.4657352449437392,
+        "sun moon stars sky": 0.6920661925580652,
+        "red white blue green": 0.21835585859786324,
+        "hear see feel know": 0.8821010570947362,
+        "sing speak tell cry": 0.6702423446777622,
+        "morning evening night day": 0.5151546890735825
+      },
+      "neighbors": {
+        "ship": [
+          "song",
+          "child",
+          "house",
+          "book",
+          "teeming"
+        ],
+        "boat": [
+          "poem",
+          "book",
+          "hundred",
+          "voice",
+          "song"
+        ],
+        "mother": [
+          "body",
+          "soul",
+          "spirit",
+          "race",
+          "right"
+        ],
+        "father": [
+          "shores",
+          "western",
+          "race",
+          "real",
+          "wife"
+        ],
+        "child": [
+          "song",
+          "ship",
+          "wide",
+          "moment",
+          "poem"
+        ],
+        "son": [
+          "mother",
+          "way",
+          "spirit",
+          "race",
+          "ears"
+        ],
+        "sea": [
+          "past",
+          "night",
+          "woods",
+          "present",
+          "modern"
+        ],
+        "river": [
+          "rest",
+          "world",
+          "prairies",
+          "ocean",
+          "same"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "earth",
+          "armies",
+          "beach"
+        ],
+        "hand": [
+          "voice",
+          "spirit",
+          "way",
+          "head",
+          "thoughts"
+        ],
+        "arm": [
+          "low",
+          "ear",
+          "ears",
+          "brother",
+          "fuse"
+        ],
+        "foot": [
+          "arms",
+          "sail",
+          "parts",
+          "work",
+          "another"
+        ],
+        "head": [
+          "breast",
+          "way",
+          "name",
+          "spirit",
+          "heart"
+        ],
+        "face": [
+          "voice",
+          "name",
+          "head",
+          "race",
+          "body"
+        ],
+        "sun": [
+          "earth",
+          "present",
+          "woods",
+          "future",
+          "grass"
+        ],
+        "moon": [
+          "sky",
+          "streets",
+          "shadows",
+          "present",
+          "female"
+        ],
+        "stars": [
+          "grass",
+          "mountains",
+          "waters",
+          "trees",
+          "woods"
+        ],
+        "sky": [
+          "streets",
+          "moon",
+          "whole",
+          "female",
+          "fields"
+        ],
+        "red": [
+          "black",
+          "wild",
+          "strong",
+          "fire",
+          "new"
+        ],
+        "white": [
+          "present",
+          "stars",
+          "sun",
+          "grass",
+          "south"
+        ],
+        "blue": [
+          "many",
+          "sweet",
+          "tall",
+          "broad",
+          "slow"
+        ],
+        "green": [
+          "horses",
+          "materials",
+          "power",
+          "birds",
+          "graves"
+        ],
+        "hear": [
+          "feel",
+          "say",
+          "know",
+          "bring",
+          "see"
+        ],
+        "see": [
+          "feel",
+          "hear",
+          "think",
+          "give",
+          "know"
+        ],
+        "feel": [
+          "hear",
+          "see",
+          "think",
+          "bring",
+          "behold"
+        ],
+        "know": [
+          "say",
+          "hear",
+          "see",
+          "think",
+          "feel"
+        ],
+        "sing": [
+          "make",
+          "tell",
+          "follow",
+          "take",
+          "leave"
+        ],
+        "speak": [
+          "tell",
+          "follow",
+          "think",
+          "feel",
+          "listen"
+        ],
+        "tell": [
+          "follow",
+          "feel",
+          "leave",
+          "speak",
+          "see"
+        ],
+        "morning": [
+          "globe",
+          "universe",
+          "singer",
+          "general",
+          "road"
+        ],
+        "night": [
+          "sea",
+          "woods",
+          "air",
+          "modern",
+          "past"
+        ],
+        "day": [
+          "woman",
+          "part",
+          "other",
+          "man",
+          "sea"
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "width": 3,
+      "contexts": 120342,
+      "shared": 13470,
+      "hits": 4082,
+      "one_token_bits": 9.831698992226576,
+      "bits": 10.588664772006886,
+      "recall10": 0.15,
+      "pieces": {
+        "wh": [
+          "wi",
+          "u",
+          "tri",
+          "sm",
+          "wat"
+        ],
+        "ale</w>": [
+          "ations</w>",
+          "aching</w>",
+          "ely</w>",
+          "ling</w>",
+          "oun"
+        ],
+        "sail": [
+          "tran",
+          "clo",
+          "sm",
+          "r",
+          "wi"
+        ],
+        "or</w>": [
+          "on</w>",
+          "is</w>",
+          "down</w>",
+          "at</w>",
+          "with</w>"
+        ],
+        "daugh": [
+          "stre",
+          "emp",
+          "stal",
+          "swa",
+          "grou"
+        ],
+        "ter</w>": [
+          "ches</w>",
+          "ch'd</w>",
+          "ch</w>",
+          "ting</w>",
+          "gg"
+        ]
+      },
+      "boundary": {
+        "final": 0.7171428571428572,
+        "unfinished": 0.6021739130434782,
+        "balanced": 0.6596583850931677
+      },
+      "margin": 0.35095760672199794,
+      "groups": {
+        "ship boat vessel steamer": -0.350413814232306,
+        "mother father child son daughter": 0.7759053506177674,
+        "sea river ocean lake": 0.8858271481151037,
+        "hand arm foot head face": 0.5853150189823197,
+        "sun moon stars sky": 0.6071340564621052,
+        "red white blue green": 0.10600390852859497,
+        "hear see feel know": 0.012154026322027695,
+        "sing speak tell cry": 0.07565849142856274,
+        "morning evening night day": 0.4610342742738062
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "song",
+          "house",
+          "most"
+        ],
+        "boat": [
+          "step",
+          "boy",
+          "year",
+          "walks",
+          "dream"
+        ],
+        "mother": [
+          "song",
+          "world",
+          "ship",
+          "heart",
+          "most"
+        ],
+        "father": [
+          "wife",
+          "chant",
+          "arm",
+          "dying",
+          "same"
+        ],
+        "child": [
+          "show",
+          "moon",
+          "strange",
+          "best",
+          "rivers"
+        ],
+        "son": [
+          "limbs",
+          "flowing",
+          "falling",
+          "neck",
+          "way"
+        ],
+        "sea": [
+          "land",
+          "great",
+          "air",
+          "songs",
+          "young"
+        ],
+        "river": [
+          "sky",
+          "western",
+          "streets",
+          "wind",
+          "friend"
+        ],
+        "ocean": [
+          "ground",
+          "known",
+          "storm",
+          "brown",
+          "whole"
+        ],
+        "hand": [
+          "eyes",
+          "soul",
+          "days",
+          "face",
+          "sea"
+        ],
+        "arm": [
+          "wife",
+          "sounds",
+          "chant",
+          "father",
+          "deep"
+        ],
+        "foot": [
+          "myriads",
+          "sure",
+          "horses",
+          "coming",
+          "poets"
+        ],
+        "head": [
+          "waters",
+          "little",
+          "real",
+          "city",
+          "west"
+        ],
+        "face": [
+          "high",
+          "divine",
+          "hand",
+          "great",
+          "call"
+        ],
+        "sun": [
+          "air",
+          "light",
+          "days",
+          "thought",
+          "land"
+        ],
+        "moon": [
+          "best",
+          "future",
+          "show",
+          "western",
+          "streets"
+        ],
+        "stars": [
+          "blood",
+          "white",
+          "light",
+          "red",
+          "sound"
+        ],
+        "sky": [
+          "river",
+          "wind",
+          "western",
+          "word",
+          "shore"
+        ],
+        "red": [
+          "dark",
+          "wild",
+          "north",
+          "ships",
+          "stars"
+        ],
+        "white": [
+          "thought",
+          "light",
+          "stars",
+          "earth",
+          "blood"
+        ],
+        "blue": [
+          "sure",
+          "myriads",
+          "youth",
+          "horses",
+          "foot"
+        ],
+        "green": [
+          "brain",
+          "room",
+          "drums",
+          "flag",
+          "shapes"
+        ],
+        "hear": [
+          "let",
+          "sing",
+          "even",
+          "take",
+          "then"
+        ],
+        "see": [
+          "give",
+          "ever",
+          "never",
+          "always",
+          "make"
+        ],
+        "feel": [
+          "eidolons",
+          "listen",
+          "speak",
+          "advance",
+          "whom"
+        ],
+        "know": [
+          "he",
+          "more",
+          "ever",
+          "give",
+          "be"
+        ],
+        "sing": [
+          "take",
+          "even",
+          "some",
+          "each",
+          "hear"
+        ],
+        "speak": [
+          "listen",
+          "tell",
+          "fully",
+          "serve",
+          "follow"
+        ],
+        "tell": [
+          "speak",
+          "better",
+          "serve",
+          "fully",
+          "tears"
+        ],
+        "morning": [
+          "globe",
+          "shores",
+          "grave",
+          "beach",
+          "door"
+        ],
+        "night": [
+          "years",
+          "free",
+          "old",
+          "words",
+          "perfect"
+        ],
+        "day": [
+          "men",
+          "night",
+          "life",
+          "time",
+          "years"
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "width": 3,
+      "contexts": 120342,
+      "shared": 13470,
+      "hits": 4082,
+      "one_token_bits": 9.719029410318125,
+      "bits": 10.538663036328504,
+      "recall10": 0.14444444444444443,
+      "pieces": {
+        "wh": [
+          "moun",
+          "flo",
+          "cap",
+          "sm",
+          "sou"
+        ],
+        "ale</w>": [
+          "ing",
+          "able</w>",
+          "ard</w>",
+          "ents</w>",
+          "ering</w>"
+        ],
+        "sail": [
+          "wh",
+          "bear",
+          "moun",
+          "sm",
+          "har"
+        ],
+        "or</w>": [
+          "on</w>",
+          "as</w>",
+          "at</w>",
+          "in</w>",
+          "are</w>"
+        ],
+        "daugh": [
+          "chant</w>",
+          "gir",
+          "blo",
+          "bru",
+          "mem"
+        ],
+        "ter</w>": [
+          "der</w>",
+          "ies</w>",
+          "n</w>",
+          "ess</w>",
+          "m</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7164705882352941,
+        "unfinished": 0.5946859903381643,
+        "balanced": 0.6555782892867292
+      },
+      "margin": 0.5881193571549259,
+      "groups": {
+        "ship boat vessel steamer": 0.18405288617766163,
+        "mother father child son daughter": 0.7614602909600401,
+        "sea river ocean lake": 0.9628763252966136,
+        "hand arm foot head face": 0.597635456984658,
+        "sun moon stars sky": 0.6719353904905452,
+        "red white blue green": 0.21441404406626052,
+        "hear see feel know": 0.6412203566998717,
+        "sing speak tell cry": 0.6203351758388372,
+        "morning evening night day": 0.6391442878798449
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "house",
+          "past",
+          "first"
+        ],
+        "boat": [
+          "few",
+          "hundred",
+          "dream",
+          "boy",
+          "roads"
+        ],
+        "mother": [
+          "world",
+          "house",
+          "ship",
+          "song",
+          "first"
+        ],
+        "father": [
+          "wind",
+          "rocks",
+          "child",
+          "shape",
+          "gray"
+        ],
+        "child": [
+          "gray",
+          "poor",
+          "friend",
+          "winds",
+          "father"
+        ],
+        "son": [
+          "side",
+          "way",
+          "ground",
+          "same",
+          "ears"
+        ],
+        "sea": [
+          "white",
+          "air",
+          "city",
+          "sun",
+          "young"
+        ],
+        "river": [
+          "sky",
+          "shore",
+          "same",
+          "world",
+          "future"
+        ],
+        "ocean": [
+          "storm",
+          "law",
+          "brown",
+          "prairies",
+          "limbs"
+        ],
+        "hand": [
+          "sun",
+          "earth",
+          "waves",
+          "head",
+          "city"
+        ],
+        "arm": [
+          "dying",
+          "western",
+          "gray",
+          "best",
+          "father"
+        ],
+        "foot": [
+          "myriads",
+          "forests",
+          "natural",
+          "equal",
+          "horses"
+        ],
+        "head": [
+          "past",
+          "first",
+          "little",
+          "future",
+          "best"
+        ],
+        "face": [
+          "sun",
+          "soul",
+          "air",
+          "high",
+          "sea"
+        ],
+        "sun": [
+          "city",
+          "earth",
+          "north",
+          "place",
+          "hands"
+        ],
+        "moon": [
+          "western",
+          "wind",
+          "streets",
+          "living",
+          "modern"
+        ],
+        "stars": [
+          "dark",
+          "south",
+          "large",
+          "trees",
+          "young"
+        ],
+        "sky": [
+          "same",
+          "river",
+          "whole",
+          "race",
+          "future"
+        ],
+        "red": [
+          "white",
+          "stars",
+          "new",
+          "young",
+          "sea"
+        ],
+        "white": [
+          "city",
+          "sea",
+          "air",
+          "red",
+          "north"
+        ],
+        "blue": [
+          "superb",
+          "pride",
+          "equal",
+          "identity",
+          "forests"
+        ],
+        "green": [
+          "growing",
+          "spiritual",
+          "graves",
+          "different",
+          "friends"
+        ],
+        "hear": [
+          "take",
+          "go",
+          "think",
+          "bring",
+          "give"
+        ],
+        "see": [
+          "give",
+          "know",
+          "make",
+          "do",
+          "be"
+        ],
+        "feel": [
+          "tell",
+          "soon",
+          "behold",
+          "depart",
+          "surely"
+        ],
+        "know": [
+          "do",
+          "come",
+          "go",
+          "see",
+          "am"
+        ],
+        "sing": [
+          "our",
+          "an",
+          "its",
+          "a",
+          "it"
+        ],
+        "speak": [
+          "put",
+          "follow",
+          "liberty",
+          "listen",
+          "depart"
+        ],
+        "tell": [
+          "feel",
+          "depart",
+          "speak",
+          "soon",
+          "whom"
+        ],
+        "morning": [
+          "crowd",
+          "door",
+          "globe",
+          "breath",
+          "poet"
+        ],
+        "night": [
+          "words",
+          "woman",
+          "new",
+          "war",
+          "dead"
+        ],
+        "day": [
+          "night",
+          "old",
+          "war",
+          "new",
+          "life"
+        ]
+      }
+    },
+    {
+      "rank": 16,
+      "width": 3,
+      "contexts": 120342,
+      "shared": 13470,
+      "hits": 4082,
+      "one_token_bits": 9.567071575216872,
+      "bits": 10.474209991727118,
+      "recall10": 0.20925925925925928,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sou",
+          "sm",
+          "me",
+          "sail"
+        ],
+        "ale</w>": [
+          "ing",
+          "ee",
+          "um",
+          "ec",
+          "ile</w>"
+        ],
+        "sail": [
+          "har",
+          "han",
+          "wh",
+          "dar",
+          "flo"
+        ],
+        "or</w>": [
+          "is</w>",
+          "on</w>",
+          "with</w>",
+          "out</w>",
+          "by</w>"
+        ],
+        "daugh": [
+          "ech",
+          "mem",
+          "bru",
+          "gir",
+          "blo"
+        ],
+        "ter</w>": [
+          "ks</w>",
+          "ch</w>",
+          "der</w>",
+          "ce</w>",
+          "ded</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7554621848739496,
+        "unfinished": 0.6111111111111112,
+        "balanced": 0.6832866479925304
+      },
+      "margin": 0.6310213488093541,
+      "groups": {
+        "ship boat vessel steamer": 0.29946098184168396,
+        "mother father child son daughter": 0.7141866986065217,
+        "sea river ocean lake": 0.9126663235439118,
+        "hand arm foot head face": 0.2893026234352032,
+        "sun moon stars sky": 0.6780422453081747,
+        "red white blue green": 0.3176423200785672,
+        "hear see feel know": 0.9109035455706085,
+        "sing speak tell cry": 0.9568437239008777,
+        "morning evening night day": 0.6001436769986387
+      },
+      "neighbors": {
+        "ship": [
+          "house",
+          "mother",
+          "world",
+          "song",
+          "race"
+        ],
+        "boat": [
+          "poem",
+          "hundred",
+          "few",
+          "stands",
+          "thoughts"
+        ],
+        "mother": [
+          "world",
+          "race",
+          "past",
+          "river",
+          "voice"
+        ],
+        "father": [
+          "moon",
+          "western",
+          "race",
+          "wife",
+          "child"
+        ],
+        "child": [
+          "gray",
+          "strange",
+          "father",
+          "poor",
+          "wife"
+        ],
+        "son": [
+          "ground",
+          "way",
+          "same",
+          "universe",
+          "general"
+        ],
+        "sea": [
+          "young",
+          "white",
+          "stars",
+          "place",
+          "west"
+        ],
+        "river": [
+          "mother",
+          "states",
+          "prairies",
+          "ocean",
+          "world"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "ground",
+          "whole",
+          "general"
+        ],
+        "hand": [
+          "waves",
+          "heart",
+          "sight",
+          "high",
+          "summer"
+        ],
+        "arm": [
+          "east",
+          "rivers",
+          "yellow",
+          "ears",
+          "wars"
+        ],
+        "foot": [
+          "lovers",
+          "heaven",
+          "spring",
+          "distant",
+          "arms"
+        ],
+        "head": [
+          "heart",
+          "fire",
+          "body",
+          "voice",
+          "city"
+        ],
+        "face": [
+          "place",
+          "body",
+          "sea",
+          "white",
+          "open"
+        ],
+        "sun": [
+          "water",
+          "grass",
+          "woods",
+          "north",
+          "earth"
+        ],
+        "moon": [
+          "streets",
+          "future",
+          "western",
+          "father",
+          "modern"
+        ],
+        "stars": [
+          "wild",
+          "air",
+          "water",
+          "white",
+          "new"
+        ],
+        "sky": [
+          "whole",
+          "same",
+          "streets",
+          "future",
+          "past"
+        ],
+        "red": [
+          "new",
+          "white",
+          "stars",
+          "ships",
+          "young"
+        ],
+        "white": [
+          "water",
+          "red",
+          "north",
+          "stars",
+          "trees"
+        ],
+        "blue": [
+          "superb",
+          "equal",
+          "youth",
+          "comrades",
+          "birds"
+        ],
+        "green": [
+          "souls",
+          "graves",
+          "voices",
+          "home",
+          "friends"
+        ],
+        "hear": [
+          "think",
+          "say",
+          "see",
+          "know",
+          "bring"
+        ],
+        "see": [
+          "know",
+          "give",
+          "pass",
+          "make",
+          "hear"
+        ],
+        "feel": [
+          "tell",
+          "find",
+          "say",
+          "leave",
+          "hear"
+        ],
+        "know": [
+          "see",
+          "go",
+          "hear",
+          "give",
+          "pass"
+        ],
+        "sing": [
+          "go",
+          "hear",
+          "say",
+          "think",
+          "know"
+        ],
+        "speak": [
+          "follow",
+          "lie",
+          "wait",
+          "tell",
+          "meet"
+        ],
+        "tell": [
+          "feel",
+          "find",
+          "leave",
+          "lie",
+          "say"
+        ],
+        "morning": [
+          "poet",
+          "right",
+          "breath",
+          "globe",
+          "beach"
+        ],
+        "night": [
+          "young",
+          "war",
+          "woman",
+          "sea",
+          "words"
+        ],
+        "day": [
+          "other",
+          "time",
+          "night",
+          "life",
+          "men"
+        ]
+      }
+    },
+    {
+      "rank": 32,
+      "width": 3,
+      "contexts": 120342,
+      "shared": 13470,
+      "hits": 4082,
+      "one_token_bits": 9.457696872112034,
+      "bits": 10.414901726112399,
+      "recall10": 0.26666666666666666,
+      "pieces": {
+        "wh": [
+          "sou",
+          "moun",
+          "sail",
+          "stu",
+          "flo"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "ee",
+          "ing",
+          "ent</w>",
+          "um"
+        ],
+        "sail": [
+          "flo",
+          "har",
+          "sou",
+          "moun",
+          "wh"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "nor</w>",
+          "singing</w>",
+          "than</w>",
+          "boat</w>"
+        ],
+        "daugh": [
+          "anti",
+          "swimm",
+          "hus",
+          "steady</w>",
+          "rich</w>"
+        ],
+        "ter</w>": [
+          "ted</w>",
+          "te",
+          "ty</w>",
+          "ting</w>",
+          "tly</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.766890756302521,
+        "unfinished": 0.5830917874396135,
+        "balanced": 0.6749912718710673
+      },
+      "margin": 0.62736826608292,
+      "groups": {
+        "ship boat vessel steamer": 0.3496629415215443,
+        "mother father child son daughter": 0.639286257013894,
+        "sea river ocean lake": 0.8615441948251422,
+        "hand arm foot head face": 0.3382800458403936,
+        "sun moon stars sky": 0.6742426234106702,
+        "red white blue green": 0.300924034409418,
+        "hear see feel know": 0.9177079523863066,
+        "sing speak tell cry": 0.9509304759319215,
+        "morning evening night day": 0.6137358694069882
+      },
+      "neighbors": {
+        "ship": [
+          "race",
+          "house",
+          "mother",
+          "song",
+          "world"
+        ],
+        "boat": [
+          "poem",
+          "hundred",
+          "comrade",
+          "few",
+          "thoughts"
+        ],
+        "mother": [
+          "soul",
+          "race",
+          "world",
+          "spirit",
+          "river"
+        ],
+        "father": [
+          "western",
+          "future",
+          "moon",
+          "streets",
+          "growth"
+        ],
+        "child": [
+          "song",
+          "father",
+          "house",
+          "first",
+          "poor"
+        ],
+        "son": [
+          "river",
+          "ground",
+          "same",
+          "universe",
+          "mother"
+        ],
+        "sea": [
+          "woods",
+          "past",
+          "earth",
+          "night",
+          "present"
+        ],
+        "river": [
+          "prairies",
+          "ocean",
+          "world",
+          "same",
+          "mother"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "whole",
+          "same",
+          "ground"
+        ],
+        "hand": [
+          "voice",
+          "head",
+          "friend",
+          "heart",
+          "eyes"
+        ],
+        "arm": [
+          "east",
+          "ears",
+          "shows",
+          "brother",
+          "wife"
+        ],
+        "foot": [
+          "arms",
+          "birth",
+          "heaven",
+          "return",
+          "himself"
+        ],
+        "head": [
+          "heart",
+          "voice",
+          "body",
+          "breast",
+          "eyes"
+        ],
+        "face": [
+          "place",
+          "body",
+          "soul",
+          "heart",
+          "city"
+        ],
+        "sun": [
+          "water",
+          "earth",
+          "grass",
+          "present",
+          "fields"
+        ],
+        "moon": [
+          "streets",
+          "sky",
+          "western",
+          "future",
+          "modern"
+        ],
+        "stars": [
+          "grass",
+          "wild",
+          "young",
+          "air",
+          "trees"
+        ],
+        "sky": [
+          "whole",
+          "past",
+          "streets",
+          "moon",
+          "future"
+        ],
+        "red": [
+          "new",
+          "black",
+          "young",
+          "ships",
+          "white"
+        ],
+        "white": [
+          "stars",
+          "grass",
+          "young",
+          "red",
+          "north"
+        ],
+        "blue": [
+          "youth",
+          "comrades",
+          "superb",
+          "iron",
+          "gold"
+        ],
+        "green": [
+          "graves",
+          "souls",
+          "horses",
+          "materials",
+          "youth"
+        ],
+        "hear": [
+          "think",
+          "feel",
+          "say",
+          "leave",
+          "know"
+        ],
+        "see": [
+          "know",
+          "hear",
+          "give",
+          "make",
+          "think"
+        ],
+        "feel": [
+          "hear",
+          "leave",
+          "tell",
+          "say",
+          "find"
+        ],
+        "know": [
+          "see",
+          "hear",
+          "go",
+          "pass",
+          "think"
+        ],
+        "sing": [
+          "hear",
+          "say",
+          "leave",
+          "know",
+          "see"
+        ],
+        "speak": [
+          "follow",
+          "tell",
+          "meet",
+          "listen",
+          "fill"
+        ],
+        "tell": [
+          "feel",
+          "leave",
+          "follow",
+          "speak",
+          "find"
+        ],
+        "morning": [
+          "globe",
+          "poet",
+          "universe",
+          "singer",
+          "road"
+        ],
+        "night": [
+          "war",
+          "woman",
+          "sea",
+          "young",
+          "stars"
+        ],
+        "day": [
+          "other",
+          "night",
+          "work",
+          "sea",
+          "city"
+        ]
+      }
+    },
+    {
+      "rank": 64,
+      "width": 3,
+      "contexts": 120342,
+      "shared": 13470,
+      "hits": 4082,
+      "one_token_bits": 9.290049235164265,
+      "bits": 10.32620098906806,
+      "recall10": 0.2777777777777778,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sail",
+          "sou",
+          "flo",
+          "fru"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "oo",
+          "ec",
+          "ee",
+          "ym"
+        ],
+        "sail": [
+          "flo",
+          "sou",
+          "wh",
+          "moun",
+          "han"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "or'd</w>",
+          "than</w>",
+          "singing</w>",
+          "after</w>"
+        ],
+        "daugh": [
+          "rich</w>",
+          "hus",
+          "bru",
+          "swimm",
+          "wars</w>"
+        ],
+        "ter</w>": [
+          "ting</w>",
+          "ted</w>",
+          "ters</w>",
+          "ch'd</w>",
+          "ch</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7702521008403361,
+        "unfinished": 0.5403381642512077,
+        "balanced": 0.6552951325457719
+      },
+      "margin": 0.605531533829171,
+      "groups": {
+        "ship boat vessel steamer": 0.5689093496327298,
+        "mother father child son daughter": 0.44838145637392607,
+        "sea river ocean lake": 0.7680850838235399,
+        "hand arm foot head face": 0.5231677421807017,
+        "sun moon stars sky": 0.7169828349734324,
+        "red white blue green": 0.2608380693174111,
+        "hear see feel know": 0.908245019891365,
+        "sing speak tell cry": 0.7248835113819992,
+        "morning evening night day": 0.5302907368874341
+      },
+      "neighbors": {
+        "ship": [
+          "song",
+          "child",
+          "house",
+          "book",
+          "word"
+        ],
+        "boat": [
+          "poem",
+          "book",
+          "hundred",
+          "brain",
+          "voice"
+        ],
+        "mother": [
+          "body",
+          "soul",
+          "race",
+          "spirit",
+          "city"
+        ],
+        "father": [
+          "western",
+          "wife",
+          "shores",
+          "real",
+          "last"
+        ],
+        "child": [
+          "song",
+          "ship",
+          "teeming",
+          "wide",
+          "house"
+        ],
+        "son": [
+          "mother",
+          "soul",
+          "body",
+          "spirit",
+          "way"
+        ],
+        "sea": [
+          "past",
+          "woods",
+          "present",
+          "night",
+          "sun"
+        ],
+        "river": [
+          "world",
+          "prairies",
+          "same",
+          "living",
+          "ocean"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "beach",
+          "same",
+          "world"
+        ],
+        "hand": [
+          "head",
+          "voice",
+          "way",
+          "heart",
+          "spirit"
+        ],
+        "arm": [
+          "brother",
+          "lips",
+          "neck",
+          "lover",
+          "eyes"
+        ],
+        "foot": [
+          "arms",
+          "parts",
+          "sail",
+          "work",
+          "name"
+        ],
+        "head": [
+          "heart",
+          "eyes",
+          "breast",
+          "spirit",
+          "body"
+        ],
+        "face": [
+          "voice",
+          "head",
+          "heart",
+          "body",
+          "name"
+        ],
+        "sun": [
+          "present",
+          "future",
+          "earth",
+          "woods",
+          "grass"
+        ],
+        "moon": [
+          "sky",
+          "streets",
+          "female",
+          "shadows",
+          "present"
+        ],
+        "stars": [
+          "grass",
+          "mountains",
+          "present",
+          "air",
+          "sun"
+        ],
+        "sky": [
+          "streets",
+          "moon",
+          "female",
+          "whole",
+          "shadows"
+        ],
+        "red": [
+          "black",
+          "young",
+          "wild",
+          "fire",
+          "strong"
+        ],
+        "white": [
+          "stars",
+          "present",
+          "fire",
+          "grass",
+          "wild"
+        ],
+        "blue": [
+          "iron",
+          "tall",
+          "gold",
+          "many",
+          "superb"
+        ],
+        "green": [
+          "horses",
+          "power",
+          "materials",
+          "birds",
+          "graves"
+        ],
+        "hear": [
+          "feel",
+          "know",
+          "say",
+          "bring",
+          "see"
+        ],
+        "see": [
+          "know",
+          "hear",
+          "think",
+          "feel",
+          "bring"
+        ],
+        "feel": [
+          "hear",
+          "think",
+          "bring",
+          "behold",
+          "say"
+        ],
+        "know": [
+          "hear",
+          "say",
+          "see",
+          "think",
+          "feel"
+        ],
+        "sing": [
+          "make",
+          "tell",
+          "go",
+          "leave",
+          "take"
+        ],
+        "speak": [
+          "listen",
+          "tell",
+          "follow",
+          "think",
+          "feel"
+        ],
+        "tell": [
+          "follow",
+          "leave",
+          "feel",
+          "speak",
+          "stop"
+        ],
+        "morning": [
+          "globe",
+          "general",
+          "road",
+          "singer",
+          "universe"
+        ],
+        "night": [
+          "sea",
+          "air",
+          "woods",
+          "west",
+          "female"
+        ],
+        "day": [
+          "other",
+          "woman",
+          "man",
+          "men",
+          "battle"
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "width": 4,
+      "contexts": 136012,
+      "shared": 4589,
+      "hits": 1080,
+      "one_token_bits": 10.006094287868981,
+      "bits": 10.599989360300976,
+      "recall10": 0.07592592592592592,
+      "pieces": {
+        "wh": [
+          "wi",
+          "tri",
+          "sm",
+          "wat",
+          "u"
+        ],
+        "ale</w>": [
+          "ations</w>",
+          "ym",
+          "ess</w>",
+          "ents</w>",
+          "ating</w>"
+        ],
+        "sail": [
+          "r",
+          "clo",
+          "tran",
+          "hu",
+          "hi"
+        ],
+        "or</w>": [
+          "with</w>",
+          "under</w>",
+          "at</w>",
+          "were</w>",
+          "on</w>"
+        ],
+        "daugh": [
+          "emp",
+          "stre",
+          "swa",
+          "grou",
+          "end</w>"
+        ],
+        "ter</w>": [
+          "ch</w>",
+          "ches</w>",
+          "ch'd</w>",
+          "ting</w>",
+          "swe"
+        ]
+      },
+      "boundary": {
+        "final": 0.7132773109243697,
+        "unfinished": 0.6079710144927536,
+        "balanced": 0.6606241627085616
+      },
+      "margin": 0.23120943937844401,
+      "groups": {
+        "ship boat vessel steamer": -0.35248359037442517,
+        "mother father child son daughter": 0.655460287931539,
+        "sea river ocean lake": 0.7495990385965211,
+        "hand arm foot head face": 0.4400151501374454,
+        "sun moon stars sky": 0.5331789912030146,
+        "red white blue green": 0.0030495077332957318,
+        "hear see feel know": -0.0650002493133234,
+        "sing speak tell cry": -0.07481192113190889,
+        "morning evening night day": 0.19187773962383803
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "song",
+          "most",
+          "heart"
+        ],
+        "boat": [
+          "step",
+          "walks",
+          "boy",
+          "year",
+          "hundred"
+        ],
+        "mother": [
+          "song",
+          "world",
+          "ship",
+          "most",
+          "heart"
+        ],
+        "father": [
+          "wife",
+          "arm",
+          "chant",
+          "sounds",
+          "shape"
+        ],
+        "child": [
+          "show",
+          "strange",
+          "rivers",
+          "moon",
+          "best"
+        ],
+        "son": [
+          "limbs",
+          "neck",
+          "falling",
+          "flowing",
+          "way"
+        ],
+        "sea": [
+          "great",
+          "young",
+          "songs",
+          "land",
+          "dead"
+        ],
+        "river": [
+          "sky",
+          "western",
+          "streets",
+          "fall",
+          "friend"
+        ],
+        "ocean": [
+          "known",
+          "ground",
+          "brown",
+          "storm",
+          "name"
+        ],
+        "hand": [
+          "face",
+          "divine",
+          "eyes",
+          "high",
+          "great"
+        ],
+        "arm": [
+          "wife",
+          "father",
+          "sounds",
+          "chant",
+          "solemn"
+        ],
+        "foot": [
+          "sure",
+          "poets",
+          "objects",
+          "blue",
+          "myriads"
+        ],
+        "head": [
+          "waters",
+          "city",
+          "rest",
+          "west",
+          "hands"
+        ],
+        "face": [
+          "hand",
+          "high",
+          "divine",
+          "great",
+          "eyes"
+        ],
+        "sun": [
+          "air",
+          "days",
+          "land",
+          "eyes",
+          "light"
+        ],
+        "moon": [
+          "best",
+          "show",
+          "streets",
+          "future",
+          "rivers"
+        ],
+        "stars": [
+          "blood",
+          "white",
+          "light",
+          "south",
+          "red"
+        ],
+        "sky": [
+          "river",
+          "western",
+          "word",
+          "wind",
+          "fall"
+        ],
+        "red": [
+          "dark",
+          "wild",
+          "north",
+          "stars",
+          "ships"
+        ],
+        "white": [
+          "light",
+          "thought",
+          "stars",
+          "south",
+          "earth"
+        ],
+        "blue": [
+          "myriads",
+          "youth",
+          "horses",
+          "identity",
+          "foot"
+        ],
+        "green": [
+          "cause",
+          "mate",
+          "nest",
+          "act",
+          "brain"
+        ],
+        "hear": [
+          "sing",
+          "even",
+          "always",
+          "she",
+          "rise"
+        ],
+        "see": [
+          "am",
+          "never",
+          "make",
+          "give",
+          "pass"
+        ],
+        "feel": [
+          "eidolons",
+          "tears",
+          "found",
+          "depart",
+          "read"
+        ],
+        "know": [
+          "ever",
+          "give",
+          "one",
+          "see",
+          "never"
+        ],
+        "sing": [
+          "even",
+          "she",
+          "others",
+          "give",
+          "death"
+        ],
+        "speak": [
+          "serve",
+          "listen",
+          "fully",
+          "follow",
+          "set"
+        ],
+        "tell": [
+          "better",
+          "pensive",
+          "tears",
+          "kings",
+          "thyself"
+        ],
+        "morning": [
+          "shores",
+          "globe",
+          "grave",
+          "beach",
+          "breath"
+        ],
+        "night": [
+          "years",
+          "old",
+          "free",
+          "words",
+          "full"
+        ],
+        "day": [
+          "good",
+          "men",
+          "time",
+          "life",
+          "night"
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "width": 4,
+      "contexts": 136012,
+      "shared": 4589,
+      "hits": 1080,
+      "one_token_bits": 9.75289259710057,
+      "bits": 10.550662826395131,
+      "recall10": 0.12777777777777777,
+      "pieces": {
+        "wh": [
+          "cap",
+          "pur",
+          "sm",
+          "moun",
+          "flo"
+        ],
+        "ale</w>": [
+          "able</w>",
+          "ing",
+          "ely</w>",
+          "ard</w>",
+          "ering</w>"
+        ],
+        "sail": [
+          "sm",
+          "bro",
+          "wh",
+          "full</w>",
+          "tran"
+        ],
+        "or</w>": [
+          "as</w>",
+          "at</w>",
+          "on</w>",
+          "by</w>",
+          "with</w>"
+        ],
+        "daugh": [
+          "gir",
+          "mem",
+          "whir",
+          "blo",
+          "chant</w>"
+        ],
+        "ter</w>": [
+          "der</w>",
+          "ies</w>",
+          "n</w>",
+          "m</w>",
+          "ess</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7245378151260504,
+        "unfinished": 0.5937198067632851,
+        "balanced": 0.6591288109446678
+      },
+      "margin": 0.5730980215159784,
+      "groups": {
+        "ship boat vessel steamer": 0.0659576864621571,
+        "mother father child son daughter": 0.7737822461660184,
+        "sea river ocean lake": 0.9675332585604379,
+        "hand arm foot head face": 0.6625615140315583,
+        "sun moon stars sky": 0.6674857584347311,
+        "red white blue green": 0.22194941659960263,
+        "hear see feel know": 0.580135704680338,
+        "sing speak tell cry": 0.567357762260733,
+        "morning evening night day": 0.6511188464482288
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "house",
+          "past",
+          "first"
+        ],
+        "boat": [
+          "few",
+          "dream",
+          "hundred",
+          "boy",
+          "brain"
+        ],
+        "mother": [
+          "world",
+          "song",
+          "house",
+          "ship",
+          "first"
+        ],
+        "father": [
+          "rocks",
+          "wind",
+          "huge",
+          "prairies",
+          "female"
+        ],
+        "child": [
+          "friend",
+          "poor",
+          "people",
+          "winds",
+          "gray"
+        ],
+        "son": [
+          "side",
+          "ground",
+          "way",
+          "general",
+          "same"
+        ],
+        "sea": [
+          "white",
+          "air",
+          "sun",
+          "young",
+          "great"
+        ],
+        "river": [
+          "sky",
+          "shore",
+          "same",
+          "future",
+          "race"
+        ],
+        "ocean": [
+          "law",
+          "storm",
+          "brown",
+          "prairies",
+          "limbs"
+        ],
+        "hand": [
+          "sun",
+          "earth",
+          "high",
+          "body",
+          "head"
+        ],
+        "arm": [
+          "dying",
+          "western",
+          "breast",
+          "gray",
+          "open"
+        ],
+        "foot": [
+          "objects",
+          "tall",
+          "horses",
+          "natural",
+          "cold"
+        ],
+        "head": [
+          "first",
+          "past",
+          "body",
+          "earth",
+          "work"
+        ],
+        "face": [
+          "high",
+          "soul",
+          "sun",
+          "air",
+          "sea"
+        ],
+        "sun": [
+          "city",
+          "earth",
+          "white",
+          "north",
+          "place"
+        ],
+        "moon": [
+          "western",
+          "people",
+          "countless",
+          "streets",
+          "summer"
+        ],
+        "stars": [
+          "south",
+          "dark",
+          "large",
+          "trees",
+          "blood"
+        ],
+        "sky": [
+          "river",
+          "same",
+          "shore",
+          "race",
+          "future"
+        ],
+        "red": [
+          "white",
+          "north",
+          "stars",
+          "sea",
+          "dark"
+        ],
+        "white": [
+          "north",
+          "red",
+          "sea",
+          "sun",
+          "city"
+        ],
+        "blue": [
+          "superb",
+          "pride",
+          "youth",
+          "broad",
+          "equal"
+        ],
+        "green": [
+          "spiritual",
+          "growing",
+          "thoughts",
+          "graves",
+          "heads"
+        ],
+        "hear": [
+          "take",
+          "none",
+          "go",
+          "think",
+          "something"
+        ],
+        "see": [
+          "give",
+          "know",
+          "be",
+          "even",
+          "never"
+        ],
+        "feel": [
+          "tell",
+          "often",
+          "content",
+          "silently",
+          "surely"
+        ],
+        "know": [
+          "do",
+          "be",
+          "then",
+          "come",
+          "am"
+        ],
+        "sing": [
+          "our",
+          "an",
+          "a",
+          "its",
+          "it"
+        ],
+        "speak": [
+          "put",
+          "liberty",
+          "duly",
+          "follow",
+          "listen"
+        ],
+        "tell": [
+          "feel",
+          "whom",
+          "often",
+          "loved",
+          "silently"
+        ],
+        "morning": [
+          "globe",
+          "crowd",
+          "door",
+          "beach",
+          "grave"
+        ],
+        "night": [
+          "day",
+          "words",
+          "dead",
+          "woman",
+          "new"
+        ],
+        "day": [
+          "night",
+          "words",
+          "long",
+          "strong",
+          "beautiful"
+        ]
+      }
+    },
+    {
+      "rank": 16,
+      "width": 4,
+      "contexts": 136012,
+      "shared": 4589,
+      "hits": 1080,
+      "one_token_bits": 9.584960523575495,
+      "bits": 10.491324743580892,
+      "recall10": 0.16296296296296295,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sou",
+          "sm",
+          "me",
+          "flo"
+        ],
+        "ale</w>": [
+          "ard</w>",
+          "ing",
+          "ering</w>",
+          "ure</w>",
+          "ile</w>"
+        ],
+        "sail": [
+          "har",
+          "flo",
+          "sm",
+          "han",
+          "dar"
+        ],
+        "or</w>": [
+          "is</w>",
+          "ors</w>",
+          "row",
+          "le",
+          "ill"
+        ],
+        "daugh": [
+          "bru",
+          "ech",
+          "mem",
+          "steady</w>",
+          "blo"
+        ],
+        "ter</w>": [
+          "ce</w>",
+          "der</w>",
+          "ks</w>",
+          "ch</w>",
+          "ies</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7495798319327731,
+        "unfinished": 0.6065217391304348,
+        "balanced": 0.678050785531604
+      },
+      "margin": 0.6387137256500072,
+      "groups": {
+        "ship boat vessel steamer": 0.2858083578925739,
+        "mother father child son daughter": 0.7299166788971089,
+        "sea river ocean lake": 0.9317004188715855,
+        "hand arm foot head face": 0.3714994222665417,
+        "sun moon stars sky": 0.684429123871816,
+        "red white blue green": 0.3249928366925749,
+        "hear see feel know": 0.8783276960720919,
+        "sing speak tell cry": 0.9191823873764425,
+        "morning evening night day": 0.6225666089093282
+      },
+      "neighbors": {
+        "ship": [
+          "mother",
+          "world",
+          "house",
+          "song",
+          "race"
+        ],
+        "boat": [
+          "eye",
+          "hundred",
+          "poem",
+          "few",
+          "stands"
+        ],
+        "mother": [
+          "world",
+          "voice",
+          "song",
+          "heart",
+          "race"
+        ],
+        "father": [
+          "dying",
+          "moon",
+          "western",
+          "wife",
+          "race"
+        ],
+        "child": [
+          "poor",
+          "gray",
+          "father",
+          "wife",
+          "strange"
+        ],
+        "son": [
+          "side",
+          "ground",
+          "way",
+          "ears",
+          "same"
+        ],
+        "sea": [
+          "young",
+          "white",
+          "red",
+          "great",
+          "new"
+        ],
+        "river": [
+          "mother",
+          "voice",
+          "same",
+          "spirit",
+          "song"
+        ],
+        "ocean": [
+          "prairies",
+          "storm",
+          "general",
+          "brown",
+          "universe"
+        ],
+        "hand": [
+          "waves",
+          "people",
+          "earth",
+          "woods",
+          "mighty"
+        ],
+        "arm": [
+          "wife",
+          "strange",
+          "child",
+          "gray",
+          "solemn"
+        ],
+        "foot": [
+          "lovers",
+          "heaven",
+          "spring",
+          "blue",
+          "distant"
+        ],
+        "head": [
+          "earth",
+          "fire",
+          "heart",
+          "mother",
+          "soul"
+        ],
+        "face": [
+          "place",
+          "sea",
+          "west",
+          "white",
+          "body"
+        ],
+        "sun": [
+          "water",
+          "woods",
+          "grass",
+          "earth",
+          "north"
+        ],
+        "moon": [
+          "streets",
+          "western",
+          "father",
+          "dying",
+          "modern"
+        ],
+        "stars": [
+          "wild",
+          "air",
+          "trees",
+          "red",
+          "white"
+        ],
+        "sky": [
+          "streets",
+          "whole",
+          "future",
+          "same",
+          "dying"
+        ],
+        "red": [
+          "new",
+          "white",
+          "stars",
+          "young",
+          "ships"
+        ],
+        "white": [
+          "air",
+          "north",
+          "red",
+          "water",
+          "stars"
+        ],
+        "blue": [
+          "equal",
+          "superb",
+          "birds",
+          "youth",
+          "forests"
+        ],
+        "green": [
+          "graves",
+          "souls",
+          "friends",
+          "voices",
+          "growing"
+        ],
+        "hear": [
+          "think",
+          "say",
+          "see",
+          "know",
+          "bring"
+        ],
+        "see": [
+          "give",
+          "know",
+          "pass",
+          "make",
+          "hear"
+        ],
+        "feel": [
+          "tell",
+          "find",
+          "say",
+          "leave",
+          "sit"
+        ],
+        "know": [
+          "see",
+          "go",
+          "give",
+          "hear",
+          "pass"
+        ],
+        "sing": [
+          "go",
+          "think",
+          "know",
+          "hear",
+          "say"
+        ],
+        "speak": [
+          "follow",
+          "lie",
+          "listen",
+          "depart",
+          "meet"
+        ],
+        "tell": [
+          "feel",
+          "find",
+          "leave",
+          "lie",
+          "wait"
+        ],
+        "morning": [
+          "globe",
+          "right",
+          "poet",
+          "beach",
+          "breath"
+        ],
+        "night": [
+          "young",
+          "woman",
+          "war",
+          "new",
+          "old"
+        ],
+        "day": [
+          "time",
+          "life",
+          "night",
+          "other",
+          "men"
+        ]
+      }
+    },
+    {
+      "rank": 32,
+      "width": 4,
+      "contexts": 136012,
+      "shared": 4589,
+      "hits": 1080,
+      "one_token_bits": 9.476218425897658,
+      "bits": 10.429042107812899,
+      "recall10": 0.23333333333333328,
+      "pieces": {
+        "wh": [
+          "sou",
+          "moun",
+          "sail",
+          "flo",
+          "me"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "ee",
+          "ing",
+          "um",
+          "ent</w>"
+        ],
+        "sail": [
+          "flo",
+          "har",
+          "moun",
+          "wh",
+          "sou"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "nor</w>",
+          "than</w>",
+          "singing</w>",
+          "while</w>"
+        ],
+        "daugh": [
+          "anti",
+          "swimm",
+          "steady</w>",
+          "bru",
+          "hom"
+        ],
+        "ter</w>": [
+          "ty</w>",
+          "te",
+          "ted</w>",
+          "ting</w>",
+          "tly</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7588235294117647,
+        "unfinished": 0.5811594202898551,
+        "balanced": 0.6699914748508099
+      },
+      "margin": 0.6286986824167702,
+      "groups": {
+        "ship boat vessel steamer": 0.316548111979009,
+        "mother father child son daughter": 0.6794933762711225,
+        "sea river ocean lake": 0.8858470951160252,
+        "hand arm foot head face": 0.32264992771529577,
+        "sun moon stars sky": 0.6742277184245822,
+        "red white blue green": 0.3118223046254827,
+        "hear see feel know": 0.9136609293646248,
+        "sing speak tell cry": 0.9568384084139249,
+        "morning evening night day": 0.5972002698408653
+      },
+      "neighbors": {
+        "ship": [
+          "house",
+          "race",
+          "world",
+          "mother",
+          "song"
+        ],
+        "boat": [
+          "hundred",
+          "poem",
+          "few",
+          "comrade",
+          "person"
+        ],
+        "mother": [
+          "world",
+          "soul",
+          "river",
+          "race",
+          "same"
+        ],
+        "father": [
+          "western",
+          "moon",
+          "future",
+          "prairies",
+          "wife"
+        ],
+        "child": [
+          "father",
+          "song",
+          "first",
+          "poor",
+          "wife"
+        ],
+        "son": [
+          "river",
+          "ground",
+          "same",
+          "universe",
+          "whole"
+        ],
+        "sea": [
+          "white",
+          "young",
+          "stars",
+          "woods",
+          "west"
+        ],
+        "river": [
+          "mother",
+          "prairies",
+          "ocean",
+          "same",
+          "world"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "whole",
+          "ground",
+          "same"
+        ],
+        "hand": [
+          "head",
+          "voice",
+          "heart",
+          "friend",
+          "eyes"
+        ],
+        "arm": [
+          "east",
+          "most",
+          "shows",
+          "ears",
+          "yellow"
+        ],
+        "foot": [
+          "arms",
+          "spring",
+          "heaven",
+          "birth",
+          "return"
+        ],
+        "head": [
+          "heart",
+          "voice",
+          "body",
+          "city",
+          "soul"
+        ],
+        "face": [
+          "place",
+          "body",
+          "soul",
+          "city",
+          "house"
+        ],
+        "sun": [
+          "water",
+          "earth",
+          "grass",
+          "present",
+          "fields"
+        ],
+        "moon": [
+          "streets",
+          "western",
+          "future",
+          "modern",
+          "sky"
+        ],
+        "stars": [
+          "wild",
+          "grass",
+          "trees",
+          "young",
+          "air"
+        ],
+        "sky": [
+          "whole",
+          "streets",
+          "past",
+          "future",
+          "moon"
+        ],
+        "red": [
+          "new",
+          "white",
+          "young",
+          "ships",
+          "black"
+        ],
+        "white": [
+          "stars",
+          "north",
+          "red",
+          "water",
+          "grass"
+        ],
+        "blue": [
+          "youth",
+          "superb",
+          "comrades",
+          "iron",
+          "birds"
+        ],
+        "green": [
+          "souls",
+          "graves",
+          "youth",
+          "horses",
+          "materials"
+        ],
+        "hear": [
+          "think",
+          "say",
+          "feel",
+          "know",
+          "leave"
+        ],
+        "see": [
+          "know",
+          "make",
+          "give",
+          "hear",
+          "think"
+        ],
+        "feel": [
+          "leave",
+          "find",
+          "say",
+          "hear",
+          "tell"
+        ],
+        "know": [
+          "see",
+          "go",
+          "hear",
+          "think",
+          "give"
+        ],
+        "sing": [
+          "hear",
+          "say",
+          "know",
+          "think",
+          "go"
+        ],
+        "speak": [
+          "follow",
+          "meet",
+          "fill",
+          "lead",
+          "listen"
+        ],
+        "tell": [
+          "feel",
+          "leave",
+          "follow",
+          "find",
+          "say"
+        ],
+        "morning": [
+          "globe",
+          "poet",
+          "right",
+          "universe",
+          "road"
+        ],
+        "night": [
+          "war",
+          "woman",
+          "young",
+          "sea",
+          "stars"
+        ],
+        "day": [
+          "other",
+          "night",
+          "life",
+          "eyes",
+          "work"
+        ]
+      }
+    },
+    {
+      "rank": 64,
+      "width": 4,
+      "contexts": 136012,
+      "shared": 4589,
+      "hits": 1080,
+      "one_token_bits": 9.323094940498942,
+      "bits": 10.338534308014003,
+      "recall10": 0.3,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sail",
+          "sou",
+          "flo",
+          "cl"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "oo",
+          "ing",
+          "ee",
+          "ec"
+        ],
+        "sail": [
+          "flo",
+          "sou",
+          "wh",
+          "moun",
+          "tran"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "than</w>",
+          "singing</w>",
+          "or'd</w>",
+          "nor</w>"
+        ],
+        "daugh": [
+          "rich</w>",
+          "hus",
+          "bru",
+          "myst",
+          "mechan"
+        ],
+        "ter</w>": [
+          "ting</w>",
+          "ted</w>",
+          "ch</w>",
+          "ch'd</w>",
+          "ching</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7680672268907563,
+        "unfinished": 0.5524154589371981,
+        "balanced": 0.6602413429139773
+      },
+      "margin": 0.636652873739742,
+      "groups": {
+        "ship boat vessel steamer": 0.4784716545668287,
+        "mother father child son daughter": 0.5453039379831994,
+        "sea river ocean lake": 0.8471053631107491,
+        "hand arm foot head face": 0.5097409551440886,
+        "sun moon stars sky": 0.7070570450215835,
+        "red white blue green": 0.28505032337073793,
+        "hear see feel know": 0.9194466455528448,
+        "sing speak tell cry": 0.8099838310558276,
+        "morning evening night day": 0.6277161078518186
+      },
+      "neighbors": {
+        "ship": [
+          "song",
+          "house",
+          "child",
+          "word",
+          "little"
+        ],
+        "boat": [
+          "poem",
+          "hundred",
+          "brain",
+          "book",
+          "comrade"
+        ],
+        "mother": [
+          "race",
+          "soul",
+          "body",
+          "spirit",
+          "city"
+        ],
+        "father": [
+          "western",
+          "wife",
+          "shores",
+          "real",
+          "last"
+        ],
+        "child": [
+          "song",
+          "ship",
+          "house",
+          "real",
+          "teeming"
+        ],
+        "son": [
+          "mother",
+          "race",
+          "soul",
+          "right",
+          "spirit"
+        ],
+        "sea": [
+          "past",
+          "woods",
+          "earth",
+          "sun",
+          "present"
+        ],
+        "river": [
+          "prairies",
+          "world",
+          "same",
+          "living",
+          "ocean"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "same",
+          "beach",
+          "whole"
+        ],
+        "hand": [
+          "head",
+          "eyes",
+          "heart",
+          "voice",
+          "spirit"
+        ],
+        "arm": [
+          "brother",
+          "lips",
+          "neck",
+          "lover",
+          "dear"
+        ],
+        "foot": [
+          "arms",
+          "birth",
+          "parts",
+          "children",
+          "sail"
+        ],
+        "head": [
+          "heart",
+          "eyes",
+          "hand",
+          "soul",
+          "breast"
+        ],
+        "face": [
+          "body",
+          "soul",
+          "heart",
+          "voice",
+          "head"
+        ],
+        "sun": [
+          "present",
+          "woods",
+          "future",
+          "grass",
+          "stars"
+        ],
+        "moon": [
+          "streets",
+          "sky",
+          "female",
+          "modern",
+          "present"
+        ],
+        "stars": [
+          "grass",
+          "wild",
+          "sun",
+          "present",
+          "mountains"
+        ],
+        "sky": [
+          "streets",
+          "whole",
+          "moon",
+          "female",
+          "past"
+        ],
+        "red": [
+          "black",
+          "wild",
+          "young",
+          "new",
+          "stars"
+        ],
+        "white": [
+          "stars",
+          "fire",
+          "present",
+          "wild",
+          "grass"
+        ],
+        "blue": [
+          "gold",
+          "iron",
+          "superb",
+          "youth",
+          "freedom"
+        ],
+        "green": [
+          "horses",
+          "materials",
+          "power",
+          "graves",
+          "growing"
+        ],
+        "hear": [
+          "feel",
+          "know",
+          "say",
+          "bring",
+          "see"
+        ],
+        "see": [
+          "know",
+          "hear",
+          "think",
+          "bring",
+          "give"
+        ],
+        "feel": [
+          "hear",
+          "say",
+          "bring",
+          "leave",
+          "think"
+        ],
+        "know": [
+          "hear",
+          "see",
+          "say",
+          "think",
+          "feel"
+        ],
+        "sing": [
+          "tell",
+          "leave",
+          "make",
+          "go",
+          "say"
+        ],
+        "speak": [
+          "follow",
+          "listen",
+          "tell",
+          "feel",
+          "leave"
+        ],
+        "tell": [
+          "follow",
+          "leave",
+          "speak",
+          "say",
+          "feel"
+        ],
+        "morning": [
+          "globe",
+          "general",
+          "poet",
+          "road",
+          "singer"
+        ],
+        "night": [
+          "sea",
+          "woods",
+          "air",
+          "west",
+          "past"
+        ],
+        "day": [
+          "other",
+          "woman",
+          "men",
+          "sea",
+          "night"
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "width": 5,
+      "contexts": 133039,
+      "shared": 1401,
+      "hits": 295,
+      "one_token_bits": 10.687483866333288,
+      "bits": 10.6515087233474,
+      "recall10": 0.020370370370370372,
+      "pieces": {
+        "wh": [
+          "cur",
+          "tri",
+          "sk",
+          "pr",
+          "rec"
+        ],
+        "ale</w>": [
+          "ym",
+          "ash</w>",
+          "ning</w>",
+          "ure</w>",
+          "ly</w>"
+        ],
+        "sail": [
+          "waves</w>",
+          "wh",
+          "le",
+          "tran",
+          "clo"
+        ],
+        "or</w>": [
+          "too</w>",
+          "before</w>",
+          "up</w>",
+          "within</w>",
+          "toward</w>"
+        ],
+        "daugh": [
+          "swa",
+          "shows</w>",
+          "wil",
+          "stru",
+          "nam"
+        ],
+        "ter</w>": [
+          "'",
+          "fri",
+          "som",
+          "pione",
+          "ting</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.6788235294117647,
+        "unfinished": 0.5543478260869565,
+        "balanced": 0.6165856777493606
+      },
+      "margin": 0.05788476828487665,
+      "groups": {
+        "ship boat vessel steamer": 0.15493840807704629,
+        "mother father child son daughter": 0.4661318101196044,
+        "sea river ocean lake": -0.02926418921038859,
+        "hand arm foot head face": -0.0867124192691571,
+        "sun moon stars sky": 0.14032985856195845,
+        "red white blue green": -0.05203204353173859,
+        "hear see feel know": 0.025602000776612583,
+        "sing speak tell cry": -0.023330457407550926,
+        "morning evening night day": -0.0747000535524966
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "song",
+          "leaves",
+          "house"
+        ],
+        "boat": [
+          "step",
+          "month",
+          "ones",
+          "eye",
+          "leaving"
+        ],
+        "mother": [
+          "song",
+          "world",
+          "ship",
+          "leaves",
+          "house"
+        ],
+        "father": [
+          "end",
+          "wife",
+          "river",
+          "varied",
+          "falling"
+        ],
+        "child": [
+          "poor",
+          "gray",
+          "strange",
+          "race",
+          "joys"
+        ],
+        "son": [
+          "play",
+          "thousand",
+          "bird",
+          "spread",
+          "might"
+        ],
+        "sea": [
+          "far",
+          "full",
+          "never",
+          "sun",
+          "years"
+        ],
+        "river": [
+          "end",
+          "varied",
+          "broad",
+          "wife",
+          "rude"
+        ],
+        "ocean": [
+          "dim",
+          "neck",
+          "going",
+          "lover",
+          "beach"
+        ],
+        "hand": [
+          "like",
+          "shall",
+          "face",
+          "have",
+          "down"
+        ],
+        "arm": [
+          "river",
+          "end",
+          "father",
+          "shows",
+          "varied"
+        ],
+        "foot": [
+          "youth",
+          "blue",
+          "superb",
+          "horses",
+          "poets"
+        ],
+        "head": [
+          "saw",
+          "large",
+          "north",
+          "trees",
+          "vast"
+        ],
+        "face": [
+          "along",
+          "hand",
+          "like",
+          "down",
+          "was"
+        ],
+        "sun": [
+          "young",
+          "sea",
+          "full",
+          "sweet",
+          "far"
+        ],
+        "moon": [
+          "future",
+          "best",
+          "show",
+          "winds",
+          "open"
+        ],
+        "stars": [
+          "blood",
+          "white",
+          "south",
+          "still",
+          "light"
+        ],
+        "sky": [
+          "western",
+          "word",
+          "dying",
+          "fall",
+          "sisters"
+        ],
+        "red": [
+          "south",
+          "wild",
+          "dark",
+          "large",
+          "rest"
+        ],
+        "white": [
+          "trees",
+          "light",
+          "blood",
+          "woman",
+          "earth"
+        ],
+        "blue": [
+          "foot",
+          "souls",
+          "superb",
+          "myriads",
+          "horses"
+        ],
+        "green": [
+          "right",
+          "globe",
+          "lines",
+          "single",
+          "edge"
+        ],
+        "hear": [
+          "calm",
+          "ships",
+          "children",
+          "two",
+          "even"
+        ],
+        "see": [
+          "make",
+          "pass",
+          "then",
+          "if",
+          "give"
+        ],
+        "feel": [
+          "whoever",
+          "self",
+          "listen",
+          "eidolons",
+          "tears"
+        ],
+        "know": [
+          "ever",
+          "love",
+          "thou",
+          "then",
+          "pass"
+        ],
+        "sing": [
+          "war",
+          "beautiful",
+          "two",
+          "joy",
+          "poems"
+        ],
+        "speak": [
+          "serve",
+          "follow",
+          "listen",
+          "voices",
+          "served"
+        ],
+        "tell": [
+          "better",
+          "pensive",
+          "kings",
+          "spring",
+          "ours"
+        ],
+        "morning": [
+          "poet",
+          "moment",
+          "places",
+          "right",
+          "idea"
+        ],
+        "night": [
+          "good",
+          "never",
+          "ever",
+          "sleep",
+          "years"
+        ],
+        "day": [
+          "time",
+          "one",
+          "life",
+          "love",
+          "men"
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "width": 5,
+      "contexts": 133039,
+      "shared": 1401,
+      "hits": 295,
+      "one_token_bits": 9.773637170521987,
+      "bits": 10.558792305102676,
+      "recall10": 0.11666666666666667,
+      "pieces": {
+        "wh": [
+          "cor",
+          "trees</w>",
+          "cur",
+          "young</w>",
+          "sou"
+        ],
+        "ale</w>": [
+          "ations</w>",
+          "ors</w>",
+          "ons</w>",
+          "ful</w>",
+          "ence</w>"
+        ],
+        "sail": [
+          "j",
+          "lea",
+          "po",
+          "cl",
+          "for"
+        ],
+        "or</w>": [
+          "with</w>",
+          "by</w>",
+          "from</w>",
+          "at</w>",
+          "as</w>"
+        ],
+        "daugh": [
+          "gla",
+          "whir",
+          "mem",
+          "steady</w>",
+          "gir"
+        ],
+        "ter</w>": [
+          "ce</w>",
+          "ty</w>",
+          "ks</w>",
+          "ia</w>",
+          "ment</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7159663865546219,
+        "unfinished": 0.5995169082125604,
+        "balanced": 0.6577416473835911
+      },
+      "margin": 0.5859855824677841,
+      "groups": {
+        "ship boat vessel steamer": -0.024569469218576112,
+        "mother father child son daughter": 0.846863968097714,
+        "sea river ocean lake": 0.9928724850529765,
+        "hand arm foot head face": 0.7254046722677363,
+        "sun moon stars sky": 0.6838642353473962,
+        "red white blue green": 0.2751153652296813,
+        "hear see feel know": 0.4799603867295028,
+        "sing speak tell cry": 0.6357674521746516,
+        "morning evening night day": 0.6585911465289741
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "first",
+          "house",
+          "song"
+        ],
+        "boat": [
+          "few",
+          "dream",
+          "boy",
+          "cause",
+          "act"
+        ],
+        "mother": [
+          "world",
+          "ship",
+          "song",
+          "house",
+          "past"
+        ],
+        "father": [
+          "rocks",
+          "huge",
+          "wind",
+          "dying",
+          "prairies"
+        ],
+        "child": [
+          "streets",
+          "western",
+          "countless",
+          "people",
+          "breast"
+        ],
+        "son": [
+          "ground",
+          "general",
+          "universe",
+          "limbs",
+          "way"
+        ],
+        "sea": [
+          "land",
+          "young",
+          "air",
+          "sun",
+          "white"
+        ],
+        "river": [
+          "sky",
+          "streets",
+          "shore",
+          "wind",
+          "race"
+        ],
+        "ocean": [
+          "storm",
+          "law",
+          "brown",
+          "prairies",
+          "whole"
+        ],
+        "hand": [
+          "earth",
+          "sun",
+          "body",
+          "high",
+          "soul"
+        ],
+        "arm": [
+          "dying",
+          "poor",
+          "own",
+          "wife",
+          "rocks"
+        ],
+        "foot": [
+          "objects",
+          "races",
+          "distant",
+          "sisters",
+          "slow"
+        ],
+        "head": [
+          "waves",
+          "work",
+          "body",
+          "past",
+          "first"
+        ],
+        "face": [
+          "days",
+          "high",
+          "soul",
+          "divine",
+          "sea"
+        ],
+        "sun": [
+          "earth",
+          "white",
+          "light",
+          "sea",
+          "hands"
+        ],
+        "moon": [
+          "future",
+          "streets",
+          "western",
+          "mighty",
+          "best"
+        ],
+        "stars": [
+          "large",
+          "south",
+          "dark",
+          "red",
+          "blood"
+        ],
+        "sky": [
+          "river",
+          "summer",
+          "race",
+          "wind",
+          "shore"
+        ],
+        "red": [
+          "dark",
+          "white",
+          "north",
+          "wild",
+          "large"
+        ],
+        "white": [
+          "north",
+          "light",
+          "sun",
+          "red",
+          "land"
+        ],
+        "blue": [
+          "broad",
+          "natural",
+          "youth",
+          "superb",
+          "equal"
+        ],
+        "green": [
+          "graves",
+          "growing",
+          "lines",
+          "hour",
+          "spiritual"
+        ],
+        "hear": [
+          "take",
+          "let",
+          "none",
+          "think",
+          "go"
+        ],
+        "see": [
+          "give",
+          "always",
+          "never",
+          "make",
+          "he"
+        ],
+        "feel": [
+          "tell",
+          "often",
+          "whom",
+          "liberty",
+          "loved"
+        ],
+        "know": [
+          "then",
+          "now",
+          "nothing",
+          "do",
+          "not"
+        ],
+        "sing": [
+          "am",
+          "something",
+          "let",
+          "if",
+          "even"
+        ],
+        "speak": [
+          "depart",
+          "put",
+          "listen",
+          "liberty",
+          "beat"
+        ],
+        "tell": [
+          "feel",
+          "loved",
+          "whom",
+          "often",
+          "liberty"
+        ],
+        "morning": [
+          "globe",
+          "grave",
+          "door",
+          "crowd",
+          "beach"
+        ],
+        "night": [
+          "words",
+          "old",
+          "woman",
+          "dead",
+          "strong"
+        ],
+        "day": [
+          "full",
+          "night",
+          "beautiful",
+          "strong",
+          "words"
+        ]
+      }
+    },
+    {
+      "rank": 16,
+      "width": 5,
+      "contexts": 133039,
+      "shared": 1401,
+      "hits": 295,
+      "one_token_bits": 9.61514369150281,
+      "bits": 10.503063184948786,
+      "recall10": 0.12037037037037036,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sm",
+          "sou",
+          "flo",
+          "bro"
+        ],
+        "ale</w>": [
+          "ard</w>",
+          "ing",
+          "ering</w>",
+          "ure</w>",
+          "ile</w>"
+        ],
+        "sail": [
+          "har",
+          "flo",
+          "sm",
+          "wal",
+          "dar"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "is</w>",
+          "row",
+          "nor</w>",
+          "than</w>"
+        ],
+        "daugh": [
+          "bru",
+          "steady</w>",
+          "mem",
+          "gir",
+          "blo"
+        ],
+        "ter</w>": [
+          "der</w>",
+          "ies</w>",
+          "ks</w>",
+          "ity</w>",
+          "ce</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.7467226890756302,
+        "unfinished": 0.6024154589371981,
+        "balanced": 0.6745690740064141
+      },
+      "margin": 0.626331858531599,
+      "groups": {
+        "ship boat vessel steamer": 0.24116412825383743,
+        "mother father child son daughter": 0.7410348080982679,
+        "sea river ocean lake": 0.9422475347966518,
+        "hand arm foot head face": 0.434894549441082,
+        "sun moon stars sky": 0.6788672014147772,
+        "red white blue green": 0.3120864368007569,
+        "hear see feel know": 0.8231125905481247,
+        "sing speak tell cry": 0.8359410056896713,
+        "morning evening night day": 0.6276384717412221
+      },
+      "neighbors": {
+        "ship": [
+          "mother",
+          "world",
+          "house",
+          "song",
+          "voice"
+        ],
+        "boat": [
+          "few",
+          "hundred",
+          "poem",
+          "eye",
+          "boy"
+        ],
+        "mother": [
+          "world",
+          "song",
+          "voice",
+          "race",
+          "heart"
+        ],
+        "father": [
+          "dying",
+          "western",
+          "moon",
+          "wife",
+          "wind"
+        ],
+        "child": [
+          "gray",
+          "poor",
+          "strange",
+          "wife",
+          "father"
+        ],
+        "son": [
+          "side",
+          "way",
+          "ground",
+          "same",
+          "ears"
+        ],
+        "sea": [
+          "young",
+          "white",
+          "great",
+          "red",
+          "new"
+        ],
+        "river": [
+          "mother",
+          "voice",
+          "same",
+          "world",
+          "song"
+        ],
+        "ocean": [
+          "prairies",
+          "storm",
+          "brown",
+          "general",
+          "whole"
+        ],
+        "hand": [
+          "earth",
+          "waves",
+          "people",
+          "woods",
+          "heart"
+        ],
+        "arm": [
+          "gray",
+          "wife",
+          "strange",
+          "solemn",
+          "child"
+        ],
+        "foot": [
+          "heaven",
+          "blue",
+          "equal",
+          "distant",
+          "materials"
+        ],
+        "head": [
+          "fire",
+          "earth",
+          "heart",
+          "mother",
+          "soul"
+        ],
+        "face": [
+          "place",
+          "air",
+          "white",
+          "sea",
+          "body"
+        ],
+        "sun": [
+          "water",
+          "earth",
+          "north",
+          "woods",
+          "grass"
+        ],
+        "moon": [
+          "streets",
+          "western",
+          "modern",
+          "future",
+          "father"
+        ],
+        "stars": [
+          "wild",
+          "air",
+          "trees",
+          "young",
+          "red"
+        ],
+        "sky": [
+          "streets",
+          "future",
+          "whole",
+          "same",
+          "best"
+        ],
+        "red": [
+          "white",
+          "new",
+          "stars",
+          "young",
+          "ships"
+        ],
+        "white": [
+          "air",
+          "north",
+          "red",
+          "sea",
+          "water"
+        ],
+        "blue": [
+          "superb",
+          "equal",
+          "youth",
+          "souls",
+          "birds"
+        ],
+        "green": [
+          "graves",
+          "growing",
+          "friends",
+          "souls",
+          "voices"
+        ],
+        "hear": [
+          "think",
+          "bring",
+          "go",
+          "know",
+          "see"
+        ],
+        "see": [
+          "give",
+          "know",
+          "pass",
+          "make",
+          "hear"
+        ],
+        "feel": [
+          "tell",
+          "find",
+          "say",
+          "leave",
+          "sit"
+        ],
+        "know": [
+          "see",
+          "give",
+          "go",
+          "do",
+          "take"
+        ],
+        "sing": [
+          "go",
+          "be",
+          "know",
+          "think",
+          "hear"
+        ],
+        "speak": [
+          "follow",
+          "listen",
+          "lie",
+          "depart",
+          "found"
+        ],
+        "tell": [
+          "feel",
+          "find",
+          "leave",
+          "depart",
+          "lie"
+        ],
+        "morning": [
+          "globe",
+          "right",
+          "poet",
+          "beach",
+          "breath"
+        ],
+        "night": [
+          "young",
+          "woman",
+          "war",
+          "new",
+          "strong"
+        ],
+        "day": [
+          "life",
+          "time",
+          "night",
+          "perfect",
+          "men"
+        ]
+      }
+    },
+    {
+      "rank": 32,
+      "width": 5,
+      "contexts": 133039,
+      "shared": 1401,
+      "hits": 295,
+      "one_token_bits": 9.48547991273818,
+      "bits": 10.435958206407147,
+      "recall10": 0.2185185185185185,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sou",
+          "sail",
+          "me",
+          "sm"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "ing",
+          "ee",
+          "um",
+          "ec"
+        ],
+        "sail": [
+          "har",
+          "flo",
+          "sm",
+          "moun",
+          "wh"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "nor</w>",
+          "than</w>",
+          "while</w>",
+          "singing</w>"
+        ],
+        "daugh": [
+          "anti",
+          "gir",
+          "bru",
+          "hom",
+          "blo"
+        ],
+        "ter</w>": [
+          "ty</w>",
+          "ted</w>",
+          "ting</w>",
+          "tion</w>",
+          "te"
+        ]
+      },
+      "boundary": {
+        "final": 0.7509243697478991,
+        "unfinished": 0.5886473429951691,
+        "balanced": 0.6697858563715341
+      },
+      "margin": 0.6314768165714857,
+      "groups": {
+        "ship boat vessel steamer": 0.2918256688022265,
+        "mother father child son daughter": 0.6941812116110483,
+        "sea river ocean lake": 0.9038231918713177,
+        "hand arm foot head face": 0.3380588562860067,
+        "sun moon stars sky": 0.6736034595435533,
+        "red white blue green": 0.31830786730367516,
+        "hear see feel know": 0.905633716376767,
+        "sing speak tell cry": 0.9430709067869739,
+        "morning evening night day": 0.614786470561802
+      },
+      "neighbors": {
+        "ship": [
+          "world",
+          "mother",
+          "house",
+          "race",
+          "song"
+        ],
+        "boat": [
+          "hundred",
+          "poem",
+          "few",
+          "comrade",
+          "person"
+        ],
+        "mother": [
+          "world",
+          "river",
+          "soul",
+          "living",
+          "race"
+        ],
+        "father": [
+          "western",
+          "moon",
+          "wife",
+          "race",
+          "streets"
+        ],
+        "child": [
+          "father",
+          "song",
+          "wife",
+          "race",
+          "poor"
+        ],
+        "son": [
+          "ground",
+          "river",
+          "way",
+          "same",
+          "universe"
+        ],
+        "sea": [
+          "white",
+          "young",
+          "stars",
+          "west",
+          "body"
+        ],
+        "river": [
+          "mother",
+          "prairies",
+          "same",
+          "ocean",
+          "world"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "whole",
+          "general",
+          "ground"
+        ],
+        "hand": [
+          "head",
+          "heart",
+          "voice",
+          "waves",
+          "eyes"
+        ],
+        "arm": [
+          "east",
+          "most",
+          "ears",
+          "laws",
+          "yellow"
+        ],
+        "foot": [
+          "arms",
+          "spring",
+          "heaven",
+          "distant",
+          "lovers"
+        ],
+        "head": [
+          "body",
+          "heart",
+          "voice",
+          "fire",
+          "city"
+        ],
+        "face": [
+          "place",
+          "body",
+          "city",
+          "soul",
+          "sea"
+        ],
+        "sun": [
+          "grass",
+          "earth",
+          "water",
+          "woods",
+          "air"
+        ],
+        "moon": [
+          "western",
+          "streets",
+          "future",
+          "father",
+          "modern"
+        ],
+        "stars": [
+          "wild",
+          "trees",
+          "young",
+          "grass",
+          "water"
+        ],
+        "sky": [
+          "whole",
+          "streets",
+          "past",
+          "future",
+          "same"
+        ],
+        "red": [
+          "white",
+          "new",
+          "stars",
+          "young",
+          "ships"
+        ],
+        "white": [
+          "north",
+          "stars",
+          "water",
+          "red",
+          "sea"
+        ],
+        "blue": [
+          "superb",
+          "equal",
+          "youth",
+          "comrades",
+          "birds"
+        ],
+        "green": [
+          "souls",
+          "graves",
+          "youth",
+          "horses",
+          "materials"
+        ],
+        "hear": [
+          "think",
+          "say",
+          "know",
+          "bring",
+          "leave"
+        ],
+        "see": [
+          "know",
+          "make",
+          "give",
+          "hear",
+          "go"
+        ],
+        "feel": [
+          "leave",
+          "find",
+          "say",
+          "hear",
+          "bring"
+        ],
+        "know": [
+          "go",
+          "see",
+          "give",
+          "hear",
+          "think"
+        ],
+        "sing": [
+          "go",
+          "hear",
+          "say",
+          "think",
+          "know"
+        ],
+        "speak": [
+          "follow",
+          "depart",
+          "lead",
+          "meet",
+          "fill"
+        ],
+        "tell": [
+          "feel",
+          "leave",
+          "find",
+          "follow",
+          "say"
+        ],
+        "morning": [
+          "globe",
+          "poet",
+          "right",
+          "universe",
+          "grave"
+        ],
+        "night": [
+          "war",
+          "woman",
+          "young",
+          "stars",
+          "sea"
+        ],
+        "day": [
+          "night",
+          "other",
+          "life",
+          "war",
+          "time"
+        ]
+      }
+    },
+    {
+      "rank": 64,
+      "width": 5,
+      "contexts": 133039,
+      "shared": 1401,
+      "hits": 295,
+      "one_token_bits": 9.329881408693277,
+      "bits": 10.342218344219395,
+      "recall10": 0.2907407407407407,
+      "pieces": {
+        "wh": [
+          "moun",
+          "sail",
+          "sou",
+          "cl",
+          "flo"
+        ],
+        "ale</w>": [
+          "ile</w>",
+          "oo",
+          "ing",
+          "ee",
+          "ec"
+        ],
+        "sail": [
+          "sou",
+          "flo",
+          "har",
+          "wh",
+          "moun"
+        ],
+        "or</w>": [
+          "ors</w>",
+          "than</w>",
+          "singing</w>",
+          "nor</w>",
+          "boat</w>"
+        ],
+        "daugh": [
+          "hus",
+          "rich</w>",
+          "bru",
+          "mechan",
+          "hom"
+        ],
+        "ter</w>": [
+          "ting</w>",
+          "ted</w>",
+          "ch</w>",
+          "ters</w>",
+          "ch'd</w>"
+        ]
+      },
+      "boundary": {
+        "final": 0.76,
+        "unfinished": 0.5681159420289855,
+        "balanced": 0.6640579710144927
+      },
+      "margin": 0.6331083294316106,
+      "groups": {
+        "ship boat vessel steamer": 0.44098004181447736,
+        "mother father child son daughter": 0.6014589083733292,
+        "sea river ocean lake": 0.8640075104827717,
+        "hand arm foot head face": 0.354515104124627,
+        "sun moon stars sky": 0.6963703202851684,
+        "red white blue green": 0.2843189228888305,
+        "hear see feel know": 0.9250550126323529,
+        "sing speak tell cry": 0.868874787570915,
+        "morning evening night day": 0.6623943567120231
+      },
+      "neighbors": {
+        "ship": [
+          "song",
+          "word",
+          "race",
+          "house",
+          "little"
+        ],
+        "boat": [
+          "poem",
+          "hundred",
+          "comrade",
+          "few",
+          "brain"
+        ],
+        "mother": [
+          "race",
+          "soul",
+          "spirit",
+          "body",
+          "general"
+        ],
+        "father": [
+          "western",
+          "wife",
+          "growth",
+          "gray",
+          "shores"
+        ],
+        "child": [
+          "song",
+          "real",
+          "strange",
+          "father",
+          "house"
+        ],
+        "son": [
+          "mother",
+          "way",
+          "ship",
+          "race",
+          "right"
+        ],
+        "sea": [
+          "past",
+          "woods",
+          "earth",
+          "sun",
+          "present"
+        ],
+        "river": [
+          "prairies",
+          "same",
+          "world",
+          "whole",
+          "living"
+        ],
+        "ocean": [
+          "prairies",
+          "universe",
+          "whole",
+          "same",
+          "beach"
+        ],
+        "hand": [
+          "eyes",
+          "head",
+          "heart",
+          "voice",
+          "friend"
+        ],
+        "arm": [
+          "brother",
+          "lips",
+          "low",
+          "dear",
+          "neck"
+        ],
+        "foot": [
+          "arms",
+          "heaven",
+          "birth",
+          "port",
+          "battle"
+        ],
+        "head": [
+          "heart",
+          "voice",
+          "body",
+          "eyes",
+          "soul"
+        ],
+        "face": [
+          "place",
+          "body",
+          "soul",
+          "heart",
+          "voice"
+        ],
+        "sun": [
+          "present",
+          "woods",
+          "water",
+          "grass",
+          "future"
+        ],
+        "moon": [
+          "streets",
+          "future",
+          "modern",
+          "present",
+          "sky"
+        ],
+        "stars": [
+          "grass",
+          "wild",
+          "trees",
+          "mountains",
+          "air"
+        ],
+        "sky": [
+          "whole",
+          "past",
+          "streets",
+          "same",
+          "moon"
+        ],
+        "red": [
+          "black",
+          "young",
+          "wild",
+          "white",
+          "war"
+        ],
+        "white": [
+          "stars",
+          "fire",
+          "grass",
+          "present",
+          "young"
+        ],
+        "blue": [
+          "superb",
+          "comrades",
+          "youth",
+          "iron",
+          "gold"
+        ],
+        "green": [
+          "materials",
+          "graves",
+          "horses",
+          "growing",
+          "souls"
+        ],
+        "hear": [
+          "feel",
+          "know",
+          "think",
+          "say",
+          "see"
+        ],
+        "see": [
+          "know",
+          "hear",
+          "think",
+          "bring",
+          "give"
+        ],
+        "feel": [
+          "hear",
+          "say",
+          "leave",
+          "think",
+          "bring"
+        ],
+        "know": [
+          "hear",
+          "see",
+          "think",
+          "say",
+          "do"
+        ],
+        "sing": [
+          "tell",
+          "leave",
+          "say",
+          "go",
+          "think"
+        ],
+        "speak": [
+          "follow",
+          "tell",
+          "listen",
+          "feel",
+          "leave"
+        ],
+        "tell": [
+          "follow",
+          "leave",
+          "speak",
+          "feel",
+          "say"
+        ],
+        "morning": [
+          "globe",
+          "universe",
+          "poet",
+          "general",
+          "singer"
+        ],
+        "night": [
+          "sea",
+          "woods",
+          "unknown",
+          "air",
+          "other"
+        ],
+        "day": [
+          "other",
+          "night",
+          "sea",
+          "woman",
+          "men"
+        ]
+      }
+    }
+  ],
+  "controls": {
+    "4": [
+      [
+        0.10280141920053115,
+        0.6290370641010028,
+        0.05185185185185184
+      ],
+      [
+        0.08226572841691615,
+        0.6425273007753827,
+        0.061111111111111116
+      ],
+      [
+        0.09761099705475451,
+        0.6238012016400764,
+        0.08518518518518518
+      ],
+      [
+        0.08715074637715087,
+        0.6425750010148987,
+        0.046296296296296294
+      ],
+      [
+        0.08232943008150892,
+        0.6343088539763732,
+        0.09259259259259259
+      ]
+    ],
+    "8": [
+      [
+        0.5950702080064008,
+        0.665919092274591,
+        0.11296296296296296
+      ],
+      [
+        0.5761751968552542,
+        0.6611764705882353,
+        0.09444444444444443
+      ],
+      [
+        0.5851969887459585,
+        0.6623263508301871,
+        0.1037037037037037
+      ],
+      [
+        0.5995791226339766,
+        0.66388665611172,
+        0.08888888888888888
+      ],
+      [
+        0.5838263738262214,
+        0.6592124385986278,
+        0.11296296296296296
+      ]
+    ],
+    "16": [
+      [
+        0.6240722446510684,
+        0.6748571022611943,
+        0.11666666666666667
+      ],
+      [
+        0.60402175445539,
+        0.6739120285795478,
+        0.17592592592592593
+      ],
+      [
+        0.629973378726755,
+        0.6783654041326675,
+        0.14444444444444446
+      ],
+      [
+        0.6187311829546149,
+        0.6751353874883287,
+        0.14814814814814814
+      ],
+      [
+        0.612588668298853,
+        0.6793999918808102,
+        0.1388888888888889
+      ]
+    ],
+    "32": [
+      [
+        0.6265294493913867,
+        0.6698542605447977,
+        0.17777777777777778
+      ],
+      [
+        0.6115972438019724,
+        0.6741129785247433,
+        0.22407407407407406
+      ],
+      [
+        0.6334012964224116,
+        0.6735876669508383,
+        0.1814814814814815
+      ],
+      [
+        0.6249225396517423,
+        0.6769021231681078,
+        0.21481481481481482
+      ],
+      [
+        0.6143375263398159,
+        0.670941623026022,
+        0.18703703703703703
+      ]
+    ],
+    "64": [
+      [
+        0.6141047030565905,
+        0.6631703406000081,
+        0.22962962962962966
+      ],
+      [
+        0.6118125599084826,
+        0.6670194454593432,
+        0.26666666666666666
+      ],
+      [
+        0.6197388984994232,
+        0.6628920553728738,
+        0.2296296296296296
+      ],
+      [
+        0.6144860945590733,
+        0.659798847075062,
+        0.26666666666666666
+      ],
+      [
+        0.5973899671512226,
+        0.6650081191897048,
+        0.24814814814814812
+      ]
+    ]
+  }
+}

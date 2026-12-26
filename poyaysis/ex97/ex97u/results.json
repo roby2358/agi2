@@ -1,0 +1,457 @@
+{
+  "rank": 11,
+  "known": {
+    "rows": 132,
+    "mean": 0.9500000000000001,
+    "max_error": 5.551115123125783e-16,
+    "correct": 132
+  },
+  "outside": {
+    "rows": 90,
+    "mean": 0.6455401388408478,
+    "max_error": 0.4487591546890334,
+    "correct": 90
+  },
+  "ambiguous": [
+    [
+      0.5,
+      0.5
+    ]
+  ],
+  "arms": [
+    "ending",
+    "once",
+    "repeat",
+    "active",
+    "swapped",
+    "exact"
+  ],
+  "panels": {
+    "birds": {
+      "immediate": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.34743392282718594,
+          0.34743392282718594,
+          0.34743392282718594,
+          -0.34743392282718594,
+          0.38603769203020666
+        ],
+        "reversals": [
+          0,
+          24,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "delay": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.34743392282718594,
+          0.34743392282718594,
+          -0.34743392282718594,
+          0.38603769203020666
+        ],
+        "reversals": [
+          0,
+          0,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "long": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.34743392282718594,
+          0.34743392282718594,
+          -0.34743392282718594,
+          0.38603769203020666
+        ],
+        "reversals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stay": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.34743392282718594,
+          0.34743392282718594,
+          -0.34743392282718594,
+          0.38603769203020666
+        ],
+        "reversals": [
+          0,
+          0,
+          20,
+          20,
+          0,
+          22
+        ]
+      },
+      "switch": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          -0.34743392282718594,
+          0.34743392282718594,
+          -0.34743392282718594,
+          0.3860376920302066
+        ],
+        "reversals": [
+          0,
+          0,
+          0,
+          20,
+          0,
+          20
+        ]
+      }
+    },
+    "modal": {
+      "immediate": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.3700283318519702,
+          0.3700283318519702,
+          0.3700283318519702,
+          -0.3700283318519702,
+          0.4111425909466337
+        ],
+        "reversals": [
+          0,
+          24,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "delay": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.3700283318519702,
+          0.3700283318519702,
+          -0.3700283318519702,
+          0.4111425909466337
+        ],
+        "reversals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "long": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.3700283318519702,
+          0.3700283318519702,
+          -0.3700283318519702,
+          0.4111425909466337
+        ],
+        "reversals": [
+          0,
+          0,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "stay": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.3700283318519702,
+          0.3700283318519702,
+          -0.3700283318519702,
+          0.4111425909466337
+        ],
+        "reversals": [
+          0,
+          0,
+          18,
+          18,
+          0,
+          18
+        ]
+      },
+      "switch": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          -0.37002833185197015,
+          0.3700283318519702,
+          -0.3700283318519702,
+          0.4111425909466337
+        ],
+        "reversals": [
+          0,
+          0,
+          0,
+          18,
+          0,
+          20
+        ]
+      }
+    },
+    "rain": {
+      "immediate": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.8117992752301766,
+          0.8117992752301766,
+          0.8117992752301766,
+          -0.8117992752301766,
+          0.9019991947001958
+        ],
+        "reversals": [
+          0,
+          24,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "delay": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.8117992752301766,
+          0.8117992752301766,
+          -0.8117992752301766,
+          0.9019991947001958
+        ],
+        "reversals": [
+          0,
+          0,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "long": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.8117992752301766,
+          0.8117992752301766,
+          -0.8117992752301766,
+          0.9019991947001958
+        ],
+        "reversals": [
+          0,
+          0,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "stay": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          0.8117992752301766,
+          0.8117992752301766,
+          -0.8117992752301766,
+          0.9019991947001958
+        ],
+        "reversals": [
+          0,
+          0,
+          24,
+          24,
+          0,
+          24
+        ]
+      },
+      "switch": {
+        "n": 24,
+        "shift": [
+          0.0,
+          0.0,
+          -0.8117992752301765,
+          0.8117992752301765,
+          -0.8117992752301766,
+          0.9019991947001958
+        ],
+        "reversals": [
+          0,
+          0,
+          0,
+          24,
+          0,
+          24
+        ]
+      }
+    }
+  },
+  "draws": {
+    "changed": 1,
+    "heard": [
+      {
+        "first": "locks",
+        "text": "locks and ever shall i every greatness of north and sonorous west, and sunset, have looks to its swarming hours,\nthe side and"
+      },
+      {
+        "first": "door",
+        "text": "door new, beyond death the days and mocks singing the dazzling,\nif you that day, man's grass, ease in time in the fall"
+      },
+      {
+        "first": "less",
+        "text": "less.\n\no this,\nbut i may are limbs of hurried body to own.\n\nof the other hands falling,\nnow,\nwith of my city of my"
+      },
+      {
+        "first": "present",
+        "text": "present boots lands,\nbeauty of some hence, the face the reverberations enough, wet, mechanic, and all must i watch the teeming hair"
+      },
+      {
+        "first": "sweat",
+        "text": "sweat, in motion do not, with their madness here to walk the modern and many, for we must i what is a show advances.\n\n"
+      },
+      {
+        "first": "dead",
+        "text": "dead,\nfull in my the box, loving to me, my country, searching after these in all and defiance one.\n\nfor our o and"
+      },
+      {
+        "first": "strong",
+        "text": "strong i pass he that sought you streams aged strong shells to fall, the same manly, with its! i pass in my god years,\n"
+      },
+      {
+        "first": "loud",
+        "text": "loud city past.\n\nthey look by the columbia he shall be your! and gaunt,\non of the red,\nsong of the west, the moving"
+      },
+      {
+        "first": "ground",
+        "text": "ground for others else but word is for, warlike future, we, a the race,\nher eyes if that i could be so"
+      },
+      {
+        "first": "globe",
+        "text": "globe the time, the sex, or the the rain, and all in the hour for these north results of the sisters you rise manhattan varied,"
+      },
+      {
+        "first": "battle",
+        "text": "battle upon your without is only the old shore,\nand the by the tomb washington the white you o soul of our and neck with them of these,\n"
+      },
+      {
+        "first": "hissing",
+        "text": "hissing branches and gently ours floating still perfume and deaths, with night.\n\nlet me mate in large let me again was earth of land and to a"
+      },
+      {
+        "first": "suez",
+        "text": "suez,\nby the in and sit of thyself resume others why quick stone water not,,\nended the states mighty you all the mystical sight"
+      },
+      {
+        "first": "show",
+        "text": "show with long accrued to no, ever reference to one in the what came, i sing them with and beard trade here in countless"
+      },
+      {
+        "first": "way,\n",
+        "text": "way,\ni will take, our again,\nthe ring god,.\n\nsong or south faced his right, struggling this song loved.\n\na and receive"
+      },
+      {
+        "first": "lustrous",
+        "text": "lustrous of heroes, the germs heat, sounds, i the cape forget first chisel what goes spear of apples, silent i say, we"
+      }
+    ],
+    "saw": [
+      {
+        "first": "locks",
+        "text": "locks and ever shall i every greatness of north and sonorous west, and sunset, have looks to its swarming hours,\nthe side and"
+      },
+      {
+        "first": "door",
+        "text": "door new, beyond death the days and mocks singing the dazzling,\nif you that day, man's grass, ease in time in the fall"
+      },
+      {
+        "first": "less",
+        "text": "less.\n\no this,\nbut i may are limbs of hurried body to own.\n\nof the other hands falling,\nnow,\nwith of my city of my"
+      },
+      {
+        "first": "present",
+        "text": "present boots lands,\nbeauty of some hence, the face the reverberations enough, wet, mechanic, and all must i watch the teeming hair"
+      },
+      {
+        "first": "sweat",
+        "text": "sweat, in motion do not, with their madness here to walk the modern and many, for we must i what is a show advances.\n\n"
+      },
+      {
+        "first": "dead",
+        "text": "dead,\nfull in my the box, loving to me, my country, searching after these in all and defiance one.\n\nfor our o and"
+      },
+      {
+        "first": "strong",
+        "text": "strong i pass he that sought you streams aged strong shells to fall, the same manly, with its! i pass in my god years,\n"
+      },
+      {
+        "first": "pass",
+        "text": "pass city past.\n\nthey look by the columbia he shall be your! and gaunt,\non of the red,\nsong of the west, the moving"
+      },
+      {
+        "first": "ground",
+        "text": "ground for others else but word is for, warlike future, we, a the race,\nher eyes if that i could be so"
+      },
+      {
+        "first": "globe",
+        "text": "globe the time, the sex, or the the rain, and all in the hour for these north results of the sisters you rise manhattan varied,"
+      },
+      {
+        "first": "battle",
+        "text": "battle upon your without is only the old shore,\nand the by the tomb washington the white you o soul of our and neck with them of these,\n"
+      },
+      {
+        "first": "hissing",
+        "text": "hissing branches and gently ours floating still perfume and deaths, with night.\n\nlet me mate in large let me again was earth of land and to a"
+      },
+      {
+        "first": "suez",
+        "text": "suez,\nby the in and sit of thyself resume others why quick stone water not,,\nended the states mighty you all the mystical sight"
+      },
+      {
+        "first": "show",
+        "text": "show with long accrued to no, ever reference to one in the what came, i sing them with and beard trade here in countless"
+      },
+      {
+        "first": "way,\n",
+        "text": "way,\ni will take, our again,\nthe ring god,.\n\nsong or south faced his right, struggling this song loved.\n\na and receive"
+      },
+      {
+        "first": "lustrous",
+        "text": "lustrous of heroes, the germs heat, sounds, i the cape forget first chisel what goes spear of apples, silent i say, we"
+      }
+    ]
+  }
+}

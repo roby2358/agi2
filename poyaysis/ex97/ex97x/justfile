@@ -1,0 +1,8 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "../ex97b:../ex97a:.."
+cc-run:
+    uv run --locked python study.py
+test:
+    uv run --locked python -m unittest discover -s test
+repl:
+    ./repl.py

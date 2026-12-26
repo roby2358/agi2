@@ -5,9 +5,9 @@ import json
 import numpy as np
 from scipy.sparse import csr_matrix
 from tokenizers import Tokenizer
-from compile_model import windows, statistics
+from compile_model import indexed_chunks, windows, statistics
 from corpus import BUILD, V, START, encode, decode, split, words
-from model import distribution, generate, load, T
+from model import distribution, generate, load, T, WINDOW, poem_state
 
 PROMPTS = [
     "i see",
@@ -57,10 +57,28 @@ class Trigram:
         return ids
 
 
+def evaluation_batches(seqs, model):
+    if "pair_queries" not in model:
+        for ids, y, valid in windows(seqs):
+            yield ids, y, valid, model
+        return
+    traces = None
+    if "topics" in model:
+        traces = [poem_state(s[None, :-1], model)[0] for s in seqs]
+    for ids, y, valid, locations in indexed_chunks(seqs, WINDOW, WINDOW // 2):
+        active = model
+        if traces is not None:
+            batch = np.zeros((*ids.shape, traces[0].shape[-1]), "f")
+            for j, (k, left, n) in enumerate(locations):
+                batch[j, :n] = traces[k][left : left + n]
+            active = dict(model, trace=batch)
+        yield ids, y, valid, active
+
+
 def bits(seqs, model, pointer):
     total = 0
-    for ids, y, valid in windows(seqs):
-        p, _ = distribution(ids, model, pointer, False)
+    for ids, y, valid, active in evaluation_batches(seqs, model):
+        p, _ = distribution(ids, active, pointer, False)
         prob = np.take_along_axis(p, y[..., None], axis=-1)[..., 0]
         total -= np.log2(prob[valid].astype(float)).sum()
     return total
@@ -147,6 +165,39 @@ class Style:
         )
 
 
+def prior_middle(model):
+    return {key: value for key, value in model.items() if key != "topics"}
+
+
+def without_middle(model):
+    out = model["out"].copy()
+    out[1] = 0
+    return dict(prior_middle(model), out=out)
+
+
+def compare_heads(test, model):
+    # Disable residual writes across both passes while holding the fitted readout fixed.
+    scores = {}
+    for name, enabled in (
+        ("none", (0, 0, 0)),
+        ("short_long", (1, 1, 0)),
+        ("short_pair", (1, 0, 1)),
+        ("long_pair", (0, 1, 1)),
+        ("all", (1, 1, 1)),
+    ):
+        out = model["out"] * np.asarray(enabled, dtype="f")[:, None, None]
+        scores[name] = bits(
+            test, dict(model if enabled[1] else prior_middle(model), out=out), True
+        ) / sum(len(s) - 1 for s in test)
+    scores["prior_middle"] = bits(test, prior_middle(model), True) / sum(
+        len(s) - 1 for s in test
+    )
+    # Preserve the value write and the same visible positions with flat attention.
+    uniform = dict(model, pair_queries=np.zeros_like(model["pair_queries"]))
+    scores["uniform_pair"] = bits(test, uniform, True) / sum(len(s) - 1 for s in test)
+    return scores
+
+
 def main():
     train, held = split()
     tok = Tokenizer.from_file(str(BUILD / "tokens.json"))
@@ -155,9 +206,19 @@ def main():
     chars = sum(map(len, held))
     style = Style(train)
     trigram = Trigram(seqs)
-    results = {"held": style.report(held)}
+    loop = load("loop")
+    results = {
+        "held": style.report(held),
+        "pairs": dict(
+            rule=str(loop["pair_rule"]),
+            total=int(loop["pair_total"]),
+            distinct=int(loop["pair_distinct"]),
+        ),
+        "head_bits": compare_heads(test, loop),
+    }
+    print(results["head_bits"], flush=True)
     print("held", results["held"], flush=True)
-    for name in ("bigram", "trigram", "loop", "untied", "local", "noff", "no_pointer"):
+    for name in ("bigram", "trigram", "loop", "no_pointer"):
         if name == "bigram":
             loss = -sum(np.log2(trigram.bigram[s[:-1], s[1:]]).sum() for s in test)
             draw = trigram.bigram_draw
@@ -165,7 +226,7 @@ def main():
             loss = -sum(np.log2(list(trigram.probability(s))).sum() for s in test)
             draw = trigram.draw
         else:
-            model = load("loop" if name == "no_pointer" else name)
+            model = loop
             loss = bits(test, model, name != "no_pointer")
             draw = lambda prompt, rng: generate(
                 prompt, model, rng, T, name != "no_pointer"

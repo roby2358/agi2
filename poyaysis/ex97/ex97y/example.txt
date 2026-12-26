@@ -1,0 +1,8 @@
+/registry
+/record the mother heard the birds. the father saw the birds.
+/solve the mother would remember the
+/solve the father would remember the
+/length 32
+the father would remember the
+/clear
+/exit

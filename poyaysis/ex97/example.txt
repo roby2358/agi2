@@ -1,20 +1,12 @@
 /help
-/seed 97
-/catalog i hear the
-/catalog-of i see the
 /lexicon carpenter
 /seed 9700
-/length 128
-i see
-/inspect i hear america singing
-/model untied
-/seed 9700
-i see
-/model loop
+/length 64
+i see the sea
+/inspect i remember the sea
+/inspect i hear the birds
 /inspect i hear the sea, i hear the wind,
 /copy boundary 1
 /inspect i hear the sea, i hear the wind,
-/copy boundary 0.25
-/inspect i hear the sea, i hear the wind,
 /copy native 1
-/quit
+/exit

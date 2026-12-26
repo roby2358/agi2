@@ -1,0 +1,102 @@
+{
+  "words": 128,
+  "rank": 8,
+  "observations": 26596,
+  "distinct_pairs": 4297,
+  "held": 2208,
+  "factor_bytes": 16448,
+  "dense_bytes": 131072,
+  "spare": 4,
+  "period": 64,
+  "working_factor_bytes": 24672,
+  "order_by_method": {
+    "immediate": 0.09968056083905957,
+    "buffer": 0.05736460193303621,
+    "residual": 0.09089396948221579,
+    "wide": 0.06653978660956165
+  },
+  "scores": {
+    "uniform": {
+      "relative_error": 1.0,
+      "mean_tv": 0.35036183073597404,
+      "held_bits": 7.0
+    },
+    "full": {
+      "relative_error": 0.0,
+      "mean_tv": 0.0,
+      "held_bits": 4.965486021998732
+    },
+    "batch": {
+      "relative_error": 0.596943738597109,
+      "mean_tv": 0.20280929393784483,
+      "held_bits": 5.332709863166823
+    },
+    "forward": {
+      "relative_error": 0.644641817921598,
+      "mean_tv": 0.21349877357836589,
+      "held_bits": 5.4404611384156505
+    },
+    "reverse": {
+      "relative_error": 0.6478715718205014,
+      "mean_tv": 0.22417711006156568,
+      "held_bits": 5.415543107481915
+    },
+    "buffer_forward": {
+      "relative_error": 0.8961345898421048,
+      "mean_tv": 0.3202141794100706,
+      "held_bits": 6.392183492648281
+    },
+    "residual_forward": {
+      "relative_error": 0.6427302695166567,
+      "mean_tv": 0.21778869490152625,
+      "held_bits": 5.4846953573991994
+    },
+    "wide_forward": {
+      "relative_error": 0.6147203321423955,
+      "mean_tv": 0.2097783367407377,
+      "held_bits": 5.39225697146569
+    },
+    "buffer_reverse": {
+      "relative_error": 0.9034358270689304,
+      "mean_tv": 0.323876375445874,
+      "held_bits": 6.396636689972089
+    },
+    "residual_reverse": {
+      "relative_error": 0.6275267556344294,
+      "mean_tv": 0.2138282710521217,
+      "held_bits": 5.371230412062557
+    },
+    "wide_reverse": {
+      "relative_error": 0.6141122327409487,
+      "mean_tv": 0.20795695884073717,
+      "held_bits": 5.350659367884948
+    }
+  },
+  "order_tv": 0.09968056083905957,
+  "late": {
+    "separate": [
+      2.9999999999999996,
+      0.0
+    ],
+    "buffer_2": [
+      2.9999999999999996,
+      0.0
+    ],
+    "buffer_5": [
+      0.0,
+      5.000000000000001
+    ],
+    "residual_5": [
+      0.0,
+      5.000000000000001
+    ],
+    "together": [
+      0.0,
+      5.000000000000001
+    ],
+    "batch": [
+      0.0,
+      5.000000000000001
+    ]
+  }
+}
