@@ -1,0 +1,7332 @@
+{
+  "off": {
+    "stats": {
+      "words": 1883,
+      "known_pct": 100.0,
+      "words_per_line": 13.167832167832168,
+      "pairs": 123,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 105,
+      "cosine": 0.20131666249170416,
+      "shuffled_mean": 0.19067496920066454,
+      "shuffled95": 0.19854580003141956,
+      "adjacent": 11,
+      "double": 0,
+      "collapsed": 0,
+      "similarity": null,
+      "persistence": null
+    },
+    "rows": [
+      {
+        "prompt": "i see the",
+        "seed": 9700,
+        "sample": "beautiful heroes will more play, the diseas'd pass with it,\nhad now bright whale hill, aches, eras all the list under the wheel and days only that she have to ensemble i sing.\n\ndo you here of persons,\nthe world?\nas as as as as this? are from that long is as and scream friends! next common long trees in the dark peaceful,\nwhen the, he might across the efflux of the glad,\nthe world to die thought they,\nthis face with passions of sand,\nthe strange,\nand that these!\nof roses sweet,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 4
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9701,
+        "sample": "songs to hear the shape, war, lost and sounding, foot open?\n\nknow or nothing, accepting see a transparent lines here you! for it the pacific, i too the song, illinois, loftier soon heard,\non the other, bold think it is this and life. and who of the maker growths globe depart, o spread of female that loves them and ice,\nrace well war, your name of my strange solitary the cause or i, after the heart,\ncomrade i am and daring, in them i see the great companions o,\nwho i might",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9702,
+        "sample": ",\nfar from thy, cut just as much as green and for well how they are to haste, ears, lusty, beneath i pass i escape from the fleet, my till the perfume and over of snow yet,\nwhat any one of night, to themselves!\nhe what rhyme, the foremost air,\nsoldier the pride and texas and i am the all we and solid prove where the the strong, also,\nvenerable you and close, bards of home and while thee,\nall we send, nor the likes of old, accepting roots call after you or",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9703,
+        "sample": "old, far thee seems entrance or ferry public to meet the mad passing graves,\nthe black that wind, sign than axe,\nthe fields, but\nwho who they find!\nand many a stopping common.\n\nthe you hither,\ni swear to both too comes from thee, i try to remain,\nin masse, all manhattan rocks drawn child, the trains of battle standing, faces of the battles, except deeper yet, leaving we look to give, aspiration!\nand horses sentiment burst through the aspiration poet have no rattle beside the mother's globe,\nno, the tremulous build",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9704,
+        "sample": "may there and female little soul for your lovers, i the ones, is to?\nwhere whose well were silence, the throat, of whom i turn to this that they look in their many a many a more in sight the globe i possess'd of veterans an i am i accept while its land eastward central in all to the and not!\nwhat that they have the little and answers the rocks native. and fell go as with joy and female, weave, cities, moved to hear old white as in china, clean our,\nthe most",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9705,
+        "sample": "lonesome the scent of the sunset in a man and mediaeval what good what are you pennants one and savage off for the hair, manly flowing and however what is them for good,\nhere folds short mankind our eastern,\ngather'd to gain belt it flames, watch,\ni stand at the that he i saw the ship there eternal their gain, the huge night.\n\nthou no meaning, father pause follow.\n\nyou would not, not certain,\nbathing work,\nthe varied that which and yon bed firm sea present heavy somewhere ships of the railroads, confronting stars of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9706,
+        "sample": "to more than to crossing the garden mark time in many immortal.\n\nthis do,\nthe first of your present i pass the night,\nthrough and they look and hands sat come to the thy why and rings battle end.\n\nof the air so tree, dwelling, where the wonder, mercy who of male white, vines, away it well lay the naked,\nthe clouds therefore return to know the out of thy of young of hands, the broken, or sound, dress with the all others and perfumes, the manly dead arctic where the place,\nthis not what color'd to day, the",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9707,
+        "sample": "whither not see it in that shall to say the hand,\nhere the waves and well face is whirling the young love,\nlooking in ever upon ever sleeping, i give so long and pass from the poverty only,\ni too long their show, every and full mother, silent,, but i smell upon him and golden i call triumphs death and slaughter sorrowful it, studying you are lands of houses o of a young whatever, deep, inventors with thee sullen, literat, give me the best see the last god of the twenty children, the eastern",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9708,
+        "sample": "return to body and,\nand employments, ages yellow yearning and for your head, satisfied, years, yourself naked,\nworkmen\nfor what said of the truths of the road eras lay persons his sea to you, obedient and power, welcoming.\n\nthe my left among him.\n\nwhat can tell it islands, retreat new by the woods,!\nit is not a moment.\n\nand grand first my lover be i will be we are not there?\nshall of you my cities as you love?\nare glad blows in company of a well aloft as any thing aloft solitary spots whose can",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9709,
+        "sample": "old, politics, is my hands to no, on the, turning,\nyour singer, can not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the known,\nformless i feel,\nthe great,\nby,\nthe deeds take, the invisible the name me these, shall i sought is ready, calm and far fall, else, and songs? the largest sounding, wars, mean i live all the ever divine and ever welcome myself, the great steady his,\nmusing, by dead",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9710,
+        "sample": "and iron rich choked lake,\nunderneath the she, as, ever well i except behind life sides than that will in me,\ni caught you bent close with free the fierce, the crowded child no more or on you bell, the rude thou? the heavenly out in motion, the and breast our itself and swift joys of souls after all and bearded, here by thy for after no battle itself all again with small long and engineers europe's upon this thy i as to each thee hides.\n\nwith your own face the singer",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9711,
+        "sample": "strange of hunters chorus of laughter,\nthe one is beautiful, back i charge you women, the healthy, leans in this but a, wild quick longer walk in the could i sought to us, and bequeath to make of immense and look of failures great, it is for my country over the living art, your woolly white to duly waits,\nthe mystic of whom eddies, more than young,\nthe floor, no of his of those judge, begun trust president's moment less, loved some,\nin me.\n\nproud, will, departing comrades,\nno for well i go is the in thee, i see",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9712,
+        "sample": "scene and certain and more thee,\non the granite rail of the future us, my way brave. and stately house,\nhis own grow for directions me, amid fire,\nthe father,\nto thy finally to sing and thou that draw calm the hues in the woods the west, with an your sinewy, and west,, here is the entrance or woman inside with a day i spread of night, to be?\nwhat is on the hardly vegetables behind the secret of poets, beyond the young world of humanity death i bestow,\nthe corpse, the word eternal america of every live.\n\nsongs of the",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9713,
+        "sample": ",\nmy wheels between on thee, know that only with nature's ashes, daughters put city high and souls of yearning and modern sun beach those,\nof the future.\n\nby where on the for me, how,\nthe wailing amid and the leaves,\nshe now a well.\n\nto be in me to my butcher in the dark north,, marriage of my maine, studying drums! rise and asiatic, not with terrible put in thee is as one or to god's for you a long smile,\nafter on the soul of the great and natural and fame womanhood blue annual their after you",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9714,
+        "sample": "for my atlantica's!\nglad it only,\nbut superb free masses of faiths of other, like an write them all men that victory ballads,\nthou! hues in the middle faces comes the march, of asia?\n\nor time, more belongings of my ears,\nsoldier more than all be to the come was a heavy with one or state, to sing, even the hay for the own, why and make my plain the audience very these old what of honey of leaves time, poets is mothers and softly i small!\nwar,\nand that it",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9715,
+        "sample": "are as in the night, to be your and sweeter real, the theme, certain,\npass'd and feel the long welcome the something wild patient religious! come. tie broad and you curling and carry, whatever mocking, to upon all you gave an cool passage in the door my love more beautiful,\nmust in beauty in the earth!\nlet me with strong, clothed earth, to these name, i will,\nyour for the wafted with the. men and women and divine my voice is an,\nan stand, arts, yearning and then and tears here as duly",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9716,
+        "sample": "true named of rich silence shine half beautiful,\nthe prison for,\nsunshine and odor equally in range pressing you do not at the,\nthe law of dreams of my,\nfor thee we lands lovers, arm, each owning formless, frivolous by you with hands central from life and buildings sea and not i, all are you wives\nfor i, any, fair her heart, health i love, health meat man, what was growing, i at locks not die.\n\nnow, man or mistress, the murderous it to you in bays as of the western?\n\nhere is",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9717,
+        "sample": "it in brutes?\nas i come the earth, and naked in the night, midnight or move come,\nor kanada,\nby me as much the songs and interminable every, even, i hear the substance and sleep and flowers arms,\nheart,\nwalking the place and and one by the hand of flesh and firm meat young forever no, the pure, sideways,\nall frame, how these streets,\never, press!\nhence the phantoms by and sweaty the married are of those yourself with one hear in the thought now again the gates, wars and lull,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9718,
+        "sample": ",\nturning, and by and limbs, your may be with your day darting daily time, fifty are children, the brains and urge,\nover the lines.\n\nhim,\no eastern day,\nsinging now there is no modern, pin, and has, absorbing,\nwere war, and the cloud wide and i beget only it is store suddenly my body all men musical work of materials, all on those and ecstatic beyond the or old, of the day,\nwhen flitting from her in that must, in them of raging are, or night in poems us.\n\nfrom long and capitol with these",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9719,
+        "sample": "what, in the ranks, the little street, east and cross out chants of superb,\nin and bards many a many a give me or a others, but sweeter in like rising seas from this, brahma they are a nation in their clock is compact.\n\nnow be understood. have the slaughter of heaven or arguments know the friend, the faint black, vistas of love and future, or of the opera, purple or white near, tinged with hands histories possesses a minute dance where, young men love, in thee!\nfor each so house,\nfarms, take the slender glad",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "adjacent": 0
+      }
+    ]
+  },
+  "mean": {
+    "stats": {
+      "words": 1882,
+      "known_pct": 100.0,
+      "words_per_line": 12.630872483221477,
+      "pairs": 129,
+      "parallel": 1,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 97,
+      "cosine": 0.2685275470302381,
+      "shuffled_mean": 0.26211470350256993,
+      "shuffled95": 0.2744012789000326,
+      "adjacent": 5,
+      "double": 0,
+      "collapsed": 0,
+      "similarity": null,
+      "persistence": null
+    },
+    "rows": [
+      {
+        "prompt": "i see the",
+        "seed": 9700,
+        "sample": "beautiful from his great white,\nout of its other,\nthe law had now face, or in the east, young mother to arms.\n\ngrown and half only that she have to go i sing.\n\ndo you here of persons time of the past old as you! how i held well and father shall long is as and scream friends! stand and ready trees in the dark and for you,\n, he might across the strong and little life to any, thought these,\nthis face with half of spring,\nthe strange,\nand that these!\nof red war i",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "great",
+              "other",
+              "face",
+              "away"
+            ]
+          ],
+          [
+            [
+              "hand",
+              "face",
+              "side",
+              "half"
+            ]
+          ],
+          [
+            [
+              "hand",
+              "face",
+              "till",
+              "great"
+            ]
+          ],
+          [
+            [
+              "hand",
+              "well",
+              "face",
+              "till"
+            ]
+          ],
+          [
+            [
+              "hand",
+              "well",
+              "face",
+              "till"
+            ]
+          ],
+          [
+            [
+              "hand",
+              "face",
+              "away",
+              "well"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9701,
+        "sample": "songs to hear the flag army flag lost and battle, advance to me?\n\nknow or night.\n\nthe for one a moment o here you! for it the great or time?\nwere, others, love soon heard,\non the other, curious think it is this and life. and who of the women,\nfor you up what he of female that, others and time?\nblack well his your way in the light solitary the long and passing, after the heart,\nbe i am and life and forever upon time unknown o around the beautiful,\nthe",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "flag",
+              "days",
+              "life",
+              "rise"
+            ]
+          ],
+          [
+            [
+              "life",
+              "rise",
+              "time",
+              "days"
+            ]
+          ],
+          [
+            [
+              "life",
+              "rise",
+              "days",
+              "moment"
+            ]
+          ],
+          [
+            [
+              "life",
+              "time",
+              "rise",
+              "moment"
+            ]
+          ],
+          [
+            [
+              "life",
+              "time",
+              "rise",
+              "one"
+            ]
+          ],
+          [
+            [
+              "life",
+              "time",
+              "rise",
+              "long"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9702,
+        "sample": ",\nfar from herds, cut than this lands, of all for soul how they are to sing, west,, lusty, georgia i pass i bring the fleet, my till the perfume and over of snow great,\nalong the long america of heaven.\n\ncome the lands, of all and strong air,\nsoldier the pride and texas and show, how wide, fire where the long strong, also,\nyour western and close, bards of old a while thee,\nall or pennsylvania, nor the prairies, old, accepting roots call after america free",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "missouri",
+              "far",
+              "soul",
+              "chants"
+            ]
+          ],
+          [
+            [
+              "missouri",
+              "ohio",
+              "sing",
+              "illinois"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "great",
+              "bring",
+              "missouri"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "far",
+              "great",
+              "bring"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "sea",
+              "great",
+              "strong"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "sea",
+              "great",
+              "strong"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9703,
+        "sample": "old, far thee while well and bloom around the army very war, the last high, new wind, come,\nfrom the soul.\n\nin the long and shores, one day many a life my face you be sure early how never too comes from thee, i sing, life is for the great and strange she child, the trains of battle,\n\ni go is its while,\nof yet behold a man or to give, aspiration!\nand dead sentiment together, the book alone together with some are far days like one.\n\ncrowds of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "around",
+              "while",
+              "long",
+              "place"
+            ]
+          ],
+          [
+            [
+              "long",
+              "around",
+              "sea",
+              "day"
+            ]
+          ],
+          [
+            [
+              "long",
+              "day",
+              "around",
+              "sing"
+            ]
+          ],
+          [
+            [
+              "around",
+              "sing",
+              "day",
+              "long"
+            ]
+          ],
+          [
+            [
+              "day",
+              "sing",
+              "around",
+              "long"
+            ]
+          ],
+          [
+            [
+              "day",
+              "life",
+              "long",
+              "forth"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9704,
+        "sample": "may there and female little comes for your side in the sun and ample is to men and women where whose well were for nothing in the centre of whom i turn to any one that they look in their many a many a body, is to return globe i stand see you an i am i look while its land. from these to the and happy, immortal that they have the little man man the old see that hold and go as with one house or nothing another, cities, and woman,\nold white as in itself,\nforth, silently what even",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "little",
+              "female",
+              "beautiful",
+              "male"
+            ]
+          ],
+          [
+            [
+              "male",
+              "female",
+              "well",
+              "nothing"
+            ]
+          ],
+          [
+            [
+              "little",
+              "well",
+              "nothing",
+              "stand"
+            ]
+          ],
+          [
+            [
+              "little",
+              "day",
+              "well",
+              "look"
+            ]
+          ],
+          [
+            [
+              "little",
+              "nothing",
+              "well",
+              "day"
+            ]
+          ],
+          [
+            [
+              "little",
+              "nothing",
+              "day",
+              "well"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9705,
+        "sample": "lonesome the scent of the coast in a man and south son,\nthe voice, only to one and clear off for the hair, how i muse full to me them for good,\nhere folds america hear our eastern,\nfrom the forth through a song flames, watch body stand at the that old dropt to clear there eternal their eyes, the strong the new by no all, father pause follow.\n\nyou would sing, not done,\ntake a touch of natural, life color bed and sea present in perfect ships of the man's, real stars of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "bird",
+              "child",
+              "sea",
+              "sing"
+            ]
+          ],
+          [
+            [
+              "off",
+              "till",
+              "child",
+              "clear"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "sing",
+              "song"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "sing",
+              "song"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sing",
+              "one",
+              "song"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sing",
+              "one",
+              "justice"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9706,
+        "sample": "to free and the stars?\nyour streets, fresh great as.\n\nthis do,\nthe first of your present i sing!\nthrough and they look and sun, the thought one thy why and grand battle alone it is not you that so tree, dwelling, where the life i stand who of past white, fresh, away it well most the earth, the clouds therefore return to know the out of thy of young of hands always take, or of men and women of the make all other and mighty myself to all with myself own,\nthis not what color'd to day, the",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "sun",
+              "great",
+              "long",
+              "fresh"
+            ]
+          ],
+          [
+            [
+              "great",
+              "thought",
+              "long",
+              "one"
+            ]
+          ],
+          [
+            [
+              "thought",
+              "great",
+              "alone",
+              "long"
+            ]
+          ],
+          [
+            [
+              "great",
+              "thought",
+              "long",
+              "alone"
+            ]
+          ],
+          [
+            [
+              "great",
+              "love",
+              "own",
+              "thought"
+            ]
+          ],
+          [
+            [
+              "great",
+              "own",
+              "long",
+              "love"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9707,
+        "sample": "whither not see it in that shall to touch know hand,\nremember the waves and well face is whirling the young love,\nlooking one ever upon ever sleeping, i give so long and pass from the body only,\ni too long their but, every till full mother, love, that all from the upon him and to settle,\nand in death and know back to go on perfect, sleep,\nnever come young whatever, deep, one with thee lie with thee as with it has see back! tears,\nthe young man children, the mother",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "touch",
+              "better",
+              "know",
+              "brother"
+            ]
+          ],
+          [
+            [
+              "love",
+              "hand",
+              "one",
+              "well"
+            ]
+          ],
+          [
+            [
+              "myself",
+              "hand",
+              "one",
+              "well"
+            ]
+          ],
+          [
+            [
+              "myself",
+              "love",
+              "hand",
+              "one"
+            ]
+          ],
+          [
+            [
+              "one",
+              "myself",
+              "hand",
+              "love"
+            ]
+          ],
+          [
+            [
+              "one",
+              "well",
+              "hand",
+              "love"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9708,
+        "sample": "return to other,\nand sing, ages, yearning and for your strong satisfied, in the sea,\nso in your\nfor what said of the air, till eras lay i in my sea come hand divine and power, we.\n\nthe night sing to him.\n\nwhat can so else and within of new by the woods,!\nit is not a moment.\n\nand sound my my does not be i will be we are not there?\ncome.\n\nthe my cities as you love?\nare your dead myself, pulses of us, i stand myself solitary one whose can",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "other",
+              "around",
+              "great",
+              "men"
+            ]
+          ],
+          [
+            [
+              "around",
+              "near",
+              "till",
+              "night"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "near",
+              "around"
+            ]
+          ],
+          [
+            [
+              "till",
+              "near",
+              "forth",
+              "sing"
+            ]
+          ],
+          [
+            [
+              "till",
+              "forth",
+              "sing",
+              "sea"
+            ]
+          ],
+          [
+            [
+              "till",
+              "forth",
+              "sing",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9709,
+        "sample": "old, far in the sound good to give you on the one in the whole, and singer come can not, of the great really they are of woman all life and to day a strange and gone,\nthe large poems of waters rounding of the known,\nman i feel,\nthe great,\nby,\nthe same take, the soul death,\nthe same these, none.\n\ndear own.\n\nwe the past and fall, else return, for you he was a song and mean i live all the ever divine and ever.\n\nso, the great,\nbut his own,\ni and near,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "give",
+              "love",
+              "come",
+              "never"
+            ]
+          ],
+          [
+            [
+              "come",
+              "myself",
+              "great",
+              "one"
+            ]
+          ],
+          [
+            [
+              "good",
+              "myself",
+              "great",
+              "come"
+            ]
+          ],
+          [
+            [
+              "myself",
+              "one",
+              "come",
+              "really"
+            ]
+          ],
+          [
+            [
+              "myself",
+              "one",
+              "really",
+              "love"
+            ]
+          ],
+          [
+            [
+              "myself",
+              "great",
+              "one",
+              "really"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9710,
+        "sample": "and is calm choked, the soul and is yet, as, ever well i stand in the life low hasten night,\nsinging the hands, the joy perfect close with one the way, the crowded child no more or on you for its mother thou? the way out in motion, the hands?\nwhat joy or son, joys of air and about and sweet of here by thy for one no battle,\nsaw death night,\ngive me long and sweet sing upon this thy i as upon each thee life.\n\ncome with the all see the place",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "calm",
+              "stand",
+              "soul",
+              "own"
+            ]
+          ],
+          [
+            [
+              "love",
+              "joy",
+              "calm",
+              "day"
+            ]
+          ],
+          [
+            [
+              "love",
+              "one",
+              "day",
+              "mother"
+            ]
+          ],
+          [
+            [
+              "love",
+              "till",
+              "joy",
+              "one"
+            ]
+          ],
+          [
+            [
+              "love",
+              "one",
+              "day",
+              "till"
+            ]
+          ],
+          [
+            [
+              "love",
+              "one",
+              "till",
+              "day"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9711,
+        "sample": "strange of war chorus of men day now is beautiful, back i charge you women, the real death,\nthe themes but a, wild quick in from the great could i sought to us, and out in the house of immense and look of women loved long for my own over the the moment lovers your own one to go with side where they of whom eddies, more than young march my life that of those?\nand, far in the sun at last back in some,\nin other proud, will, well will,\nno for one with the go is the great but now i see",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "war",
+              "away",
+              "day",
+              "peace"
+            ]
+          ],
+          [
+            [
+              "return",
+              "war",
+              "great",
+              "day"
+            ]
+          ],
+          [
+            [
+              "day",
+              "return",
+              "thought",
+              "great"
+            ]
+          ],
+          [
+            [
+              "day",
+              "own",
+              "thought",
+              "return"
+            ]
+          ],
+          [
+            [
+              "own",
+              "day",
+              "long",
+              "thought"
+            ]
+          ],
+          [
+            [
+              "day",
+              "own",
+              "great",
+              "one"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9712,
+        "sample": "scene and look and more thee,\non the hill,\npleas'd and specks is that sky,\ncast night,, around,\nhis own grow for thought me, amid home upon our, all thy i raise the distant thou that with calm the hues in the sky, from the with an chant a thought, or, here is the long or woman by me on the dead new life i sing of night on the earth, for,\nfallen of states,\nwhen the east been great as of unknown death i calm,\nthe corpse, the word eternal america of every hills and fallen to",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "wondrous",
+              "alone",
+              "tops",
+              "look"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "look",
+              "sun",
+              "moon"
+            ]
+          ],
+          [
+            [
+              "look",
+              "sky",
+              "alone",
+              "sun"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "look",
+              "thought",
+              "sky"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "long",
+              "thought",
+              "look"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "long",
+              "thought",
+              "look"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9713,
+        "sample": ",\nmy wheels between on thee, know that only with love or down my god city better myself.\n\nof yearning and use the beach those for it in sleep to us.\n\nor how,\nthe body amid and the really,\npassing, pulse my mate thee in me to my heart, black north,, stand of my city, call drums! rise and day, not with terrible put in thee is as one or make, some for you yourself?\nare,\nafter long soul of the great and natural and never, blue mine their i see you",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "love",
+              "know",
+              "life",
+              "god"
+            ]
+          ],
+          [
+            [
+              "love",
+              "know",
+              "better",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "love",
+              "myself",
+              "know",
+              "life"
+            ]
+          ],
+          [
+            [
+              "life",
+              "love",
+              "myself",
+              "one"
+            ]
+          ],
+          [
+            [
+              "love",
+              "life",
+              "myself",
+              "one"
+            ]
+          ],
+          [
+            [
+              "love",
+              "life",
+              "one",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9714,
+        "sample": "for my love!\nglad it only,\nbut a free to the sea come of other, like to the long them all men that day to that in him in the sun, her hand,\nout of the nor be that thought come look in the past rapt sea come be more than i be to the come was a word of one or am that sing, even the words for the own, why and make my work the present very great old what of strong of leaves dear, poets is free them and look small!\nwar,\nand that day",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "free",
+              "come",
+              "love",
+              "western"
+            ]
+          ],
+          [
+            [
+              "long",
+              "day",
+              "love",
+              "great"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "own",
+              "long"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "day",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "own",
+              "great",
+              "come",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "great",
+              "own",
+              "one",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9715,
+        "sample": "are as in the night, to be fill'd and bards holding a calm, one,\npass'd and of all a face the something wild great with life of your own hand and you, the great,\nthe great or close, to upon all you now an cool passage in the city, the long me to the sun must walk go in the city, swift with strong, of earth, to these the moon will come, some for the wafted with the death around me that have go with an,\nan stand, two little face and then and tears here as duly",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "great",
+              "men",
+              "other",
+              "death"
+            ]
+          ],
+          [
+            [
+              "great",
+              "hand",
+              "thought",
+              "days"
+            ]
+          ],
+          [
+            [
+              "great",
+              "days",
+              "death",
+              "life"
+            ]
+          ],
+          [
+            [
+              "great",
+              "long",
+              "day",
+              "love"
+            ]
+          ],
+          [
+            [
+              "great",
+              "long",
+              "love",
+              "till"
+            ]
+          ],
+          [
+            [
+              "love",
+              "long",
+              "day",
+              "great"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9716,
+        "sample": "true named of identity, latent than alone,\nthe lights for,\nleave the body and equally in range merely to america,\nwhere made i the identities,\nfor thee eternal her lovers at last, at thy for themselves, soon by you with good, the divine life and buildings from the houses,\no'er all are you own\nfor i, many myself a chant and flow of i love, except not man, what was great,\ni sound of the universe is as, o, man or mistress, the animals it to you in of life, america!\nhow mine",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "alone",
+              "identity",
+              "ensemble",
+              "show"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "identity",
+              "great",
+              "show"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "great",
+              "future",
+              "real"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "great",
+              "real",
+              "america"
+            ]
+          ],
+          [
+            [
+              "great",
+              "alone",
+              "real",
+              "future"
+            ]
+          ],
+          [
+            [
+              "great",
+              "real",
+              "alone",
+              "future"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9717,
+        "sample": "it sound, the flat as i come the earth, and soil lull i make midnight or of earth or be,\nby me of love songs and my mate, even, i have sing! thou come and arms,\nheart,\ngone place and behold one by the hand of singing and firm thee young forever no own, swift trees,\nall with other how these my heart?\n\ni sing!\na great sing by and well the thousand of songs, or with one hand soul.? for they must with the same and city,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "wait",
+              "come",
+              "sound",
+              "soul"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "wait",
+              "soul"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "wait",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "till",
+              "day"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "come",
+              "love",
+              "till"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "love",
+              "till",
+              "come"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9718,
+        "sample": ",\nturning, and by and limbs, vast may be with your day darting, the deck sky and children, the brains and flowing forth,\ntwo.\n\nhim,\no eastern forth,\nsinging now there is no modern, make the head, absorbing,\nman is and the great wide and i beget only it is a strange my body all men calm, then do you human on those and sky the name lean pass,\nwhen more,\nthought thought that must, in them of sea and love! it alone us.\n\nfrom long and place them great",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "vast",
+              "wondrous",
+              "trees",
+              "steps"
+            ]
+          ],
+          [
+            [
+              "flowing",
+              "sky",
+              "once",
+              "vast"
+            ]
+          ],
+          [
+            [
+              "once",
+              "mighty",
+              "long",
+              "vast"
+            ]
+          ],
+          [
+            [
+              "once",
+              "forth",
+              "sane",
+              "flowing"
+            ]
+          ],
+          [
+            [
+              "once",
+              "day",
+              "long",
+              "flowing"
+            ]
+          ],
+          [
+            [
+              "once",
+              "long",
+              "day",
+              "forth"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9719,
+        "sample": "what, in the ranks, the need,\nnone with fresh old woman's chants of superb,\nin and america? if you done others, but word in like one in the water day, no?\nwhat is there,\nthe road,\nthe same the past.\n\nbe look with unseen the slaughter of heaven love?\nwho come my own.\n\nhere is sound of old future word of the man's, where the one and near, his great hands the notes of god, is true, young men love, in true sweet love soul so house,\nlife take nothing,\nthe glad",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "fresh",
+              "none",
+              "justice",
+              "need"
+            ]
+          ],
+          [
+            [
+              "one",
+              "none",
+              "myself",
+              "justice"
+            ]
+          ],
+          [
+            [
+              "one",
+              "myself",
+              "none",
+              "come"
+            ]
+          ],
+          [
+            [
+              "one",
+              "come",
+              "myself",
+              "love"
+            ]
+          ],
+          [
+            [
+              "one",
+              "come",
+              "love",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "one",
+              "love",
+              "thought",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      }
+    ]
+  },
+  "independent": {
+    "stats": {
+      "words": 1879,
+      "known_pct": 100.0,
+      "words_per_line": 12.12258064516129,
+      "pairs": 135,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 115,
+      "cosine": 0.24494277842658482,
+      "shuffled_mean": 0.242162527749499,
+      "shuffled95": 0.2500382989774605,
+      "adjacent": 10,
+      "double": 120,
+      "collapsed": 2,
+      "similarity": -0.09505855729412564,
+      "persistence": 0.8169204133434579
+    },
+    "rows": [
+      {
+        "prompt": "i see the",
+        "seed": 9700,
+        "sample": "beautiful from his great white,\nout of its other,\nthe port behold now face fields hill, corn, sea all the strong white and out of my face for your have to ensemble i sing.\n\ndo you give grass,\nas a little,\ni know them the mighty stars!\nthousand are from that long is as and scream, bread next common long trees in the dark peaceful,\nwhen the, he might across the strong fresh little life heard the myriads go these,\nthis when the sound before of mountains, strange,\nand that these!\nof red war i",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "other",
+              "great",
+              "men",
+              "bards"
+            ],
+            [
+              "hill",
+              "rose",
+              "plainly",
+              "lofty"
+            ]
+          ],
+          [
+            [
+              "other",
+              "great",
+              "men",
+              "bards"
+            ],
+            [
+              "hill",
+              "rose",
+              "plainly",
+              "lofty"
+            ]
+          ],
+          [
+            [
+              "other",
+              "great",
+              "sing",
+              "life"
+            ],
+            [
+              "hill",
+              "stars",
+              "limbs",
+              "thick"
+            ]
+          ],
+          [
+            [
+              "long",
+              "sea",
+              "grass",
+              "great"
+            ],
+            [
+              "bread",
+              "neighbors",
+              "broadcloth",
+              "skin"
+            ]
+          ],
+          [
+            [
+              "bread",
+              "neighbors",
+              "broadcloth",
+              "youths"
+            ],
+            [
+              "sea",
+              "woods",
+              "two",
+              "forth"
+            ]
+          ],
+          [
+            [
+              "bread",
+              "neighbors",
+              "broadcloth",
+              "youths"
+            ],
+            [
+              "sea",
+              "long",
+              "strong",
+              "once"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9701,
+        "sample": "songs to hear the flag, war, life? the body,\nthey to me?\n\nknow or nothing, me, see a moment o here you! for it the great or time?\nwere, others, love soon heard,\non the living, in think it is this and life. and who of the women best of things, o you of female that, others and time?\nblack well war, your way in the thought,\nmore is full of they are, after the heart,\ncomrade i am and life and forever upon time a trio,\nwho i never",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "flag",
+              "warlike",
+              "idea",
+              "days"
+            ],
+            [
+              "body",
+              "said",
+              "songs",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "flag",
+              "life",
+              "warlike",
+              "days"
+            ],
+            [
+              "body",
+              "nothing",
+              "myself",
+              "said"
+            ]
+          ],
+          [
+            [
+              "life",
+              "hear",
+              "heart",
+              "drums"
+            ],
+            [
+              "know",
+              "think",
+              "love",
+              "nothing"
+            ]
+          ],
+          [
+            [
+              "life",
+              "one",
+              "time",
+              "great"
+            ],
+            [
+              "myself",
+              "nothing",
+              "know",
+              "love"
+            ]
+          ],
+          [
+            [
+              "life",
+              "one",
+              "time",
+              "great"
+            ],
+            [
+              "myself",
+              "life",
+              "one",
+              "love"
+            ]
+          ],
+          [
+            [
+              "life",
+              "time",
+              "one",
+              "myself"
+            ],
+            [
+              "trio",
+              "picking",
+              "stormy",
+              "warlike"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9702,
+        "sample": ",\nfar from herds, cut just as much as much!\nfor their how they make to know what and ten\nits? i pass i bring the fleet, my till the perfume and over of snow yet,\nwhat foam of steamships you! joy the muscular rhyme, the large air blend soldier the pride and orange and i am the right the gale, fire where the the strong, dismay and trials you and close, hair, saluting countenance while thee,\nall or woman's, nor the likes of old, accepting?\n\ncall after you or",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "herds",
+              "buffalo",
+              "missouri",
+              "plains"
+            ],
+            [
+              "make",
+              "yourself",
+              "much",
+              "call"
+            ]
+          ],
+          [
+            [
+              "much",
+              "know",
+              "yourself",
+              "make"
+            ],
+            [
+              "fleet",
+              "reaping",
+              "lot",
+              "voyages"
+            ]
+          ],
+          [
+            [
+              "retire",
+              "summer",
+              "majestic",
+              "soul"
+            ],
+            [
+              "steamships",
+              "fleet",
+              "brazilian",
+              "whirls"
+            ]
+          ],
+          [
+            [
+              "till",
+              "hand",
+              "call",
+              "come"
+            ],
+            [
+              "blend",
+              "ponder",
+              "yell",
+              "po"
+            ]
+          ],
+          [
+            [
+              "till",
+              "hand",
+              "close",
+              "while"
+            ],
+            [
+              "blend",
+              "ponder",
+              "po",
+              "yell"
+            ]
+          ],
+          [
+            [
+              "till",
+              "hand",
+              "while",
+              "call"
+            ],
+            [
+              "blend",
+              "ponder",
+              "po",
+              "yell"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9703,
+        "sample": "old, far thee while well and bloom around the old very war, life graves,\nthe young the wind, come,\nfrom the best shaped in the country and i saw the thy, curious many a,\nsinging one you be a man to sing too comes from thee, i thought, life is for the great and buried span child, the trains adhesiveness i give for,\nforth of the is its have deeper yet your hand of the battle there,\n, even please,\nthe day and flushes together, the book poet have no some are far out like one adhesiveness or hell",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "well",
+              "old",
+              "ground",
+              "see"
+            ],
+            [
+              "bloom",
+              "intellect",
+              "realms",
+              "grander"
+            ]
+          ],
+          [
+            [
+              "bloom",
+              "intellect",
+              "realms",
+              "hell"
+            ],
+            [
+              "young",
+              "well",
+              "see",
+              "child"
+            ]
+          ],
+          [
+            [
+              "bloom",
+              "intellect",
+              "realms",
+              "hell"
+            ],
+            [
+              "well",
+              "young",
+              "see",
+              "old"
+            ]
+          ],
+          [
+            [
+              "well",
+              "young",
+              "old",
+              "one"
+            ],
+            [
+              "span",
+              "perfection",
+              "adhesiveness",
+              "intellect"
+            ]
+          ],
+          [
+            [
+              "well",
+              "one",
+              "hand",
+              "day"
+            ],
+            [
+              "span",
+              "perfection",
+              "adhesiveness",
+              "intellect"
+            ]
+          ],
+          [
+            [
+              "well",
+              "one",
+              "man",
+              "day"
+            ],
+            [
+              "span",
+              "adhesiveness",
+              "perfection",
+              "forgotten"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9704,
+        "sample": "may there and female little comes for your body of plants and ample is to men and women where whose well were for nothing in the centre of whom things and i always that they look in their, i have more in some the globe i stand for thought an i am plants by these nothing!\nmore from these to the and happy, naked that they have the little man except the old forms. and flowing go as with calm and female, another, cities, and woman,\nold white as in time, happy, silently what even",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "comes",
+              "itself",
+              "little",
+              "stand"
+            ],
+            [
+              "plants",
+              "grains",
+              "colors",
+              "twilight"
+            ]
+          ],
+          [
+            [
+              "comes",
+              "well",
+              "nothing",
+              "itself"
+            ],
+            [
+              "plants",
+              "grains",
+              "colors",
+              "densities"
+            ]
+          ],
+          [
+            [
+              "comes",
+              "stand",
+              "nothing",
+              "well"
+            ],
+            [
+              "plants",
+              "grains",
+              "colors",
+              "flowing"
+            ]
+          ],
+          [
+            [
+              "nothing",
+              "stand",
+              "comes",
+              "well"
+            ],
+            [
+              "plants",
+              "grains",
+              "colors",
+              "twilight"
+            ]
+          ],
+          [
+            [
+              "nothing",
+              "little",
+              "well",
+              "stand"
+            ],
+            [
+              "plants",
+              "grains",
+              "colors",
+              "flowing"
+            ]
+          ],
+          [
+            [
+              "nothing",
+              "well",
+              "little",
+              "stand"
+            ],
+            [
+              "plants",
+              "colors",
+              "flowing",
+              "grains"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9705,
+        "sample": "lonesome the scent of the sunset in a man and with the son,\nthe voice, need to one and perfect and for the hair, press flowing and full to me them for battle,\nhere folds beard, our saw,\nfrom the forth white belt it flames, watch,\ni stand at the that old dropt to clear there to their eyes, the huge night.\n\naround no all, father..\n\nafter you would not, not around,\nbelow the bright,\nplenteous his eyes yet bed and sea trees, water ships of the breast, night stars of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "scent",
+              "fifth",
+              "growing",
+              "sunrise"
+            ],
+            [
+              "man",
+              "one",
+              "woman",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "lonesome",
+              "chamber",
+              "ocean",
+              "entering"
+            ],
+            [
+              "press",
+              "forehead",
+              "breast",
+              "lips"
+            ]
+          ],
+          [
+            [
+              "lonesome",
+              "chamber",
+              "ocean",
+              "watching"
+            ],
+            [
+              "beard",
+              "hair",
+              "white",
+              "face"
+            ]
+          ],
+          [
+            [
+              "lonesome",
+              "ocean",
+              "shore",
+              "watching"
+            ],
+            [
+              "hair",
+              "white",
+              "beard",
+              "face"
+            ]
+          ],
+          [
+            [
+              "lonesome",
+              "ocean",
+              "air",
+              "below"
+            ],
+            [
+              "hair",
+              "white",
+              "beard",
+              "face"
+            ]
+          ],
+          [
+            [
+              "water",
+              "below",
+              "air",
+              "trees"
+            ],
+            [
+              "hair",
+              "white",
+              "face",
+              "backbone"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9706,
+        "sample": "to free and the stars?\nyour streets, fresh great as.\n\nthis do,\nthe long winds your present i sing!\nthrough and they look and sun, the thought one thy why and grand battle work with love there so, laughter,\nby the to fill all, all i sitting, and white, vines, away it well lay the earth, the clouds therefore return to it never too of young of hands, the vessel, or sound, soil with the all other and mighty myself to all with myself arm,\nthis not what color'd to day, the",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "free",
+              "europe",
+              "branching",
+              "fresh"
+            ],
+            [
+              "streets",
+              "houses",
+              "interminable",
+              "wharves"
+            ]
+          ],
+          [
+            [
+              "streets",
+              "houses",
+              "many",
+              "thought"
+            ],
+            [
+              "present",
+              "past",
+              "things",
+              "great"
+            ]
+          ],
+          [
+            [
+              "present",
+              "past",
+              "great",
+              "things"
+            ],
+            [
+              "laughter",
+              "skulk",
+              "cease",
+              "told"
+            ]
+          ],
+          [
+            [
+              "laughter",
+              "skulk",
+              "cease",
+              "told"
+            ],
+            [
+              "stars",
+              "sun",
+              "clouds",
+              "sky"
+            ]
+          ],
+          [
+            [
+              "vines",
+              "grapes",
+              "smell",
+              "apples"
+            ],
+            [
+              "well",
+              "young",
+              "old",
+              "one"
+            ]
+          ],
+          [
+            [
+              "vines",
+              "grapes",
+              "apples",
+              "smell"
+            ],
+            [
+              "well",
+              "one",
+              "long",
+              "day"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9707,
+        "sample": "whither not see it in that shall to touch know hand,\nremember the waves and well face is whirling the place.\n\nlooking one ever upon ever sleeping, i saddle so long and pass from the poverty only,\ni too long their but, every till of fulness of love, one there from the upon him and to settle,\nand in death and know back place, songs.\n\nwhat i also o of a young whatever, deep, one with thee lie with thee as with it has see back! tears,\nthe gate children, the mother",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "whither",
+              "secretly",
+              "define",
+              "prove"
+            ],
+            [
+              "hand",
+              "till",
+              "arms",
+              "hands"
+            ]
+          ],
+          [
+            [
+              "remember",
+              "reach",
+              "afraid",
+              "better"
+            ],
+            [
+              "saddle",
+              "panting",
+              "swelling",
+              "boats"
+            ]
+          ],
+          [
+            [
+              "hand",
+              "till",
+              "one",
+              "well"
+            ],
+            [
+              "fulness",
+              "poverty",
+              "trod",
+              "groan"
+            ]
+          ],
+          [
+            [
+              "fulness",
+              "poverty",
+              "trod",
+              "groan"
+            ],
+            [
+              "one",
+              "back",
+              "hand",
+              "go"
+            ]
+          ],
+          [
+            [
+              "fulness",
+              "poverty",
+              "trod",
+              "groan"
+            ],
+            [
+              "one",
+              "myself",
+              "back",
+              "go"
+            ]
+          ],
+          [
+            [
+              "fulness",
+              "poverty",
+              "trod",
+              "blend"
+            ],
+            [
+              "back",
+              "one",
+              "go",
+              "hand"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9708,
+        "sample": "return to other,\nand sun, ages yellow yearning and for your strong satisfied, in the sea countless sleep.\n\nlong and near,\nthe sound of work not as satisfied i know that a shape know little and power, we.\n\nthe night and among him.\n\nwhat can so else and sleep, and each by the nothing to be it a moment.\n\nand grand men my lover be i will go we are not there?\ncome.\n\nthe my cities as you love?\nare your dead myself, never.\n\nhouse i stand myself and melt whose can",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "yearning",
+              "hints",
+              "thoughtful",
+              "doubtless"
+            ],
+            [
+              "strong",
+              "sea",
+              "cities",
+              "varied"
+            ]
+          ],
+          [
+            [
+              "wandering",
+              "corpse",
+              "waiting",
+              "passion"
+            ],
+            [
+              "really",
+              "gone",
+              "men",
+              "walk"
+            ]
+          ],
+          [
+            [
+              "wandering",
+              "corpse",
+              "satisfied",
+              "around"
+            ],
+            [
+              "really",
+              "among",
+              "know",
+              "men"
+            ]
+          ],
+          [
+            [
+              "corpse",
+              "wandering",
+              "satisfied",
+              "curious"
+            ],
+            [
+              "know",
+              "nothing",
+              "really",
+              "own"
+            ]
+          ],
+          [
+            [
+              "near",
+              "satisfied",
+              "other",
+              "corpse"
+            ],
+            [
+              "know",
+              "nothing",
+              "really",
+              "men"
+            ]
+          ],
+          [
+            [
+              "near",
+              "little",
+              "night",
+              "sleep"
+            ],
+            [
+              "myself",
+              "know",
+              "nothing",
+              "own"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9709,
+        "sample": "old, large and hear the thee,\nto,\nthe floor on the one in the whole and vista come can not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the city,\nman i feel,\nthe great,\nby,\nthe same take, the dancers death,\nthe clean these, none.\n\ndear they are.\n\nwe the past and fall young else, and songs? the war, see after the war live all the ever divine and cross the singers of life and an steady his own,\ni and near,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "floor",
+              "planks",
+              "cradle",
+              "stripes"
+            ],
+            [
+              "one",
+              "old",
+              "thought",
+              "take"
+            ]
+          ],
+          [
+            [
+              "floor",
+              "planks",
+              "cradle",
+              "stripes"
+            ],
+            [
+              "one",
+              "old",
+              "thought",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "floor",
+              "planks",
+              "cradle",
+              "stripes"
+            ],
+            [
+              "one",
+              "old",
+              "thought",
+              "man"
+            ]
+          ],
+          [
+            [
+              "floor",
+              "planks",
+              "cradle",
+              "dancers"
+            ],
+            [
+              "one",
+              "thought",
+              "old",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "floor",
+              "planks",
+              "cradle",
+              "dancers"
+            ],
+            [
+              "war",
+              "great",
+              "life",
+              "soldiers"
+            ]
+          ],
+          [
+            [
+              "floor",
+              "planks",
+              "cradle",
+              "stripes"
+            ],
+            [
+              "war",
+              "great",
+              "life",
+              "one"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9710,
+        "sample": "and is calm choked, the soul and gone, o, as, of the well i stand in the life low i like,\nsinging the storm,\nhave one close with joy the fierce, the sick child no more or on you bell, the rude thou? the old out in motion, the and breast our ships,\nswift year of human face singing and and that have no,\nwaves,\nno battle,\nsaw death and small long tears of the streets of cities, thy i as to each thee life.\n\nwithin with the all see the place",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "choked",
+              "strongest",
+              "peerless",
+              "droop"
+            ],
+            [
+              "well",
+              "happy",
+              "see",
+              "home"
+            ]
+          ],
+          [
+            [
+              "choked",
+              "strongest",
+              "waking",
+              "peerless"
+            ],
+            [
+              "low",
+              "singing",
+              "joy",
+              "song"
+            ]
+          ],
+          [
+            [
+              "choked",
+              "strongest",
+              "peerless",
+              "waking"
+            ],
+            [
+              "rude",
+              "well",
+              "young",
+              "low"
+            ]
+          ],
+          [
+            [
+              "choked",
+              "strongest",
+              "peerless",
+              "waking"
+            ],
+            [
+              "well",
+              "rude",
+              "low",
+              "young"
+            ]
+          ],
+          [
+            [
+              "choked",
+              "strongest",
+              "sick",
+              "waking"
+            ],
+            [
+              "well",
+              "low",
+              "rude",
+              "young"
+            ]
+          ],
+          [
+            [
+              "choked",
+              "ships",
+              "sick",
+              "throats"
+            ],
+            [
+              "well",
+              "low",
+              "old",
+              "sweet"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9711,
+        "sample": "strange of war chorus of men day now is beautiful, back i charge you women, the real death,\nthe themes but a, wild quick in from the great could i sought to follow out,\nsee, and look see and look of women loved long for my own over the body, art lovers your own one to go waits,\nthe great of space eddies, more than young march my life that like this, far in the sun of the world loved see,\nin other proud, will, well will,\nno man whoever you are him go is the great but now i see",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "men",
+              "day",
+              "flowing",
+              "other"
+            ],
+            [
+              "charge",
+              "amount",
+              "reject",
+              "send"
+            ]
+          ],
+          [
+            [
+              "chorus",
+              "manhattan",
+              "turbulent",
+              "strange"
+            ],
+            [
+              "sought",
+              "schools",
+              "proud",
+              "libertad"
+            ]
+          ],
+          [
+            [
+              "themes",
+              "war",
+              "forth",
+              "peace"
+            ],
+            [
+              "own",
+              "see",
+              "love",
+              "nothing"
+            ]
+          ],
+          [
+            [
+              "great",
+              "forth",
+              "war",
+              "day"
+            ],
+            [
+              "own",
+              "myself",
+              "one",
+              "love"
+            ]
+          ],
+          [
+            [
+              "great",
+              "war",
+              "forth",
+              "life"
+            ],
+            [
+              "see",
+              "own",
+              "myself",
+              "love"
+            ]
+          ],
+          [
+            [
+              "great",
+              "war",
+              "life",
+              "thought"
+            ],
+            [
+              "see",
+              "own",
+              "myself",
+              "one"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9712,
+        "sample": "scene and look and more thee,\non the hill rail of the future us, my way i resume night, stately house,\nhis own own dear love me,, fire,\nthe great soldiers thy i raise the clearing thou that with calm the hues in the great the road.\n\nfor your life or through, men, every thing life, by me on the dead of france night, at?\nwhat is on the earth, for,\nfallen of states,\nwhen the done been women,\nwhile we take my life or pride,\nand all good america itself,\nand live.\n\nsongs love",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "rail",
+              "lean",
+              "fortune",
+              "arches"
+            ],
+            [
+              "way",
+              "love",
+              "dear",
+              "mate"
+            ]
+          ],
+          [
+            [
+              "resume",
+              "way",
+              "rise",
+              "death"
+            ],
+            [
+              "stately",
+              "merge",
+              "languages",
+              "street"
+            ]
+          ],
+          [
+            [
+              "resume",
+              "way",
+              "rise",
+              "love"
+            ],
+            [
+              "stately",
+              "merge",
+              "languages",
+              "million"
+            ]
+          ],
+          [
+            [
+              "resume",
+              "love",
+              "way",
+              "death"
+            ],
+            [
+              "stately",
+              "men",
+              "merge",
+              "gone"
+            ]
+          ],
+          [
+            [
+              "love",
+              "way",
+              "death",
+              "friend"
+            ],
+            [
+              "stately",
+              "men",
+              "gone",
+              "other"
+            ]
+          ],
+          [
+            [
+              "hues",
+              "changing",
+              "utterance",
+              "sparkling"
+            ],
+            [
+              "love",
+              "own",
+              "one",
+              "life"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9713,
+        "sample": ",\nmy wheels between on thee, know that only with nature's hand,\nthe following if you were better myself.\n\nof yearning lessons of sun of the dead,\nof the living, and sleep corpse,\ni swear i but,\nthe body of books really,\ndone, pulse my mate thee in me to my own it.\n\none by night, of my utterly yet utterly drums! rise and day, not with terrible put in thee is as dead,\nthe spirit, some for you yourself?\nsmile,\nafter another we are not you to it.\n\nand cries womanhood blue mine their understand you",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "know",
+              "nothing",
+              "much",
+              "yourself"
+            ],
+            [
+              "speaking",
+              "audience",
+              "closing",
+              "haps"
+            ]
+          ],
+          [
+            [
+              "speaking",
+              "audience",
+              "closing",
+              "following"
+            ],
+            [
+              "myself",
+              "better",
+              "say",
+              "touch"
+            ]
+          ],
+          [
+            [
+              "speaking",
+              "audience",
+              "following",
+              "haps"
+            ],
+            [
+              "really",
+              "myself",
+              "meet",
+              "say"
+            ]
+          ],
+          [
+            [
+              "books",
+              "less",
+              "life",
+              "forth"
+            ],
+            [
+              "utterly",
+              "muffled",
+              "translate",
+              "wash"
+            ]
+          ],
+          [
+            [
+              "books",
+              "life",
+              "day",
+              "forth"
+            ],
+            [
+              "utterly",
+              "muffled",
+              "translate",
+              "wash"
+            ]
+          ],
+          [
+            [
+              "yearning",
+              "heart",
+              "hear",
+              "soon"
+            ],
+            [
+              "womanhood",
+              "eighty",
+              "right",
+              "health"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9714,
+        "sample": "for my love!\nglad it only,\nbut one free to the sea come of other, like to the close them all men that day to that in perfect in the sun faces comes the march, of one's mother own dear look in the past rapt ears,\nbe more than i be to the come was a word of one free, way with yourself that fill the comrade own, why and make my earth, the present very great old what of strong of leaves dear, poets is holding them and look small!\nwar,\nand that day",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "glad",
+              "daybreak",
+              "clear",
+              "liquid"
+            ],
+            [
+              "one",
+              "love",
+              "dear",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "glad",
+              "clear",
+              "daybreak",
+              "liquid"
+            ],
+            [
+              "comes",
+              "stand",
+              "perfect",
+              "one"
+            ]
+          ],
+          [
+            [
+              "love",
+              "own",
+              "dear",
+              "look"
+            ],
+            [
+              "ears",
+              "one",
+              "love",
+              "friend"
+            ]
+          ],
+          [
+            [
+              "love",
+              "own",
+              "one",
+              "dear"
+            ],
+            [
+              "one",
+              "love",
+              "come",
+              "dear"
+            ]
+          ],
+          [
+            [
+              "own",
+              "love",
+              "one",
+              "myself"
+            ],
+            [
+              "one",
+              "love",
+              "come",
+              "dear"
+            ]
+          ],
+          [
+            [
+              "one",
+              "love",
+              "dear",
+              "thought"
+            ],
+            [
+              "own",
+              "great",
+              "one",
+              "other"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9715,
+        "sample": "are as in the night, to be fill'd and bards holding a calm, in men and women pass'd and cool of some long something wild great with life of war, the peace and you million and carry, whatever shall, to upon all you alone, cool and lovers a voice, long me to the sun must walk go from that every, whoever you are, equal of itself, to these the moon will come, some for the wafted with the death around me that have go with an,\nan stand, two little face and then and tears here as duly",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "bards",
+              "songs",
+              "other",
+              "great"
+            ],
+            [
+              "calm",
+              "round",
+              "happy",
+              "right"
+            ]
+          ],
+          [
+            [
+              "great",
+              "bards",
+              "war",
+              "other"
+            ],
+            [
+              "cool",
+              "calm",
+              "steps",
+              "stars"
+            ]
+          ],
+          [
+            [
+              "calm",
+              "cool",
+              "round",
+              "sun"
+            ],
+            [
+              "million",
+              "bards",
+              "great",
+              "war"
+            ]
+          ],
+          [
+            [
+              "calm",
+              "cool",
+              "sun",
+              "stars"
+            ],
+            [
+              "great",
+              "million",
+              "bards",
+              "war"
+            ]
+          ],
+          [
+            [
+              "go",
+              "forth",
+              "men",
+              "great"
+            ],
+            [
+              "stars",
+              "moon",
+              "sun",
+              "cool"
+            ]
+          ],
+          [
+            [
+              "great",
+              "war",
+              "other",
+              "bards"
+            ],
+            [
+              "tears",
+              "night",
+              "close",
+              "calm"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9716,
+        "sample": "true named of your silence yourself than you! i walk the mystical borne in the court interminable.\n\nmerely to its at the,\nthe law of earth of my,\nfor thee eternal lands lovers at last, broad own owning formless, frivolous by you with hands, the divine life and buildings sea and not i, good to sing, once of his, many myself a chant and flow health i love, let not man, what was great,\ni sound of the laws air as, o, man or mistress, the murderous it to you in bays as of the future?\n\nhere is",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "named",
+              "unnamed",
+              "tie",
+              "histories"
+            ],
+            [
+              "silence",
+              "mystical",
+              "air",
+              "wailing"
+            ]
+          ],
+          [
+            [
+              "true",
+              "poet",
+              "make",
+              "show"
+            ],
+            [
+              "court",
+              "case",
+              "driver",
+              "responsive"
+            ]
+          ],
+          [
+            [
+              "law",
+              "own",
+              "eternal",
+              "great"
+            ],
+            [
+              "frivolous",
+              "questions",
+              "secretly",
+              "panting"
+            ]
+          ],
+          [
+            [
+              "good",
+              "law",
+              "own",
+              "great"
+            ],
+            [
+              "frivolous",
+              "questions",
+              "secretly",
+              "panting"
+            ]
+          ],
+          [
+            [
+              "named",
+              "unnamed",
+              "doers",
+              "histories"
+            ],
+            [
+              "myself",
+              "love",
+              "body",
+              "make"
+            ]
+          ],
+          [
+            [
+              "own",
+              "myself",
+              "yourself",
+              "make"
+            ],
+            [
+              "bays",
+              "china",
+              "brine",
+              "kettle"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9717,
+        "sample": "it sound, the flat as i come the earth, and soil lull i stand, animals, once or be,\nforty me of men and women songs alone my old, even, i have so! thou brave and arms,\nheart,\ngone place and arms one by the home round, high or know young forever no own, animals, however bed, how these streets,\nbehold, press!\na great bad, i and look the thousand of songs, or with one he he he comes from the ground good, nothing and lull,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "lull",
+              "stretches",
+              "tongue",
+              "feverish"
+            ],
+            [
+              "animals",
+              "trees",
+              "emerge",
+              "mountains"
+            ]
+          ],
+          [
+            [
+              "lull",
+              "feverish",
+              "tongue",
+              "stretches"
+            ],
+            [
+              "animals",
+              "old",
+              "things",
+              "trees"
+            ]
+          ],
+          [
+            [
+              "lull",
+              "tongue",
+              "stretches",
+              "feverish"
+            ],
+            [
+              "animals",
+              "old",
+              "long",
+              "things"
+            ]
+          ],
+          [
+            [
+              "lull",
+              "tongue",
+              "stretches",
+              "soul"
+            ],
+            [
+              "animals",
+              "things",
+              "trees",
+              "faith"
+            ]
+          ],
+          [
+            [
+              "lull",
+              "body",
+              "soul",
+              "tongue"
+            ],
+            [
+              "animals",
+              "thought",
+              "long",
+              "things"
+            ]
+          ],
+          [
+            [
+              "lull",
+              "tongue",
+              "stretches",
+              "feverish"
+            ],
+            [
+              "animals",
+              "thought",
+              "things",
+              "great"
+            ]
+          ]
+        ],
+        "adjacent": 2
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9718,
+        "sample": ",\nturning, and by and limbs, vast may be with your day darting, the deck sky and children, the brains and urge,\ninvisible hast sad realities,\no eastern day,\nsinging life,\nthere is no strong, you are the products, absorbing,\ndwellers in our cloud wide and shade, the insane it is store suddenly my spirit all men calm, then do you human on those and ecstatic the name lean enough,\nwhen more life, thought thought that must, even of gifts but, or night in full us.\n\nevery one do you myself, greater and",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "majestic",
+              "retire",
+              "summer",
+              "lose"
+            ],
+            [
+              "limbs",
+              "stalwart",
+              "trunk",
+              "thick"
+            ]
+          ],
+          [
+            [
+              "brains",
+              "wishes",
+              "utterance",
+              "experiences"
+            ],
+            [
+              "eastern",
+              "south",
+              "western",
+              "north"
+            ]
+          ],
+          [
+            [
+              "brains",
+              "wishes",
+              "utterance",
+              "hast"
+            ],
+            [
+              "eastern",
+              "prairies",
+              "south",
+              "lakes"
+            ]
+          ],
+          [
+            [
+              "insane",
+              "sinewy",
+              "abeyance",
+              "absolutely"
+            ],
+            [
+              "spirit",
+              "day",
+              "even",
+              "men"
+            ]
+          ],
+          [
+            [
+              "insane",
+              "sinewy",
+              "abeyance",
+              "absolutely"
+            ],
+            [
+              "day",
+              "thought",
+              "spirit",
+              "even"
+            ]
+          ],
+          [
+            [
+              "insane",
+              "sinewy",
+              "abeyance",
+              "absolutely"
+            ],
+            [
+              "day",
+              "thought",
+              "even",
+              "spirit"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9719,
+        "sample": "what, in the ranks, the need,\nnone with fresh old woman's chants of eld,\nin and bards bearing of all the give me or a others seeds,\nsome like one in the water blood, brahma they are a single in their clock is compact.\n\nnow be not give you make slaughter of heaven love?\nwho come my own.\n\nhere is vistas of old future, or of the man's go in one and near, ate mothers screams histories, young god, is one, ponder love, in thee to others each so house,\nlife take the face nor the",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "need",
+              "born",
+              "dear",
+              "last"
+            ],
+            [
+              "eld",
+              "facts",
+              "fables",
+              "truths"
+            ]
+          ],
+          [
+            [
+              "eld",
+              "fables",
+              "facts",
+              "truths"
+            ],
+            [
+              "others",
+              "one",
+              "myself",
+              "old"
+            ]
+          ],
+          [
+            [
+              "one",
+              "myself",
+              "old",
+              "others"
+            ],
+            [
+              "brahma",
+              "ponder",
+              "deserts",
+              "ate"
+            ]
+          ],
+          [
+            [
+              "one",
+              "old",
+              "love",
+              "come"
+            ],
+            [
+              "brahma",
+              "ate",
+              "hun",
+              "hunter"
+            ]
+          ],
+          [
+            [
+              "one",
+              "love",
+              "myself",
+              "come"
+            ],
+            [
+              "brahma",
+              "ate",
+              "hunter",
+              "hun"
+            ]
+          ],
+          [
+            [
+              "one",
+              "love",
+              "myself",
+              "thought"
+            ],
+            [
+              "ponder",
+              "ate",
+              "hun",
+              "hunter"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      }
+    ]
+  },
+  "split": {
+    "stats": {
+      "words": 1902,
+      "known_pct": 100.0,
+      "words_per_line": 13.585714285714285,
+      "pairs": 120,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 95,
+      "cosine": 0.2624845780332555,
+      "shuffled_mean": 0.2584464651850466,
+      "shuffled95": 0.27096711691584136,
+      "adjacent": 6,
+      "double": 120,
+      "collapsed": 45,
+      "similarity": 0.7510942215309305,
+      "persistence": 0.9461105175657035
+    },
+    "rows": [
+      {
+        "prompt": "i see the",
+        "seed": 9700,
+        "sample": "beautiful from his great white,\nout of its other,\nthe port had now face, or in the water, or young sea all the strong white and out of my face for your have to sing i sing.\n\ndo you here of persons time of the past old as you! how i held well and from that long is as and scream friends! not till i sing to their lips,\nwhen the, he might across the strong white you would heard the pride thought these,\nthis face with mighty of spring,\nthe strange,\nand that these!\nof red war i",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "other",
+              "great",
+              "waiting",
+              "fill"
+            ],
+            [
+              "face",
+              "white",
+              "beautiful",
+              "saw"
+            ]
+          ],
+          [
+            [
+              "white",
+              "face",
+              "near",
+              "beautiful"
+            ],
+            [
+              "sing",
+              "strong",
+              "hand",
+              "till"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sing",
+              "hand",
+              "face"
+            ],
+            [
+              "hand",
+              "strong",
+              "face",
+              "till"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "till",
+              "great",
+              "sea"
+            ],
+            [
+              "face",
+              "hand",
+              "white",
+              "close"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sing",
+              "strong",
+              "sea"
+            ],
+            [
+              "face",
+              "white",
+              "hand",
+              "close"
+            ]
+          ],
+          [
+            [
+              "strong",
+              "sing",
+              "till",
+              "sea"
+            ],
+            [
+              "face",
+              "white",
+              "hand",
+              "close"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9701,
+        "sample": "songs to hear the flag army flag lost and battle, advance to me?\n\nknow or night.\n\nthe for one a moment o here you! for it the great or time?\nwere, others, love soon heard,\non the other, curious think it is this and life. and who of the women,\nfor you up what he of female that, others and time?\nblack well his your way in the light solitary the long and passing, after the heart,\nbe i am and life and forever upon time unknown o around the beautiful,\nthe",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "flag",
+              "days",
+              "warlike",
+              "peace"
+            ],
+            [
+              "army",
+              "hear",
+              "beat",
+              "drums"
+            ]
+          ],
+          [
+            [
+              "moment",
+              "rise",
+              "army",
+              "night"
+            ],
+            [
+              "life",
+              "days",
+              "great",
+              "time"
+            ]
+          ],
+          [
+            [
+              "rise",
+              "moment",
+              "night",
+              "soon"
+            ],
+            [
+              "life",
+              "great",
+              "days",
+              "one"
+            ]
+          ],
+          [
+            [
+              "life",
+              "rise",
+              "moment",
+              "soon"
+            ],
+            [
+              "life",
+              "one",
+              "time",
+              "know"
+            ]
+          ],
+          [
+            [
+              "life",
+              "rise",
+              "time",
+              "night"
+            ],
+            [
+              "life",
+              "time",
+              "one",
+              "others"
+            ]
+          ],
+          [
+            [
+              "life",
+              "rise",
+              "night",
+              "time"
+            ],
+            [
+              "life",
+              "time",
+              "one",
+              "great"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9702,
+        "sample": ",\nfar from herds, cut than this lands, of all for what how they are to sing, west,, lusty, georgia i pass i bring the fleet, my till the perfume and herds of snow yet,\nalong the,\nthe glad of heaven whistling!\nhe what does great any air whistling soldier the pride and texas and show, how wide, kentucky where the white strong, open, west, you and close, bards of home and while thee,\nall or pennsylvania, nor the prairies, old, accepting roots call after america free",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "far",
+              "range",
+              "missouri",
+              "prairies"
+            ],
+            [
+              "cut",
+              "california",
+              "prairie",
+              "pennsylvania"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "western",
+              "missouri",
+              "far"
+            ],
+            [
+              "buffalo",
+              "california",
+              "tacking",
+              "herds"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "far",
+              "western",
+              "sea"
+            ],
+            [
+              "herds",
+              "missouri",
+              "buffalo",
+              "pennsylvania"
+            ]
+          ],
+          [
+            [
+              "missouri",
+              "prairie",
+              "ohio",
+              "pennsylvania"
+            ],
+            [
+              "till",
+              "sing",
+              "sea",
+              "long"
+            ]
+          ],
+          [
+            [
+              "missouri",
+              "ohio",
+              "illinois",
+              "pennsylvania"
+            ],
+            [
+              "till",
+              "sea",
+              "strong",
+              "sing"
+            ]
+          ],
+          [
+            [
+              "missouri",
+              "ohio",
+              "illinois",
+              "pennsylvania"
+            ],
+            [
+              "sing",
+              "till",
+              "sea",
+              "long"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9703,
+        "sample": "old, far thee while well and bloom around the army very war, the last high, new wind, come,\nfrom the soul.\n\nin the long and shores, one day many a life my face you be sure early how never too comes from thee, i sing, life is for the great and strange she child, the trains of battle,\n\ni go is its while,\nof yet behold a man or to give, aspiration!\nand dead sentiment together, the book alone together with some are far days like one.\n\ncrowds of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "around",
+              "while",
+              "long",
+              "well"
+            ],
+            [
+              "army",
+              "smoke",
+              "step",
+              "around"
+            ]
+          ],
+          [
+            [
+              "around",
+              "alone",
+              "long",
+              "once"
+            ],
+            [
+              "long",
+              "myself",
+              "day",
+              "sea"
+            ]
+          ],
+          [
+            [
+              "around",
+              "long",
+              "sing",
+              "alone"
+            ],
+            [
+              "day",
+              "long",
+              "sing",
+              "one"
+            ]
+          ],
+          [
+            [
+              "day",
+              "long",
+              "one",
+              "never"
+            ],
+            [
+              "around",
+              "sing",
+              "war",
+              "great"
+            ]
+          ],
+          [
+            [
+              "day",
+              "never",
+              "behold",
+              "long"
+            ],
+            [
+              "around",
+              "sing",
+              "life",
+              "forth"
+            ]
+          ],
+          [
+            [
+              "around",
+              "forth",
+              "day",
+              "sing"
+            ],
+            [
+              "one",
+              "never",
+              "day",
+              "life"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9704,
+        "sample": "may there and female little comes for your side in the sun and ample is to men and women where whose well were for nothing in the centre of whom i turn to any one that they look in their many a many a body, is to return globe i stand see you an i am i look while its land. from these to the and happy, immortal that they have the little man man the old see that hold and go as with one house or nothing another, cities, and woman,\nold white as in itself,\nforth, silently what even",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "little",
+              "comes",
+              "female",
+              "side"
+            ],
+            [
+              "little",
+              "female",
+              "beautiful",
+              "male"
+            ]
+          ],
+          [
+            [
+              "female",
+              "male",
+              "little",
+              "beautiful"
+            ],
+            [
+              "well",
+              "nothing",
+              "male",
+              "beautiful"
+            ]
+          ],
+          [
+            [
+              "little",
+              "well",
+              "nothing",
+              "stand"
+            ],
+            [
+              "well",
+              "little",
+              "nothing",
+              "day"
+            ]
+          ],
+          [
+            [
+              "little",
+              "look",
+              "nothing",
+              "stand"
+            ],
+            [
+              "little",
+              "day",
+              "well",
+              "thought"
+            ]
+          ],
+          [
+            [
+              "little",
+              "nothing",
+              "look",
+              "well"
+            ],
+            [
+              "little",
+              "well",
+              "nothing",
+              "day"
+            ]
+          ],
+          [
+            [
+              "little",
+              "nothing",
+              "day",
+              "well"
+            ],
+            [
+              "well",
+              "day",
+              "little",
+              "nothing"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9705,
+        "sample": "lonesome the scent of the coast in a man and south son,\nthe voice, only to one and clear off for the hair, how i muse full to me them for good,\nhere folds america hear our eastern,\nfrom the forth through a song flames, even to stand at the that old dropt to clear there eternal their eyes, the strong the new by no all, father pause follow.\n\nyou would sing, not done,\ntake a touch of natural, life color bed and sea present in perfect ships of the man's, real stars of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "coast",
+              "bird",
+              "clear",
+              "far"
+            ],
+            [
+              "one",
+              "man",
+              "son",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "clear",
+              "air",
+              "far",
+              "land"
+            ],
+            [
+              "child",
+              "son",
+              "off",
+              "full"
+            ]
+          ],
+          [
+            [
+              "till",
+              "child",
+              "song",
+              "one"
+            ],
+            [
+              "south",
+              "sing",
+              "sea",
+              "america"
+            ]
+          ],
+          [
+            [
+              "till",
+              "song",
+              "child",
+              "one"
+            ],
+            [
+              "sing",
+              "america",
+              "sea",
+              "new"
+            ]
+          ],
+          [
+            [
+              "till",
+              "one",
+              "song",
+              "son"
+            ],
+            [
+              "sing",
+              "america",
+              "sea",
+              "till"
+            ]
+          ],
+          [
+            [
+              "till",
+              "one",
+              "sing",
+              "song"
+            ],
+            [
+              "sing",
+              "till",
+              "sea",
+              "song"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9706,
+        "sample": "to free and the stars?\nyour streets, fresh great as.\n\nthis do,\nthe first of your present i sing!\nthrough and they look and sun, the thought one thy why and grand battle alone it is not you that so tree, dwelling, where the life i stand who of past white, fresh, away it well most the earth, the clouds therefore return to know the out of thy of young of hands always take, or of men and women of the make all other and mighty myself to all with myself own,\nthis not what color'd to day, the",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "free",
+              "fresh",
+              "great",
+              "years"
+            ],
+            [
+              "sun",
+              "stars",
+              "first",
+              "morning"
+            ]
+          ],
+          [
+            [
+              "sun",
+              "thought",
+              "day",
+              "long"
+            ],
+            [
+              "great",
+              "sing",
+              "america",
+              "one"
+            ]
+          ],
+          [
+            [
+              "thought",
+              "life",
+              "great",
+              "day"
+            ],
+            [
+              "great",
+              "alone",
+              "thought",
+              "america"
+            ]
+          ],
+          [
+            [
+              "thought",
+              "life",
+              "great",
+              "day"
+            ],
+            [
+              "great",
+              "fresh",
+              "alone",
+              "long"
+            ]
+          ],
+          [
+            [
+              "great",
+              "thought",
+              "one",
+              "day"
+            ],
+            [
+              "great",
+              "own",
+              "love",
+              "long"
+            ]
+          ],
+          [
+            [
+              "great",
+              "own",
+              "myself",
+              "one"
+            ],
+            [
+              "long",
+              "great",
+              "sun",
+              "thought"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9707,
+        "sample": "whither not see it in that shall to touch know hand,\nremember the waves and well face is whirling the young love,\nlooking one ever upon ever sleeping, i give so long and pass from the body only,\ni too long their but, every till full mother, love, that all from the upon him and to settle,\nand in death and know back to go on perfect, sleep,\nnever come young whatever, deep, one with thee lie with thee as with it has see back! tears,\nthe young man children, the mother",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "remember",
+              "better",
+              "know",
+              "whither"
+            ],
+            [
+              "hand",
+              "see",
+              "touch",
+              "pass"
+            ]
+          ],
+          [
+            [
+              "know",
+              "love",
+              "touch",
+              "better"
+            ],
+            [
+              "hand",
+              "one",
+              "well",
+              "father"
+            ]
+          ],
+          [
+            [
+              "touch",
+              "myself",
+              "love",
+              "know"
+            ],
+            [
+              "one",
+              "hand",
+              "well",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "one",
+              "love",
+              "hand",
+              "till"
+            ],
+            [
+              "myself",
+              "well",
+              "touch",
+              "love"
+            ]
+          ],
+          [
+            [
+              "one",
+              "hand",
+              "love",
+              "till"
+            ],
+            [
+              "myself",
+              "one",
+              "hand",
+              "well"
+            ]
+          ],
+          [
+            [
+              "one",
+              "hand",
+              "love",
+              "well"
+            ],
+            [
+              "well",
+              "see",
+              "myself",
+              "one"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9708,
+        "sample": "return to other,\nand sing, ages, yearning and for your strong satisfied, in the sea,\nso in your\nfor what said of the air, till eras lay i in my sea come know the night words, near,\ni can my hand to him.\n\nwhat can so else and within of camps by the woods,!\nit is not a moment.\n\nand sound my my does not be i will be we are not there?\nshall of you my cities as you love?\nare your dead myself, never hour and comrades.\n\ntill solitary one whose can",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "other",
+              "wandering",
+              "around",
+              "yearning"
+            ],
+            [
+              "great",
+              "sing",
+              "forth",
+              "other"
+            ]
+          ],
+          [
+            [
+              "sea",
+              "till",
+              "sing",
+              "strong"
+            ],
+            [
+              "other",
+              "seems",
+              "beings",
+              "needed"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "hand",
+              "near"
+            ],
+            [
+              "other",
+              "men",
+              "forth",
+              "great"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "near",
+              "night"
+            ],
+            [
+              "forth",
+              "night",
+              "day",
+              "around"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "near",
+              "hand"
+            ],
+            [
+              "forth",
+              "night",
+              "day",
+              "around"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "hand",
+              "forth"
+            ],
+            [
+              "forth",
+              "day",
+              "night",
+              "life"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9709,
+        "sample": "old, large and hear the thee,\nto,\nthe floor on the one in the darkness, out of the to all, not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the known,\nman i feel,\nthe great,\nlike,\nthe same approaching, the sun, see me these, near, forms,\nthe one, calm and far fall young else, and all? the war, see after the war, cities, ever divine and ever, and ever, the sun, his own,\ni and near dead",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "floor",
+              "planks",
+              "cradle",
+              "stripes"
+            ],
+            [
+              "darkness",
+              "one",
+              "old",
+              "love"
+            ]
+          ],
+          [
+            [
+              "spray",
+              "floor",
+              "limber",
+              "planks"
+            ],
+            [
+              "old",
+              "one",
+              "well",
+              "love"
+            ]
+          ],
+          [
+            [
+              "planks",
+              "floor",
+              "family",
+              "home"
+            ],
+            [
+              "old",
+              "one",
+              "thought",
+              "life"
+            ]
+          ],
+          [
+            [
+              "home",
+              "water",
+              "dead",
+              "sun"
+            ],
+            [
+              "one",
+              "old",
+              "thought",
+              "well"
+            ]
+          ],
+          [
+            [
+              "home",
+              "well",
+              "sun",
+              "dead"
+            ],
+            [
+              "one",
+              "life",
+              "thought",
+              "old"
+            ]
+          ],
+          [
+            [
+              "home",
+              "well",
+              "sun",
+              "dead"
+            ],
+            [
+              "one",
+              "thought",
+              "great",
+              "life"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9710,
+        "sample": "and is calm choked, the soul and is yet, as, ever well i stand in the morning low hasten golden the best low me well you o close with one the perfect, the crowded child no more or on you for its mother thou? the poet out in motion, the and breast our itself and swift joys of air and about and child that it is by thy for one no battle itself saw death night,\ngive me long and sweet the world,\nand thy i as to each thee stand.\n\nsomething with the all from this that",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "strongest",
+              "choked",
+              "peerless",
+              "blood"
+            ],
+            [
+              "calm",
+              "stand",
+              "happy",
+              "well"
+            ]
+          ],
+          [
+            [
+              "calm",
+              "blood",
+              "hasten",
+              "stand"
+            ],
+            [
+              "low",
+              "day",
+              "well",
+              "love"
+            ]
+          ],
+          [
+            [
+              "stand",
+              "mother",
+              "perfect",
+              "well"
+            ],
+            [
+              "low",
+              "morning",
+              "soul",
+              "air"
+            ]
+          ],
+          [
+            [
+              "stand",
+              "mother",
+              "well",
+              "perfect"
+            ],
+            [
+              "low",
+              "air",
+              "soul",
+              "morning"
+            ]
+          ],
+          [
+            [
+              "day",
+              "morning",
+              "air",
+              "little"
+            ],
+            [
+              "well",
+              "love",
+              "child",
+              "day"
+            ]
+          ],
+          [
+            [
+              "day",
+              "morning",
+              "air",
+              "soul"
+            ],
+            [
+              "stand",
+              "well",
+              "child",
+              "day"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9711,
+        "sample": "strange of war chorus of men day now is beautiful, back i charge you women, the real death,\nthe themes but a, wild quick in from the great could i sought to us, and out in the house of immense and look of women loved long for my own over the the moment lovers your own one to go with side where they of whom eddies, more than young march my life that of those?\nand, far in the sun at last back in some,\nin other proud, will, well will,\nno for one with the go is the great but now i see",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "day",
+              "away",
+              "men",
+              "even"
+            ],
+            [
+              "strange",
+              "chorus",
+              "war",
+              "turbulent"
+            ]
+          ],
+          [
+            [
+              "strange",
+              "wild",
+              "war",
+              "return"
+            ],
+            [
+              "great",
+              "day",
+              "men",
+              "thought"
+            ]
+          ],
+          [
+            [
+              "return",
+              "passing",
+              "strange",
+              "wild"
+            ],
+            [
+              "day",
+              "thought",
+              "loved",
+              "women"
+            ]
+          ],
+          [
+            [
+              "thought",
+              "day",
+              "own",
+              "great"
+            ],
+            [
+              "return",
+              "away",
+              "passing",
+              "go"
+            ]
+          ],
+          [
+            [
+              "return",
+              "war",
+              "own",
+              "long"
+            ],
+            [
+              "own",
+              "day",
+              "thought",
+              "love"
+            ]
+          ],
+          [
+            [
+              "great",
+              "own",
+              "day",
+              "go"
+            ],
+            [
+              "day",
+              "own",
+              "one",
+              "thought"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9712,
+        "sample": "scene and look and more thee,\non the hill,\npleas'd and specks is that sky,\ncast night,, around,\nhis own grow for thought me, amid home upon our, all thy i raise the distant thou that with calm the hues in the sky, from the with an chant a thought, or, here is the long or woman by me on the dead new life i sing of night on the earth, for,\nfallen of states,\nwhen the east been great as of unknown death i calm,\nthe corpse, the word eternal america of every hills and fallen to",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "scene",
+              "look",
+              "even",
+              "corpse"
+            ],
+            [
+              "sky",
+              "wondrous",
+              "transparent",
+              "below"
+            ]
+          ],
+          [
+            [
+              "shadows",
+              "around",
+              "high",
+              "alone"
+            ],
+            [
+              "look",
+              "thought",
+              "sun",
+              "home"
+            ]
+          ],
+          [
+            [
+              "look",
+              "sky",
+              "sun",
+              "distant"
+            ],
+            [
+              "transparent",
+              "alone",
+              "tops",
+              "high"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "look",
+              "sun",
+              "sky"
+            ],
+            [
+              "alone",
+              "thought",
+              "long",
+              "look"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "look",
+              "sun",
+              "sky"
+            ],
+            [
+              "thought",
+              "long",
+              "alone",
+              "dead"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "look",
+              "thought",
+              "sun"
+            ],
+            [
+              "long",
+              "thought",
+              "alone",
+              "dead"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9713,
+        "sample": ",\nmy wheels between on thee, know that only with nature's hand,\nthe following if you were hand and warlike of yearning and use the beach those peace and close of the corpse,\ni stood or how,\nthe divine amid and the high,\npassing space pulse my lover thee in me to my breast, black north,, stand of my city, call drums! rise and day, not with other put in thee is as one or make, some for you yourself?\nsmile,\nafter long strong love you to its life or womanhood blue mine their i see you",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "know",
+              "yourself",
+              "love",
+              "answer"
+            ],
+            [
+              "following",
+              "wheels",
+              "speaking",
+              "eidolons"
+            ]
+          ],
+          [
+            [
+              "wheels",
+              "following",
+              "coming",
+              "days"
+            ],
+            [
+              "hand",
+              "while",
+              "till",
+              "close"
+            ]
+          ],
+          [
+            [
+              "days",
+              "coming",
+              "together",
+              "fill"
+            ],
+            [
+              "hand",
+              "close",
+              "till",
+              "while"
+            ]
+          ],
+          [
+            [
+              "days",
+              "spring",
+              "together",
+              "close"
+            ],
+            [
+              "close",
+              "hand",
+              "night",
+              "days"
+            ]
+          ],
+          [
+            [
+              "days",
+              "together",
+              "rise",
+              "close"
+            ],
+            [
+              "hand",
+              "till",
+              "call",
+              "days"
+            ]
+          ],
+          [
+            [
+              "night",
+              "life",
+              "rise",
+              "close"
+            ],
+            [
+              "one",
+              "hand",
+              "till",
+              "love"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9714,
+        "sample": "for my love!\nglad it only,\nbut a free to the sea come of other, like to the long them all men that day to that in him in the sun, her hand,\nout of the nor be that thought come look in the past rapt sea come be more than i be to the come was a word of one or am that sing, even the words for the own, why and make my work the present very great old what of strong of leaves dear, poets is free them and look small!\nwar,\nand that day",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "free",
+              "three",
+              "glad",
+              "far"
+            ],
+            [
+              "love",
+              "own",
+              "come",
+              "great"
+            ]
+          ],
+          [
+            [
+              "sea",
+              "free",
+              "love",
+              "come"
+            ],
+            [
+              "day",
+              "long",
+              "great",
+              "men"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "sea",
+              "own"
+            ],
+            [
+              "day",
+              "long",
+              "great",
+              "own"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "own",
+              "sing"
+            ],
+            [
+              "day",
+              "myself",
+              "come",
+              "one"
+            ]
+          ],
+          [
+            [
+              "own",
+              "great",
+              "come",
+              "sing"
+            ],
+            [
+              "own",
+              "great",
+              "come",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "own",
+              "great",
+              "come",
+              "one"
+            ],
+            [
+              "great",
+              "own",
+              "one",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9715,
+        "sample": "are as in the night, to be fill'd and bards holding a calm, one,\npass'd and of all a face the something wild great with life of your own hand and you, the great,\nthe great or close, to upon day and the flowing,\nthe earth is in the city, the long me to the sun must walk go from one every, whoever you are, more than of earth, to these the moon will come, some for the wafted with the death around me that have go with an,\nan stand, two little face and then and tears here as duly",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "great",
+              "other",
+              "war",
+              "bards"
+            ],
+            [
+              "holding",
+              "calm",
+              "close",
+              "right"
+            ]
+          ],
+          [
+            [
+              "great",
+              "life",
+              "war",
+              "other"
+            ],
+            [
+              "close",
+              "calm",
+              "hand",
+              "holding"
+            ]
+          ],
+          [
+            [
+              "great",
+              "other",
+              "life",
+              "thought"
+            ],
+            [
+              "close",
+              "hand",
+              "night",
+              "love"
+            ]
+          ],
+          [
+            [
+              "great",
+              "long",
+              "one",
+              "day"
+            ],
+            [
+              "day",
+              "long",
+              "great",
+              "sun"
+            ]
+          ],
+          [
+            [
+              "great",
+              "long",
+              "day",
+              "one"
+            ],
+            [
+              "stars",
+              "love",
+              "sun",
+              "long"
+            ]
+          ],
+          [
+            [
+              "great",
+              "one",
+              "long",
+              "day"
+            ],
+            [
+              "close",
+              "night",
+              "love",
+              "sun"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9716,
+        "sample": "true named of your silence yourself than you! i sing my heart and odor equally in music pressing you do not at the love with equal the identities,\nfor thee we her lovers sleep,\nthe heart, the past formless, soon by you with hands, the long, down buildings from the houses,\npioneers! o pioneers!\n\nall are you from life of his eyes.\n\naway a chant and flow procession i love, let go man, myself, rise, i thee never of air as, o, man or place in my seiz'd it to battle in of young men swift often?\n\nhere is",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "noiseless",
+              "bards",
+              "conflict",
+              "named"
+            ],
+            [
+              "sing",
+              "till",
+              "make",
+              "comrades"
+            ]
+          ],
+          [
+            [
+              "flickering",
+              "pressing",
+              "identities",
+              "noiseless"
+            ],
+            [
+              "love",
+              "make",
+              "music",
+              "soul"
+            ]
+          ],
+          [
+            [
+              "pressing",
+              "flickering",
+              "noiseless",
+              "identities"
+            ],
+            [
+              "heart",
+              "love",
+              "while",
+              "close"
+            ]
+          ],
+          [
+            [
+              "pressing",
+              "battle",
+              "around",
+              "ages"
+            ],
+            [
+              "heart",
+              "love",
+              "life",
+              "dead"
+            ]
+          ],
+          [
+            [
+              "battle",
+              "around",
+              "rise",
+              "go"
+            ],
+            [
+              "love",
+              "myself",
+              "heart",
+              "day"
+            ]
+          ],
+          [
+            [
+              "go",
+              "place",
+              "battle",
+              "around"
+            ],
+            [
+              "love",
+              "day",
+              "myself",
+              "heart"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9717,
+        "sample": "it sound, the flat as i come the earth, and soil lull i make midnight or of earth or be,\nby me of love songs and my mate, even, i have sing! thou come and arms,\nheart,\ngone place and behold one by the hand of singing and firm thee young forever no own, swift trees,\nall with other how these my heart?\n\ni sing!\na great sing by and well the thousand of songs, or with one hand soul.? for they must with the same and city,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "come",
+              "soil",
+              "wait",
+              "love"
+            ],
+            [
+              "sound",
+              "filling",
+              "cease",
+              "midnight"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "wait",
+              "mate"
+            ],
+            [
+              "soul",
+              "sound",
+              "make",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "love",
+              "come",
+              "wait",
+              "myself"
+            ],
+            [
+              "come",
+              "wait",
+              "love",
+              "yourself"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "till",
+              "myself"
+            ],
+            [
+              "come",
+              "till",
+              "love",
+              "day"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "love",
+              "heart",
+              "till"
+            ],
+            [
+              "come",
+              "till",
+              "sing",
+              "great"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "love",
+              "myself",
+              "day"
+            ],
+            [
+              "one",
+              "till",
+              "come",
+              "love"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9718,
+        "sample": ",\nturning, and by and limbs, vast may be with your day darting, the deck sky and children, the brains and faith,\nhome,\nwho him,\no eastern day,\nsinging now there is no large, you are the head, crossing the strange, mountain cloud wide and i beget only it is a room my body all men calm, then do you human on those and ecstatic the name lean pass,\nwhen more,\nthought thought that must, crossing of ceaseless but, or night in me and us.\n\nfrom long and sacred them and",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "turning",
+              "star",
+              "soul",
+              "day"
+            ],
+            [
+              "trees",
+              "vast",
+              "below",
+              "deck"
+            ]
+          ],
+          [
+            [
+              "home",
+              "faith",
+              "loved",
+              "day"
+            ],
+            [
+              "sky",
+              "vast",
+              "lakes",
+              "below"
+            ]
+          ],
+          [
+            [
+              "home",
+              "sky",
+              "low",
+              "once"
+            ],
+            [
+              "sky",
+              "prairies",
+              "vast",
+              "lakes"
+            ]
+          ],
+          [
+            [
+              "room",
+              "day",
+              "wondrous",
+              "sky"
+            ],
+            [
+              "sky",
+              "countless",
+              "faith",
+              "home"
+            ]
+          ],
+          [
+            [
+              "thought",
+              "day",
+              "room",
+              "large"
+            ],
+            [
+              "sky",
+              "faith",
+              "countless",
+              "mighty"
+            ]
+          ],
+          [
+            [
+              "day",
+              "thought",
+              "room",
+              "long"
+            ],
+            [
+              "sky",
+              "ceaseless",
+              "sane",
+              "countless"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9719,
+        "sample": "what, in the ranks, the need,\nnone with fresh old woman's chants of superb,\nin and america? if you done others, but word in like one in the water day, no?\nwhat is there,\nthe road,\nthe same the past.\n\nbe look with unseen the slaughter of heaven love?\nwho come my own.\n\nhere is sound of old future word of the man's, where the one and near, his great hands the notes of god, is true, young men love, in true sweet love soul so house,\nlife take nothing,\nthe glad",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "fresh",
+              "chants",
+              "sing",
+              "march"
+            ],
+            [
+              "justice",
+              "none",
+              "come",
+              "old"
+            ]
+          ],
+          [
+            [
+              "one",
+              "none",
+              "justice",
+              "done"
+            ],
+            [
+              "one",
+              "old",
+              "come",
+              "none"
+            ]
+          ],
+          [
+            [
+              "one",
+              "great",
+              "america",
+              "done"
+            ],
+            [
+              "myself",
+              "one",
+              "come",
+              "none"
+            ]
+          ],
+          [
+            [
+              "one",
+              "old",
+              "come",
+              "thought"
+            ],
+            [
+              "come",
+              "none",
+              "done",
+              "one"
+            ]
+          ],
+          [
+            [
+              "one",
+              "old",
+              "love",
+              "come"
+            ],
+            [
+              "one",
+              "come",
+              "done",
+              "love"
+            ]
+          ],
+          [
+            [
+              "one",
+              "love",
+              "thought",
+              "old"
+            ],
+            [
+              "one",
+              "love",
+              "done",
+              "come"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      }
+    ]
+  },
+  "product": {
+    "stats": {
+      "words": 1874,
+      "known_pct": 100.0,
+      "words_per_line": 12.835616438356164,
+      "pairs": 126,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 106,
+      "cosine": 0.2604973028828957,
+      "shuffled_mean": 0.25653765252146443,
+      "shuffled95": 0.26447626213420106,
+      "adjacent": 5,
+      "double": 120,
+      "collapsed": 61,
+      "similarity": 0.8332140769235694,
+      "persistence": 0.9486347466275789
+    },
+    "rows": [
+      {
+        "prompt": "i see the",
+        "seed": 9700,
+        "sample": "beautiful from his great face, the house around,\nthe little had now beyond,\nthe hill, love, sea all the strong white and out of my face for your have to know i sing.\n\ndo you here of persons time of the past old as you! how i stand well and from that long is as and scream, strong next common long trees in the dark and for you,\n, he might across the strong white you would stars in the night,\nthought these,\nthis face with earth of spring,\nthe strange,\nand that these!\nof red war i",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "little",
+              "house",
+              "beautiful",
+              "face"
+            ],
+            [
+              "around",
+              "beyond",
+              "even",
+              "high"
+            ]
+          ],
+          [
+            [
+              "around",
+              "sea",
+              "light",
+              "little"
+            ],
+            [
+              "face",
+              "little",
+              "love",
+              "house"
+            ]
+          ],
+          [
+            [
+              "even",
+              "face",
+              "life",
+              "around"
+            ],
+            [
+              "face",
+              "well",
+              "old",
+              "hand"
+            ]
+          ],
+          [
+            [
+              "long",
+              "great",
+              "sea",
+              "sing"
+            ],
+            [
+              "face",
+              "well",
+              "dead",
+              "ground"
+            ]
+          ],
+          [
+            [
+              "long",
+              "great",
+              "sea",
+              "thought"
+            ],
+            [
+              "face",
+              "white",
+              "light",
+              "dead"
+            ]
+          ],
+          [
+            [
+              "long",
+              "great",
+              "sea",
+              "thought"
+            ],
+            [
+              "face",
+              "white",
+              "light",
+              "around"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9701,
+        "sample": "songs to hear the notes, war, life? the shores,\nthey to me?\n\nis to me, and be for one a moment o here you! for it the great or time?\nnever red songs of your life heard,\non the living, in night,\nover the and life. and who of the soul thou mother, what he of life, that sing, and is one great black well war, your way in the light solitary the long and i, after the heart,\nothers i am and life and life of the day a trio,\nwho i never",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "songs",
+              "life",
+              "sing",
+              "war"
+            ],
+            [
+              "notes",
+              "drums",
+              "hear",
+              "singer"
+            ]
+          ],
+          [
+            [
+              "notes",
+              "heart",
+              "drums",
+              "hear"
+            ],
+            [
+              "life",
+              "great",
+              "one",
+              "time"
+            ]
+          ],
+          [
+            [
+              "heart",
+              "night",
+              "song",
+              "comrades"
+            ],
+            [
+              "life",
+              "great",
+              "sing",
+              "songs"
+            ]
+          ],
+          [
+            [
+              "heart",
+              "song",
+              "sing",
+              "life"
+            ],
+            [
+              "life",
+              "sing",
+              "great",
+              "songs"
+            ]
+          ],
+          [
+            [
+              "song",
+              "life",
+              "heart",
+              "sing"
+            ],
+            [
+              "life",
+              "great",
+              "sing",
+              "one"
+            ]
+          ],
+          [
+            [
+              "life",
+              "one",
+              "sing",
+              "love"
+            ],
+            [
+              "life",
+              "sing",
+              "song",
+              "heart"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9702,
+        "sample": ",\nfar from thy, cut than this much!\nfor soul how they are to give what and good and sure? i may i bring the fleet, my till the perfume o'er all of snow great,\nalong the long america of heaven.\n\ncome the songs of alamo,\nstrong thee soldier the pride and texas and show, good and solid world where the the strong, also,\nyour western and close, bards of old life while thee,\nall or bring, nor the earth, and behold the secret god, call after america free",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "cut",
+              "plays",
+              "hot",
+              "accept"
+            ],
+            [
+              "soul",
+              "myself",
+              "far",
+              "retire"
+            ]
+          ],
+          [
+            [
+              "give",
+              "soul",
+              "love",
+              "bring"
+            ],
+            [
+              "cut",
+              "oxen",
+              "fleet",
+              "challenge"
+            ]
+          ],
+          [
+            [
+              "great",
+              "songs",
+              "sing",
+              "soul"
+            ],
+            [
+              "far",
+              "snow",
+              "sea",
+              "bring"
+            ]
+          ],
+          [
+            [
+              "great",
+              "sing",
+              "good",
+              "soul"
+            ],
+            [
+              "strong",
+              "bring",
+              "sea",
+              "free"
+            ]
+          ],
+          [
+            [
+              "great",
+              "sing",
+              "good",
+              "life"
+            ],
+            [
+              "strong",
+              "sing",
+              "sea",
+              "free"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "great",
+              "america",
+              "love"
+            ],
+            [
+              "strong",
+              "sing",
+              "great",
+              "free"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9703,
+        "sample": "old, far thee while well and bloom around the new very war, life! high, songs of the apple, than it as my own long and shores, one day many a place my face you be sure early how never too comes from thee, i sing, life is for the great and strange she child, the trains of battle sweet, faces of the battles early while,\nof yet, never we look to give, aspiration!\nand dead sentiment together, the time alone together with some are far days like one.\n\ncrowds of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "around",
+              "while",
+              "well",
+              "long"
+            ],
+            [
+              "new",
+              "war",
+              "states",
+              "alone"
+            ]
+          ],
+          [
+            [
+              "great",
+              "life",
+              "war",
+              "sing"
+            ],
+            [
+              "long",
+              "sea",
+              "around",
+              "sing"
+            ]
+          ],
+          [
+            [
+              "great",
+              "life",
+              "sing",
+              "long"
+            ],
+            [
+              "long",
+              "day",
+              "sing",
+              "around"
+            ]
+          ],
+          [
+            [
+              "day",
+              "well",
+              "life",
+              "long"
+            ],
+            [
+              "great",
+              "war",
+              "sing",
+              "around"
+            ]
+          ],
+          [
+            [
+              "day",
+              "never",
+              "behold",
+              "one"
+            ],
+            [
+              "great",
+              "life",
+              "sing",
+              "war"
+            ]
+          ],
+          [
+            [
+              "great",
+              "life",
+              "war",
+              "around"
+            ],
+            [
+              "one",
+              "life",
+              "never",
+              "day"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9704,
+        "sample": "may there and female little comes for your side in the sun and ample is to men and women where whose well were for nothing in the centre of whom i turn to any one that they look in their, i have body, is to receive globe i stand see you an i am i thought,\nnothing!\nare he stand to the and happy, immortal that they have the little man man the old see that what you too go as with one house or nothing another, back and woman,\nold white as in passing, strong our life is",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "little",
+              "comes",
+              "female",
+              "side"
+            ],
+            [
+              "little",
+              "female",
+              "beautiful",
+              "male"
+            ]
+          ],
+          [
+            [
+              "female",
+              "male",
+              "little",
+              "beautiful"
+            ],
+            [
+              "well",
+              "nothing",
+              "male",
+              "beautiful"
+            ]
+          ],
+          [
+            [
+              "stand",
+              "little",
+              "male",
+              "female"
+            ],
+            [
+              "stand",
+              "nothing",
+              "well",
+              "little"
+            ]
+          ],
+          [
+            [
+              "stand",
+              "nothing",
+              "little",
+              "well"
+            ],
+            [
+              "stand",
+              "nothing",
+              "little",
+              "well"
+            ]
+          ],
+          [
+            [
+              "nothing",
+              "stand",
+              "little",
+              "well"
+            ],
+            [
+              "nothing",
+              "stand",
+              "well",
+              "little"
+            ]
+          ],
+          [
+            [
+              "nothing",
+              "stand",
+              "little",
+              "well"
+            ],
+            [
+              "nothing",
+              "well",
+              "stand",
+              "one"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9705,
+        "sample": "lonesome the scent of the coast in a man and south son,\nthe voice, only to more than they were off for the hair, trees,\nsmiling full to me them for ever,\nhere folds short liquid our eastern,\nfrom the forth white perfume it flames, even to stand at the that he spring up i there eternal their eyes, the strong the smoke, and no all, life..\n\nafter you would sing, not around,\ntill a strange,\nwhile his life house bed and sea trees, far house of the breast, even stars of",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "clear",
+              "bird",
+              "scent",
+              "perfume"
+            ],
+            [
+              "man",
+              "son",
+              "child",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "off",
+              "child",
+              "autumn",
+              "son"
+            ],
+            [
+              "arctic",
+              "sunrise",
+              "coast",
+              "scent"
+            ]
+          ],
+          [
+            [
+              "child",
+              "full",
+              "off",
+              "head"
+            ],
+            [
+              "south",
+              "coast",
+              "spreading",
+              "eastern"
+            ]
+          ],
+          [
+            [
+              "child",
+              "sea",
+              "till",
+              "full"
+            ],
+            [
+              "south",
+              "smoke",
+              "growing",
+              "shadows"
+            ]
+          ],
+          [
+            [
+              "till",
+              "sea",
+              "sing",
+              "while"
+            ],
+            [
+              "around",
+              "sea",
+              "smoke",
+              "sing"
+            ]
+          ],
+          [
+            [
+              "sea",
+              "till",
+              "while",
+              "around"
+            ],
+            [
+              "around",
+              "sea",
+              "even",
+              "house"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9706,
+        "sample": "to free and the stars?\nyour streets, fresh great rivers old do,\nthe long winds your present i sing!\nthrough and sky of the love world or am one thy why and rings battle work with you that so tree, dwelling, where the ships, fresh i sitting, and white, mountains, away it well most the earth, the clouds therefore return to free, away of young of hands, the light, or of men and women of the old all other and mighty myself to all with myself own,\nthis not what color'd to day, the",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "fresh",
+              "free",
+              "long",
+              "great"
+            ],
+            [
+              "long",
+              "below",
+              "flowing",
+              "stars"
+            ]
+          ],
+          [
+            [
+              "long",
+              "sky",
+              "clouds",
+              "below"
+            ],
+            [
+              "great",
+              "long",
+              "sing",
+              "america"
+            ]
+          ],
+          [
+            [
+              "long",
+              "great",
+              "thought",
+              "land"
+            ],
+            [
+              "sky",
+              "free",
+              "far",
+              "prairies"
+            ]
+          ],
+          [
+            [
+              "long",
+              "life",
+              "great",
+              "land"
+            ],
+            [
+              "mountains",
+              "sky",
+              "clouds",
+              "trees"
+            ]
+          ],
+          [
+            [
+              "long",
+              "sea",
+              "sky",
+              "mountains"
+            ],
+            [
+              "great",
+              "long",
+              "own",
+              "love"
+            ]
+          ],
+          [
+            [
+              "great",
+              "own",
+              "long",
+              "one"
+            ],
+            [
+              "long",
+              "sea",
+              "grass",
+              "mountains"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9707,
+        "sample": "whither not see it in that shall to touch know i leave remember the waves and well.\n\nand the dark the place.\n\nlooking one ever upon ever sleeping, i give every and pass from the body only,\ni too long their but, every and full, man to walk, the great till the others to go,\nand in death and know back place, songs.\n\nwhat i also o of a young whatever, where the, better with thee lie with thee as with it has see back! tears,\nthe young man like, whether",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "remember",
+              "better",
+              "leave",
+              "afraid"
+            ],
+            [
+              "see",
+              "touch",
+              "pass",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "know",
+              "better",
+              "myself",
+              "say"
+            ],
+            [
+              "one",
+              "see",
+              "myself",
+              "love"
+            ]
+          ],
+          [
+            [
+              "know",
+              "myself",
+              "better",
+              "touch"
+            ],
+            [
+              "every",
+              "myself",
+              "see",
+              "one"
+            ]
+          ],
+          [
+            [
+              "know",
+              "myself",
+              "nothing",
+              "love"
+            ],
+            [
+              "myself",
+              "one",
+              "others",
+              "go"
+            ]
+          ],
+          [
+            [
+              "myself",
+              "know",
+              "nothing",
+              "go"
+            ],
+            [
+              "myself",
+              "others",
+              "one",
+              "go"
+            ]
+          ],
+          [
+            [
+              "myself",
+              "know",
+              "nothing",
+              "really"
+            ],
+            [
+              "myself",
+              "others",
+              "one",
+              "go"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9708,
+        "sample": "return to other,\nand nothing, ages, yearning and for your and satisfied, in the night, the night.\n\ni know the prairies said of the people, till eras satisfied i know that a shape know little and power, content.\n\nthe dead,\nthe night really follow me you are so else and within of each by the nothing to be it a moment.\n\nand grand men my lover be i will make we are not there?\ncome.\n\nthe my cities as you love?\nare lost dead myself, never.\n\nhouse i stand myself and grand whose can",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "other",
+              "return",
+              "ages",
+              "men"
+            ],
+            [
+              "satisfied",
+              "other",
+              "wandering",
+              "corpse"
+            ]
+          ],
+          [
+            [
+              "other",
+              "men",
+              "near",
+              "great"
+            ],
+            [
+              "satisfied",
+              "said",
+              "night",
+              "near"
+            ]
+          ],
+          [
+            [
+              "men",
+              "near",
+              "know",
+              "night"
+            ],
+            [
+              "know",
+              "near",
+              "men",
+              "night"
+            ]
+          ],
+          [
+            [
+              "men",
+              "near",
+              "know",
+              "day"
+            ],
+            [
+              "know",
+              "nothing",
+              "else",
+              "death"
+            ]
+          ],
+          [
+            [
+              "men",
+              "know",
+              "near",
+              "day"
+            ],
+            [
+              "know",
+              "nothing",
+              "else",
+              "death"
+            ]
+          ],
+          [
+            [
+              "know",
+              "day",
+              "love",
+              "myself"
+            ],
+            [
+              "know",
+              "nothing",
+              "day",
+              "death"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9709,
+        "sample": "old, far make my own to give you on the one in the world, and in life can not, of the past.\n\nthey are of love all life and to day a strange and strong dead, poems of earth rounding of the city,\nman i take.\n\nforth,\nby,\nthe great take, the soul death,\nthe perfect these, none.\n\ndear own.\n\nwe the past and fall, else return, for you he was a song and mean i bring all the ever divine and ever.\n\nforth, the great take his own,\ni and near,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "far",
+              "make",
+              "behold",
+              "yourself"
+            ],
+            [
+              "one",
+              "own",
+              "love",
+              "great"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "love",
+              "america",
+              "soul"
+            ],
+            [
+              "great",
+              "one",
+              "life",
+              "america"
+            ]
+          ],
+          [
+            [
+              "one",
+              "great",
+              "give",
+              "life"
+            ],
+            [
+              "sing",
+              "one",
+              "america",
+              "life"
+            ]
+          ],
+          [
+            [
+              "one",
+              "great",
+              "love",
+              "myself"
+            ],
+            [
+              "one",
+              "own",
+              "myself",
+              "love"
+            ]
+          ],
+          [
+            [
+              "one",
+              "great",
+              "love",
+              "myself"
+            ],
+            [
+              "one",
+              "own",
+              "life",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "great",
+              "one",
+              "myself",
+              "life"
+            ],
+            [
+              "one",
+              "great",
+              "own",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9710,
+        "sample": "and is calm choked, the need to.\n\nbut now the morning of the well i stand in the life of the mother, words, in me,\ni caught you o close with one the side, the sick child no more or on passing for its life thou? the old out in motion, the wild breast our own dear time.\n\nhere the red, long and sisters mother, love for after no battle,\nsaw death night,\ngive me long and sweet sing upon this thy i as upon each thee stand.\n\nwith long own face the place",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "strongest",
+              "need",
+              "choked",
+              "blood"
+            ],
+            [
+              "calm",
+              "stand",
+              "well",
+              "happy"
+            ]
+          ],
+          [
+            [
+              "hence",
+              "hour",
+              "need",
+              "dear"
+            ],
+            [
+              "love",
+              "stand",
+              "mother",
+              "day"
+            ]
+          ],
+          [
+            [
+              "mother",
+              "thought",
+              "hence",
+              "dear"
+            ],
+            [
+              "love",
+              "one",
+              "mother",
+              "stand"
+            ]
+          ],
+          [
+            [
+              "mother",
+              "one",
+              "dear",
+              "thought"
+            ],
+            [
+              "love",
+              "one",
+              "mother",
+              "stand"
+            ]
+          ],
+          [
+            [
+              "mother",
+              "love",
+              "thought",
+              "side"
+            ],
+            [
+              "love",
+              "one",
+              "thought",
+              "mother"
+            ]
+          ],
+          [
+            [
+              "mother",
+              "love",
+              "thought",
+              "one"
+            ],
+            [
+              "love",
+              "one",
+              "thought",
+              "mother"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9711,
+        "sample": "strange of war chorus of men day now is beautiful, back i charge you women, the healthy place the themes but a, wild quick in from the great could i sought to know he that love and near in life! nest many great long for my own old ship art, your blood of manhattan sea and i like of space eddies, more than young march my life that like this, far in the sun of the world loved some,\nin other proud, will, well will,\nno for one with the go is the great but now i see",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "day",
+              "away",
+              "men",
+              "even"
+            ],
+            [
+              "strange",
+              "chorus",
+              "war",
+              "turbulent"
+            ]
+          ],
+          [
+            [
+              "strange",
+              "war",
+              "wild",
+              "return"
+            ],
+            [
+              "men",
+              "day",
+              "great",
+              "rest"
+            ]
+          ],
+          [
+            [
+              "manhattan",
+              "day",
+              "men",
+              "war"
+            ],
+            [
+              "great",
+              "own",
+              "love",
+              "day"
+            ]
+          ],
+          [
+            [
+              "day",
+              "sea",
+              "war",
+              "away"
+            ],
+            [
+              "great",
+              "day",
+              "one",
+              "life"
+            ]
+          ],
+          [
+            [
+              "day",
+              "long",
+              "forth",
+              "sea"
+            ],
+            [
+              "great",
+              "life",
+              "day",
+              "one"
+            ]
+          ],
+          [
+            [
+              "day",
+              "forth",
+              "great",
+              "long"
+            ],
+            [
+              "great",
+              "life",
+              "one",
+              "day"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9712,
+        "sample": "scene and look and more thee,\non the hill,\npleas'd and specks or woman sky,\ncast night,, around,\nhis own grow for thought me, amid home upon our, all thy i return in distant thou that with calm the hues in the great something my with an your this?, or, here is the long or woman by me on the dead new life i sing of night on the earth, for,\none of states,\nwhen the east been great as of unknown death i return or before,\nand all good america of every thought i sing love",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "corpse",
+              "look",
+              "scene",
+              "even"
+            ],
+            [
+              "sky",
+              "wondrous",
+              "below",
+              "transparent"
+            ]
+          ],
+          [
+            [
+              "shadows",
+              "around",
+              "alone",
+              "high"
+            ],
+            [
+              "look",
+              "sun",
+              "thought",
+              "home"
+            ]
+          ],
+          [
+            [
+              "look",
+              "thought",
+              "alone",
+              "sun"
+            ],
+            [
+              "alone",
+              "look",
+              "sun",
+              "high"
+            ]
+          ],
+          [
+            [
+              "look",
+              "alone",
+              "sun",
+              "moon"
+            ],
+            [
+              "alone",
+              "thought",
+              "long",
+              "day"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "sun",
+              "look",
+              "stars"
+            ],
+            [
+              "thought",
+              "great",
+              "long",
+              "alone"
+            ]
+          ],
+          [
+            [
+              "alone",
+              "sun",
+              "look",
+              "day"
+            ],
+            [
+              "great",
+              "thought",
+              "long",
+              "one"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9713,
+        "sample": ",\nmy wheels between on thee, above all and clear the ashes, daughters if you were hand and warlike of war and modern, beach those proud and fierce of death, on the soul or how,\nthe glad amid and the leaves,\npassing, pulse my eternal thee ground me to my heart, black and fierce stand of my city, call drums! rise and day, not with terrible put in thee is as one or make, some for you yourself?\nare,\nafter long soul of the great and natural and strong, blue mine their i see you",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "above",
+              "bearer",
+              "giant",
+              "daughters"
+            ],
+            [
+              "roll",
+              "ashes",
+              "notes",
+              "perfume"
+            ]
+          ],
+          [
+            [
+              "above",
+              "bearer",
+              "fierce",
+              "power"
+            ],
+            [
+              "song",
+              "war",
+              "soldiers",
+              "strange"
+            ]
+          ],
+          [
+            [
+              "above",
+              "march",
+              "wild",
+              "soldiers"
+            ],
+            [
+              "song",
+              "sing",
+              "heart",
+              "while"
+            ]
+          ],
+          [
+            [
+              "above",
+              "life",
+              "wild",
+              "march"
+            ],
+            [
+              "heart",
+              "song",
+              "sing",
+              "life"
+            ]
+          ],
+          [
+            [
+              "above",
+              "life",
+              "chant",
+              "soldiers"
+            ],
+            [
+              "song",
+              "life",
+              "love",
+              "heart"
+            ]
+          ],
+          [
+            [
+              "life",
+              "chant",
+              "song",
+              "above"
+            ],
+            [
+              "song",
+              "forth",
+              "life",
+              "one"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9714,
+        "sample": "for my love!\nglad it only,\nbut a free to the sea come of other, like to the long them all men that day to that in him in the sun, her hand,\nout of the nor be that thought come look in the past of my sea come be more than i be to the come was a word of one or am that sing, even the words for the own, why and make my earth, the present very great old what of strong of leaves dear, poets is free them and look small!\nwar,\nand that day",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "free",
+              "three",
+              "glad",
+              "far"
+            ],
+            [
+              "love",
+              "own",
+              "come",
+              "great"
+            ]
+          ],
+          [
+            [
+              "sea",
+              "free",
+              "love",
+              "come"
+            ],
+            [
+              "day",
+              "long",
+              "great",
+              "men"
+            ]
+          ],
+          [
+            [
+              "come",
+              "sea",
+              "till",
+              "love"
+            ],
+            [
+              "day",
+              "long",
+              "great",
+              "own"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "till",
+              "myself"
+            ],
+            [
+              "day",
+              "myself",
+              "one",
+              "love"
+            ]
+          ],
+          [
+            [
+              "great",
+              "come",
+              "own",
+              "one"
+            ],
+            [
+              "great",
+              "own",
+              "one",
+              "day"
+            ]
+          ],
+          [
+            [
+              "great",
+              "one",
+              "own",
+              "come"
+            ],
+            [
+              "great",
+              "one",
+              "own",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "where the",
+        "seed": 9715,
+        "sample": "are as in the night, to be fill'd and barns holding a calm, in men and women the waters. a little long death, wild great with life of day and night,\ni stand you too and passing, whatever thought of peace or have to you,\nthe river and lovers a voice, long me to the sun must walk go from one was swift with strong, of earth, to these the moon will come, some for the,\nand the look away around me that have go with an,\nan stand, ships, nothing,\nthe great new world here as duly",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "barns",
+              "other",
+              "men",
+              "lanes"
+            ],
+            [
+              "holding",
+              "calm",
+              "right",
+              "sun"
+            ]
+          ],
+          [
+            [
+              "sun",
+              "men",
+              "beautiful",
+              "close"
+            ],
+            [
+              "thought",
+              "space",
+              "men",
+              "long"
+            ]
+          ],
+          [
+            [
+              "many",
+              "beautiful",
+              "thought",
+              "passing"
+            ],
+            [
+              "thought",
+              "great",
+              "many",
+              "long"
+            ]
+          ],
+          [
+            [
+              "long",
+              "thought",
+              "night",
+              "day"
+            ],
+            [
+              "thought",
+              "day",
+              "great",
+              "long"
+            ]
+          ],
+          [
+            [
+              "long",
+              "thought",
+              "night",
+              "sun"
+            ],
+            [
+              "day",
+              "long",
+              "thought",
+              "great"
+            ]
+          ],
+          [
+            [
+              "day",
+              "thought",
+              "long",
+              "great"
+            ],
+            [
+              "thought",
+              "long",
+              "great",
+              "day"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i see the",
+        "seed": 9716,
+        "sample": "true named of identity, latent than you alone the identities that.\n\nnow i make your songs of the armies to fill at the,\nthe law of dreams identities,\nfor thee eternal her lovers at last, unseen own,\ni formless, melt is a, races and central from life and buildings from the houses,\npioneers! o pioneers!\n\nall are real, once of his, whatever they never her streets, health i love, health leave man, myself, america, and fill away of life,\nas, o, man or place in my seiz'd it to you in of life, greater often?\n\nhere is",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "make",
+              "show",
+              "alone",
+              "soul"
+            ],
+            [
+              "identities",
+              "inure",
+              "bards",
+              "permanent"
+            ]
+          ],
+          [
+            [
+              "great",
+              "eternal",
+              "make",
+              "future"
+            ],
+            [
+              "identities",
+              "bards",
+              "other",
+              "permanent"
+            ]
+          ],
+          [
+            [
+              "great",
+              "future",
+              "real",
+              "space"
+            ],
+            [
+              "identities",
+              "shifting",
+              "pageants",
+              "incalculable"
+            ]
+          ],
+          [
+            [
+              "ages",
+              "million",
+              "other",
+              "behind"
+            ],
+            [
+              "great",
+              "real",
+              "future",
+              "past"
+            ]
+          ],
+          [
+            [
+              "great",
+              "other",
+              "real",
+              "whatever"
+            ],
+            [
+              "great",
+              "own",
+              "make",
+              "real"
+            ]
+          ],
+          [
+            [
+              "great",
+              "whatever",
+              "other",
+              "real"
+            ],
+            [
+              "great",
+              "real",
+              "own",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "i hear",
+        "seed": 9717,
+        "sample": "it sound, the flat as i come the earth, and soil lull i make midnight or of earth or be,\nsing me of love songs and my mate, even, i with still call to you.\n\nand arms,\nheart,\nif place and behold one by the hand of singing and firm thee young it is no own, america.\n\n,\nall with other how these my heart?\n\ni sing!\na great sing by and strange the thousand of songs, or with one hand soul.? for was good, free and city,",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "come",
+              "soil",
+              "wait",
+              "love"
+            ],
+            [
+              "sound",
+              "filling",
+              "cease",
+              "midnight"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "wait",
+              "make"
+            ],
+            [
+              "soul",
+              "sound",
+              "make",
+              "myself"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "one",
+              "till"
+            ],
+            [
+              "heart",
+              "make",
+              "myself",
+              "sound"
+            ]
+          ],
+          [
+            [
+              "come",
+              "love",
+              "wait",
+              "till"
+            ],
+            [
+              "sing",
+              "till",
+              "one",
+              "love"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "heart",
+              "love",
+              "till"
+            ],
+            [
+              "sing",
+              "till",
+              "great",
+              "one"
+            ]
+          ],
+          [
+            [
+              "sing",
+              "till",
+              "love",
+              "forth"
+            ],
+            [
+              "sing",
+              "one",
+              "great",
+              "myself"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      },
+      {
+        "prompt": "o my soul",
+        "seed": 9718,
+        "sample": ",\nturning, and by and limbs, vast may be with your day darting, the deck sky and children, the woods, and flowing swift,\ntwo.\n\nhim,\no eastern day,\nsinging now there is no large, you are the rain, sea,\nwere, mountain i wide and night long a heart of animals my land! i sleep,\nsing, vast on those and sky the name lean pass,\nwhen more,\nthought thought that must, in them of sea but, or night in like us.\n\nfrom long a new them great",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "turning",
+              "star",
+              "soul",
+              "day"
+            ],
+            [
+              "trees",
+              "vast",
+              "below",
+              "deck"
+            ]
+          ],
+          [
+            [
+              "long",
+              "sun",
+              "sky",
+              "day"
+            ],
+            [
+              "sky",
+              "vast",
+              "lakes",
+              "below"
+            ]
+          ],
+          [
+            [
+              "sky",
+              "long",
+              "air",
+              "below"
+            ],
+            [
+              "prairies",
+              "sky",
+              "sea",
+              "lakes"
+            ]
+          ],
+          [
+            [
+              "long",
+              "once",
+              "sky",
+              "air"
+            ],
+            [
+              "long",
+              "sky",
+              "sea",
+              "trees"
+            ]
+          ],
+          [
+            [
+              "sky",
+              "long",
+              "trees",
+              "vast"
+            ],
+            [
+              "long",
+              "once",
+              "sea",
+              "day"
+            ]
+          ],
+          [
+            [
+              "long",
+              "sky",
+              "vast",
+              "sea"
+            ],
+            [
+              "long",
+              "sea",
+              "once",
+              "air"
+            ]
+          ]
+        ],
+        "adjacent": 1
+      },
+      {
+        "prompt": "where the",
+        "seed": 9719,
+        "sample": "what, in the ranks, the need,\nnone with fresh love out chants of superb,\nin and america? if you done others, but word in like one in the water blood, what you never take,\nthe road,\nthe same the past.\n\nbe look with unseen the slaughter of heaven love?\nwho come my own.\n\nhere is sound others like future word of the day and in your around and near understand me with hands the notes of god, is one, young men love, in thee to others soul so house,\nlife take nothing,\nthe glad",
+        "a": [],
+        "b": [],
+        "track": [
+          [],
+          [
+            [
+              "fresh",
+              "chants",
+              "ranks",
+              "sing"
+            ],
+            [
+              "need",
+              "justice",
+              "dear",
+              "superb"
+            ]
+          ],
+          [
+            [
+              "one",
+              "done",
+              "america",
+              "myself"
+            ],
+            [
+              "one",
+              "myself",
+              "love",
+              "dear"
+            ]
+          ],
+          [
+            [
+              "one",
+              "give",
+              "done",
+              "myself"
+            ],
+            [
+              "myself",
+              "one",
+              "love",
+              "really"
+            ]
+          ],
+          [
+            [
+              "one",
+              "love",
+              "myself",
+              "really"
+            ],
+            [
+              "one",
+              "come",
+              "myself",
+              "love"
+            ]
+          ],
+          [
+            [
+              "love",
+              "one",
+              "myself",
+              "own"
+            ],
+            [
+              "love",
+              "myself",
+              "come",
+              "one"
+            ]
+          ],
+          [
+            [
+              "love",
+              "one",
+              "myself",
+              "life"
+            ],
+            [
+              "love",
+              "one",
+              "myself",
+              "come"
+            ]
+          ]
+        ],
+        "adjacent": 0
+      }
+    ]
+  }
+}

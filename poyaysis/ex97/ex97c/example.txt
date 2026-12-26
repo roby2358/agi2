@@ -1,0 +1,7 @@
+/length 64
+i see the
+the ship and the city,
+/mode split
+the ship and the city,
+/mode mean
+the ship and the city,

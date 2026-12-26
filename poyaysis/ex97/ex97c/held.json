@@ -1,0 +1,36 @@
+{
+  "count": 136,
+  "fresh": 54,
+  "scores": {
+    "off": {
+      "bits": 10.151125232963,
+      "double": 0,
+      "collapsed": 0,
+      "fresh_bits": 12.923282367211801
+    },
+    "mean": {
+      "bits": 10.492274447399026,
+      "double": 0,
+      "collapsed": 0,
+      "fresh_bits": 13.782472981346977
+    },
+    "independent": {
+      "bits": 10.407538405236076,
+      "double": 136,
+      "collapsed": 0,
+      "fresh_bits": 13.56906368997362
+    },
+    "split": {
+      "bits": 10.431402611381868,
+      "double": 136,
+      "collapsed": 0,
+      "fresh_bits": 13.629166135081539
+    },
+    "product": {
+      "bits": 10.719380061416064,
+      "double": 136,
+      "collapsed": 0,
+      "fresh_bits": 14.354442675908407
+    }
+  }
+}
