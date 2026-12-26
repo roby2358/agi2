@@ -1,0 +1,49 @@
+{
+  "proposal_matches": 8156,
+  "changes": {
+    "context": {
+      "flips": 2391,
+      "gained": 1608,
+      "lost": 325,
+      "matches": 9439
+    },
+    "topic": {
+      "flips": 303,
+      "gained": 123,
+      "lost": 109,
+      "matches": 9453
+    },
+    "copy": {
+      "flips": 2457,
+      "gained": 1698,
+      "lost": 543,
+      "matches": 10608
+    }
+  },
+  "discrete": {
+    "n": 12288,
+    "match": 12288,
+    "mean_tv": 3.572716599973453e-16,
+    "max_tv": 1.8609893009954664e-15
+  },
+  "stress": {
+    "n": 2048,
+    "match": 2048,
+    "mean_tv": 3.7433464313304457e-16,
+    "max_tv": 1.6038700146367001e-15
+  },
+  "triples": {
+    "n": 286,
+    "match": 286,
+    "mean_tv": 3.444192903877312e-16,
+    "max_tv": 9.899826743559091e-16
+  },
+  "daughter": {
+    "n": 12288,
+    "match": 10608,
+    "mean_tv": 0.09089970200392077,
+    "max_tv": 0.78188368974171
+  },
+  "changed_after_proposal": 3819,
+  "ordinary_fallbacks": 61
+}

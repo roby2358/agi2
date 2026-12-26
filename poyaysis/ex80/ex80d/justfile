@@ -1,0 +1,21 @@
+sim := env_var_or_default("DAUGHTER_SIM", "../../../../daughter-eim1-simd")
+export OPENBLAS_NUM_THREADS := "1"
+py := "uv run --locked python"
+
+cc-build:
+    mkdir -p build
+    just --justfile "{{sim}}/justfile" transpile
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O2 -mavx2 -ffp-contract=off -I"{{sim}}/build" export.c -lm -o build/export
+    ./build/export > build/constants.tmp && mv build/constants.tmp build/constants.bin
+
+cc-ready:
+    test -s build/constants.bin && test -x build/export || just cc-build
+
+cc-run: cc-ready
+    cd .. && PYTHONPATH=build/deps {{py}} ex80d/measure.py
+
+test: cc-ready
+    {{py}} -m unittest discover -s test
+
+repl: cc-ready
+    ./repl.py
