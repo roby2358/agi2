@@ -1,0 +1,4 @@
+/scores
+/song
+/suppress FF0
+/promote FF1

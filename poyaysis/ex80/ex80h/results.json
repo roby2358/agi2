@@ -1,0 +1,2698 @@
+{
+  "arms": {
+    "intact": {
+      "1": [
+        0.057485033653251826,
+        0.0
+      ],
+      "8": [
+        0.354571716787889,
+        0.018518518518518517
+      ],
+      "32": [
+        0.6952874413201268,
+        0.018518518518518517
+      ],
+      "64": [
+        0.8154186966335891,
+        0.018518518518518517
+      ],
+      "128": [
+        0.8996712022973582,
+        0.018518518518518517
+      ],
+      "256": [
+        0.9589061842373775,
+        0.018518518518518517
+      ]
+    },
+    "no_pointer": {
+      "1": [
+        0.8378134121509123,
+        0.7962962962962963
+      ],
+      "8": [
+        0.9999951043209252,
+        1.0
+      ],
+      "32": [
+        1.0,
+        1.0
+      ],
+      "64": [
+        1.0,
+        1.0
+      ],
+      "128": [
+        1.0,
+        1.0
+      ],
+      "256": [
+        1.0,
+        1.0
+      ]
+    },
+    "pointer0": {
+      "1": [
+        0.08585918487808311,
+        0.0
+      ],
+      "8": [
+        0.47281302778474626,
+        0.018518518518518517
+      ],
+      "32": [
+        0.7904617792220914,
+        0.018518518518518517
+      ],
+      "64": [
+        0.8874554892931108,
+        0.018518518518518517
+      ],
+      "128": [
+        0.9558834056977559,
+        0.018518518518518517
+      ],
+      "256": [
+        0.9921535836402687,
+        0.018518518518518517
+      ]
+    },
+    "decoder0": {
+      "1": [
+        0.060015743097746994,
+        0.0
+      ],
+      "8": [
+        0.361708961651505,
+        0.018518518518518517
+      ],
+      "32": [
+        0.6902255103620478,
+        0.018518518518518517
+      ],
+      "64": [
+        0.8019638507087632,
+        0.018518518518518517
+      ],
+      "128": [
+        0.8847122067978478,
+        0.018518518518518517
+      ],
+      "256": [
+        0.948744878559268,
+        0.018518518518518517
+      ]
+    },
+    "whole0": {
+      "1": [
+        0.08802443912070121,
+        0.0
+      ],
+      "8": [
+        0.4728900515613661,
+        0.018518518518518517
+      ],
+      "32": [
+        0.7751431369331419,
+        0.018518518518518517
+      ],
+      "64": [
+        0.8689223629332486,
+        0.018518518518518517
+      ],
+      "128": [
+        0.9414859706283479,
+        0.018518518518518517
+      ],
+      "256": [
+        0.9868285352398998,
+        0.018518518518518517
+      ]
+    },
+    "pointer1": {
+      "1": [
+        0.09010484707238005,
+        0.0
+      ],
+      "8": [
+        0.4391831792761826,
+        0.037037037037037035
+      ],
+      "32": [
+        0.7590394056869569,
+        0.037037037037037035
+      ],
+      "64": [
+        0.8610890287238916,
+        0.037037037037037035
+      ],
+      "128": [
+        0.9318624820228693,
+        0.037037037037037035
+      ],
+      "256": [
+        0.9778861495443885,
+        0.037037037037037035
+      ]
+    },
+    "decoder1": {
+      "1": [
+        0.05604161583744913,
+        0.0
+      ],
+      "8": [
+        0.3491678780193502,
+        0.018518518518518517
+      ],
+      "32": [
+        0.680890544261114,
+        0.018518518518518517
+      ],
+      "64": [
+        0.7967990895247681,
+        0.018518518518518517
+      ],
+      "128": [
+        0.8824763229277184,
+        0.018518518518518517
+      ],
+      "256": [
+        0.948676470423171,
+        0.018518518518518517
+      ]
+    },
+    "whole1": {
+      "1": [
+        0.08854625679703564,
+        0.0
+      ],
+      "8": [
+        0.4305079806369204,
+        0.037037037037037035
+      ],
+      "32": [
+        0.7403103780668376,
+        0.037037037037037035
+      ],
+      "64": [
+        0.841277540331572,
+        0.037037037037037035
+      ],
+      "128": [
+        0.9173591213026007,
+        0.037037037037037035
+      ],
+      "256": [
+        0.9711232191747461,
+        0.037037037037037035
+      ]
+    }
+  },
+  "rows": [
+    {
+      "end": 207,
+      "cycle": "一年。\n",
+      "observed": 30,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9904291351655549,
+        "original": 0.9768342811795967
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9997882282478276,
+        "original": 0.9985052823518256
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9926167254290773,
+        "original": 0.9811457496459123
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9998226519500456,
+        "original": 0.9987006125779022
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9959385597325218,
+        "original": 0.9890469108418514
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9902007770870319,
+        "original": 0.9766383258700984
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9958838514496582,
+        "original": 0.9890719799349603
+      }
+    },
+    {
+      "end": 131,
+      "cycle": "。一年",
+      "observed": 0,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9802757656075115,
+        "original": 0.9991939902120048
+      },
+      "no_pointer": {
+        "first_greedy": 1,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.99959427511914,
+        "original": 0.9999994802942139
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9851030550744667,
+        "original": 0.9995501029110093
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9996973984025115,
+        "original": 0.999999719067305
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9945429330232423,
+        "original": 0.9999315762420419
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9824866018407937,
+        "original": 0.9993468197640912
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9947925311093396,
+        "original": 0.9999370803275226
+      }
+    },
+    {
+      "end": 169,
+      "cycle": "月兒。\n",
+      "observed": 8,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9897678933270716,
+        "original": 0.9964972036453699
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999685169336932,
+        "original": 0.9999984185597327
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.994354414464802,
+        "original": 0.9983656268697949
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999812694568287,
+        "original": 0.999999183323632
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9974011593924785,
+        "original": 0.9994311831947639
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9905165513767401,
+        "original": 0.9968219036652795
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9975642186344985,
+        "original": 0.9994762828720114
+      }
+    },
+    {
+      "end": 37,
+      "cycle": "一",
+      "observed": 8,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.38478915231222144,
+        "original": 0.7343211668101031
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.646824840288351,
+        "original": 0.9446107956078907
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.3429997001660253,
+        "original": 0.6828964062947955
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5935870526850238,
+        "original": 0.918597503043412
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.49776359559422756,
+        "original": 0.8448394576882681
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.3485169338274937,
+        "original": 0.6878908937854508
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.45534559203066416,
+        "original": 0.8054776606684254
+      }
+    },
+    {
+      "end": 63,
+      "cycle": "永",
+      "observed": 0,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.8736972812071053,
+        "original": 0.9962868340375374
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.95157200504643,
+        "original": 0.9997769547872718
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.8192023628755103,
+        "original": 0.9899433897478039
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9174435907587632,
+        "original": 0.9989998452604316
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9191259543176971,
+        "original": 0.9990701859276312
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.8292681566951462,
+        "original": 0.9911358039842516
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.882451652820767,
+        "original": 0.997229069746585
+      }
+    },
+    {
+      "end": 47,
+      "cycle": "，我呀",
+      "observed": 3,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9955611075396753,
+        "original": 0.9999999423757246
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999170633604497,
+        "original": 0.9999999999995585
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9949099068355189,
+        "original": 0.9999999059332411
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999130460511556,
+        "original": 0.9999999999994268
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9999999691942182,
+        "original": 1.0
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.995054604523589,
+        "original": 0.9999999284270251
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9999999638303614,
+        "original": 1.0
+      }
+    },
+    {
+      "end": 159,
+      "cycle": "。\n月兒",
+      "observed": 2,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9643239531326296,
+        "original": 0.9913605649392484
+      },
+      "no_pointer": {
+        "first_greedy": 2,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999047306299906,
+        "original": 0.9999988699840943
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9786788749023928,
+        "original": 0.9958761610611295
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999395276026783,
+        "original": 0.9999994098986824
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9904580321957912,
+        "original": 0.9988090765947379
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9665442909824544,
+        "original": 0.9921106954251252
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9909696147705888,
+        "original": 0.9988961612345664
+      }
+    },
+    {
+      "end": 48,
+      "cycle": "一",
+      "observed": 84,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.37771659535327307,
+        "original": 0.7165121023130359
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.639647865253224,
+        "original": 0.9364973204759747
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.3299959637073122,
+        "original": 0.6610047976800972
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5770684932368745,
+        "original": 0.9060925121027837
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.4929438612666198,
+        "original": 0.8312342134658969
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.3429048284479861,
+        "original": 0.6701364439710614
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.4523769049621531,
+        "original": 0.7912710462626046
+      }
+    },
+    {
+      "end": 202,
+      "cycle": "早",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.8505699282327877,
+        "original": 0.8056751318390616
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9517183753945199,
+        "original": 0.9218919516295083
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.8286975283278368,
+        "original": 0.7827410991481435
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9383559847648625,
+        "original": 0.9047059615055845
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.8841870412925551,
+        "original": 0.8412657255037004
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.8180087476452242,
+        "original": 0.7717951259976852
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.8536400689054217,
+        "original": 0.807955861578334
+      }
+    },
+    {
+      "end": 104,
+      "cycle": "一",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.7618350553910692,
+        "original": 0.8654380000001931
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.8260802308362746,
+        "original": 0.9441340731984756
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.7477422345334439,
+        "original": 0.8482990597825528
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.8046968488392222,
+        "original": 0.9281074503174616
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.7923415175232776,
+        "original": 0.9023141072337921
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.7495641751198107,
+        "original": 0.8500097498675443
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.7771718594387501,
+        "original": 0.8862964276354175
+      }
+    },
+    {
+      "end": 228,
+      "cycle": "髮",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.6828958080328322,
+        "original": 0.44855404316671854
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9920497427840256,
+        "original": 0.8692261420091432
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.718827117524187,
+        "original": 0.47218153121685136
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9959582970698923,
+        "original": 0.8981292029686444
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.6851312303145318,
+        "original": 0.4718272819770678
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.7740089311554773,
+        "original": 0.5206653912891839
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.7688908437347348,
+        "original": 0.5356570995847005
+      }
+    },
+    {
+      "end": 195,
+      "cycle": "。\n月兒",
+      "observed": 41,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9722241196825419,
+        "original": 0.9662536065544226
+      },
+      "no_pointer": {
+        "first_greedy": 2,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9998899083315212,
+        "original": 0.9998148291878395
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9844492104509261,
+        "original": 0.9804142204681309
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999334501622402,
+        "original": 0.9998847437421525
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9933439179857693,
+        "original": 0.9913757665493752
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9740669185826029,
+        "original": 0.9682626371052258
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9936791993276415,
+        "original": 0.9917360767388564
+      }
+    },
+    {
+      "end": 218,
+      "cycle": "年。\n兩",
+      "observed": 10,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9557787767413051,
+        "original": 0.8960086578893522
+      },
+      "no_pointer": {
+        "first_greedy": 2,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9975425686421296,
+        "original": 0.9812343526475177
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9670808580171852,
+        "original": 0.9117623536226508
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.998284632579594,
+        "original": 0.9845270999587742
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9759052167284213,
+        "original": 0.9264774644276512
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9565619020175965,
+        "original": 0.896863066659626
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9765408262397559,
+        "original": 0.9271913264275042
+      }
+    },
+    {
+      "end": 241,
+      "cycle": "一",
+      "observed": 2,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.371720207538341,
+        "original": 0.13469513999690952
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.6520919180069081,
+        "original": 0.2838807318349269
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.31968690830635027,
+        "original": 0.10776530044848875
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5824169040469946,
+        "original": 0.23021153578279419
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.4939742750161601,
+        "original": 0.19926765416373748
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.33554732805650467,
+        "original": 0.1196719743478275
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.451465041400542,
+        "original": 0.1785892558650246
+      }
+    },
+    {
+      "end": 52,
+      "cycle": "。月兒",
+      "observed": 15,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9947985545561323,
+        "original": 0.9999993701005198
+      },
+      "no_pointer": {
+        "first_greedy": 1,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9979840657559034,
+        "original": 0.9999999913550015
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9986180299503483,
+        "original": 0.9999999834418546
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9992662046614403,
+        "original": 0.9999999994173596
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9990913260685744,
+        "original": 0.9999999967959314
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9950287232138778,
+        "original": 0.9999994507254099
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9991120435742223,
+        "original": 0.9999999970629655
+      }
+    },
+    {
+      "end": 201,
+      "cycle": "一",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.43783438431903043,
+        "original": 0.4025605382207892
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.6392296175562262,
+        "original": 0.587297305109238
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.4011772832615599,
+        "original": 0.3686982125334688
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5867799119479944,
+        "original": 0.5355864991954937
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.5214170789876251,
+        "original": 0.47896695748138884
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.40875109782831154,
+        "original": 0.3763774750845632
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.48652702384741353,
+        "original": 0.4468356808969195
+      }
+    },
+    {
+      "end": 228,
+      "cycle": "晚",
+      "observed": 15,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.7321187350039107,
+        "original": 0.4265150680843366
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7757460431316494,
+        "original": 0.5069596907808707
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.655861382477696,
+        "original": 0.3612871060690359
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.7006734609102465,
+        "original": 0.4311887409024303
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.7948351304952355,
+        "original": 0.4897220838325754
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.6444293803574743,
+        "original": 0.35314266936581096
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.7072781736962821,
+        "original": 0.4052713251174098
+      }
+    },
+    {
+      "end": 90,
+      "cycle": "晚",
+      "observed": 13,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.6827635686651904,
+        "original": 0.9393945602601684
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7362887081702032,
+        "original": 0.9510544070762343
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.6005055826124439,
+        "original": 0.8910427561618843
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.6539531260026186,
+        "original": 0.9077353795400005
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.7591123023681124,
+        "original": 0.969483559897892
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.5837066934022803,
+        "original": 0.8801589333630173
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.6610541315390848,
+        "original": 0.9284338457904767
+      }
+    },
+    {
+      "end": 129,
+      "cycle": "一樣。\n",
+      "observed": 14,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9974082117831604,
+        "original": 0.9999445889137772
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.999864600080731,
+        "original": 0.9999996941935365
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9974578888863475,
+        "original": 0.999950051198395
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9998491694048397,
+        "original": 0.9999996668258888
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9995666019817756,
+        "original": 0.9999976265500691
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9962392395190208,
+        "original": 0.9998940394100436
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9992891257684794,
+        "original": 0.9999943609549473
+      }
+    },
+    {
+      "end": 232,
+      "cycle": "年一年。\n一",
+      "observed": 1,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9996087124932875,
+        "original": 0.9525867440757196
+      },
+      "no_pointer": {
+        "first_greedy": 1,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999945572135778,
+        "original": 0.9893934752770234
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9997533762160773,
+        "original": 0.9593421448039149
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999970576647188,
+        "original": 0.9912993809612328
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9999932672067237,
+        "original": 0.9900526198873004
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9995839995975806,
+        "original": 0.9518064217769213
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9999924937758271,
+        "original": 0.9897458843855328
+      }
+    },
+    {
+      "end": 171,
+      "cycle": "要",
+      "observed": 4,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9576306346866438,
+        "original": 0.9801332473123132
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9643035744338112,
+        "original": 0.9844022856954212
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9752541962841386,
+        "original": 0.9900135659074083
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9801985358781277,
+        "original": 0.9926648045708352
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9713309871152406,
+        "original": 0.9877238966826848
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9462636283912652,
+        "original": 0.9731464264996047
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9625982594332274,
+        "original": 0.9828027206734649
+      }
+    },
+    {
+      "end": 49,
+      "cycle": "聽",
+      "observed": 93,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.727585953348747,
+        "original": 0.9689805737326654
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7880609999484792,
+        "original": 0.985807984289714
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.8353238518052593,
+        "original": 0.9916108098147018
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.8835320419554465,
+        "original": 0.9971254000981891
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9267185979647737,
+        "original": 0.9990519177268162
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.6775450212256935,
+        "original": 0.9513122211044408
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.8974817152181184,
+        "original": 0.9976757635714357
+      }
+    },
+    {
+      "end": 79,
+      "cycle": "晚",
+      "observed": 127,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.6801110759535511,
+        "original": 0.9498271618518059
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7500501449831602,
+        "original": 0.962043514258405
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.5917369351075921,
+        "original": 0.9046214630745041
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.662008494807367,
+        "original": 0.9230161438392765
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.7622955114178842,
+        "original": 0.9764566368997233
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.5737566254585489,
+        "original": 0.894218453803818
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.6576441418057422,
+        "original": 0.9399415992258653
+      }
+    },
+    {
+      "end": 86,
+      "cycle": "可",
+      "observed": 25,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.5345735285639677,
+        "original": 0.7942939532164597
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.6606483868748945,
+        "original": 0.9063583587653568
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.5594892070785011,
+        "original": 0.8201046733309776
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.6897100673724325,
+        "original": 0.9243877094046575
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.5793368509645067,
+        "original": 0.8379287062450134
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.5430820923602409,
+        "original": 0.8025316201528894
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.5883563158502636,
+        "original": 0.8455010873046066
+      }
+    },
+    {
+      "end": 86,
+      "cycle": "一年",
+      "observed": 17,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.8983990034840298,
+        "original": 0.9944538583168091
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9856529616078521,
+        "original": 0.9999668765802849
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.8187158423303035,
+        "original": 0.974452802079415
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9570510420623297,
+        "original": 0.9994184583679421
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9806226382176594,
+        "original": 0.9998623951787904
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.8989859964494296,
+        "original": 0.994594015011721
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9779685067507482,
+        "original": 0.999818557299456
+      }
+    },
+    {
+      "end": 159,
+      "cycle": "一",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.43056214343663646,
+        "original": 0.515530121807168
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.6734872512821979,
+        "original": 0.7716696741489848
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.3809975166551963,
+        "original": 0.4619892549035646
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.6099596568613951,
+        "original": 0.7140777094835811
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.5412194529106671,
+        "original": 0.6339424362939565
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.39731529817602274,
+        "original": 0.476853025280095
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.50263890859364,
+        "original": 0.5918894356008495
+      }
+    },
+    {
+      "end": 57,
+      "cycle": "一",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.37676020667154264,
+        "original": 0.7030373857297407
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.6368650750777787,
+        "original": 0.9294284741004706
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.32519712161849357,
+        "original": 0.6451006162741081
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5695869551687807,
+        "original": 0.8960360650985438
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.5041370337007531,
+        "original": 0.8243124028925526
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.3383396050992863,
+        "original": 0.6543414001310962
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.45840292219247447,
+        "original": 0.7817674653991351
+      }
+    },
+    {
+      "end": 247,
+      "cycle": "一",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.4001203415785868,
+        "original": 0.11350202216011762
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 0.9999999999904166
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.6647968822443743,
+        "original": 0.2166834609472642
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.34342935444072864,
+        "original": 0.08904316170974158
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5924026779432091,
+        "original": 0.1701171768257207
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.5295312272194259,
+        "original": 0.17102567174729422
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.3614504435879837,
+        "original": 0.10026705803157487
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.4847892227820261,
+        "original": 0.1521029680901198
+      }
+    },
+    {
+      "end": 97,
+      "cycle": "晚",
+      "observed": 5,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.680702716051652,
+        "original": 0.9309431420859766
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7404663892127217,
+        "original": 0.9454932384459256
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.5925773364213702,
+        "original": 0.8775641831261329
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.6536440060501267,
+        "original": 0.8982794352966768
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.7590650376548846,
+        "original": 0.9643749110765597
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.5795516178636013,
+        "original": 0.8671341194430815
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.6596088873217153,
+        "original": 0.9192645485460704
+      }
+    },
+    {
+      "end": 172,
+      "cycle": "。一年",
+      "observed": 6,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9855029000816458,
+        "original": 0.9948570504266406
+      },
+      "no_pointer": {
+        "first_greedy": 1,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9997864936733896,
+        "original": 0.999973102406139
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9892972351899963,
+        "original": 0.9965106477874043
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9998453345554869,
+        "original": 0.9999820823212068
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9956497094560648,
+        "original": 0.9989132931853457
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9866465126610023,
+        "original": 0.9953776464301034
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.995682017125342,
+        "original": 0.9989271844766345
+      }
+    },
+    {
+      "end": 241,
+      "cycle": "。\n月兒",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9641875044533703,
+        "original": 0.6063185344260895
+      },
+      "no_pointer": {
+        "first_greedy": 2,
+        "escape": 1.0,
+        "original": 0.9999999956577863
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9998845380892171,
+        "original": 0.8807520294321234
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.978961945906043,
+        "original": 0.656489695001752
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999273659847969,
+        "original": 0.893751703961626
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9907301846991549,
+        "original": 0.7144436838074695
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9664044873978532,
+        "original": 0.6127918727822605
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9912025609572719,
+        "original": 0.7178873290829674
+      }
+    },
+    {
+      "end": 141,
+      "cycle": "一年。\n",
+      "observed": 16,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9864467327150904,
+        "original": 0.9990674008698479
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.99985262535939,
+        "original": 0.9999995384140448
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9892790909034603,
+        "original": 0.9993853338042463
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9998746169088591,
+        "original": 0.9999996552203355
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.989349906839162,
+        "original": 0.9994783498843651
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9858079359860935,
+        "original": 0.9989954317155573
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9889389067430573,
+        "original": 0.999445363187423
+      }
+    },
+    {
+      "end": 147,
+      "cycle": "一年一年一年。\n",
+      "observed": 2,
+      "terminal": false,
+      "intact": {
+        "first_greedy": 4,
+        "escape": 0.999999755178722,
+        "original": 0.999999999996102
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": 4,
+        "escape": 0.9999999803066071,
+        "original": 0.9999999999999017
+      },
+      "decoder0": {
+        "first_greedy": 4,
+        "escape": 0.9999998509397521,
+        "original": 0.9999999999982325
+      },
+      "whole0": {
+        "first_greedy": 6,
+        "escape": 0.9999999899938009,
+        "original": 0.9999999999999647
+      },
+      "pointer1": {
+        "first_greedy": 4,
+        "escape": 0.9999999962879569,
+        "original": 0.9999999999999977
+      },
+      "decoder1": {
+        "first_greedy": 4,
+        "escape": 0.9999997703217168,
+        "original": 0.9999999999966043
+      },
+      "whole1": {
+        "first_greedy": 4,
+        "escape": 0.9999999964484899,
+        "original": 0.999999999999998
+      }
+    },
+    {
+      "end": 58,
+      "cycle": "一",
+      "observed": null,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.36482463362203477,
+        "original": 0.6955333430565012
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.646636671429807,
+        "original": 0.9306530600913009
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.3163734893770287,
+        "original": 0.6386741766067935
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5814508682347007,
+        "original": 0.8980822461633852
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.47835921886540134,
+        "original": 0.8134012308347145
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.3293968565394859,
+        "original": 0.6478727382676983
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.4366048283115499,
+        "original": 0.7711167940868973
+      }
+    },
+    {
+      "end": 39,
+      "cycle": "啊。娘",
+      "observed": 11,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9329191580564163,
+        "original": 0.9995641383341043
+      },
+      "no_pointer": {
+        "first_greedy": 2,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9920720898998441,
+        "original": 0.9999999432045473
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9581967409867992,
+        "original": 0.9998740830636419
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9934301123277611,
+        "original": 0.9999999645701766
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9955163084374643,
+        "original": 0.9999999218810569
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9416948392821616,
+        "original": 0.9997088545556888
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.995395452717584,
+        "original": 0.9999999133108839
+      }
+    },
+    {
+      "end": 224,
+      "cycle": "了嗎？我唱",
+      "observed": 8,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9907340524394722,
+        "original": 0.9088213437963237
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9992011533938864,
+        "original": 0.9751803530795198
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9931625238458183,
+        "original": 0.9207264023685314
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9994327978707367,
+        "original": 0.9789601164767332
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9995384327761742,
+        "original": 0.9793358246109106
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9939739162159356,
+        "original": 0.9245457428041398
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9996754083673468,
+        "original": 0.9821733189694399
+      }
+    },
+    {
+      "end": 56,
+      "cycle": "一",
+      "observed": 22,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.3663904777248087,
+        "original": 0.6993451008723748
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.6513605124133075,
+        "original": 0.9331851886895484
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.3257939949023787,
+        "original": 0.646902373403502
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.5956668923530523,
+        "original": 0.9036019338997437
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.4778008108706687,
+        "original": 0.8158023079052712
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.33658831189164196,
+        "original": 0.6549096980737446
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.4417956920810776,
+        "original": 0.7761316091876163
+      }
+    },
+    {
+      "end": 91,
+      "cycle": "晚",
+      "observed": 13,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.7883459432871802,
+        "original": 0.9588669889389785
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7823010404267265,
+        "original": 0.9588844370934914
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.7252232965060557,
+        "original": 0.9240441173220628
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.7143002367096236,
+        "original": 0.9227767577856354
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.832553718334896,
+        "original": 0.9783292334128104
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.7175237863498716,
+        "original": 0.9176275196371513
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.7607976848633299,
+        "original": 0.948675036010405
+      }
+    },
+    {
+      "end": 84,
+      "cycle": "一絲",
+      "observed": 3,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9869672234360014,
+        "original": 0.9999344816593025
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9997554472077843,
+        "original": 0.9999999954760201
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9799253504200386,
+        "original": 0.9998680804933238
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9995401759491882,
+        "original": 0.9999999882890431
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9946616536612289,
+        "original": 0.9999874953109508
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9863626441475983,
+        "original": 0.9999236494910131
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9942911266988512,
+        "original": 0.9999846916186277
+      }
+    },
+    {
+      "end": 170,
+      "cycle": "呀。我",
+      "observed": 13,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.957618364831655,
+        "original": 0.9807055254058868
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9928023136346662,
+        "original": 0.9982447988375355
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9658110323199139,
+        "original": 0.9852330006984358
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9942587657297081,
+        "original": 0.9986758174419641
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9982964064596233,
+        "original": 0.9997394385097459
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9684893233639208,
+        "original": 0.9868286689628029
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.998791716992701,
+        "original": 0.9998324158054765
+      }
+    },
+    {
+      "end": 163,
+      "cycle": "晚",
+      "observed": 37,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.7999519860362923,
+        "original": 0.8686754701893733
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7747972222828879,
+        "original": 0.8539426912257883
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.7432836543401257,
+        "original": 0.8156256183908606
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.7059063722097199,
+        "original": 0.7907827668332665
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.835391493852207,
+        "original": 0.9028062591641053
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.7358942901631305,
+        "original": 0.807447933895463
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.7681938643621332,
+        "original": 0.843957003948432
+      }
+    },
+    {
+      "end": 202,
+      "cycle": "晚",
+      "observed": 15,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.903254753036732,
+        "original": 0.8812210892067711
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.849251380368627,
+        "original": 0.8142571401541734
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.8688601383070557,
+        "original": 0.8459443320190132
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.7958160266202565,
+        "original": 0.759463777624905
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.915040861240519,
+        "original": 0.8902638829092484
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.8673307395225736,
+        "original": 0.8451729699138625
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.8749970514156692,
+        "original": 0.8484196738717062
+      }
+    },
+    {
+      "end": 101,
+      "cycle": "唱。我",
+      "observed": 24,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9758107950556385,
+        "original": 0.9995834854339634
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9936611157209816,
+        "original": 0.9999834664747507
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9856596437188583,
+        "original": 0.999869088725774
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9969136906305447,
+        "original": 0.9999967850415811
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9939988956551874,
+        "original": 0.9999831913661484
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9821124235026771,
+        "original": 0.9997872973537326
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9962047099407171,
+        "original": 0.9999940323222236
+      }
+    },
+    {
+      "end": 100,
+      "cycle": "我要",
+      "observed": 43,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9867391148714331,
+        "original": 0.9999531141403398
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9954624117549453,
+        "original": 0.999998590747119
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.991657650311757,
+        "original": 0.9999830748670292
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9973510927698479,
+        "original": 0.9999995848960621
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9970424997689291,
+        "original": 0.9999988448549316
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9899734644793642,
+        "original": 0.9999733609619779
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9980550165612943,
+        "original": 0.9999995150606669
+      }
+    },
+    {
+      "end": 164,
+      "cycle": "唱。我",
+      "observed": 30,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9775920660511104,
+        "original": 0.99307045311649
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9952279567629707,
+        "original": 0.9991770397881504
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9873163987092182,
+        "original": 0.9967358105583392
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9978591599876506,
+        "original": 0.9997172844595476
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9948905822921835,
+        "original": 0.9990656007402975
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9836433438812472,
+        "original": 0.9954589815234522
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9968421043786047,
+        "original": 0.9995121085878854
+      }
+    },
+    {
+      "end": 165,
+      "cycle": "做",
+      "observed": 9,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9090836339430686,
+        "original": 0.945185914188723
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9736699894829374,
+        "original": 0.9901767346910946
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9222279868436484,
+        "original": 0.955999288009231
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9823612980279467,
+        "original": 0.9943764128140188
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9428015860699588,
+        "original": 0.9694611884571688
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9046658914633953,
+        "original": 0.9414733363647466
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9392563324894085,
+        "original": 0.9668177091613218
+      }
+    },
+    {
+      "end": 244,
+      "cycle": "一年一年。\n",
+      "observed": 8,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.999107359760385,
+        "original": 0.7768599175488338
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 0.9999999996427932
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999874930374921,
+        "original": 0.8903873394164836
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.999465643549182,
+        "original": 0.7937785979210106
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999933818806462,
+        "original": 0.9003942098790235
+      },
+      "pointer1": {
+        "first_greedy": 2,
+        "escape": 0.9999869542655183,
+        "original": 0.9074786466494971
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9990636209013798,
+        "original": 0.7752662304098152
+      },
+      "whole1": {
+        "first_greedy": 2,
+        "escape": 0.9999857435012934,
+        "original": 0.9059614405630718
+      }
+    },
+    {
+      "end": 95,
+      "cycle": "兒。玉",
+      "observed": 11,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9970575165316443,
+        "original": 0.9999934355912866
+      },
+      "no_pointer": {
+        "first_greedy": 2,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999673220767509,
+        "original": 0.9999999999097573
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9994501693236966,
+        "original": 0.9999998637392676
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999963375355639,
+        "original": 0.9999999999994571
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9997710008314206,
+        "original": 0.999999987521732
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9979073582792283,
+        "original": 0.9999971758229537
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9998468315091203,
+        "original": 0.9999999956190634
+      }
+    },
+    {
+      "end": 164,
+      "cycle": "一年。\n一年",
+      "observed": 8,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9994839300727905,
+        "original": 0.9999631338919227
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999975011604219,
+        "original": 0.9999999676386124
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9997206755297974,
+        "original": 0.9999835218896401
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999989039320112,
+        "original": 0.9999999887093449
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9999932032663583,
+        "original": 0.9999999118644458
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9994573425484274,
+        "original": 0.9999606980814735
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9999924019570527,
+        "original": 0.9999998988459403
+      }
+    },
+    {
+      "end": 40,
+      "cycle": "，我呀",
+      "observed": 0,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9956929653323628,
+        "original": 0.9999999664043682
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9999210566519107,
+        "original": 0.9999999999998241
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9949529832245901,
+        "original": 0.9999999427493195
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9999142695746925,
+        "original": 0.99999999999976
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9999999963194114,
+        "original": 1.0
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9954877598320313,
+        "original": 0.9999999604572825
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9999999972506731,
+        "original": 1.0
+      }
+    },
+    {
+      "end": 127,
+      "cycle": "。一年",
+      "observed": 0,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9767555374485758,
+        "original": 0.9992060501477705
+      },
+      "no_pointer": {
+        "first_greedy": 1,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9994840411615342,
+        "original": 0.999999551544032
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9832337867581723,
+        "original": 0.9995806773708603
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9996390665858687,
+        "original": 0.9999997742861113
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9932064616451611,
+        "original": 0.9999346567350776
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.978844550552307,
+        "original": 0.9993363388605249
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9934288400320205,
+        "original": 0.9999380804325068
+      }
+    },
+    {
+      "end": 81,
+      "cycle": "聽",
+      "observed": 118,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.7724371717796663,
+        "original": 0.9564501054028589
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.826598366608094,
+        "original": 0.9779615464713143
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.8617551331557709,
+        "original": 0.9856349992903497
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.9061749167906122,
+        "original": 0.994422274517766
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9445307535350727,
+        "original": 0.9979705015268372
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.7327684309907475,
+        "original": 0.9366085779771002
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.9228682202842099,
+        "original": 0.9956752481713972
+      }
+    },
+    {
+      "end": 82,
+      "cycle": "晚",
+      "observed": 50,
+      "terminal": true,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.7378467498241111,
+        "original": 0.9565357232094632
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.7810583635816488,
+        "original": 0.9648205463633689
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.6699951024064243,
+        "original": 0.919470801443363
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.7165775480707619,
+        "original": 0.9325192178551577
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.7891720780004731,
+        "original": 0.9776211146520493
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.6545864088439406,
+        "original": 0.9106215044153896
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.7034361549934316,
+        "original": 0.9451893838999826
+      }
+    },
+    {
+      "end": 193,
+      "cycle": "一春",
+      "observed": 8,
+      "terminal": false,
+      "intact": {
+        "first_greedy": null,
+        "escape": 0.9952967427836203,
+        "original": 0.9946251809969038
+      },
+      "no_pointer": {
+        "first_greedy": 0,
+        "escape": 1.0,
+        "original": 1.0
+      },
+      "pointer0": {
+        "first_greedy": null,
+        "escape": 0.9998298088941143,
+        "original": 0.9997872660808788
+      },
+      "decoder0": {
+        "first_greedy": null,
+        "escape": 0.9960046550365469,
+        "original": 0.9953943146371952
+      },
+      "whole0": {
+        "first_greedy": null,
+        "escape": 0.999866820863839,
+        "original": 0.9998314355892594
+      },
+      "pointer1": {
+        "first_greedy": null,
+        "escape": 0.9991945298085895,
+        "original": 0.9990419293126936
+      },
+      "decoder1": {
+        "first_greedy": null,
+        "escape": 0.9952466153306799,
+        "original": 0.9945503072749536
+      },
+      "whole1": {
+        "first_greedy": null,
+        "escape": 0.999190477118519,
+        "original": 0.9990332933466561
+      }
+    }
+  ]
+}

@@ -1,0 +1,986 @@
+{
+  "off": {
+    "stats": {
+      "words": 1883,
+      "known_pct": 100.0,
+      "words_per_line": 13.167832167832168,
+      "pairs": 123,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 105,
+      "cosine": 0.20131666249170416,
+      "shuffled_mean": 0.19067496920066454,
+      "shuffled95": 0.19854580003141956,
+      "heads": 0.0,
+      "tv": 0.0,
+      "copy": 0.014027273618072893,
+      "clipped": 0.0,
+      "silent": 1920,
+      "adjacent": 11,
+      "gap": 0.010641693291039617
+    },
+    "rows": [
+      {
+        "seed": 9700,
+        "prompt": "i see the",
+        "sample": "beautiful heroes will more play, the diseas'd pass with it,\nhad now bright whale hill, aches, eras all the list under the wheel and days only that she have to ensemble i sing.\n\ndo you here of persons,\nthe world?\nas as as as as this? are from that long is as and scream friends! next common long trees in the dark peaceful,\nwhen the, he might across the efflux of the glad,\nthe world to die thought they,\nthis face with passions of sand,\nthe strange,\nand that these!\nof roses sweet,",
+        "hits": [],
+        "adjacent": 4
+      },
+      {
+        "seed": 9701,
+        "prompt": "i hear",
+        "sample": "songs to hear the shape, war, lost and sounding, foot open?\n\nknow or nothing, accepting see a transparent lines here you! for it the pacific, i too the song, illinois, loftier soon heard,\non the other, bold think it is this and life. and who of the maker growths globe depart, o spread of female that loves them and ice,\nrace well war, your name of my strange solitary the cause or i, after the heart,\ncomrade i am and daring, in them i see the great companions o,\nwho i might",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9702,
+        "prompt": "o my soul",
+        "sample": ",\nfar from thy, cut just as much as green and for well how they are to haste, ears, lusty, beneath i pass i escape from the fleet, my till the perfume and over of snow yet,\nwhat any one of night, to themselves!\nhe what rhyme, the foremost air,\nsoldier the pride and texas and i am the all we and solid prove where the the strong, also,\nvenerable you and close, bards of home and while thee,\nall we send, nor the likes of old, accepting roots call after you or",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9703,
+        "prompt": "where the",
+        "sample": "old, far thee seems entrance or ferry public to meet the mad passing graves,\nthe black that wind, sign than axe,\nthe fields, but\nwho who they find!\nand many a stopping common.\n\nthe you hither,\ni swear to both too comes from thee, i try to remain,\nin masse, all manhattan rocks drawn child, the trains of battle standing, faces of the battles, except deeper yet, leaving we look to give, aspiration!\nand horses sentiment burst through the aspiration poet have no rattle beside the mother's globe,\nno, the tremulous build",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9704,
+        "prompt": "i see the",
+        "sample": "may there and female little soul for your lovers, i the ones, is to?\nwhere whose well were silence, the throat, of whom i turn to this that they look in their many a many a more in sight the globe i possess'd of veterans an i am i accept while its land eastward central in all to the and not!\nwhat that they have the little and answers the rocks native. and fell go as with joy and female, weave, cities, moved to hear old white as in china, clean our,\nthe most",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9705,
+        "prompt": "i hear",
+        "sample": "lonesome the scent of the sunset in a man and mediaeval what good what are you pennants one and savage off for the hair, manly flowing and however what is them for good,\nhere folds short mankind our eastern,\ngather'd to gain belt it flames, watch,\ni stand at the that he i saw the ship there eternal their gain, the huge night.\n\nthou no meaning, father pause follow.\n\nyou would not, not certain,\nbathing work,\nthe varied that which and yon bed firm sea present heavy somewhere ships of the railroads, confronting stars of",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9706,
+        "prompt": "o my soul",
+        "sample": "to more than to crossing the garden mark time in many immortal.\n\nthis do,\nthe first of your present i pass the night,\nthrough and they look and hands sat come to the thy why and rings battle end.\n\nof the air so tree, dwelling, where the wonder, mercy who of male white, vines, away it well lay the naked,\nthe clouds therefore return to know the out of thy of young of hands, the broken, or sound, dress with the all others and perfumes, the manly dead arctic where the place,\nthis not what color'd to day, the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9707,
+        "prompt": "where the",
+        "sample": "whither not see it in that shall to say the hand,\nhere the waves and well face is whirling the young love,\nlooking in ever upon ever sleeping, i give so long and pass from the poverty only,\ni too long their show, every and full mother, silent,, but i smell upon him and golden i call triumphs death and slaughter sorrowful it, studying you are lands of houses o of a young whatever, deep, inventors with thee sullen, literat, give me the best see the last god of the twenty children, the eastern",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9708,
+        "prompt": "i see the",
+        "sample": "return to body and,\nand employments, ages yellow yearning and for your head, satisfied, years, yourself naked,\nworkmen\nfor what said of the truths of the road eras lay persons his sea to you, obedient and power, welcoming.\n\nthe my left among him.\n\nwhat can tell it islands, retreat new by the woods,!\nit is not a moment.\n\nand grand first my lover be i will be we are not there?\nshall of you my cities as you love?\nare glad blows in company of a well aloft as any thing aloft solitary spots whose can",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9709,
+        "prompt": "i hear",
+        "sample": "old, politics, is my hands to no, on the, turning,\nyour singer, can not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the known,\nformless i feel,\nthe great,\nby,\nthe deeds take, the invisible the name me these, shall i sought is ready, calm and far fall, else, and songs? the largest sounding, wars, mean i live all the ever divine and ever welcome myself, the great steady his,\nmusing, by dead",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9710,
+        "prompt": "o my soul",
+        "sample": "and iron rich choked lake,\nunderneath the she, as, ever well i except behind life sides than that will in me,\ni caught you bent close with free the fierce, the crowded child no more or on you bell, the rude thou? the heavenly out in motion, the and breast our itself and swift joys of souls after all and bearded, here by thy for after no battle itself all again with small long and engineers europe's upon this thy i as to each thee hides.\n\nwith your own face the singer",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9711,
+        "prompt": "where the",
+        "sample": "strange of hunters chorus of laughter,\nthe one is beautiful, back i charge you women, the healthy, leans in this but a, wild quick longer walk in the could i sought to us, and bequeath to make of immense and look of failures great, it is for my country over the living art, your woolly white to duly waits,\nthe mystic of whom eddies, more than young,\nthe floor, no of his of those judge, begun trust president's moment less, loved some,\nin me.\n\nproud, will, departing comrades,\nno for well i go is the in thee, i see",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9712,
+        "prompt": "i see the",
+        "sample": "scene and certain and more thee,\non the granite rail of the future us, my way brave. and stately house,\nhis own grow for directions me, amid fire,\nthe father,\nto thy finally to sing and thou that draw calm the hues in the woods the west, with an your sinewy, and west,, here is the entrance or woman inside with a day i spread of night, to be?\nwhat is on the hardly vegetables behind the secret of poets, beyond the young world of humanity death i bestow,\nthe corpse, the word eternal america of every live.\n\nsongs of the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9713,
+        "prompt": "i hear",
+        "sample": ",\nmy wheels between on thee, know that only with nature's ashes, daughters put city high and souls of yearning and modern sun beach those,\nof the future.\n\nby where on the for me, how,\nthe wailing amid and the leaves,\nshe now a well.\n\nto be in me to my butcher in the dark north,, marriage of my maine, studying drums! rise and asiatic, not with terrible put in thee is as one or to god's for you a long smile,\nafter on the soul of the great and natural and fame womanhood blue annual their after you",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9714,
+        "prompt": "o my soul",
+        "sample": "for my atlantica's!\nglad it only,\nbut superb free masses of faiths of other, like an write them all men that victory ballads,\nthou! hues in the middle faces comes the march, of asia?\n\nor time, more belongings of my ears,\nsoldier more than all be to the come was a heavy with one or state, to sing, even the hay for the own, why and make my plain the audience very these old what of honey of leaves time, poets is mothers and softly i small!\nwar,\nand that it",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9715,
+        "prompt": "where the",
+        "sample": "are as in the night, to be your and sweeter real, the theme, certain,\npass'd and feel the long welcome the something wild patient religious! come. tie broad and you curling and carry, whatever mocking, to upon all you gave an cool passage in the door my love more beautiful,\nmust in beauty in the earth!\nlet me with strong, clothed earth, to these name, i will,\nyour for the wafted with the. men and women and divine my voice is an,\nan stand, arts, yearning and then and tears here as duly",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9716,
+        "prompt": "i see the",
+        "sample": "true named of rich silence shine half beautiful,\nthe prison for,\nsunshine and odor equally in range pressing you do not at the,\nthe law of dreams of my,\nfor thee we lands lovers, arm, each owning formless, frivolous by you with hands central from life and buildings sea and not i, all are you wives\nfor i, any, fair her heart, health i love, health meat man, what was growing, i at locks not die.\n\nnow, man or mistress, the murderous it to you in bays as of the western?\n\nhere is",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9717,
+        "prompt": "i hear",
+        "sample": "it in brutes?\nas i come the earth, and naked in the night, midnight or move come,\nor kanada,\nby me as much the songs and interminable every, even, i hear the substance and sleep and flowers arms,\nheart,\nwalking the place and and one by the hand of flesh and firm meat young forever no, the pure, sideways,\nall frame, how these streets,\never, press!\nhence the phantoms by and sweaty the married are of those yourself with one hear in the thought now again the gates, wars and lull,",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9718,
+        "prompt": "o my soul",
+        "sample": ",\nturning, and by and limbs, your may be with your day darting daily time, fifty are children, the brains and urge,\nover the lines.\n\nhim,\no eastern day,\nsinging now there is no modern, pin, and has, absorbing,\nwere war, and the cloud wide and i beget only it is store suddenly my body all men musical work of materials, all on those and ecstatic beyond the or old, of the day,\nwhen flitting from her in that must, in them of raging are, or night in poems us.\n\nfrom long and capitol with these",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9719,
+        "prompt": "where the",
+        "sample": "what, in the ranks, the little street, east and cross out chants of superb,\nin and bards many a many a give me or a others, but sweeter in like rising seas from this, brahma they are a nation in their clock is compact.\n\nnow be understood. have the slaughter of heaven or arguments know the friend, the faint black, vistas of love and future, or of the opera, purple or white near, tinged with hands histories possesses a minute dance where, young men love, in thee!\nfor each so house,\nfarms, take the slender glad",
+        "hits": [],
+        "adjacent": 0
+      }
+    ]
+  },
+  "post": {
+    "stats": {
+      "words": 1879,
+      "known_pct": 100.0,
+      "words_per_line": 12.12258064516129,
+      "pairs": 135,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 115,
+      "cosine": 0.24494277842658482,
+      "shuffled_mean": 0.242162527749499,
+      "shuffled95": 0.2500382989774605,
+      "heads": 1.9494791666666667,
+      "tv": 0.18376058300879475,
+      "copy": 0.01585354480745688,
+      "clipped": 0.0,
+      "silent": 31,
+      "adjacent": 10,
+      "gap": 0.002780250677085816
+    },
+    "rows": [
+      {
+        "seed": 9700,
+        "prompt": "i see the",
+        "sample": "beautiful from his great white,\nout of its other,\nthe port behold now face fields hill, corn, sea all the strong white and out of my face for your have to ensemble i sing.\n\ndo you give grass,\nas a little,\ni know them the mighty stars!\nthousand are from that long is as and scream, bread next common long trees in the dark peaceful,\nwhen the, he might across the strong fresh little life heard the myriads go these,\nthis when the sound before of mountains, strange,\nand that these!\nof red war i",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9701,
+        "prompt": "i hear",
+        "sample": "songs to hear the flag, war, life? the body,\nthey to me?\n\nknow or nothing, me, see a moment o here you! for it the great or time?\nwere, others, love soon heard,\non the living, in think it is this and life. and who of the women best of things, o you of female that, others and time?\nblack well war, your way in the thought,\nmore is full of they are, after the heart,\ncomrade i am and life and forever upon time a trio,\nwho i never",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9702,
+        "prompt": "o my soul",
+        "sample": ",\nfar from herds, cut just as much as much!\nfor their how they make to know what and ten\nits? i pass i bring the fleet, my till the perfume and over of snow yet,\nwhat foam of steamships you! joy the muscular rhyme, the large air blend soldier the pride and orange and i am the right the gale, fire where the the strong, dismay and trials you and close, hair, saluting countenance while thee,\nall or woman's, nor the likes of old, accepting?\n\ncall after you or",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9703,
+        "prompt": "where the",
+        "sample": "old, far thee while well and bloom around the old very war, life graves,\nthe young the wind, come,\nfrom the best shaped in the country and i saw the thy, curious many a,\nsinging one you be a man to sing too comes from thee, i thought, life is for the great and buried span child, the trains adhesiveness i give for,\nforth of the is its have deeper yet your hand of the battle there,\n, even please,\nthe day and flushes together, the book poet have no some are far out like one adhesiveness or hell",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9704,
+        "prompt": "i see the",
+        "sample": "may there and female little comes for your body of plants and ample is to men and women where whose well were for nothing in the centre of whom things and i always that they look in their, i have more in some the globe i stand for thought an i am plants by these nothing!\nmore from these to the and happy, naked that they have the little man except the old forms. and flowing go as with calm and female, another, cities, and woman,\nold white as in time, happy, silently what even",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9705,
+        "prompt": "i hear",
+        "sample": "lonesome the scent of the sunset in a man and with the son,\nthe voice, need to one and perfect and for the hair, press flowing and full to me them for battle,\nhere folds beard, our saw,\nfrom the forth white belt it flames, watch,\ni stand at the that old dropt to clear there to their eyes, the huge night.\n\naround no all, father..\n\nafter you would not, not around,\nbelow the bright,\nplenteous his eyes yet bed and sea trees, water ships of the breast, night stars of",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9706,
+        "prompt": "o my soul",
+        "sample": "to free and the stars?\nyour streets, fresh great as.\n\nthis do,\nthe long winds your present i sing!\nthrough and they look and sun, the thought one thy why and grand battle work with love there so, laughter,\nby the to fill all, all i sitting, and white, vines, away it well lay the earth, the clouds therefore return to it never too of young of hands, the vessel, or sound, soil with the all other and mighty myself to all with myself arm,\nthis not what color'd to day, the",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9707,
+        "prompt": "where the",
+        "sample": "whither not see it in that shall to touch know hand,\nremember the waves and well face is whirling the place.\n\nlooking one ever upon ever sleeping, i saddle so long and pass from the poverty only,\ni too long their but, every till of fulness of love, one there from the upon him and to settle,\nand in death and know back place, songs.\n\nwhat i also o of a young whatever, deep, one with thee lie with thee as with it has see back! tears,\nthe gate children, the mother",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9708,
+        "prompt": "i see the",
+        "sample": "return to other,\nand sun, ages yellow yearning and for your strong satisfied, in the sea countless sleep.\n\nlong and near,\nthe sound of work not as satisfied i know that a shape know little and power, we.\n\nthe night and among him.\n\nwhat can so else and sleep, and each by the nothing to be it a moment.\n\nand grand men my lover be i will go we are not there?\ncome.\n\nthe my cities as you love?\nare your dead myself, never.\n\nhouse i stand myself and melt whose can",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9709,
+        "prompt": "i hear",
+        "sample": "old, large and hear the thee,\nto,\nthe floor on the one in the whole and vista come can not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the city,\nman i feel,\nthe great,\nby,\nthe same take, the dancers death,\nthe clean these, none.\n\ndear they are.\n\nwe the past and fall young else, and songs? the war, see after the war live all the ever divine and cross the singers of life and an steady his own,\ni and near,",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9710,
+        "prompt": "o my soul",
+        "sample": "and is calm choked, the soul and gone, o, as, of the well i stand in the life low i like,\nsinging the storm,\nhave one close with joy the fierce, the sick child no more or on you bell, the rude thou? the old out in motion, the and breast our ships,\nswift year of human face singing and and that have no,\nwaves,\nno battle,\nsaw death and small long tears of the streets of cities, thy i as to each thee life.\n\nwithin with the all see the place",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9711,
+        "prompt": "where the",
+        "sample": "strange of war chorus of men day now is beautiful, back i charge you women, the real death,\nthe themes but a, wild quick in from the great could i sought to follow out,\nsee, and look see and look of women loved long for my own over the body, art lovers your own one to go waits,\nthe great of space eddies, more than young march my life that like this, far in the sun of the world loved see,\nin other proud, will, well will,\nno man whoever you are him go is the great but now i see",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9712,
+        "prompt": "i see the",
+        "sample": "scene and look and more thee,\non the hill rail of the future us, my way i resume night, stately house,\nhis own own dear love me,, fire,\nthe great soldiers thy i raise the clearing thou that with calm the hues in the great the road.\n\nfor your life or through, men, every thing life, by me on the dead of france night, at?\nwhat is on the earth, for,\nfallen of states,\nwhen the done been women,\nwhile we take my life or pride,\nand all good america itself,\nand live.\n\nsongs love",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9713,
+        "prompt": "i hear",
+        "sample": ",\nmy wheels between on thee, know that only with nature's hand,\nthe following if you were better myself.\n\nof yearning lessons of sun of the dead,\nof the living, and sleep corpse,\ni swear i but,\nthe body of books really,\ndone, pulse my mate thee in me to my own it.\n\none by night, of my utterly yet utterly drums! rise and day, not with terrible put in thee is as dead,\nthe spirit, some for you yourself?\nsmile,\nafter another we are not you to it.\n\nand cries womanhood blue mine their understand you",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9714,
+        "prompt": "o my soul",
+        "sample": "for my love!\nglad it only,\nbut one free to the sea come of other, like to the close them all men that day to that in perfect in the sun faces comes the march, of one's mother own dear look in the past rapt ears,\nbe more than i be to the come was a word of one free, way with yourself that fill the comrade own, why and make my earth, the present very great old what of strong of leaves dear, poets is holding them and look small!\nwar,\nand that day",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9715,
+        "prompt": "where the",
+        "sample": "are as in the night, to be fill'd and bards holding a calm, in men and women pass'd and cool of some long something wild great with life of war, the peace and you million and carry, whatever shall, to upon all you alone, cool and lovers a voice, long me to the sun must walk go from that every, whoever you are, equal of itself, to these the moon will come, some for the wafted with the death around me that have go with an,\nan stand, two little face and then and tears here as duly",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9716,
+        "prompt": "i see the",
+        "sample": "true named of your silence yourself than you! i walk the mystical borne in the court interminable.\n\nmerely to its at the,\nthe law of earth of my,\nfor thee eternal lands lovers at last, broad own owning formless, frivolous by you with hands, the divine life and buildings sea and not i, good to sing, once of his, many myself a chant and flow health i love, let not man, what was great,\ni sound of the laws air as, o, man or mistress, the murderous it to you in bays as of the future?\n\nhere is",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9717,
+        "prompt": "i hear",
+        "sample": "it sound, the flat as i come the earth, and soil lull i stand, animals, once or be,\nforty me of men and women songs alone my old, even, i have so! thou brave and arms,\nheart,\ngone place and arms one by the home round, high or know young forever no own, animals, however bed, how these streets,\nbehold, press!\na great bad, i and look the thousand of songs, or with one he he he comes from the ground good, nothing and lull,",
+        "hits": [],
+        "adjacent": 2
+      },
+      {
+        "seed": 9718,
+        "prompt": "o my soul",
+        "sample": ",\nturning, and by and limbs, vast may be with your day darting, the deck sky and children, the brains and urge,\ninvisible hast sad realities,\no eastern day,\nsinging life,\nthere is no strong, you are the products, absorbing,\ndwellers in our cloud wide and shade, the insane it is store suddenly my spirit all men calm, then do you human on those and ecstatic the name lean enough,\nwhen more life, thought thought that must, even of gifts but, or night in full us.\n\nevery one do you myself, greater and",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9719,
+        "prompt": "where the",
+        "sample": "what, in the ranks, the need,\nnone with fresh old woman's chants of eld,\nin and bards bearing of all the give me or a others seeds,\nsome like one in the water blood, brahma they are a single in their clock is compact.\n\nnow be not give you make slaughter of heaven love?\nwho come my own.\n\nhere is vistas of old future, or of the man's go in one and near, ate mothers screams histories, young god, is one, ponder love, in thee to others each so house,\nlife take the face nor the",
+        "hits": [],
+        "adjacent": 0
+      }
+    ]
+  },
+  "mean": {
+    "stats": {
+      "words": 1889,
+      "known_pct": 100.0,
+      "words_per_line": 13.68840579710145,
+      "pairs": 118,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 97,
+      "cosine": 0.21927711429511104,
+      "shuffled_mean": 0.20766450913691475,
+      "shuffled95": 0.21536196813119404,
+      "heads": 0.9838541666666667,
+      "tv": 0.07280646667835147,
+      "copy": 0.022589567055638325,
+      "clipped": 0.0,
+      "silent": 31,
+      "adjacent": 11,
+      "gap": 0.011612605158196287
+    },
+    "rows": [
+      {
+        "seed": 9700,
+        "prompt": "i see the",
+        "sample": "beautiful heroes will more play, the diseas'd pass with it,\nhad now bright, or hill, aches with you,\ni list under the wheel and days only that, have to ensemble i sing.\n\ndo you here of persons,\nthe world?\nas as as with friendship, seated and from that long is as and scream, bread next common long trees in the dark peaceful,\nwhen the, he might across the strong and you would heard the pride thought these,\nthis when the with passions of sand,\nthe strange,\nand that these!\nof roses sweet,",
+        "hits": [],
+        "adjacent": 2
+      },
+      {
+        "seed": 9701,
+        "prompt": "i hear",
+        "sample": "songs to hear the shape, war, lost and battle, advance open?\n\nknow or nothing, accepting the circling atom,\nhere you! for it the pacific, i too the song, more, loftier soon heard,\non the other, bold think it is this and life. and who of the maker best globe depart, o spread of female that loves them and of herself black well war, your i on the strange solitary the cause or i, after the heart,\nbe i am and daring, in them of the great companions o,\nwho i might",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9702,
+        "prompt": "o my soul",
+        "sample": ",\nfar from herds, cut just as much to merge!\nfor well how they are to merge what and ten\nwith master myself battle,\nwork rising fleet, my till the perfume and over of snow yet,\nwhat to america of heaven whistling!\nhe what rhyme, the foremost air whistling soldier the pride and texas and of young men poor and solid prove where the the strong, also,\nyour you and close, bards of home and while thee,\nall or woman's, nor the likes of old, accepting roots call after you or",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9703,
+        "prompt": "where the",
+        "sample": "old, far thee seems entrance or has public to meet the mad passing graves,\nthe black that wind, sign than axe,\nthe fields, but\nwho who they, yet!\nand many a stopping common.\n\nthe you hither,\ni swear to both too comes from thee, i try to remain,\nin masse, all manhattan rocks drawn child, the trains of battle for,\nshe of the battles and flowing hold yet your and we look to give, aspiration!\nand dead sentiment burst through the aspiration poet have no rattle beside the mother's globe,\nno, the tremulous build",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9704,
+        "prompt": "i see the",
+        "sample": "may there and female little and dark to me in the water the ones, is to?\nwhere whose and form silence, the throat, of whom of the world i whisper the sun.\n\nsit in the past their body, garden heart the globe i possess'd of veterans an i am i accept while its land eastward central say to the and not!\nwhat that you sea!, and no no the rocks native. and fell go as with joy and female, weave, cities, moved to hear old white as in china, clean our,\nthe most",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9705,
+        "prompt": "i hear",
+        "sample": "lonesome the scent of the sunset in a man and mediaeval what good what are you pennants one and savage off for the hair? how flowing and however what is them for good,\nhere folds short mankind our eastern,\ngather'd to through a song flames, watch any more resolute i will no dropt to that there eternal their eyes, the huge night.\n\nby no all, father pause follow.\n\nyou would not, not certain,\nbathing work,\nthe men that which and yon bed firm sea present heavy somewhere ships of the man's, real stars of",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9706,
+        "prompt": "o my soul",
+        "sample": "to more than to crossing the garden mark time in many immortal.\n\nthis do,\nthe first of your present i pass the night,\nthrough and they look and hands sat come to the thy why and rings battle end.\n\nof the war so tree, dwelling in our and death's all i sitting, and white, vines, away it well lay the naked and take therefore return to know the out of thy of young of hands, the broken, or sound, dress with the all other and perfumes, the manly dead arctic where the place,\nthis not what color'd to day, the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9707,
+        "prompt": "where the",
+        "sample": "whither not see it in that shall to touch the hand,\nshall the waves and well face is whirling the young love,\nlooking in ever upon ever sleeping, i saddle, may the church poverty only,\ni too long their show, every and full mother, silent, and i smell upon it be that i call in death and slaughter there is, songs.\n\nwhat i also o of a young whatever, deep, one with thee sullen, o as high the best see the last god of the twenty children, the mother",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9708,
+        "prompt": "i see the",
+        "sample": "return to body and,\nand at every ages yellow yearning and for your head, satisfied, in the best naked,\nworkmen to meet the soldiers of the truths of the road eras lay persons his sea to you, divine and power, we.\n\nthe my left among you could yearning or place is for the the last new by the woods,!\nit is not a moment.\n\nand grand first my does not be i will be we are not there?\nshall.\n\nthe my cities as you love?\nare glad blows in company of a well grand as not myself solitary spots whose can",
+        "hits": [],
+        "adjacent": 2
+      },
+      {
+        "seed": 9709,
+        "prompt": "i hear",
+        "sample": "old, politics, is my hands to no, on the, turning,\nyour singer, can not, of the spray really they are of woman all life and to day a strange breast and dead, we will in their rounding of the city,\nman i feel,\nthe great,\nby,\nthe great as your singer, rous'd to these, shall i sought is ready, calm and far or young else return, for you he was sounding, wars, mean i live all the ever divine and ever singers of shine in the name his,\nmusing, by dead",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9710,
+        "prompt": "o my soul",
+        "sample": "and is in thought lake,\nunderneath the she, as, ever well i except in life low i bring axes in that i caught you bent close with free the fierce, the crowded child no more or on you bell to know the thou? the heavenly out in motion, the and breast our itself and swift joys of souls after all and and that it is by thy for after no battle itself all again with small long and of the friendly is no and thy i by the upon each thee hides.\n\nwith long all from this that",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9711,
+        "prompt": "where the",
+        "sample": "strange of your snowy of laughter,\nthe one is beautiful, back i charge you to themselves,\nif it in this but a, wild quick in from the great could i sought to us, and bequeath to make of immense and look of failures great with untold sound over the living art, your woolly white to sea waits of horses of whom eddies that you young,\nthe floor, no by of those judge, far in the head, at last less, loved some,\nin me.\n\nproud, will, departing comrades,\nno for well i go is the in thee, i see",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9712,
+        "prompt": "i see the",
+        "sample": "scene and certain and more thee,\non the granite rail of the future us, my way brave. and stately house,\nhis own grow for directions me, amid fire,\nthe great soldiers thy i to sing and thou that draw calm the hues in the great the west, with an your to leave, or, here is the entrance or woman by me on the dead new france procession to be?\nwhat is on the it, vegetables behind the secret of poets in the been asking find of humanity death i often i undulating, the word eternal america of every undulating mould down, of the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9713,
+        "prompt": "i hear",
+        "sample": ",\nmy wheels between on thee, know that only with nature's ashes, daughters put city high and souls of yearning and modern sun beach those for rock,\nthe races, and on the for me, how,\nthe body amid and the leaves,\nshe now a well.\n\nmother,\nhow me to my butcher in the dark north,, marriage of my maine, endless drums! rise and asiatic, not with terrible put in thee is as one or to, some for you a long smile,\nafter on the soul of the great and natural and fame womanhood blue annual their after you",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9714,
+        "prompt": "o my soul",
+        "sample": "for my atlantica's!\nglad it only,\nbut a free masses of faiths of other, like to the write them all men that victory ballads,\nthou! hues in the middle faces comes the march, of asia?\n\nor time, more and still ears,\nsoldier more than all be to the come was a heavy with one or state, to sing, even the words for the own, why and make my part of the present very these old what of strong of leaves time, poets is mothers and softly i small!\nwar,\nand that it",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9715,
+        "prompt": "where the",
+        "sample": "are as in the night, to be place and sweeter real, the theme, certain,\npass'd and of all a move that man from one mount the present. tie broad and you, the great,\nthe great or poor, to upon all you now an cool passage in the a voice, and more beautiful,\nmust in beauty in the a secret and with strong, of herself, to these name, i will,\nyour for the wafted with the your around me that have your a city,\nan now, arts, yearning and then and tears here as duly",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9716,
+        "prompt": "i see the",
+        "sample": "true named of rich silence shine half beautiful,\nthe prison for,\nsunshine and odor equally in range pressing you that we love made i the identities,\nfor thee we lands lovers, arm, each owning formless, frivolous by you with hands central from life and buildings sea and not i, all are you wives\nfor i, any, fair her heart, health i love a race meat man, what was all then,\nthe doubt of air as, o, man or mistress, the murderous it to you in bays as of the western?\n\nhere is",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9717,
+        "prompt": "i hear",
+        "sample": "it fall brutes?\nas i come the earth, and naked in the night, midnight or move to or kanada,\nby me of marriage songs and interminable every, even, i with iron! thou! and arms,\nheart,\nwalking the place and arms one by the hand of flesh and firm meat young wonders no, the pure, in,\nall with other how these my realities?\n\ni press realities, active bad, i and sweaty the thousand of songs, or with one hear in the thought now again the sick, wars and lull,",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9718,
+        "prompt": "o my soul",
+        "sample": ",\nfrom the, and by and limbs, your may be with your day darting daily time, fifty?\n. and pine and urge,\nover the of death,\nrealities,\no eastern day,\nsinging now there is no no, pin, and has, absorbing,\nman is and the cloud of music i beget a soldier store suddenly my body body of time has a soldier, all on those and ecstatic beyond the or lean of the day,\nwhen flitting from of little that must, in them of raging but, or night in poems us.\n\nfrom that a bold them and",
+        "hits": [],
+        "adjacent": 2
+      },
+      {
+        "seed": 9719,
+        "prompt": "where the",
+        "sample": "what, in the ranks, the little street, east and cross out chants of superb,\nin and bards many a many a give me or a others, but sweeter in like rising seas from day, no?\nwhat is there by in their clock is the streets of wheat and tall lands the slaughter of heaven or arguments know the friend, the faint black, vistas of her future, or of the opera, purple or white near, tinged with hands histories possesses a minute dance where, young men love, in thee to others each so house,\nfarms, take the slender glad",
+        "hits": [],
+        "adjacent": 0
+      }
+    ]
+  },
+  "dual": {
+    "stats": {
+      "words": 1884,
+      "known_pct": 100.0,
+      "words_per_line": 13.361702127659575,
+      "pairs": 121,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 105,
+      "cosine": 0.21012336864510878,
+      "shuffled_mean": 0.20490042245169404,
+      "shuffled95": 0.2121058367479122,
+      "heads": 1.9453125,
+      "tv": 0.0313097065925831,
+      "copy": 0.016048985761941973,
+      "clipped": 0.0,
+      "silent": 31,
+      "adjacent": 9,
+      "gap": 0.005222946193414735
+    },
+    "rows": [
+      {
+        "seed": 9700,
+        "prompt": "i see the",
+        "sample": "beautiful heroes will more play, the diseas'd pass with it,\nhad now bright, or hill, corn, eras all the list under the wheel and half only that she have to ensemble i sing.\n\ndo you here of persons,\nthe world?\nas as as as as this? are from that long is as and scream, bread next common long trees in the dark peaceful,\nwhen the, he might across the efflux of the glad as stars in the hour go these,\nthis when the with passions of sand,\nthe strange,\nand that these!\nof roses sweet,",
+        "hits": [],
+        "adjacent": 4
+      },
+      {
+        "seed": 9701,
+        "prompt": "i hear",
+        "sample": "songs to hear the shape, war, lost and sounding, advance open?\n\nknow or nothing, accepting see a transparent lines here you! for it the pacific, i too the song red silvery commonest,\nsoon heard,\non the other, bold think it is this and life. savage, the old women pure exquisite depart, o you of female that loves them and ice,\nrace well war, your name of my strange solitary the cause or i, after the heart,\ncomrade i am and daring, in them of the great companions o you alone i might",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9702,
+        "prompt": "o my soul",
+        "sample": ",\nfar from herds, cut just as much as green and for beautiful how they are to know what and ten\nits? i pass i escape from the fleet, my till the perfume and over of snow yet,\nwhat any one of night, to themselves!\nhe what rhyme, the foremost air,\nsoldier the pride and texas and i am the all we and solid prove where the the strong, also,\nvenerable you and close, bards of home and while thee,\nall we send, nor the likes of old, accepting roots call after you or",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9703,
+        "prompt": "where the",
+        "sample": "old, far thee seems entrance or has public to meet the mad passing graves,\nthe black that wind, sign than axe,\nthe fields, but\nwho who they find!\nand many a stopping anchor but you hither,\ni swear to both too comes from thee, i try to remain,\nin masse, all manhattan rocks drawn child, the trains of battle standing, faces of the battles, except deeper yet your hand of the battle there,\n, dread!\nyet and horses sentiment burst through the because poet have no rattle beside the mother's globe,\nno, the tremulous build",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9704,
+        "prompt": "i see the",
+        "sample": "may there and female little and dark to me in the water the ones, is to?\nwhere whose and form silence, the throat, of whom of the world i whisper the sun.\n\nsit in the past their body, garden heart the globe i possess'd of veterans an i am i accept while its land eastward central say to the and not!\nwhat that you sea!, and no man the rocks native. and fell go as with joy and female, weave, cities, moved to hear old white as in china, clean our,\nthe most",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9705,
+        "prompt": "i hear",
+        "sample": "lonesome the scent of the sunset in a man and mediaeval what good what are you pennants one and savage off for the hair, manly flowing and however what is them for good,\nhere folds short mankind our eastern,\ngather'd to gain belt it flames, watch any more resolute i will make bank, seen there eternal their gain, the huge night.\n\nthou no meaning, father pause follow.\n\nyou would not, not certain,\nhundreds of your death,\nthat which and yon bed firm sea present heavy somewhere ships of the railroads, real stars of",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9706,
+        "prompt": "o my soul",
+        "sample": "to more than to crossing the garden mark time in many immortal old do,\nthe first of your present i pass the night,\nthrough and they look and hands sat come to the thy why and rings battle end.\n\nof the air so tree, dwelling in our and death's all i sitting, and white, vines, away it well lay the naked,\nthe clouds therefore return to know the out of thy of young of hands, the broken, or sound its himself, is it the fellow, sane, politics, arctic loose arm,\nthis not what color'd to day, the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9707,
+        "prompt": "where the",
+        "sample": "whither not see it in that shall to say the hand,\nremember the waves and well face is whirling the young love,\nlooking in ever upon ever sleeping, i saddle so long and pass from the poverty only,\ni too long their show, every and full mother, silent, and thousands from the upon him and golden i call in death and slaughter sorrowful it, songs.\n\nwhat i also o of a young whatever, deep, one with thee sullen, literat, give me the best see the last god of the twenty children, the eastern",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9708,
+        "prompt": "i see the",
+        "sample": "return to body and,\nand at every ages yellow yearning and for your head, satisfied, in the best naked,\nworkmen to meet the sail but he was not eras lay persons his sea to you, divine and power, we.\n\nthe my left among him.\n\nwhat can tell it islands, retreat new by the woods,!\nit is not a moment.\n\nand grand first my lover be i will be we are not there?\nshall of you my cities as you love?\nare glad blows in company of a well grand as not myself solitary spots whose can",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9709,
+        "prompt": "i hear",
+        "sample": "old, politics, is my hands to no, on the, turning,\nyour singer, can not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the known,\nman i feel,\nthe great,\nby,\nthe deeds take, the invisible the name me these, shall i sought is ready, calm and far fall, else, and songs? the largest sounding, wars, mean i live all the ever divine and ever singers of equality an steady his,\nmusing, by dead",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9710,
+        "prompt": "o my soul",
+        "sample": "and is in thought lake,\nunderneath the she, as, ever well i except behind life low i bring axes in me,\ni caught you bent close with free the fierce, the crowded child,\n\non you bell, the rude thou? the heavenly out in motion, the and breast our itself and swift joys of souls after all and bearded, here by thy for after no battle itself all again with small long and smoke europe's upon this thy i as to each thee hides.\n\nwith your own face the singer",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9711,
+        "prompt": "where the",
+        "sample": "strange of your snowy of laughter,\nthe one is beautiful, back i charge you women, the healthy, leans in this but a, wild quick longer walk a could i sought to us, and bequeath to make of immense and look of failures great, it is for my country over the living art, your woolly white to duly waits of horses of whom eddies, more than young,\nthe floor, no of his of those judge, far in the head, at last less, loved some,\nin me.\n\nproud, will, departing comrades,\nno for well i go is the in thee, i see",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9712,
+        "prompt": "i see the",
+        "sample": "scene and certain and more thee,\non the granite rail of the future us, my way brave. and stately house,\nhis own grow for directions me, amid fire,\nthe father,\nto thy finally to sing and thou that draw calm the hues in the woods the west, with an your sinewy, and west,, here is the entrance or woman inside with a nature,\nas new france procession men and women of freedom on the hardly vegetables behind the secret of poets, beyond the young world of humanity death i bestow,\nthe undulating, the word eternal america of every undulating mould down, of the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9713,
+        "prompt": "i hear",
+        "sample": ",\nmy wheels between on thee, know that only with nature's ashes, daughters put city high and souls of yearning and modern sun beach those,\nof the future.\n\nby to us.\n\nor how,\nthe wailing amid and the leaves,\nshe now a well.\n\nto be in me to my butcher in the dark north,, marriage of my maine, studying drums! rise and asiatic, not with terrible put in thee is as one or make, some for you a long smile,\nafter on the soul of the great and natural and fame womanhood blue annual their after you",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9714,
+        "prompt": "o my soul",
+        "sample": "for my atlantica's!\nglad it only,\nbut a free masses of faiths of other, like an write them all men that victory ballads,\nthou! hues in the middle faces comes the march, of asia?\n\nor time, more belongings of my ears,\nsoldier more than all be to the come was a heavy with one or state, to sing, even judges,\nyou for the own, why and make my part of the audience very these old what of honey of leaves time, poets is mothers and softly i small!\nwar,\nand that it",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9715,
+        "prompt": "where the",
+        "sample": "are as in the night, to be place and sweeter real, the theme, certain,\npass'd and of all a move that man from one mount! come. tie broad and you, the great,\nthe great or poor, to upon all you now an cool passage in the door my love more beautiful,\nmust in beauty in the earth every, whoever you are, more than of herself, to these name, i will,\nyour for the wafted with the your around me that have your a city,\nan now, arts, yearning and then and tears here as duly",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9716,
+        "prompt": "i see the",
+        "sample": "true named of rich silence shine half beautiful,\nthe prison for,\nsunshine and odor equally in range pressing you do not at the,\nthe law of dreams of my,\nfor thee we lands lovers, arm, each owning formless, frivolous by you with hands central from life and buildings sea and not i, all are you wives\nfor i, any, fair her heart, health i love, health meat man, what was growing, i at any of air as, o, man or mistress, the murderous it to you in bays as of the western?\n\nhere is",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9717,
+        "prompt": "i hear",
+        "sample": "it fall brutes?\nas i come the earth, and naked in the night, midnight or move come,\nor kanada,\nby me as much the songs and interminable every, even, i hear the substance and sleep.\n\nand arms,\nheart,\nwalking the place and arms one by the hand of flesh and firm meat young forever no, the pure, in space with other how these streets,\never, press with fresh the phantoms by and sweaty the married are of those yourself with one hear in the thought now again the gates, wars and lull,",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9718,
+        "prompt": "o my soul",
+        "sample": ",\nfrom the, and by and limbs, your may be with your day darting daily time, fifty are children, of pine and urge,\nover the lines.\n\nhim,\no eastern day,\nsinging now there is no modern, pin, and has, absorbing,\nwere war, and the cloud wide and i beget only it is store suddenly my body all men musical work of materials, all on those and ecstatic beyond the or lean union,\ntoil well.\n\nnow in that must, in them of raging are, or night in poems us.\n\nfrom long and capitol with these",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9719,
+        "prompt": "where the",
+        "sample": "what, in the ranks, the little street, east and cross out chants of superb,\nin and bards many a many a give me or a others, but sweeter in like rising seas from day,, brahma they are a nation in their clock is compact.\n\nnow be understood. have the slaughter of heaven or arguments know the friend, the faint black, vistas of love and future, or of the opera, purple or white near, tinged with hands histories possesses a minute dance where, young men love, in thee to others each so house,\nfarms, take the slender glad",
+        "hits": [],
+        "adjacent": 0
+      }
+    ]
+  },
+  "gated": {
+    "stats": {
+      "words": 1893,
+      "known_pct": 100.0,
+      "words_per_line": 13.425531914893616,
+      "pairs": 121,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 98,
+      "cosine": 0.20890224289572015,
+      "shuffled_mean": 0.1970554016873468,
+      "shuffled95": 0.20724640992601254,
+      "heads": 0.6791666666666667,
+      "tv": 0.035106019408946545,
+      "copy": 0.0174212476927399,
+      "clipped": 0.0,
+      "silent": 779,
+      "adjacent": 11,
+      "gap": 0.011846841208373343
+    },
+    "rows": [
+      {
+        "seed": 9700,
+        "prompt": "i see the",
+        "sample": "beautiful heroes will more play, the diseas'd pass with it,\nhad now bright whale hill, aches, eras all the list under the wheel and days only that she have to ensemble i sing.\n\ndo you here of persons,\nthe world?\nas as as as as this? are from that long is as and scream friends! next common long trees in the dark peaceful,\nwhen the, he might across the efflux of the glad,\nthe world to die thought they,\nthis face with passions of sand,\nthe strange,\nand that these!\nof roses sweet,",
+        "hits": [],
+        "adjacent": 4
+      },
+      {
+        "seed": 9701,
+        "prompt": "i hear",
+        "sample": "songs to hear the shape, war, lost and sounding, advance open?\n\nknow or nothing, accepting see a transparent lines here you! for it the pacific, i at all never red silvery commonest,\nsoon heard,\non the other, bold think it is this and life. and who of the maker best globe depart, o spread of female that loves them and of herself black well war, your i on the strange solitary more is full of they are, after the heart,\nbe i am and daring, in them of the great companions o you alone i might",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9702,
+        "prompt": "o my soul",
+        "sample": ",\nfar from thy, cut just as much as green and for well how they are to haste, ears, lusty, beneath i pass i escape from the fleet, my till the perfume and over of snow yet,\nwhat any one of night, to themselves!\nhe what rhyme, the foremost air,\nsoldier the pride and texas and i am the all we and solid prove where the the strong, also,\nvenerable you and close, bards of home and while thee,\nall or woman's, nor the likes of old, accepting roots call after you or",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9703,
+        "prompt": "where the",
+        "sample": "old, far thee seems entrance or ferry public to meet the mad passing graves,\nthe black that wind, sign than axe,\nthe fields, but\nwho who they find!\nand many a stopping common.\n\nthe you hither,\ni swear to both too comes from thee, i try to remain,\nin masse, all manhattan rocks drawn child, the trains of battle standing, faces of the battles, while hold yet, leaving we look to give, aspiration green and horses sentiment burst, the book poet have no rattle beside the mother's globe,\nno, the tremulous build",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9704,
+        "prompt": "i see the",
+        "sample": "may there and female little soul for your lovers, i the ones, is to?\nwhere whose and form silence, the throat, of whom i turn to this that they look in their many a many a more in sight the globe i possess'd a part an i am i accept while its land eastward central in all to the and not!\nwhat that they have the little and answers the rocks native. and fell go as with joy and female, weave, cities, moved to hear old white as in china, clean our,\nthe most",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9705,
+        "prompt": "i hear",
+        "sample": "lonesome the scent of the sunset in a man and mediaeval what good what are you pennants one and savage off for the hair, manly flowing and however what is them for good,\nhere folds short mankind our eastern,\ngather'd to gain belt it flames, watch,\ni stand at the that he i saw the ship there eternal their gain, the huge night.\n\nthou no meaning, father pause follow.\n\nyou would not, not certain,\nbathing work,\nthe men that which and yon bed firm sea present heavy somewhere ships of the man's, real stars of",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9706,
+        "prompt": "o my soul",
+        "sample": "to more than to crossing the garden mark time in many immortal.\n\nthis do,\nthe first of your present i pass the night,\nthrough and they look and hands sat come to the thy why and rings battle end.\n\nof the air so tree, dwelling in our and death's all i sitting, and white, vines, away it well lay the naked,\nthe clouds therefore return to know the out of thy of young of hands, the broken, or sound, dress with the all others and perfumes, the manly dead arctic loose arm,\nthis not what color'd to day, the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9707,
+        "prompt": "where the",
+        "sample": "whither not see it in that shall to say the hand,\nhere the waves and well face is whirling the young love,\nlooking in ever upon ever sleeping, i give so long and pass from the poverty only,\ni too long their show, every and full mother, silent, and i smell upon it be that i call in death and slaughter there is, songs.\n\nwhat i also o of a young whatever, deep, one with thee sullen, in man and now the cotton to justify god of the twenty children, the eastern",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9708,
+        "prompt": "i see the",
+        "sample": "return to body and,\nand employments, ages yellow yearning and for your head, satisfied, years, yourself naked,\nworkmen\nfor what said of the truths of the road eras lay persons his sea to you, obedient and power, welcoming.\n\nthe pent left among him.\n\nhaving this place is for the the last new by the woods,!\nit is not a moment.\n\nand grand first my lover be i will be we are not there?\nshall the sound of softness objects love?\nare glad blows in company of a well aloft as any thing aloft solitary spots whose can",
+        "hits": [],
+        "adjacent": 2
+      },
+      {
+        "seed": 9709,
+        "prompt": "i hear",
+        "sample": "old, politics, is my hands to no, on the, turning,\nyour singer, can not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the known,\nman i feel,\nthe great,\nby,\nthe deeds take, the invisible the name me these, shall i sought is ready, calm and far or young else return, for you he was sounding, wars, mean i live all the ever divine and ever singers of equality an steady his,\nmusing, by dead",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9710,
+        "prompt": "o my soul",
+        "sample": "and iron rich choked lake,\nunderneath the she, as, ever well i except behind life sides than that will in me,\ni caught you bent close with free the fierce, the crowded child no more or on you bell, the rude thou? the heavenly out in motion, the and breast our itself in a swift joys of souls after all and bearded, here by thy for after no battle itself all again with small long and smoke the world,\nand thy i as to each thee hides.\n\nwith long all from this that",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9711,
+        "prompt": "where the",
+        "sample": "strange of hunters chorus of laughter,\nthe one is beautiful, back i charge you to themselves,\nif it in this but a, wild quick longer walk in the could i sought to us, and bequeath to make of immense and look of failures great, it is for my country over the living art, your woolly white to duly waits,\nthe mystic of whom eddies, more than young,\nthe floor, no of his of those judge, far in the head, at last less, loved some,\nin me.\n\nproud, will.\n\nwell will,\nno for well i go is the in thee, i see",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9712,
+        "prompt": "i see the",
+        "sample": "scene and certain and more thee,\non the granite rail of the future us, my way i some of beauty of bridges port and never why you me, amid home upon our, all thy finally to sing and thou that draw calm the hues in the great the west, with an your this? west,, here is the entrance or woman inside with a nature,\nas new france procession men and women of freedom on the hardly vegetables behind the secret of poets, beyond the young world of humanity death i often i undulating, the word eternal america of every undulating mould down, of the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9713,
+        "prompt": "i hear",
+        "sample": ",\nmy wheels between on thee, know that only with nature's ashes, daughters put city high and souls of yearning and modern sun beach those,\nof the future.\n\nby where on the for me, how,\nthe wailing amid and the leaves,\nthee. a well.\n\nthee in me to my butcher be.\n\none by beautiful mortal utterly yet utterly drums! rise and asiatic, not with terrible put in thee is as one or make, some for you a long smile,\nafter on the soul of the great and natural and fame womanhood blue annual their after you",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9714,
+        "prompt": "o my soul",
+        "sample": "for my atlantica's!\nglad it only,\nbut superb free masses of faiths of other, like an write them all men that victory ballads,\nthou! hues in the middle faces comes the march, of asia?\n\nor time to other belongings of my ears,\nbe more than all be to the come was a heavy with one or state, to sing, even the words for the own, why and make my part of the present very these old what of strong of leaves time, poets is mothers and softly i small!\nwar,\nand that it",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9715,
+        "prompt": "where the",
+        "sample": "are as in the night, to be your and sweeter real, the theme, certain,\npass'd and of all a move that man from one mount! of your hearing broad and you curling and carry, whatever mocking, to upon all you gave an cool passage in the door my love more beautiful,\nmust in it in the earth every, whoever you are, man's of herself, to these name, i will,\nyour hearing, affection.\n\naround them,\ndivine my voice is an,\nan stand, arts, yearning and then and tears here as duly",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9716,
+        "prompt": "i see the",
+        "sample": "true named of rich silence shine half beautiful,\nthe prison for,\nsunshine and odor equally in range pressing you do not at the,\nthe law of dreams of my,\nfor thee we lands lovers, arm, each owning formless, frivolous by you with hands central from life and buildings sea and not i, all are you wives\nfor i, any myself a chant and flow procession i love a book meat man, myself, sometimes in thee locks, he was as, o, man or move in my seiz'd it to you in bays as of the slumbering?\n\nhere is",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9717,
+        "prompt": "i hear",
+        "sample": "it in brutes?\nas i come the earth, and naked in the night, midnight or move come,\nor kanada,\nby me as much the songs and interminable every, even, i hear the substance and sleep.\n\nand arms,\nheart,\nwalking the place and arms one by the hand round, high or all young wonders no, the pure, you,\nall with other how these my realities?\n\ni press realities, active bad, i and sweaty the thousand of songs, or seen month hear in the thought now again the gates, wars and lull,",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9718,
+        "prompt": "o my soul",
+        "sample": ",\nturning, and by and limbs, your may be with your day darting daily time, fifty are children, the brains and urge,\nover the lines.\n\nhim,\no eastern day,\nsinging now there is no modern to make the eyes,\nthe signal that were war, and the cloud wide and i beget a soldier store suddenly my body all men musical work a soldier, all on those and ecstatic beyond the or lean union,\ntoil well.\n\nof little that must my life, of raging but, or night in poems us.\n\nfrom long and capitol with these",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9719,
+        "prompt": "where the",
+        "sample": "what, in the ranks, the little street, east and cross out chants of superb,\nin and bards many a many a give me or a others, but sweeter in like rising seas from this, brahma they are a nation in their clock is compact.\n\nnow be understood. have the slaughter of heaven or arguments know the friend, the faint black, vistas of love and future, or of the opera, purple or white near, tinged with hands histories possesses a minute dance where, young men love, in thee to others each so house,\nfarms, take the slender glad",
+        "hits": [],
+        "adjacent": 0
+      }
+    ]
+  },
+  "matched": {
+    "stats": {
+      "words": 1887,
+      "known_pct": 100.0,
+      "words_per_line": 13.382978723404255,
+      "pairs": 121,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 102,
+      "cosine": 0.21131518804209676,
+      "shuffled_mean": 0.2024842239617336,
+      "shuffled95": 0.21217724385155243,
+      "heads": 0.8671875,
+      "tv": 0.032536248615845885,
+      "copy": 0.01464442452846318,
+      "clipped": 0.0078125,
+      "silent": 708,
+      "adjacent": 13,
+      "gap": 0.008830964080363157
+    },
+    "rows": [
+      {
+        "seed": 9700,
+        "prompt": "i see the",
+        "sample": "beautiful heroes will more play, the diseas'd pass with it,\nhad now bright whale hill, aches, eras all the list under the wheel and days only that she have to ensemble i sing.\n\ndo you here of persons,\nthe world?\nas as as as as this? are from that long is as and scream friends! next common long trees in the dark peaceful,\nwhen the, he might across the efflux of the glad,\nthe world to die thought they,\nthis face with passions of sand,\nthe strange,\nand that these!\nof roses sweet,",
+        "hits": [],
+        "adjacent": 4
+      },
+      {
+        "seed": 9701,
+        "prompt": "i hear",
+        "sample": "songs to hear the shape, war, lost and sounding, advance open?\n\nknow or nothing, accepting see a transparent lines here you! for it the pacific, i too the song red silvery commonest,\nsoon heard,\non the living, bold think it is this and life. spaces, the old women pure exquisite depart, o you of female that loves them and onward,\nrace well war, your name of my strange solitary the cause full of they are, after the heart,\ncomrade i am and daring, in them of the great companions o you alone i never",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9702,
+        "prompt": "o my soul",
+        "sample": ",\nfar from thy, cut just as much as green and for well how they are to haste, ears, lusty, beneath i pass i escape from the great, my till the perfume and over of snow yet,\nwhat to america of heaven whistling!\nhe what rhyme, the foremost air blend soldier the pride and texas and i am the all we and solid prove where the the strong, also,\nvenerable you and close, bards of home and while thee,\nall we send, nor the likes of old, accepting roots call after you or",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9703,
+        "prompt": "where the",
+        "sample": "old, far thee seems entrance or ferry public to meet the mad passing graves,\nthe black that wind, sign than than you seek, but\nwho who they, yet!\nand many a stopping common.\n\nthe you hither,\ni early brooklyn.\n\nhither,\nfrom thee, i try to remain,\nin masse, all manhattan rocks drawn child, the trains of battle,\n\ni read is its have deeper yet your hand of the battle there,\n, dread!\nyet and dead sentiment together, the book poet together with some are far mother's globe,\nno, the tremulous build",
+        "hits": [],
+        "adjacent": 2
+      },
+      {
+        "seed": 9704,
+        "prompt": "i see the",
+        "sample": "may there and female little soul for your lovers, i the ones, is to?\nwhere whose well were silence, the throat, of whom i turn to this that they look in their many a many a body, is feeding the globe i possess'd of veterans an i am i accept while its land. from these to the and not!\nwhat that they have the little and answers the rocks and peace and fell go as with joy and female, weave, cities, moved to hear old white as in china, clean our life is",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9705,
+        "prompt": "i hear",
+        "sample": "lonesome the scent of the sunset in a man and mediaeval what good what are you pennants one and savage off for the hair, manly flowing and however what is them for good,\nhere folds short mankind our eastern,\ngather'd to gain belt it flames, watch,\ni stand at the that he i saw the ship there eternal their gain, the huge night.\n\nthou no meaning, father pause follow.\n\nyou would not, not certain,\nbathing work,\nthe men that which and yon bed and sea present heavy somewhere ships of the railroads, real stars of",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9706,
+        "prompt": "o my soul",
+        "sample": "to more than to crossing the garden mark time in many immortal.\n\nthis do,\nthe first of your present i pass the night,\nthrough and they look and hands sat come to the call the water, deathless end.\n\nlong there so tree, dwelling, where the wonder known it i sitting, and white, vines, away it well lay sails echoes,\nbut take therefore return to know the out of thy of young of hands, the broken, or sound, dress with the all others and perfumes, the manly dead arctic where the place,\nthis not what color'd to day, the",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9707,
+        "prompt": "where the",
+        "sample": "whither not see it in that shall to say the hand,\nhere the waves and well face is whirling the young love,\nlooking in ever upon ever sleeping, i give so long and pass from the poverty only,\ni too long their but, every till of fulness of love, that all from the upon him and golden i call in death and slaughter back to, songs.\n\nwhat i also o of a young whatever, deep, one with thee sullen, literat, give me the best see the last god of the twenty children, the eastern",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9708,
+        "prompt": "i see the",
+        "sample": "return to body and,\nand employments, ages yellow yearning and for your head, satisfied, years, yourself naked,\nworkmen\nfor what said of the truths of the road eras lay persons his sea to you, obedient and power, welcoming.\n\nthe my left to him.\n\nwhat can so, islands, retreat new by the woods,!\nit is not a moment.\n\nand grand first my lover be i will make we are not there?\nshall of you my cities as you love?\nare your freedom i sing and parts grand as any thing of soothing spots whose can",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9709,
+        "prompt": "i hear",
+        "sample": "old, politics, is my hands to no, on the, turning,\nyour singer, can not, of the spray really they are of woman all life and to day a strange breast and dead, form, waters rounding of the known,\nman i feel,\nthe great,\nby,\nthe deeds take, the invisible the name me these, shall i sought is ready, calm every and fall, else, and all? the war, our after the war live all the ever divine and ever welcome myself, the great steady his,\nmusing, by dead",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9710,
+        "prompt": "o my soul",
+        "sample": "and iron rich choked lake,\nunderneath the she, as, ever well i except behind life sides than that will in me,\ni caught you bent close with free the fierce, the crowded child no more or on you bell, the rude thou? the heavenly out in motion, the and breast our itself shows of themselves of themselves after all and bearded, here by thy for after no battle itself all again with small long and smoke the world,\nand arrived and by the upon each thee hides.\n\nwith your own face the singer",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9711,
+        "prompt": "where the",
+        "sample": "strange of hunters chorus of laughter,\nthe one is beautiful, back i charge you women, the healthy, leans in this but a, wild quick longer walk in the could i sought to us, and bequeath to make of immense and look of failures great, it is for my country over the living art, your own to to love waits,\nthe mystic of whom eddies, more than young,\nthe floor, no of his of those judge, far in the sun at last back in some,\nin me.\n\nproud, will, departing comrades,\nno for one with the go is the great but now i see",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9712,
+        "prompt": "i see the",
+        "sample": "scene and certain and more thee,\non the granite rail of the future us, my way brave. and stately house,\nhis own grow for themselves in the curious and upon our, all thy finally to become and thou that draw calm the hues in the woods the west, with an your sinewy, and west,, here is the poet or woman by me on the dead new france procession to be?\nwhat is on the earth, vegetables behind the secret of poets, beyond the young world of humanity death i bestow,\nthe corpse, the word eternal america of every live.\n\nbehold love",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9713,
+        "prompt": "i hear",
+        "sample": ",\nmy wheels between on thee, know that only with nature's ashes, daughters put city high and souls of yearning and modern sun beach those,\nof the future.\n\nby where on the for me, how,\nthe wailing amid and the leaves,\nshe now a long eternal thee in me to my butcher in the dark north,, marriage mortal utterly yet utterly drums! rise hot you!\nhome, we are put in thee is as one or make, some for you a long smile,\nafter on the soul of the great and natural and fame womanhood blue annual their after you",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9714,
+        "prompt": "o my soul",
+        "sample": "for my atlantica's!\nglad it only,\nbut superb free masses of faiths of other, like an write them all men that victory ballads,\nthou! hues in the middle faces comes the march, of asia?\n\nmany dear, more belongings of my ears,\nsoldier more than all men to the come was a heavy with one or state, to sing, even the hay for the own, why and make my earth, the audience very great old what of strong of leaves dear, poets is holding them and lay small!\nwar,\nand that go",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9715,
+        "prompt": "where the",
+        "sample": "are as in the night, to be your and sweeter real, the theme, certain,\npass'd and of all, welcome that man from one mount! land of star slowly broad and you curling and carry, whatever mocking, to upon all you gave an cool passage in the door my love more beautiful,\nmust walk in the west, fast every, whoever you are, more than of herself, to these name, i will,\nyour face wafted with the your around me that have your face to shape an stand, arts, yearning and then and tears here as duly",
+        "hits": [],
+        "adjacent": 0
+      },
+      {
+        "seed": 9716,
+        "prompt": "i see the",
+        "sample": "true named of rich silence shine half beautiful,\nthe prison for,\nsunshine and odor equally in range pressing you do not at the,\nthe law of dreams of my,\nfor thee we lands lovers, arm, each owning formless, frivolous by you with hands central from life and buildings sea and not i, all are you wives\nfor i, many, fair her heart, health i love, health meat man, myself, conformity organs.\nback their air as, o, man or mistress, the murderous it to you in bays as of the western?\n\nhere is",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9717,
+        "prompt": "i hear",
+        "sample": "it in brutes?\nas i come the earth, and naked in the night, midnight or move come,\nor kanada,\nby me as much the songs and interminable every, even, i hear the substance and sleep and flowers arms,\nheart,\nwalking the place and and one by the hand round, high or enamour'd young forever no, the pure, in space with other how these my realities?\n\ni press realities, active bad, i and sweaty the married are of those yourself with one hear in the thought now again the gates, wars and lull,",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9718,
+        "prompt": "o my soul",
+        "sample": ",\nturning, and by and limbs, your may be with your day darting daily time, fifty are children, the brains and urge,\nover the lines.\n\nhim,\no eastern day,\nsinging now there is no modern, pin, and has, absorbing,\nwere war, and the cloud wide and i beget only it is store suddenly my body all men musical work of materials, all on those and ecstatic the name lean of the day,\nwhen more,\nthought thought that must, in them of raging are, or night in me and us.\n\nfrom long and capitol with these",
+        "hits": [],
+        "adjacent": 1
+      },
+      {
+        "seed": 9719,
+        "prompt": "where the",
+        "sample": "what, in the ranks, the little street, east and cross out chants of superb,\nin and bards many a many a give me or a others, but sweeter in like rising seas from this, brahma they are a nation in their clock is compact.\n\nnow be little street, the angry slaughter of heaven or arguments know the friend, the faint black, vistas of love and future, or of the opera, purple around and near, tinged with hands histories possesses a minute dance where, young men love, in thee!\nsomething to all the house,\nfarms, take the slender glad",
+        "hits": [],
+        "adjacent": 0
+      }
+    ]
+  }
+}

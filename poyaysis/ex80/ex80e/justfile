@@ -1,0 +1,18 @@
+export OPENBLAS_NUM_THREADS := "1"
+py := "uv run --locked python"
+
+cc-daughter:
+    cd .. && PYTHONPATH=build/deps:.:ex80e {{py}} ex80e/values.py
+
+cc-whitman:
+    just --justfile ../../ex97/ex97d/justfile cc-build
+    {{py}} transfer.py
+
+cc-run: cc-daughter cc-whitman
+
+test:
+    cd .. && PYTHONPATH=build/deps:.:ex80e {{py}} -m unittest discover -s ex80e/test
+    {{py}} -m unittest discover -s test -p 'whitman*.py'
+
+repl:
+    ./repl.py

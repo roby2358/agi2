@@ -1,0 +1,7 @@
+/heads
+/effects
+/pair 琴
+/pair 娘
+/lens 冬
+/whitman
+/quit

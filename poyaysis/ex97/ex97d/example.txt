@@ -1,0 +1,9 @@
+/scores
+/length 48
+/inspect i see the
+/inspect the ship and the sail upon the sea,
+the ship and the sail upon the sea,
+/mode post
+/inspect the ship and the sail upon the sea,
+/mode off
+the ship and the sail upon the sea,

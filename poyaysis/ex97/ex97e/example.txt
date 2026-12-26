@@ -1,0 +1,5 @@
+/scores
+/mode D
+i see the ship
+/mode future
+i see the ship

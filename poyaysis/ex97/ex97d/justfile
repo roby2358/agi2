@@ -1,0 +1,18 @@
+export OPENBLAS_NUM_THREADS := "1"
+py := "uv run --locked python"
+
+cc-build:
+    test -f ../ex97a/build/D.npz && test -f ../ex97a/build/D.json || just --justfile ../ex97a/justfile cc-build
+
+cc-run: cc-build
+    {{py}} panels.py
+    {{py}} direction.py
+
+cc-direction: cc-build
+    {{py}} direction.py
+
+test: cc-build
+    {{py}} -m unittest discover -s test
+
+repl: cc-build
+    ./repl.py
