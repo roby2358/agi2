@@ -1,0 +1,6 @@
+birds
+/sample 2
+modal
+/delay far
+rain
+/quit

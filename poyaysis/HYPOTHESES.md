@@ -2,60 +2,52 @@
 
 ## Summary
 
-We can compile a transformer that writes recognizable pieces of English.
-We still have trouble getting it to finish a thought.
+**Treat the corpus as a collection of worked examples of meaning
+construction.** Given the product, what factory can we infer?
 
-Take a prompt from [ex75](ex75/NOTES.md).
+Our compiled transformers can finish familiar phrases. We still lose
+the thought that made the phrase worth writing. In [ex75](ex75/NOTES.md)
+Tim loved to play. By the next sentence the model had replaced him
+with Lily. A variable-order Markov chain kept Tim playing with toy cars
+by retrieving an entire 64-token continuation from one training story.
 
-> Once upon a time, there was a little boy named Tim. Tim loved to
+The same problem turned up in poetry. Given *i hear the birds*, our
+[Whitman model](ex97/ex97r/NOTES.md) wrote *comrade, soft look and happy*.
+When we gave it two additional ways to judge which words fit, it became
+better at recognizing authentic word order. The birds still disappeared.
 
-Our compiled model continued, “play. She loved to play. The girl named
-Lily was a little girl named Lily.” It knew what could follow *loved to*.
-The next sentence had already lost Tim.
+What would count as keeping the idea alive? *I hear the birds and
+remember my mother's voice* never mentions the birds again. Sound
+connects the two experiences. The listener becomes the person remembering.
+**We want to preserve the relationship while allowing the image to change.**
 
-The variable-order Markov chain kept Tim busy playing with toy cars. We
-found all 64 tokens of its continuation together in one training story.
-That gives us a useful standard for the next model. **Can it keep Tim
-while changing what happens to him?**
+### Where the evidence stands
 
-Three findings shape how we'd build it.
+| Question | Best evidence so far | Limit |
+|---|---|---|
+| Can we compile an operation we understand? | [Ex14](ex14/NOTES.md) compiled an analogy into attention. [Ex72](ex72/NOTES.md) bound fields to values. | We supplied the relations. |
+| Can we discover reusable constructions? | [Ex97s](ex97/ex97s/NOTES.md) found 3,379 usable frames of four or more words. | Only 329 of 3,574 eligible held words had a matching frame. |
+| Does intertwining identify the best abstraction? | [Ex84](ex84/NOTES.md) preserved much of a learned attention update at reduced rank. | In Whitman, the projection failed to outperform simple similarity at filling a gap. |
+| Can we recover how a trained model works? | [Daughter](ex80/NOTES.md) lets us intervene separately on addressing, retrieved values, copying and vocabulary choice. | Matching its decisions leaves several explanations possible. |
+| Can a shared block develop a thought over several passes? | [Ex90](ex90/NOTES.md) reused one block successfully for two passes. | Further passes lost fidelity. Sustained meaning remains open. |
 
-1. **We can compile a relationship once we know what it is.** Attention
-   heads can execute a specified analogy. We can also add a new query to
-   a frozen transformer that already knows how to bind a field to a value.
-   These successes give us a way to test individual parts of a language model.
-2. **We can discover useful structure in ordinary text.** Patterns recur
-   across stories, and reading several tokens together improves prediction.
-   Random directions inside the same passages often do just as well as the
-   directions we discovered. We still need to locate the source of the gain.
-3. **A good next guess tells us little about the next sentence.** Copying
-   can sustain a participant. A repetition penalty can produce variety.
-   We need to measure whether earlier events still constrain later choices
-   when the model has to put familiar pieces together in a new way.
+Three measurements answer different questions. **Fidelity** asks whether
+a reconstruction agrees with Daughter on identical prefixes.
+**Prediction** asks how much probability our model assigns to the words
+Whitman actually wrote. **Construction** asks whether a new continuation
+develops a relationship we can follow. A gain on one can accompany a
+loss on another.
 
-**Our central conjecture is that language comprehension applies
-abstractions to particulars while preserving the distinctions needed
-later.** The pattern *someone loves to do something* helps us predict
-*play*. To write the next sentence, we still need to know that the
-someone is Tim.
+The working conjecture is that a model needs both reusable operations
+and a record of the particulars they act on. A lending rule can ignore
+names. To write *Jo returned the kite to Tim*, the model must still
+know who lent it to whom. The [fuzzy solver proposal](../docs/fuzzy_solver.md)
+asks how to retain several possible readings until the passage gives
+us a reason to choose.
 
-**We may be asking our abstractions to do too much.** A rule for lending
-applies to anyone precisely because it leaves out the names. Give it
-a companion mechanism that remembers who filled each role.
-
-> Tim lent Jo the kite. Later, Jo returned it.
-
-| What the model needs to do | What that means here |
-|---|---|
-| Abstract | Recognize lending and returning as transfers. |
-| Bind and retrieve | Remember that Tim lent the kite to Jo and recover the kite when we read *it*. |
-| Compose | Use the first transfer to infer who gets the kite back. Tim has it again. |
-
-[Ex80](ex80/NOTES.md) gives us a starting point. Daughter, a small
-Chinese poetry transformer, has a pointer that can copy a character
-from an earlier position. We isolated its contribution to recalling
-what followed a cue. The next question is whether we can retrieve a
-participant by the role they played, even when the wording changes.
+The earlier hypotheses below retain their numbers. For the latest
+experiments, see [Daughter and the shared loop](#what-we-recovered-from-daughter),
+[Whitman](#what-whitman-taught-us) and [the role-reversal test](#23-can-an-earlier-relationship-narrow-a-later-choice).
 
 ## What we mean by an abstraction
 
@@ -148,7 +140,7 @@ order from sensitivity to the last stories used to fit the decoder.
 
 ### 5. A model can generalize a role and retain the individual filling it
 
-**Our first priority.** Consider “Tim lent Jo the kite.” The pattern can
+**Open in prose.** Consider “Tim lent Jo the kite.” The pattern can
 recur with any two names. A later question about who received the kite
 still needs Jo. The model could keep a reusable transfer relation in
 one part of its state and bind the giver, recipient and object in another.
@@ -327,11 +319,13 @@ shuffled, frequency-balanced input. These results locate a loss in the
 reconstruction. They leave open which distinctions the learned vectors
 encode and whether two compact maps can preserve them.
 
-**Next test.** Keep the score approximation fixed. For each head,
-compress the difference between each character's value and its group
-mean. Compare independent and shared bases at equal storage cost.
-Measure write error and next-character agreement against the
-exact-value control on both poems and balanced inputs.
+**We ran the compression test.** [Ex87](ex87/NOTES.md) held the
+score approximation fixed and compressed the difference between each
+value and its group mean. Independent rank-eight corrections recovered
+40.6% of the agreement gap on 4,014 difficult poem positions. Rank 32
+recovered about 98% at four times the budget. A shared character code
+at a similar budget to rank eight trailed it by 0.92 points on those
+positions, with a paired interval that included zero.
 
 **Test.** Repeat the Tim and Jo role reversals with four interventions.
 Group queries and keys only, values only, both, or neither. Then isolate
@@ -364,7 +358,7 @@ with exhaustive lookups and reproduced the remaining weighted computation
 with integer logic. Ex78 supplied candidate classes for expressing rules
 over groups of characters.
 
-Ex80 replaced all four attention heads with compiled lookups and
+An early ex80 reconstruction replaced all four attention heads with compiled lookups and
 retained 89.44% of Daughter's top choices on 12,288 poetry positions.
 The first layer used discovered groups and individual corrections.
 The second scored short character histories. Both still used softmax
@@ -426,7 +420,7 @@ F(x) = A(x) + E(x).
 $$
 
 Here $A$ gives the answer for a class and $E$ restores a selected
-entry's difference from that answer. In ex80 we discovered 41 groups
+entry's difference from that answer. In an early ex80 run we used 41 groups
 from Daughter's tables. Weighting characters by frequency gave 87.28%
 agreement on fresh poems. Adding 2,061 pair corrections and 32 value
 corrections raised it to 92.46%, with the rest of Daughter intact.
@@ -442,6 +436,16 @@ At a fixed budget, compare adding individual corrections with splitting
 a class. Remove corrections in order of measured impact. Track when
 the model loses a particular name and when it loses the transfer rule.
 
+**Which exceptions deserve the budget?** With 16 groups, identity
+fallback helped in [ex93](ex93/NOTES.md), but the selection rule failed
+its frequency control. Under a hard 25% read cap, [ex94](ex94/NOTES.md)
+found that error ranking beat frequency by 4.66 percentage points on
+poem positions missed by a last-two-character table. Then a simpler
+control in [ex95](ex95/NOTES.md) beat error ranking by 3.19 points on
+its poem misses. It kept the most recent quarter. [Ex96](ex96/NOTES.md)
+found no reliable gain from dividing the budget differently between
+heads. Always compare a learned priority with recency at equal cost.
+
 ### Where did the abstractions come from?
 
 Separate the information supplied by **fixed descriptors**, the
@@ -455,12 +459,190 @@ descriptors intact or shuffled and positional biases enabled or removed.
 Until we have those controls, we can say where a distinction is visible
 in the trained model. Its origin remains open.
 
-## The experiment we'd run first
+## What we recovered from Daughter
 
-Change one fact and follow its consequences. Compare a model with
-no retrieval path, one that can copy earlier tokens, and one that can
-retrieve the participant bound to a role. Give the last model correct
-bindings first, then ask it to infer them.
+### 17. A compressed state can predict its own next update
+
+**Approximately, for a particular operation.** [Ex84](ex84/NOTES.md)
+projected Daughter's 128-dimensional state into 64 dimensions. A smaller
+attention operation closely predicted the projected second-layer write.
+Then we changed only the discarded coordinates. Two states that looked
+identical after projection produced different projected writes. That
+counterexample rules out exact closure on the full state space.
+
+[Ex85](ex85/NOTES.md) showed why we also need an end-to-end check.
+Two reductions passed the local test. Neither reliably improved the
+final choice over its simulator baseline. [Ex80d](ex80/ex80d/NOTES.md)
+reproduced the discrete simulator's choices at all 12,288 ordinary
+positions. The same program agreed with Daughter at 86.33%. The
+[intertwined simulator](ex80/NOTES.md) reached 94.02% on that panel.
+Always name the reference program when reporting agreement.
+
+### 18. The model can express a relationship without copying its words
+
+**Supported for contextual associations.** Daughter can retrieve an
+earlier character or nominate any character in its vocabulary. A
+character absent from the prefix gets all its votes from the vocabulary.
+This gives us a way to separate the mechanisms.
+
+- [Ex80g](ex80/ex80g/NOTES.md) kept 24 paired pointer directions and
+  the original upstream states. It retained 97.64% of winning positions
+  and 99.24% of final choices. In [ex80j](ex80/ex80j/NOTES.md), removing
+  one direction changed 593 final choices. In 461 cases the leading
+  source stayed put. Track how much the model copies as well as where
+  it looks. Direction numbers depend on the fitted basis.
+- [Ex80h](ex80/ex80h/NOTES.md) challenged the idea that the pointer
+  prevents endless repetition. Of 2,048 sampled sequences, 54 reached
+  the repetition threshold and only 17 ended in a loop at character
+  256. With copying disabled none reached the threshold. A refrain
+  that ends and a loop that lasts to the cutoff are different outcomes.
+- [Ex80a](ex80/ex80a/NOTES.md) showed that matching input and output
+  descriptors helps a cue favor unseen associates. [Ex80k](ex80/ex80k/NOTES.md)
+  then held the last character and position fixed across 4,111 pairs
+  of prefixes. Swapping the descriptor part of the vocabulary score
+  cost .371 bits of conditional KL on jointly absent characters.
+  Swapping the identity part cost .116. In one pair, the descriptor
+  vote shifted the preference from 月 (moon) to 聲 (sound) after a
+  passage about listening.
+
+The final feed-forward step changed the winning absent character in
+about one case in seven. [Ex80c](ex80/ex80c/NOTES.md) also found that
+the second layer often moved probability while leaving the winner
+unchanged. Top-choice agreement alone can hide substantial work.
+We still lack evidence that the descriptor query preserves who heard
+what, or why a sound might call up a memory.
+
+### 19. A loop can reuse one transformation to do different jobs
+
+**Demonstrated for two passes.** [Ex88](ex88/NOTES.md) reproduced its
+intertwined teacher on 15,360 positions. A phase signal selected between
+two encoded operations. Sharing the addressing rule in [ex89](ex89/NOTES.md)
+lost accuracy on difficult histories. [Ex90](ex90/NOTES.md) then used
+one block without a layer number. Its original run agreed with Daughter
+on 74.80% of poem positions after one pass, 82.10% after two, and
+34.60% after sixteen.
+
+[Ex91](ex91/NOTES.md) improved the shared value map on difficult poem
+positions. [Ex92](ex92/NOTES.md) tried removing accumulated information
+selectively. At sixteen passes it lost to the unchanged loop. A later
+[ex90 comparison](ex90/NOTES.md) reached 84.51% after two passes by
+fitting the same block to individual targets throughout. These models
+had access to teacher traces. Compiling a shared loop from prose alone
+is a separate problem.
+
+## What Whitman taught us
+
+### 20. A persistent theme can guide the next image
+
+**We can steer vocabulary. Sustained development remains open.**
+The [lexical head](ex97/NOTES.md) stopped invented spellings by limiting
+words to the construction lexicon. It also excluded 411 of 9,307
+held-out word occurrences. A hard constraint can remove good answers.
+
+[Ex97b](ex97/ex97b/NOTES.md) supplied two themes. [Ex97c](ex97/ex97c/NOTES.md)
+inferred two directions from the prefix. The directions could stay
+distinct without producing a connection between the subjects.
+[Ex97d](ex97/ex97d/NOTES.md) steered the residual earlier. None of
+twenty paired continuations included associates of both subjects.
+[Ex97e](ex97/ex97e/NOTES.md) improved the fixed-context measurements
+with a map toward future words. The verse still wandered.
+
+The [ten fuzzy solver studies](ex97/NOTES.md#ten-soundings-for-meaning)
+gave us a particularly useful failed prediction. In [ex97k](ex97/ex97k/NOTES.md)
+one vote from recent content saved .186 bits per fresh content token.
+Repeated votes weakened the gain. On the separate [ex97p](ex97/ex97p/NOTES.md)
+panel the gain fell to .002 bits, with a 95% interval from −.098 to
++.119. The late descriptor score improved slightly on eight familiar
+openings with new seeds. In a [reading of ten draws](ex97/ex97p/READING.md)
+we could follow parts of two scenes. That reading was subjective and
+had no comparison arm.
+
+### 21. Association and substitution can constrain the same choice
+
+**They capture different regularities. Their joint benefit is unclear.**
+In [ex97q](ex97/ex97q/NOTES.md), *sing* was close to *song*, *america*
+and *songs* by proximity, and to *leave*, *stand* and *suspect* by
+shared preceding contexts. The longer patterns were scarce. Only 97
+of 55,144 distinct five-token prefixes had multiple observed successors.
+Even the immediate left neighbor gave stronger average separation on
+our ten handpicked word groups than the longer-context variants.
+
+[Ex97r](ex97/ex97r/NOTES.md) used two queries from the same residual.
+One asked what belongs nearby, the other what can fill the slot.
+We kept the copy votes fixed for each prefix.
+
+| Readout | Authentic order preferred | Bits per fresh content token |
+|---|---:|---:|
+| Original | 71.44% | 12.535 |
+| Both queries | 74.73% | 13.211 |
+| Substitution alone at double weight | 74.73% | 13.502 |
+
+The order test compared 1,642 actual word pairs with their reversals.
+The prediction test used 378 content tokens absent from the visible
+prefix. The combined vote improved ordering while making fresh words
+more surprising. After *i hear the birds*, four comma-led options took
+71% of the probability. The model could satisfy both queries with
+punctuation. A useful control would hold the probability of each
+word class fixed while the queries choose within classes.
+
+### 22. A recurring construction can license an unfamiliar expression
+
+**Supported for one-slot phrases.** [Ex97s](ex97/ex97s/NOTES.md)
+found 7,986 frames of four or more words that recurred across poems
+with different fillers. The within-phrase shuffle yielded 3,130.
+After vocabulary and descriptor checks, 3,379 original frames remained.
+Overlapping fragments can describe the same construction.
+
+One frame admitted *boy* before *at the close of the day*. Another admitted
+both *boy* and *singing* after *of the*. Transferring the filler gave
+us *singing at the close of the day*, absent from the normalized
+corpus. The same procedure also gave us *the dull of a man or woman*.
+A shared slot licenses a proposal. It cannot guarantee a good one.
+
+On 264 previously unseen fillings, the projection ranked the actual
+word above a frequency-matched alternative 61.51% of the time.
+Shuffled descriptors scored 51.22%, plain cosine 64.81%. The projection
+was built separately for every proposed pair and forced the two fillers
+to coincide. **We have evidence for reusable frames. We have yet to
+show that this particular F improves selection.** Infer a map from
+several examples and freeze it before testing an unfamiliar pair.
+
+## 23. Can an earlier relationship narrow a later choice?
+
+**Yes, with an explicit binding rule.** [Ex97t](ex97/ex97t/NOTES.md)
+tested two accounts with identical token counts.
+
+> The mother heard the birds. The father saw the birds.
+
+> The mother saw the birds. The father heard the birds.
+
+Both continue with *years after, the mother would remember the …*
+Across six participant pairs, two clause orders and both witnesses,
+native Whitman never correctly reversed its preference between *sound*
+and *sight* under both assignments. A simple parser retrieved the
+witness’s action. Voting with the verb’s existing topic descriptor
+gave 18 correct reversals in 24 comparisons. Only two survived scoring
+*sound of the wings* against *sight of the wings*. Retrieving the next
+word worked equally well until *could hear* and *could see* put the
+same word immediately after each witness.
+
+A dictionary linking actions to the two answers passed all 24 immediate
+word and phrase comparisons. On the mother prompt, swapping the actions
+changed only 10 of 512 matched next-token draws with that dictionary,
+compared with 119 using the descriptor vote. Sensitivity leaves open
+whether the new words make sense. We supplied the parser and applied
+the vote only at the gap.
+
+**Next test.** Keep the binding active while constructing the phrase.
+Switch the witness mid-passage and check whether the active sense
+changes with the person. Compare that with repeating a fixed vote,
+and ask whether a rule inferred from examples can replace the parser.
+
+### A companion test with a definite answer
+
+Use the same controls for transfers of possession. Include a model
+that can copy earlier tokens. A copier might recover both names
+without knowing which person received the kite.
 
 | Prompt | Who received the kite? | What should change? |
 |---|---|---|
@@ -472,7 +654,7 @@ bindings first, then ask it to infer them.
 | Tim lent Jo the kite. Later, Jo returned it. | Tim on the return | Recover the original lender and update who has the kite. |
 
 Use unseen combinations of names and objects. Vary the distance to
-the question, including distances beyond the current 16-token context.
+the question, including distances beyond each model’s visible context.
 Give every model the same visible text and report any extra persistent
 state it receives. A model that sees identical final tokens and has no
 earlier state cannot distinguish two different histories.
