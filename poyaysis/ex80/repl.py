@@ -13,7 +13,8 @@ if python.exists() and Path(sys.prefix) != python.parent.parent:
     os.execv(python, [str(python), *sys.argv])
 from feedforward import HELP, report
 import head_view
-HELP = head_view.HELP + "  " + HELP
+import semantic_view
+HELP = semantic_view.HELP + "  " + head_view.HELP + "  " + HELP
 from evaluate import read, ensemble, run, np
 from refine import trace
 
@@ -75,6 +76,8 @@ if __name__ == "__main__":
             break
         if text.partition(" ")[0] in ("/recency", "/window", "/heads", "/addressing", "/values", "/exceptions"):
             head_view.show(text)
+            continue
+        if semantic_view.report(text):
             continue
         if report(text):
             continue

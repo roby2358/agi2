@@ -1,3 +1,10 @@
+/descriptors 26
+/themes
+/alignment
+/persistence
+/edits
+/before
+/ablate
 /recency
 /window 64
 /window 9

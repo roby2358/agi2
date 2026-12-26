@@ -1,5 +1,69 @@
 # ex80 · Which mistakes can we repair?
 
+## Current findings · What the simulator preserves
+
+Daughter uses an overlapping descriptor for each character twice.
+The input projection helps the model recognize associations and the
+output projection helps it express them. The same character has distinct
+identity vectors at those two stages. The 16 groups used to approximate
+attention are a separate construction.
+
+[Ex80a](ex80a/NOTES.md) changed one opening character and measured the
+shift in log odds between sets of unseen associates. On 384 fillers,
+the same-clause contrast was .214 with both descriptor projections,
+.060 with input alone, .053 with output alone and .025 with neither.
+Replacing the cue-dependent contribution of layer 0 head 1 by its
+paired midpoint removed .150. Assigning a different descriptor family
+consistently at both ends retained much of the response. Independent
+assignments largely erased it. The effect persisted into the next clause.
+These measurements do not establish sustained poetic intent.
+
+[Ex80b](ex80b/NOTES.md) checked all four C strategies. Intertwined
+retained much of the effect of adding or removing a thematic direction.
+Across six contrasts, corrected had the smallest mean absolute error.
+Increasing the number of supporting cues from one to three shifted the
+exact model's average preference from .074 to .215. Switching the last
+cue to a competing group reduced it to .070. Both sets generally gained
+probability. A contrast can sharpen without suppressing a word outright.
+
+### The repeated cue failure
+
+After a character appeared three times, the old discrete pointer
+often kept copying it. The same model could pass a test of associations
+between absent characters. Copying and thematic retrieval need separate
+checks. Blocking copies of that character outright lost 46 correct
+predictions on ordinary poetry, including 34 for 晚.
+
+The C simulator now calls the learned pointer on its approximate
+normalized states only when the last three tokens match in discrete
+mode. The copy rules resume after a different token. Intertwined stays
+the default and always uses the learned pointer. No change was made to
+the shared descriptors or to the rank-64 projection.
+
+| Output | Exact | Discrete before | Discrete now |
+|---|---:|---:|---:|
+| Repeated cue share over 32 generated characters | 1.88% | 17.03% | 1.63% |
+| Repeated trigram share under the same stress | 6.36% | 20.36% | 7.18% |
+| Ordinary top-choice matches out of 12,288 | 12,288 | 10,604 | 10,608 |
+
+The exception triggered at 61 ordinary positions. The stress prompts
+also informed the repair, so treat this as a regression check. The
+new rule spends learned computation on the ambiguous cases. We still
+lack a discrete account of how the checkpoint handles a long run.
+
+### Explore the saved measurements
+
+Use `./repl.py` in this directory. `/descriptors 26` lists the characters
+positive on coordinate 26. `/descriptors 琴` lists every positive row
+for 琴. The C simulator's command also reports nearest neighbors.
+
+* `/effects`, `/writes` and `/persistence` inspect the checkpoint.
+* `/themes`, `/pairs`, `/alignment`, `/edits`, `/cues` and `/moon`
+  compare the four C strategies.
+* `/repeat` compares generation. `/before` and `/ablate` isolate the
+  old and current copy and decoder rules. Run `just cc-all` in each
+  sub-experiment to reproduce its current results.
+
 ## Current simulator · Preserve recent detail
 
 The first two attention heads now decide how much detail to keep
@@ -97,7 +161,7 @@ Run `just cc-export-ff` for the simulator's feedforward.json. It contains
 ex81's FFN0 partition and the ex83 training-split activation RMS ratio
 for units 58 and 123. The normalizers are derived from each unit's
 reported write strength and the norm of its checkpoint output column.
-The discrete pointer reads token IDs directly, so use exact mode to
+The discrete pointer usually reads token IDs directly. Use exact mode to
 test causal effects on neural pointer alignment.
 
 ### Standalone C verification
@@ -121,7 +185,7 @@ Uniform clustering produced no singleton groups. The frequency-weighted
 partition still isolates four characters. Neither partition gives
 sixteen clean semantic categories.
 
-The C simulator defaults to discrete mode. It uses frequency-weighted
+This earlier C simulator defaulted to discrete mode. It used frequency-weighted
 groups for first-layer attention and uniform groups for recent context.
 The first 20 pointer fields match the earlier reconstruction. Additional
 tables fit the remaining score error in order. The eight most recent
