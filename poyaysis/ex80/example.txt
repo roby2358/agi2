@@ -18,6 +18,11 @@
 /boundaries
 /restore
 /trace ~春風吹過山，秋雨
+/steer ~我愛你，你愛 我
+/daughter
+/tang
+/switches
+/streaks
 /common
 /balanced
 /compose

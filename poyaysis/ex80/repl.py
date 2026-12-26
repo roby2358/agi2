@@ -8,6 +8,7 @@ import subprocess
 
 here = Path(__file__).resolve().parent
 os.chdir(here)
+sys.path.insert(0, str(here / "build/deps"))
 python = here.parents[1] / ".venv/bin/python"
 if python.exists() and Path(sys.prefix) != python.parent.parent:
     os.execv(python, [str(python), *sys.argv])

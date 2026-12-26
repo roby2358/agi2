@@ -26,6 +26,57 @@ exact model's average preference from .074 to .215. Switching the last
 cue to a competing group reduced it to .070. Both sets generally gained
 probability. A contrast can sharpen without suppressing a word outright.
 
+### What the second layer changes
+
+Try `/steer ~我愛你，你愛 我` in `./repl.py`. The prompt reads “I love
+you, you love …” and the optional last argument asks us to follow 我
+(“me”). The decoder already favors 我 after the first layer. The second
+layer nearly doubles its probability while leaving it in first place.
+
+| State sent to the original decoder | P(我) | Total variation from early |
+|---|---:|---:|
+| Early, after the first block | 33.11% | .000 |
+| Add second-layer attention | 53.24% | .220 |
+| Add second-layer FFN alone to early | 45.02% | .140 |
+| Full, attention then FFN | 59.00% | .276 |
+
+The FFN-alone row is a separate branch. Each intervention recomputes
+all prefix positions, including the states read by the pointer. The
+checkpoint has only one native exit. Early decoding asks what the same
+normalization, vocabulary projection, position bias and copy mechanism
+would predict if the computation ended sooner.
+
+[Ex80c](ex80c/NOTES.md) found that the winner survived 78.13% of 14,336
+decisions on Daughter's own samples. Even on those unchanged decisions
+the mean total variation was .148. On 1,583 independently written Tang
+fragments the second layer saved .240 bits per character on average
+(95% bootstrap interval .206 to .277). Attention alone saved .249 bits.
+The full layer rescued 11 top choices and spoiled 9, leaving the accuracy
+gain uncertain. These short fragments were selected for vocabulary coverage.
+We cannot rule out overlap with training.
+
+A close first-layer race makes it easier to change the winner. After
+matching on the top-two probability gap, weak descriptor alignment still
+predicted about six percentage points more changes in both samples.
+This association motivates a steering hypothesis. It does not establish
+that the model detects semantic mistakes. Forced theme changes produced
+no general increase in interventions. After five identical letters, the
+second layer raised the chance of another from 21.38% to 26.83% on
+synthetic prefixes. The discrete pointer guard below repairs an error
+in our reconstruction. Daughter itself can reinforce repetition.
+
+For future approximations, compare the probability redistribution and
+the winning character separately. Keep both second-layer operations.
+The live probe uses the exact checkpoint and shares its implementation
+with ex80c. It leaves existing reconstruction policies unchanged.
+
+Use `/daughter` and `/tang` for the two panels, `/switches` for topic
+changes and `/streaks` for repetition. Saved panels work offline.
+`/steer` takes a whitespace-free prompt starting with ~ (up to 128
+characters) and an optional single target. It needs the ex76 checkpoint,
+PyTorch and safetensors. Run `just cc-correction` to regenerate the panels
+and `just cc-test-correction` for the live and saved views and decoder checks.
+
 ### The repeated cue failure
 
 After a character appeared three times, the old discrete pointer

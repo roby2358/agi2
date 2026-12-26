@@ -132,3 +132,10 @@ cc-head-controls: cc-bridge
 
 cc-head-report:
     DAUGHTER_SIM="{{simdir}}" PYTHONPATH=build/deps:../ex84:../ex86 OPENBLAS_NUM_THREADS=1 {{py}} head_report.py
+
+cc-correction:
+    just --justfile ex80c/justfile cc-run
+
+cc-test-correction:
+    PYTHONPATH=build/deps {{py}} -m unittest discover -s test -p test_semantic_view.py
+    just --justfile ex80c/justfile test

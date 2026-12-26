@@ -1,0 +1,15 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "build/deps:.:ex80c"
+py := "uv run --locked python"
+
+cc-fetch:
+    cd .. && {{py}} ex80c/fetch.py
+
+cc-run: cc-fetch
+    cd .. && {{py}} ex80c/correction.py
+
+test:
+    cd .. && {{py}} -m unittest discover -s ex80c/test
+
+repl:
+    ./repl.py
