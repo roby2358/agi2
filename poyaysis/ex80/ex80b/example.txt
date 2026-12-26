@@ -1,0 +1,11 @@
+/help
+/themes
+/pairs
+/alignment
+/edits
+/cues
+/repeat
+/before
+/ablate
+/moon
+/quit

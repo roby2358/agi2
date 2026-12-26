@@ -1,0 +1,25 @@
+sim := env_var_or_default("DAUGHTER_SIM", "../../../../daughter-eim1-simd")
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "build/deps:.:ex80a:ex80b"
+
+cc-build:
+    mkdir -p build
+    just --justfile "{{sim}}/justfile" transpile
+    uv tool run --from ziglang==0.14.1 python -m ziglang cc -O3 -mavx2 -ffp-contract=off -Wall -Wextra -fPIC -shared -I"{{sim}}/build" probe.c -lm -o build/probe.so
+
+cc-run: cc-build
+    cd .. && uv run --locked python ex80b/fidelity.py
+
+test: cc-build
+    cd .. && uv run --locked python -m unittest discover -s ex80b/test
+
+repl:
+    ./repl.py
+
+cc-moon: cc-build
+    cd .. && uv run --locked python ex80b/moon.py
+
+cc-ablate: cc-build
+    cd .. && uv run --locked python ex80b/ablate.py
+
+cc-all: cc-run cc-moon cc-ablate
