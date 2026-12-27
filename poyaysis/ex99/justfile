@@ -1,0 +1,31 @@
+export OPENBLAS_NUM_THREADS := "1"
+export OMP_NUM_THREADS := "1"
+export PYTHONPATH := "."
+sim := env_var_or_default("DAUGHTER_SIM", "../../../daughter-eim1-simd")
+export DAUGHTER_SIM := sim
+py := "uv run --locked python"
+
+cc-build:
+    #!/bin/sh
+    set -eu
+    mkdir -p build
+    sed 's/static const Row lift\[/static Row lift[/; s/static const Row restore =/static Row restore =/' "$DAUGHTER_SIM/build/daughter.c" > build/daughter.c
+    set -- -O2 -mavx2 -ffp-contract=off -fPIC -shared -I"$DAUGHTER_SIM/build" bridge.c -lm -o build/bridge.so
+    if command -v cc >/dev/null; then cc "$@"; else uv tool run --from ziglang==0.14.1 python -m ziglang cc "$@"; fi
+
+cc-base: cc-build
+    {{py}} study.py
+
+cc-restore:
+    {{py}} ex99a/study.py
+
+cc-predict:
+    {{py}} ex99b/study.py
+
+cc-refine:
+    {{py}} ex99c/study.py
+
+cc-run: cc-base cc-restore cc-predict cc-refine
+
+cc-test: cc-build
+    {{py}} -m unittest discover -s test
