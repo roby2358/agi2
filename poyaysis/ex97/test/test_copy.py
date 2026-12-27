@@ -50,3 +50,14 @@ class CopyTest(unittest.TestCase):
             0.25,
         )
         self.assertTrue(self.head.values[ids[-1], -1])
+
+    def test_direction_changes_vocabulary_without_changing_copy_share(self):
+        from model import vote_logits, copy_share
+
+        ids = np.array([encode(self.tok, "the city and the sea")])
+        v, c, _ = vote_logits(ids, self.model, True, True)
+        no_direction = dict(self.model, advance=np.zeros_like(self.model["advance"]))
+        u, d, _ = vote_logits(ids, no_direction, True, True)
+        np.testing.assert_array_equal(c, d)
+        self.assertGreater(np.max(abs(u[..., 1:] - v[..., 1:])), 0.001)
+        np.testing.assert_allclose(copy_share(u, d, 1), copy_share(v, c, 1), atol=1e-7)

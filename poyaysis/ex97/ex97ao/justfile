@@ -1,0 +1,6 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := ".."
+cc-run:
+    uv run --locked python study.py
+cc-test:
+    uv run --locked python -m unittest discover -s test

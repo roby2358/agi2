@@ -2,11 +2,19 @@
 
 import numpy as np
 from scipy.sparse import csr_matrix
-from scipy.special import softmax, logsumexp, expit
+from scipy.special import softmax
 from tokenizers import Tokenizer
 
-from corpus import BUILD, SPECIAL, START, V, split, words
-from model import distribution, vote_logits, generation_model, recent_window
+from corpus import BUILD, SPECIAL, START, NL, V, split, words
+from experience import steer, witness
+from roles import answer
+from model import (
+    copy_share,
+    source_shares,
+    vote_logits,
+    generation_model,
+    recent_window,
+)
 
 WIDTH = (V - 1).bit_length()
 
@@ -113,35 +121,52 @@ def votes(history, model, legal, policy="native", odds=1.0):
     scores, copy, maps = vote_logits(ids[None, :], model, True, True)
     vocab = np.where(legal, scores[0, 0], -np.inf).astype(float)
     sources = np.where(legal[ids], copy[0, 0], -np.inf).astype(float)
-    shares = np.zeros_like(sources)
-    mass = 0.0
-    if np.isfinite(sources).any():
-        if odds:
-            mass = float(expit(logsumexp(sources) - logsumexp(vocab) + np.log(odds)))
-        if policy == "boundary" and ids[-1] < len(SPECIAL):
-            # At a break, prefer what followed a break over another break.
-            marks = ids < len(SPECIAL)
-            opener = np.r_[False, marks[:-1]] & ~marks
-            sources += np.log(2.0) * (opener.astype(float) - marks)
-        shares = softmax(sources)
+    mass = float(copy_share(vocab, sources, odds))
+    if policy == "boundary" and ids[-1] < len(SPECIAL):
+        marks = ids < len(SPECIAL)
+        opener = np.r_[False, marks[:-1]] & ~marks
+        sources += np.log(2.0) * (opener.astype(float) - marks)
+    shares = source_shares(sources)
     p = softmax(vocab) * (1 - mass)
     np.add.at(p, ids, mass * shares)
     return p, maps, mass, shares
 
 
-def draw(prompt, model, head, rng, length, policy="native", odds=1.0):
+def prompt_read(ids, model, head, experience=True):
+    if not experience:
+        return None, None
+    participant = answer(ids, model)
+    if participant is not None and not (
+        head.allowed(ids)[participant] and head.values[participant, -1]
+    ):
+        return None, None
+    return participant, witness(ids, model, participant)
+
+
+def apply_read(p, model, participant, event, previous):
+    if participant is not None:
+        result = np.zeros_like(p)
+        result[participant] = 1
+        return result
+    return steer(p, model, event, previous)
+
+
+def draw(
+    prompt, model, head, rng, length, policy="native", odds=1.0, *, experience=True
+):
     ids = list(prompt)
+    participant, event = prompt_read(ids, model, head, experience)
     model = generation_model(model, prompt)
     for step in range(length + len(head.attention)):
         legal = head.allowed(ids)
-        if policy == "native" and odds == 1:
-            h, active = recent_window(ids, model)
-            p = distribution(h[None], active, True, True)[0][0, 0]
-        else:
-            p = votes(ids, model, legal, policy, odds)[0]
+        p = votes(ids, model, legal, policy, odds)[0]
+        p = apply_read(p, model, participant, event, ids[-1])
+        participant = None
         scores = np.log(p + 1e-35) + rng.gumbel(size=V)
         token = int(np.argmax(np.where(legal, scores, -np.inf)))
         ids.append(token)
+        if token == NL:
+            event = None
         if step + 1 >= length and head.values[token, -1]:
             return ids
     raise AssertionError("Unfinished word beyond maximum length")

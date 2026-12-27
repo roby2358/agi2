@@ -3,8 +3,18 @@
 import numpy as np
 from scipy import sparse
 from collections import Counter
-from model import HEAD_WIDTH, LINE_CONTEXTS, WINDOW, suffix_codes, successor_basis
-from model import PAIR_LIMIT
+from experience import compile_experience
+from roles import compile_roles
+from model import HEAD_WIDTH, SHORT, WINDOW, suffix_codes, successor_basis
+from model import (
+    PAIR_LIMIT,
+    input_state,
+    write_pass,
+    relation_maps,
+    relation_queries,
+    token_context,
+    poem_state,
+)
 from corpus import SPECIAL, BUILD, NL, START, V, encode, split, vocabulary
 from model import D, T, forward, norm, unit
 
@@ -68,7 +78,7 @@ def statistics(sequences):
     return p, lift, ppmi
 
 
-def embedding(tok, lift, ppmi):
+def embedding(lift, ppmi):
     x = np.zeros((V, D), "f")
     x[:, :80] = norm(basis(lift - lift.mean(1, keepdims=True), 80))
     x[:, 80:104] = norm(basis(ppmi, 24))
@@ -77,42 +87,11 @@ def embedding(tok, lift, ppmi):
     x[NL, 121] = 2
     x[2:6, 122] = 2
     x[START, 123] = 2
-    x[:, 124] = [2 * tok.id_to_token(i).endswith("</w>") for i in range(V)]
-    x[:, 125] = (x[:, 124] == 0) * 2
+    x[:, 124] = np.maximum(lift.max(1), 0) / 4
+    x[:, 125] = np.maximum(lift.max(0), 0) / 4
     x[:, 126] = np.linalg.norm(lift, axis=1).clip(0, 80) / 40
     x[:, 127] = x[:, 121] + x[:, 122]
     return x
-
-
-def routing(structure, content):
-    # Factor score maps into separate previous and current key halves.
-    q, k = np.zeros((2, 2, D, D), "f")
-    eye = np.eye(D)
-    q[0, :, :64] = eye[:, :64]
-    k[0, :, :64] = 0.65 * structure * eye[:, :64]
-    q[0, :, 64:88] = eye[:, 80:104]
-    k[0, :, 64:88] = 0.6 * content * eye[:, 80:104]
-    q[1, :, :4] = eye[:, 120:124]
-    k[1, :, :4] = 9 * structure * eye[:, 120:124]
-    q[1, :, 4:64] = eye[:, :60]
-    k[1, :, 4:64] = 0.75 * content * eye[:, :60]
-    q[1, 120, 64] = 1
-    k[1, 127, 64] = 6 * structure
-    return q, k, value_writes(structure, content)
-
-
-def value_writes(structure, content):
-    v = np.zeros((2, D, D), "f")
-    v[0, :16, 104:120] = 0.5 * np.eye(16)
-    v[0, 80:104, 80:104] = 0.15 * content * np.eye(24)
-    v[1, 80:104, 80:104] = 0.35 * np.eye(24)
-    v[1, 121:124, 121:124] = 0.1 * structure * np.eye(3)
-    return v
-
-
-def make_block(embed, structure, content, ff):
-    q, k, v = routing(structure, content)
-    return np.stack([q, k, v, feed_forward(embed, structure, content, ff)])
 
 
 def feed_forward(embed, structure, content, ff):
@@ -127,16 +106,44 @@ def feed_forward(embed, structure, content, ff):
     return np.stack([first, second])
 
 
+def contextual_chunks(seqs, model):
+    traces = None
+    if "topics" in model:
+        traces = [poem_state(s[None, :-1], model)[0] for s in seqs]
+    for ids, y, valid, locations in indexed_chunks(seqs, WINDOW, WINDOW // 2):
+        active = model
+        if traces is not None:
+            batch = np.zeros((*ids.shape, traces[0].shape[-1]), "f")
+            for j, (k, left, n) in enumerate(locations):
+                batch[j, :n] = traces[k][left : left + n]
+            active = dict(model, trace=batch)
+        yield ids, y, valid, active
+
+
 def readout(seqs, model, lift):
     # Accumulate sufficient statistics for ridge projection onto smoothed
     # conditional log odds. No candidate is ever scored during compilation.
     gram = np.zeros((D, D))
     sums = np.zeros((V, D))
-    for ids, _, valid in chunks(seqs, WINDOW, WINDOW // 2):
-        h = forward(ids, model)[0][valid].astype(float)
+    for ids, _, valid, active in contextual_chunks(seqs, model):
+        h = forward(ids, active)[0][valid].astype(float)
         gram += h.T @ h
         np.add.at(sums, ids[valid], h)
     return np.linalg.solve(gram + 10 * np.eye(D), sums.T @ lift).astype("f")
+
+
+def count_matrix(rows, codes, size):
+    ptr = [0]
+    cols = []
+    values = []
+    for key in codes:
+        counts = rows.get(key, {})
+        cols.extend(counts)
+        values.extend(counts.values())
+        ptr.append(len(cols))
+    return sparse.csr_matrix(
+        (np.array(values, float), cols, ptr), shape=(len(codes), size)
+    )
 
 
 class Relations:
@@ -144,21 +151,11 @@ class Relations:
 
     def __init__(self, size):
         self.size = size
-        self.rows = [{} for _ in range(max(LINE_CONTEXTS))]
-        self.grams = np.zeros((2, size, size))
+        self.rows = [{} for _ in range(SHORT)]
+        self.grams = np.zeros((size, size))
 
     def matrix(self, rows, codes):
-        ptr = [0]
-        cols = []
-        values = []
-        for key in codes:
-            counts = rows.get(key, {})
-            cols.extend(counts)
-            values.extend(counts.values())
-            ptr.append(len(cols))
-        return sparse.csr_matrix(
-            (np.array(values, float), cols, ptr), shape=(len(codes), self.size)
-        )
+        return count_matrix(rows, codes, self.size)
 
     def add(self, seqs):
         # Each update can contain one line or a batch of complete poems.
@@ -174,23 +171,24 @@ class Relations:
         for width, (rows, delta) in enumerate(zip(self.rows, changes), 1):
             if not delta:
                 continue
-            old = self.matrix(rows, delta).log1p()
-            for key, counts in delta.items():
-                if key in rows:
-                    rows[key].update(counts)
-                else:
-                    rows[key] = counts
-            new = self.matrix(rows, delta).log1p()
-            diff = (new.T @ new - old.T @ old).tocoo()
-            self.grams[int(width > 2), diff.row, diff.col] += diff.data
+            self.update(rows, delta)
+
+    def update(self, rows, delta):
+        old = self.matrix(rows, delta).log1p()
+        for key, counts in delta.items():
+            if key in rows:
+                rows[key].update(counts)
+            else:
+                rows[key] = counts
+        new = self.matrix(rows, delta).log1p()
+        diff = (new.T @ new - old.T @ old).tocoo()
+        self.grams[diff.row, diff.col] += diff.data
 
     def compile(self, rank):
         # Each query and key receives rank**.25 to cancel scaled attention.
-        bases = [
-            successor_basis(g, rank)[0] for g in (self.grams[0], self.grams.sum(0))
-        ]
+        keys = successor_basis(self.grams, rank)[0]
         scale = rank**0.25
-        model = {"keys": (np.stack(bases) * scale).astype("f")}
+        model = {"keys": (keys[None] * scale).astype("f")}
         for width, rows in enumerate(self.rows, 1):
             codes = np.array(sorted(rows), dtype=np.int64)
             x = self.matrix(rows, codes)
@@ -200,9 +198,7 @@ class Relations:
                 np.ones_like(n) if width == 1 else n / (n + 8)
             ).astype("f")
             x.data = np.log1p(x.data)
-            for h, limit in enumerate(LINE_CONTEXTS):
-                if width <= limit:
-                    model[f"q{h}_{width}"] = (x @ bases[h] * scale).astype("f")
+            model[f"query{width}"] = (x @ keys * scale).astype("f")
         return model
 
 
@@ -216,7 +212,7 @@ def add_pairs(counts, seqs, limit):
             np.add.at(counts, (tokens[:-lag], tokens[lag:]), 1)
 
 
-PAIR_RULE = "positive"
+PAIR_RULE = "raw"
 
 
 def pair_scores(counts, rule):
@@ -240,7 +236,10 @@ def pair_factors(counts, rank, rule):
     # runs over earlier positions. source = key, destination = query.
     rows = pair_scores(counts, rule).T
     rows[:, START] = 0
-    basis = successor_basis(rows.T @ rows, rank)[0]
+    gram = np.zeros((len(rows), len(rows)))
+    for block in np.array_split(rows, 8):
+        gram += block.T @ block
+    basis = successor_basis(gram, rank)[0]
     scale = rank**0.25
     return (rows @ basis * scale).astype("f"), (basis * scale).astype("f")
 
@@ -263,48 +262,134 @@ def compile_relations(seqs):
         model["pair_distinct"],
         flush=True,
     )
-    return model, pairs
+    return model, pairs, relations
 
 
-def compile_shared(seqs, tok):
+def successor_contrast(relations, model, topics):
+    """Compare what follows (u,t) with what follows t, in topic coordinates."""
+
+    def centroid(width):
+        counts = relations.matrix(relations.rows[width - 1], model[f"codes{width}"])
+        return (counts @ topics) / np.maximum(counts.sum(1).A, 1)
+
+    single = np.zeros_like(topics)
+    single[model["codes1"] - 1] = centroid(1)
+    current = model["codes2"] % (V + 1) - 1
+    return (centroid(2) - single[current]).astype("f")
+
+
+def transition_space(seqs, topics, rank=32):
+    """Right singular vectors of adjacent token differences, streamed by poem."""
+    gram = np.zeros((topics.shape[1],) * 2)
+    for ids in seqs:
+        valid = (ids[:-1] >= len(SPECIAL)) & (ids[1:] >= len(SPECIAL))
+        delta = np.diff(topics[ids].astype(float), axis=0)[valid]
+        gram += delta.T @ delta
+    _, axes = np.linalg.eigh(gram)
+    return (topics @ axes[:, -rank:]).astype("f")
+
+
+def compile_bridge(seqs):
+    """Keep one exact, sparse distribution of middle IDs per endpoint pair."""
+    rows = {}
+    for seq in seqs:
+        for a, b, c in zip(seq, seq[1:], seq[2:]):
+            if min(a, b, c) > NL:
+                rows.setdefault(int(a) * V + int(c), Counter())[int(b)] += 1
+    codes = np.array(sorted(rows), dtype=np.int64)
+    counts = count_matrix(rows, codes, V)
+    support = counts.sum(1).A1
+    return dict(
+        bridge_ptr=np.searchsorted(codes, np.arange(V + 1) * V),
+        bridge_right=codes % V,
+        bridge_prior=np.log(support).astype("f"),
+        bridge_values=counts.multiply((1 / support)[:, None]).astype("f").tocsr(),
+    )
+
+
+def compile_shared(seqs):
     prior, lift, ppmi = statistics(seqs)
-    embed = embedding(tok, lift, ppmi)
+    embed = embedding(lift, ppmi)
     pointer = np.zeros((2, D, D), "f")
     pointer[0, :, :64] = np.eye(D)[:, :64]
     pointer[1] = pointer[0] * 1.05
-    model, pairs = compile_relations(seqs)
-    # Preserve the two residual writes of the original loop exactly.
-    writes = value_writes(1, 1)
-    ff = feed_forward(embed, 1, 1, 1)
-    values = np.zeros((3, D, HEAD_WIDTH), "f")
-    out = np.zeros((3, HEAD_WIDTH, D), "f")
-    for h, w in enumerate(writes):
-        active = np.flatnonzero(np.any(w, axis=0))
-        values[h, :, : len(active)] = w[:, active]
-        out[h, : len(active)] = np.eye(D)[active]
-    # The pair head writes the average of the topical coordinates it retrieves.
-    values[2, 80:104, :24] = np.eye(24)
-    out[2, :24, 80:104] = 0.35 * np.eye(24)
+    model, pairs, relations = compile_relations(seqs)
+    topics = unit(basis(ppmi, HEAD_WIDTH)).astype("f")
+    topics[: len(SPECIAL) + 1] = 0
+    topics *= np.minimum(1, np.sqrt(0.001 / prior))[:, None]
+    # Put contextual topic shifts into the same register as static topics.
+    topic_in = np.linalg.solve(
+        topics.T @ topics + np.eye(HEAD_WIDTH), topics.T @ embed[:, 80:104]
+    )
     model.update(
         embed=embed,
         pointer=pointer,
         bias=np.log(prior).astype("f"),
         route=np.array([0, 0]),
-        values=values,
-        out=out,
-        ff=ff,
+        ff=feed_forward(embed, 1, 1, 1),
+        topics=topics,
+        transition=transition_space(seqs, topics),
+        topic_in=topic_in.astype("f"),
+        contrast=successor_contrast(relations, model, topics),
     )
-    # The same coordinates describe a phrase value and a potential successor.
-    topics = basis(ppmi, HEAD_WIDTH)
-    topics = unit(topics - topics.mean(0)).astype("f")
-    topics[: len(SPECIAL) + 1] = 0
-    salience = np.minimum(1, np.sqrt(0.001 / prior)).astype("f")
-    topics *= salience[:, None]
-    return model, pairs, lift, topics, salience
+    model.update(compile_bridge(seqs))
+    return model, pairs, lift
+
+
+def compile_messages(seqs, model):
+    """Learn the topical part of each write by a single joint projection."""
+    gram = np.zeros((3 * D, 3 * D))
+    cross = np.zeros((3 * D, 24))
+    for ids, targets, valid in chunks(seqs, WINDOW, WINDOW // 2):
+        x = norm(input_state(ids, model, token_context(ids, model)))
+        maps = relation_maps(ids, model, relation_queries(ids, model))
+        rows = np.concatenate([x, maps[0] @ x, maps[1] @ x], axis=-1)[valid].astype(
+            float
+        )
+        gram += rows.T @ rows
+        cross += rows.T @ model["embed"][targets[valid], 80:104]
+    # Control for the current token, already available through the residual.
+    fit = np.linalg.solve(gram + 10 * np.eye(len(gram)), cross)
+    values = np.zeros((2, D, HEAD_WIDTH), "f")
+    out = np.zeros((2, HEAD_WIDTH, D), "f")
+    for h, gain in enumerate((0.15, 0.35)):
+        sl = slice((h + 1) * D, (h + 2) * D)
+        op, g = fit[sl], gram[sl, sl]
+        energy = np.sum(op * (g @ op))
+        scale = gain * np.sqrt(np.trace(g[80:104, 80:104]) / max(energy, 1e-12))
+        values[h, :, :24] = scale * op
+        out[h, :24, 80:104] = np.eye(24)
+    # Reserve a structural write for local predecessor evidence.
+    values[0, :16, 24:40] = 0.5 * np.eye(16)
+    out[0, 24:40, 104:120] = np.eye(16)
+    return values, out
+
+
+def compile_addresses(seqs, model):
+    """Express the four corpus address factors in first-pass state coordinates."""
+    gram = np.zeros((D, D))
+    cross = np.zeros((D, 4 * HEAD_WIDTH))
+    for ids, _, valid in chunks(seqs, WINDOW, WINDOW // 2):
+        q = relation_queries(ids, model)
+        maps = relation_maps(ids, model, q)
+        x = input_state(ids, model, token_context(ids, model))
+        state = norm(write_pass(x, maps, model))[valid].astype(float)
+        targets = np.concatenate(
+            [
+                q[0][valid],
+                q[1][valid],
+                model["keys"][0][ids[valid]],
+                model["keys"][1][ids[valid]],
+            ],
+            axis=1,
+        )
+        gram += state.T @ state
+        cross += state.T @ targets
+    return np.linalg.solve(gram + 10 * np.eye(D), cross).astype("f")
 
 
 def compile_head(seqs, shared, rule):
-    base, pairs, lift, topics, salience = shared
+    base, pairs, lift = shared
     queries, keys = pair_factors(pairs, HEAD_WIDTH, rule)
     model = dict(
         base,
@@ -312,8 +397,18 @@ def compile_head(seqs, shared, rule):
         pair_queries=queries,
         keys=np.concatenate([base["keys"], keys[None]]),
     )
+    model["values"], model["out"] = compile_messages(seqs, model)
+    model["addresses"] = compile_addresses(seqs, model)
     model["read"] = readout(seqs, model, lift)
-    model.update(topics=topics, salience=salience)
+    # Express possible futures in the same coordinates as the running topic.
+    # A source topic votes for later tokens through the long head's factors.
+    topic = model["topics"].astype(float)
+    project = np.linalg.solve(topic.T @ topic + np.eye(HEAD_WIDTH), topic.T @ keys)
+    future = queries @ project.T / np.sqrt(HEAD_WIDTH)
+    # Cap the new vote at the strength of the token's own topic.
+    model["advance"] = (
+        unit(future) * np.linalg.norm(topic, axis=1, keepdims=True)
+    ).astype("f")
     return model
 
 
@@ -323,9 +418,18 @@ def main():
     tok = vocabulary(train)
     seqs = [np.array(encode(tok, poem)) for poem in train]
     print(len(train), len(test), sum(map(len, seqs)), flush=True)
-    model = compile_head(seqs, compile_shared(seqs, tok), PAIR_RULE)
-    np.savez(BUILD / "loop.npz", **model)
-    print("Whitman · three 64-dimensional heads", flush=True)
+    model = compile_head(seqs, compile_shared(seqs), PAIR_RULE)
+    model.update(compile_experience(tok, train))
+    model.update(compile_roles(tok))
+    values = model.pop("bridge_values")
+    np.savez(
+        BUILD / "loop.npz",
+        **model,
+        middle_ptr=values.indptr,
+        middle_ids=values.indices,
+        middle_prob=values.data,
+    )
+    print("Whitman · short, bridge and long · 64 dimensions each", flush=True)
 
 
 if __name__ == "__main__":

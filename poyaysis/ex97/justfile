@@ -6,7 +6,7 @@ cc-catalog:
     just --justfile ex97e/justfile cc-build
 
 cc-memory: cc-catalog
-    {{py}} compile_memory.py
+    PYTHONPATH=. {{py}} ex97y/compile_memory.py
 
 cc-build:
     {{py}} compile_model.py
@@ -15,11 +15,15 @@ cc-build:
 cc-run:
     {{py}} evaluate.py
     {{py}} measure.py
+    {{py}} coherence.py
+
+cc-coherence:
+    {{py}} coherence.py
 
 cc-lexical:
     {{py}} measure.py
 
-test: cc-memory
+test: cc-build
     {{py}} -m unittest discover -s test
 
 repl:
@@ -30,3 +34,12 @@ cc-pairs:
 
 cc-persistence:
     {{py}} persistence.py
+
+cc-addresses:
+    {{py}} address_check.py
+
+cc-transfer:
+    {{py}} transfer_check.py
+
+cc-bridge:
+    {{py}} bridge_check.py

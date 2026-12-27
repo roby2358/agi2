@@ -1,0 +1,4 @@
+/scores
+/list
+1
+/exit

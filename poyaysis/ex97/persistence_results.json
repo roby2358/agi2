@@ -1,451 +1,627 @@
 {
+  "token_pairs": 24,
+  "token_scores": {
+    "similarity": -0.0008816299394000665,
+    "static": -0.00040226825473494804,
+    "recent": -7.86312706767082e-05,
+    "attention_only": -0.0001620788569375864,
+    "persistent": -3.15265121111676e-05
+  },
   "held_bits": {
-    "disabled": 7.620386875725724,
-    "previous": 7.504718439005645,
-    "recent": 7.477083090453406,
-    "attention_only": 7.501825695704012,
-    "persistent": 7.486732632602946
+    "similarity": 7.381261832205106,
+    "static": 7.359214583638773,
+    "recent": 7.344708140667942,
+    "attention_only": 7.446148627452381,
+    "persistent": 7.357739221370901
   },
-  "paired": 24,
+  "paired": 16,
   "margins": {
-    "disabled": 0.0007564413942744997,
-    "previous": 0.002823893788563772,
-    "recent": 0.0036330169343684695,
-    "attention_only": -0.0004609943233681868,
-    "persistent": 0.005485867251550641
+    "similarity": 0.003720810504454863,
+    "static": 0.0025522697309966133,
+    "recent": -0.000595753165404566,
+    "attention_only": 0.00032165300963486916,
+    "persistent": 0.003785532375689026
   },
-  "wins": 9,
+  "wins": 3,
   "samples": [
     {
       "prompt": "i remember the sea",
       "seed": 97300,
       "draws": {
-        "disabled": "i remember the sea and satisfied processes the elsewhere i you all her birth persons thinks, is a single.\n\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however but a handkerchief from my love singers,\n\n\nyour feverish",
-        "previous": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni do i see the sorrel, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
-        "recent": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, intricate the older",
-        "attention_only": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\nshe unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
-        "persistent": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, intricate that those"
+        "similarity": "i remember the sea and satisfied me?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, well!\nand that those",
+        "static": "i remember the sea and satisfied me?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe mettle cypresses, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well!\nand that those",
+        "recent": "i remember the sea and satisfied me?\n\ncome not leave you all her birth. stand with thy right is any more.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "attention_only": "i remember the sea and satisfied processes,\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "i remember the sea and satisfied me?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe mettle cypresses, tiers, you see,\nfate the bonze of the great,\ncamps warp however but in a lung and row bold the new fiat, well!\nand that those"
       },
       "margins": {
-        "disabled": -0.06273182960324519,
-        "previous": -0.06153336177868318,
-        "recent": -0.0380045255804205,
-        "attention_only": -0.12089450971559919,
-        "persistent": -0.06153336177868318
+        "similarity": -0.10065755459649256,
+        "static": -0.1154446485540886,
+        "recent": -0.1375138810172722,
+        "attention_only": -0.1228968849771079,
+        "persistent": -0.08826507232258995
+      },
+      "token_margins": {
+        "similarity": -0.036278946988488436,
+        "static": -0.030276941207992958,
+        "recent": -0.03286692630903654,
+        "attention_only": -0.03646547980404913,
+        "persistent": -0.02816164898679019
       }
     },
     {
       "prompt": "i hear the birds singing",
       "seed": 97300,
       "draws": {
-        "disabled": "i hear the birds singing, but this?\n\ncome not leave you all her birth miracle of cities adelaide,\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however but a handkerchief from my love singers,\n\n\nyour feverish",
-        "previous": "i hear the birds singing,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "recent": "i hear the birds singing,\nlonger?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried, we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, intricate that those",
-        "attention_only": "i hear the birds singing,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "persistent": "i hear the birds singing,\nlonger?\n\ncome, clang, spacious blunts is to sing.\n\nwherever pried, we have to him of doors, o caprices,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some fiat, inhale and that those"
+        "similarity": "i hear the birds singing,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe mettle, but again on, tiers, you see,\nfate the bonze of the great,\ncamps of the however but in a lung and row bold the new fiat, inhale and that those",
+        "static": "i hear the birds singing, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warp however but in a lung and row bold the new fiat, inhale and that those",
+        "recent": "i hear the birds singing,\nlonger?\n\ncome not leave you all her birth.\none is right is any more.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "attention_only": "i hear the birds singing,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "i hear the birds singing, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great,\ncamps warp however but in a lung and row bold the new fiat, inhale and that those"
       },
       "margins": {
-        "disabled": 0.07457876583905976,
-        "previous": 0.07293494417239446,
-        "recent": 0.042795141206266346,
-        "attention_only": 0.07293494417239446,
-        "persistent": 0.04391786780440937
+        "similarity": 0.033745021410682,
+        "static": 0.06963377661497092,
+        "recent": 0.0511606974055972,
+        "attention_only": 0.0673197831955217,
+        "persistent": 0.07370507213869595
+      },
+      "token_margins": {
+        "similarity": 0.009763152716771528,
+        "static": 0.013047119531270468,
+        "recent": 0.010402072830655196,
+        "attention_only": 0.007594253441936205,
+        "persistent": 0.014913422487882966
       }
     },
     {
       "prompt": "the soldier and the battle",
       "seed": 97300,
       "draws": {
-        "disabled": "the soldier and the battle and satisfied processes the elsewhere the size her birth miracle of cities adelaide,\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however the musings plunged, bold the new singers, inhale and that those",
-        "previous": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors, soldier, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
-        "recent": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
-        "attention_only": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors, soldier, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
-        "persistent": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those"
+        "similarity": "the soldier and the battle and satisfied me?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, well!\nand that those",
+        "static": "the soldier and the battle and satisfied processes,\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned warlike however but in a lung and row bold the new fiat, well ever their place the new",
+        "recent": "the soldier and the battle and satisfied processes,\ncome not leave you all her birth.\none is right is any more.\n\nwherever pried, we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, protected warlike however but in a lung and row bold my closest, well ever their place is drawn",
+        "attention_only": "the soldier and the battle and satisfied processes,\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, soldier, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "the soldier and the battle and satisfied processes,\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned warp however but in a lung and row bold the new fiat, well!\nand that those"
       },
       "margins": {
-        "disabled": -0.021222489657057142,
-        "previous": 0.04125380198924958,
-        "recent": 0.03697626035302903,
-        "attention_only": 0.04125380198924958,
-        "persistent": 0.03697626035302903
+        "similarity": 0.01940316115396612,
+        "static": 0.0018421033641238538,
+        "recent": -0.01918385719896179,
+        "attention_only": -0.012640965391310183,
+        "persistent": 0.006850685903067033
+      },
+      "token_margins": {
+        "similarity": 0.051407226146592655,
+        "static": 0.053025917217980556,
+        "recent": 0.05611440991367889,
+        "attention_only": 0.05367724344490876,
+        "persistent": 0.0556053833919431
       }
     },
     {
       "prompt": "the mother and the child",
       "seed": 97300,
       "draws": {
-        "disabled": "the mother and the child, but this?\n\ncome not leave you all her birth miracle of cities adelaide,\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however but a handkerchief from my love singers,\n\n\nyour feverish",
-        "previous": "the mother and the child,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "recent": "the mother and the child and satisfied processes the elsewhere the size her birth even that maine, is to sing.\n\nwherever pried, we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, intricate that those",
-        "attention_only": "the mother and the child,\nlonger?\n\ncome, clang, spacious blunts is to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni intent, but the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "persistent": "the mother and the child and satisfied processes the elsewhere the size her birth even that makest is a confident, i stop, how we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, intricate the night"
+        "similarity": "the mother and the child, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bonze of the great,\ncamps of the however but in a lung and row bold the new fiat, well!\nand that those",
+        "static": "the mother and the child, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great old rice and warlike however but in a lung and row bold the new fiat, well ever their place the new",
+        "recent": "the mother and the child, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "attention_only": "the mother and the child,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "the mother and the child, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great old rice and warlike however but in a lung and row bold the new fiat, well ever their place the new"
       },
       "margins": {
-        "disabled": 0.07134629842688292,
-        "previous": 0.02444632368903904,
-        "recent": 0.03768500909195516,
-        "attention_only": 0.004517518600846898,
-        "persistent": 0.012030826969249092
+        "similarity": 0.07794044816522433,
+        "static": 0.04067339315782492,
+        "recent": 0.055203549936170104,
+        "attention_only": 0.04123348271093766,
+        "persistent": 0.04067339315782492
+      },
+      "token_margins": {
+        "similarity": -0.07484457252550458,
+        "static": -0.0766783733725025,
+        "recent": -0.07463559614808768,
+        "attention_only": -0.0647304798309245,
+        "persistent": -0.0766783733725025
       }
     },
     {
       "prompt": "the city and the streets",
       "seed": 97300,
       "draws": {
-        "disabled": "the city and the streets, but this?\n\ncome not leave you all her birth miracle of cities adelaide,\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however but a handkerchief from my love singers,\n\n\nyour feverish",
-        "previous": "the city and the streets, but this?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "recent": "the city and the streets, but this?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, protected wares at i but in a lung and row bold, some fiat, intricate the older",
-        "attention_only": "the city and the streets, but this?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni intent, but the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some fiat, inhale and that those",
-        "persistent": "the city and the streets, but this?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tunes the only the endless but in a lung and row bold, some fiat, inhale and that those"
+        "similarity": "the city and the streets, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bonze of the great,\ncamps of the however but in a lung and row bold the new fiat, inhale and that those",
+        "static": "the city and the streets, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place the new",
+        "recent": "the city and the streets, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "attention_only": "the city and the streets,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "the city and the streets, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place the new"
       },
       "margins": {
-        "disabled": -2.593909292328278e-05,
-        "previous": 0.032343452214311647,
-        "recent": -0.001827058829494299,
-        "attention_only": 0.0202727041021582,
-        "persistent": 0.007524192454216233
+        "similarity": 0.00564667311708239,
+        "static": 0.02912817681799762,
+        "recent": 0.02603537209319365,
+        "attention_only": 0.053895631732763155,
+        "persistent": 0.02912817681799762
+      },
+      "token_margins": {
+        "similarity": -0.05045440420658809,
+        "static": -0.050744402946286904,
+        "recent": -0.04954482203927646,
+        "attention_only": -0.05529396333922865,
+        "persistent": -0.050744402946286904
       }
     },
     {
       "prompt": "the sun and the stars",
       "seed": 97300,
       "draws": {
-        "disabled": "the sun and the stars, but this?\n\ncome not leave you all her birth miracle of cities adelaide,\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however but a handkerchief from my love singers,\n\n\nyour feverish",
-        "previous": "the sun and the stars,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "recent": "the sun and the stars,\nlonger?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, intricate that those",
-        "attention_only": "the sun and the stars,\nlonger?\n\ncome, clang, spacious blunts is to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni do i see, but again on, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "persistent": "the sun and the stars,\nlonger?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni do i see, but again on, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, inhale and that those"
+        "similarity": "the sun and the stars,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe mettle, but again on, tiers, you see,\nfate the bonze of the great,\ncamps of the however but in a lung and row bold the new fiat, inhale and that those",
+        "static": "the sun and the stars, but this?\n\ncome not leave you all her birth.\none is adding and ay,\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warp however but in a lung and row bold the new fiat, well ever their place the new",
+        "recent": "the sun and the stars, but this?\n\ncome not leave you all her birth. stand with thy right is more enchain'd, i stop and how we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "attention_only": "the sun and the stars,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "the sun and the stars, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great,\ncamps warp however but in a lung and row bold the new fiat, well!\nand that those"
       },
       "margins": {
-        "disabled": 0.005991590151866566,
-        "previous": -0.011090852735300416,
-        "recent": -0.004372839293021319,
-        "attention_only": 0.001432533715594153,
-        "persistent": 0.017174005705884537
+        "similarity": 0.05217240140758886,
+        "static": 0.02682287158104557,
+        "recent": 0.01709218096018275,
+        "attention_only": 0.009873793342024068,
+        "persistent": 0.010295619601957323
+      },
+      "token_margins": {
+        "similarity": -0.042738458189588546,
+        "static": -0.042905988220121816,
+        "recent": -0.042671880873042634,
+        "attention_only": -0.05337766442217362,
+        "persistent": -0.04008411602213746
       }
     },
     {
       "prompt": "the grass and the earth",
       "seed": 97300,
       "draws": {
-        "disabled": "the grass and the earth, but this?\n\ncome not leave you all her birth miracle of cities adelaide,\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however but a handkerchief from my love singers,\n\n\nyour feverish",
-        "previous": "the grass and the earth,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "recent": "the grass and the earth,\nlonger?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried, we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, intricate that those",
-        "attention_only": "the grass and the earth,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "persistent": "the grass and the earth,\nlonger?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid the smoke of one's unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those"
+        "similarity": "the grass and the earth, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bonze of the great,\ncamps of the however but in a lung and row bold the new fiat, inhale and that those",
+        "static": "the grass and the earth, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place the new",
+        "recent": "the grass and the earth, but this?\n\ncome not leave you all her birth. stand with thy right is any more.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "attention_only": "the grass and the earth,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "the grass and the earth, but this?\n\ncome not leave you all her birth. stand with thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place the new"
       },
       "margins": {
-        "disabled": -0.07155857854115502,
-        "previous": -0.04404528631672791,
-        "recent": -0.04645189345122688,
-        "attention_only": -0.04404528631672791,
-        "persistent": -0.032262455825436714
+        "similarity": -0.06318010131870047,
+        "static": -0.06385988707519308,
+        "recent": -0.05436664261464738,
+        "attention_only": -0.054398186326716585,
+        "persistent": -0.06385988707519308
+      },
+      "token_margins": {
+        "similarity": 0.07910619451751155,
+        "static": 0.07836675846016672,
+        "recent": 0.07843929884427048,
+        "attention_only": 0.07869273567986357,
+        "persistent": 0.07836675846016672
       }
     },
     {
       "prompt": "the body and the soul",
       "seed": 97300,
       "draws": {
-        "disabled": "the body and the soul, but this?\n\ncome not leave you all her birth miracle of cities adelaide,\nwherever pried,\nand left him of doors,\namid the smoke\nnow.\ni see my voice again on the tiers descent,\nfollowing along the bent and you mean persons old richness of the however but a handkerchief from my love singers,\n\n\nyour feverish",
-        "previous": "the body and the soul,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "recent": "the body and the soul, but this?\n\ncome not leave you all her birth.\none is adding and ay,\nwherever pried, we have to him of doors, imbonded\n\ni do i see, but again on, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold, some fiat, inhale and that those",
-        "attention_only": "the body and the soul,\nlonger?\n\ncome, clang, spacious,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some singers, inhale and that those",
-        "persistent": "the body and the soul, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold, some singers, inhale and that those"
+        "similarity": "the body and the soul, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bonze of the great,\ncamps warlike however but in a lung and row bold the new fiat, well!\nand that those",
+        "static": "the body and the soul, but this?\n\ncome not leave you all her birth. stand with thy right is any more.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "recent": "the body and the soul, but this?\n\ncome not leave you all her birth. stand with thy right is any more.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn",
+        "attention_only": "the body and the soul,\nlonger?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors,\namid, my friendly,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold the new fiat, inhale and that those",
+        "persistent": "the body and the soul, but this?\n\ncome not leave you all her birth. stand with thy right is any more.\n\nwherever pried, we have to him of doors, imbonded\none's unquiet of the strong, tiers, you see,\nfate the bonze of the great protected warlike however but in a lung and row bold the new fiat, well ever their place is drawn"
       },
       "margins": {
-        "disabled": 0.010738540137141594,
-        "previous": 0.022936814324283628,
-        "recent": 0.041773226579861655,
-        "attention_only": 0.022936814324283628,
-        "persistent": 0.058929186386451476
+        "similarity": 0.03638329587496453,
+        "static": 0.05204052978926463,
+        "recent": 0.05204052978926463,
+        "attention_only": 0.022759793868045858,
+        "persistent": 0.05204052978926463
+      },
+      "token_margins": {
+        "similarity": 0.04629018902317217,
+        "static": 0.052876293284597864,
+        "recent": 0.052876293284597864,
+        "attention_only": 0.06990335482966714,
+        "persistent": 0.052876293284597864
       }
     },
     {
       "prompt": "i remember the sea",
       "seed": 97301,
       "draws": {
-        "disabled": "i remember the sea, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "i remember the sea, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "i remember the sea, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the american,",
-        "attention_only": "i remember the sea, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "i remember the sea, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the americanos"
+        "similarity": "i remember the sea, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "static": "i remember the sea, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "i remember the sea, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "i remember the sea, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "i remember the sea, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": -0.14397493841641157,
-        "previous": -0.1592844193322907,
-        "recent": -0.1377804416480043,
+        "similarity": -0.15335549880767302,
+        "static": -0.15335549880767302,
+        "recent": -0.15335549880767302,
         "attention_only": -0.1592844193322907,
-        "persistent": -0.13759021511654715
+        "persistent": -0.15335549880767302
+      },
+      "token_margins": {
+        "similarity": -0.032659765493212034,
+        "static": -0.032659765493212034,
+        "recent": -0.032659765493212034,
+        "attention_only": -0.033765957057076745,
+        "persistent": -0.032659765493212034
       }
     },
     {
       "prompt": "i hear the birds singing",
       "seed": 97301,
       "draws": {
-        "disabled": "i hear the birds singing, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "i hear the birds singing, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "i hear the birds singing, nor and threshold it is for my body, propels, some, the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
-        "attention_only": "i hear the birds singing, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "i hear the birds singing, nor and threshold it is for my body, propels, some, the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,"
+        "similarity": "i hear the birds singing, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "static": "i hear the birds singing, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "i hear the birds singing, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "i hear the birds singing, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "i hear the birds singing, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": 0.03471690659277826,
-        "previous": 0.0579315976404878,
-        "recent": 0.08652967264300779,
+        "similarity": 0.035658803040120285,
+        "static": 0.035658803040120285,
+        "recent": 0.035658803040120285,
         "attention_only": 0.0579315976404878,
-        "persistent": 0.08652967264300779
+        "persistent": 0.035658803040120285
+      },
+      "token_margins": {
+        "similarity": 0.007855557919203227,
+        "static": 0.007855557919203227,
+        "recent": 0.007855557919203227,
+        "attention_only": 0.004961610799589344,
+        "persistent": 0.007855557919203227
       }
     },
     {
       "prompt": "the soldier and the battle",
       "seed": 97301,
       "draws": {
-        "disabled": "the soldier and the battle, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "the soldier and the battle, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "the soldier and the battle, nor and thread lap of the twin a propels, some, the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
-        "attention_only": "the soldier and the battle, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "the soldier and the battle, nor and thread lap of the march, where i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,"
+        "similarity": "the soldier and the battle, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "static": "the soldier and the battle, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "the soldier and the battle, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "the soldier and the battle, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "the soldier and the battle, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": -0.04873511386116838,
-        "previous": -0.028943620320986824,
-        "recent": -0.02581898865295902,
+        "similarity": -0.031898483008761774,
+        "static": -0.031898483008761774,
+        "recent": -0.031898483008761774,
         "attention_only": -0.028943620320986824,
-        "persistent": -0.02581898865295902
+        "persistent": -0.031898483008761774
+      },
+      "token_margins": {
+        "similarity": 0.06275925383743608,
+        "static": 0.06275925383743608,
+        "recent": 0.06275925383743608,
+        "attention_only": 0.06292531711590876,
+        "persistent": 0.06275925383743608
       }
     },
     {
       "prompt": "the mother and the child",
       "seed": 97301,
       "draws": {
-        "disabled": "the mother and the child, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "the mother and the child, nor and threshold it is for my body, propels, the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "the mother and the child, nor and threshold it was ever my body, propels, some, the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
-        "attention_only": "the mother and the child, nor and threshold it is for my body, propels, the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "the mother and the child, nor and threshold it was ever my body, propels, the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,"
+        "similarity": "the mother and the child, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "static": "the mother and the child, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "the mother and the child, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "the mother and the child, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "the mother and the child, nor and threshold it was ever my body, propels, some, the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": 0.007108082101330793,
-        "previous": 0.021854233817193258,
-        "recent": 0.013588400915718571,
-        "attention_only": 0.021854233817193258,
-        "persistent": 0.013588400915718571
+        "similarity": -0.002041338566998757,
+        "static": -0.002041338566998757,
+        "recent": -0.002041338566998757,
+        "attention_only": 0.0035718614631237433,
+        "persistent": -0.002041338566998757
+      },
+      "token_margins": {
+        "similarity": -0.08300934478387345,
+        "static": -0.08300934478387345,
+        "recent": -0.08300934478387345,
+        "attention_only": -0.0804694851596015,
+        "persistent": -0.08300934478387345
       }
     },
     {
       "prompt": "the city and the streets",
       "seed": 97301,
       "draws": {
-        "disabled": "the city and the streets, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "the city and the streets, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "the city and the streets, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the american,",
-        "attention_only": "the city and the streets, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "the city and the streets, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,"
+        "similarity": "the city and the streets, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "static": "the city and the streets, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "the city and the streets, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "the city and the streets, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "the city and the streets, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": 0.021484447240269294,
-        "previous": 0.017618519567505708,
-        "recent": 0.018357994419292117,
+        "similarity": 0.021106168401888198,
+        "static": 0.021106168401888198,
+        "recent": 0.021106168401888198,
         "attention_only": 0.017618519567505708,
-        "persistent": 0.018357994419292117
+        "persistent": 0.021106168401888198
+      },
+      "token_margins": {
+        "similarity": -0.0540394570373105,
+        "static": -0.0540394570373105,
+        "recent": -0.0540394570373105,
+        "attention_only": -0.055343985259062145,
+        "persistent": -0.0540394570373105
       }
     },
     {
       "prompt": "the sun and the stars",
       "seed": 97301,
       "draws": {
-        "disabled": "the sun and the stars, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the american,",
-        "attention_only": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,"
+        "similarity": "the sun and the stars, nor and thunder thee,\nwho has see where i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "static": "the sun and the stars, nor and thunder thee,\nwho has see where i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "the sun and the stars, nor and thunder thee,\nwho has see where i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "the sun and the stars, nor and thunder thee,\nwho has see where i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": 0.1316253099039272,
-        "previous": 0.14884124666935752,
-        "recent": 0.10697457916040914,
+        "similarity": 0.14884124666935752,
+        "static": 0.15076162381239488,
+        "recent": 0.15076162381239488,
         "attention_only": 0.14884124666935752,
-        "persistent": 0.10697457916040914
+        "persistent": 0.15076162381239488
+      },
+      "token_margins": {
+        "similarity": -0.031415868473005926,
+        "static": -0.029310669432333847,
+        "recent": -0.029310669432333847,
+        "attention_only": -0.031415868473005926,
+        "persistent": -0.029310669432333847
       }
     },
     {
       "prompt": "the grass and the earth",
       "seed": 97301,
       "draws": {
-        "disabled": "the grass and the earth, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the american,",
-        "attention_only": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,"
+        "similarity": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "static": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, incorporate mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, incorporate mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": -0.060935107391039356,
-        "previous": -0.06185628558361994,
-        "recent": -0.0454004610265927,
+        "similarity": -0.05416235812829728,
+        "static": -0.05416235812829728,
+        "recent": -0.05416235812829728,
         "attention_only": -0.06185628558361994,
-        "persistent": -0.06185628558361994
+        "persistent": -0.05416235812829728
+      },
+      "token_margins": {
+        "similarity": 0.0782083329940304,
+        "static": 0.0782083329940304,
+        "recent": 0.0782083329940304,
+        "attention_only": 0.07780668384927536,
+        "persistent": 0.0782083329940304
       }
     },
     {
       "prompt": "the body and the soul",
       "seed": 97301,
       "draws": {
-        "disabled": "the body and the soul, nor and threshold it was ever my body,\namid the sky the sweet the deluded all my enrich'd.\nwhat losings the prostitute,\ni indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery exquisitely waded, dauntlessness the oracle of a losings and surely be secure down,",
-        "previous": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "recent": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the american,",
-        "attention_only": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
-        "persistent": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,"
+        "similarity": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "static": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, inexperienced, ship of indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "recent": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,",
+        "attention_only": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all,\nlooking on the roads, ships, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "persistent": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, inexperienced, ship of indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd at, dauntlessness, oracle of a losings and surely be secure down,"
       },
       "margins": {
-        "disabled": 0.05871041383031378,
-        "previous": 0.022121099896422802,
-        "recent": 0.007777285081835422,
+        "similarity": 0.03393108325732744,
+        "static": 0.03393108325732744,
+        "recent": 0.03393108325732744,
         "attention_only": 0.022121099896422802,
-        "persistent": 0.022121099896422802
+        "persistent": 0.03393108325732744
+      },
+      "token_margins": {
+        "similarity": 0.05019609199606001,
+        "static": 0.05019609199606001,
+        "recent": 0.05019609199606001,
+        "attention_only": 0.055301684183972855,
+        "persistent": 0.05019609199606001
       }
     },
     {
       "prompt": "i remember the sea",
       "seed": 97302,
       "draws": {
-        "disabled": "i remember the sea and tending the great orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wonder,\nwhether we pass that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill my, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,"
+        "similarity": "i remember the sea and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "i remember the sea and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "i remember the sea and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "i remember the sea and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "i remember the sea and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": -0.11137801862477967,
-        "previous": -0.10491602403127422,
-        "recent": -0.10510857827577384,
-        "attention_only": -0.10491602403127422,
-        "persistent": -0.10491602403127422
+        "similarity": -0.08679408604130857,
+        "static": -0.09323143268211945,
+        "recent": null,
+        "attention_only": -0.08679408604130857,
+        "persistent": -0.09323143268211945
+      },
+      "token_margins": {
+        "similarity": -0.030944241869221734,
+        "static": -0.030078493842966014,
+        "recent": -0.030362940200702626,
+        "attention_only": -0.0318727060105225,
+        "persistent": -0.030078493842966014
       }
     },
     {
       "prompt": "i hear the birds singing",
       "seed": 97302,
       "draws": {
-        "disabled": "i hear the birds singing by tending the smoke orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wondrous as the bare that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,"
+        "similarity": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "i hear the birds singing by tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "i hear the birds singing by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "i hear the birds singing by tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": 0.0264872691783479,
-        "previous": 0.018745604303446822,
-        "recent": 0.02593565713930837,
-        "attention_only": 0.018745604303446822,
-        "persistent": 0.028378423300587013
+        "similarity": 0.026857081650369624,
+        "static": 0.024151112769537464,
+        "recent": null,
+        "attention_only": 0.028378423300587013,
+        "persistent": null
+      },
+      "token_margins": {
+        "similarity": 0.02269333734789447,
+        "static": 0.02684880253483879,
+        "recent": 0.023667376497116033,
+        "attention_only": 0.020499511602672937,
+        "persistent": 0.023667376497116033
       }
     },
     {
       "prompt": "the soldier and the battle",
       "seed": 97302,
       "draws": {
-        "disabled": "the soldier and the battle and tending the smoke orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wonder,\nwhether we pass that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "the soldier and the battle and tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "the soldier and the battle and tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "the soldier and the battle and tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "the soldier and the battle and tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to fled,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,"
+        "similarity": "the soldier and the battle by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "the soldier and the battle by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "the soldier and the battle by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "the soldier and the battle and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "the soldier and the battle by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a shower's with the weapon our apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": -0.027875281141360564,
-        "previous": -0.020020323561955572,
-        "recent": -0.020020323561955572,
+        "similarity": -0.020020323561955572,
+        "static": -0.028543020484694565,
+        "recent": null,
         "attention_only": -0.020020323561955572,
-        "persistent": -0.020020323561955572
+        "persistent": -0.028543020484694565
+      },
+      "token_margins": {
+        "similarity": 0.06356720819727846,
+        "static": 0.061742357290443084,
+        "recent": 0.06032220546686762,
+        "attention_only": 0.05833035721567581,
+        "persistent": 0.061742357290443084
       }
     },
     {
       "prompt": "the mother and the child",
       "seed": 97302,
       "draws": {
-        "disabled": "the mother and the child by tending the smoke orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wonder,\nwhether we pass that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "the mother and the child by tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "the mother and the child by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "the mother and the child by tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "the mother and the child by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,"
+        "similarity": "the mother and the child by tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "the mother and the child by tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour hand, and wrestlers that thou and odium not seek bequeaths,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "the mother and the child by tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "the mother and the child by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "the mother and the child by tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour hand, to wrestlers that thou and odium not seek evince, face and kissers at and bins, the nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": 0.09230513144074343,
-        "previous": 0.034408262892310665,
-        "recent": 0.034408262892310665,
+        "similarity": 0.034408262892310665,
+        "static": 0.0484194580013467,
+        "recent": null,
         "attention_only": 0.034408262892310665,
-        "persistent": 0.034408262892310665
+        "persistent": null
+      },
+      "token_margins": {
+        "similarity": -0.07812922159234403,
+        "static": -0.08024420408258703,
+        "recent": -0.07875568398879884,
+        "attention_only": -0.08090970917455742,
+        "persistent": -0.08035546514181824
       }
     },
     {
       "prompt": "the city and the streets",
       "seed": 97302,
       "draws": {
-        "disabled": "the city and the streets and tending the smoke orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wonder,\nwhether we pass that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "the city and the streets and tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "the city and the streets and tending the smoke orbit, where it, redstart, abash'd, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,"
+        "similarity": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek bequeaths,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "the city and the streets and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": 0.03001131873753976,
-        "previous": 0.025421519822330485,
-        "recent": 0.025421519822330485,
+        "similarity": 0.025421519822330485,
+        "static": 0.05275947508395054,
+        "recent": null,
         "attention_only": 0.025421519822330485,
-        "persistent": 0.025421519822330485
+        "persistent": null
+      },
+      "token_margins": {
+        "similarity": -0.0573196632381604,
+        "static": -0.05447098898843106,
+        "recent": -0.05441446820589202,
+        "attention_only": -0.054375410330979146,
+        "persistent": -0.05441446820589202
       }
     },
     {
       "prompt": "the sun and the stars",
       "seed": 97302,
       "draws": {
-        "disabled": "the sun and the stars and tending the smoke orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wonder,\nwhether we pass that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "the sun and the stars and tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in that when the bare that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "the sun and the stars and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "the sun and the stars and tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "the sun and the stars and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a shrill it the yea song,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,"
+        "similarity": "the sun and the stars and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a shower's with the yea song,\nto wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "the sun and the stars and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a shower's light and the night, and apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "the sun and the stars and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "the sun and the stars and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "the sun and the stars and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a shower's light and the night, and apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": 0.040478069864053556,
-        "previous": 0.028605822813383364,
-        "recent": 0.028605822813383364,
-        "attention_only": 0.028605822813383364,
-        "persistent": 0.02689202219428627
+        "similarity": 0.044811122556197375,
+        "static": 0.029474354066148983,
+        "recent": null,
+        "attention_only": 0.044811122556197375,
+        "persistent": 0.029474354066148983
+      },
+      "token_margins": {
+        "similarity": -0.05001244014348594,
+        "static": -0.053173984672367225,
+        "recent": -0.0509314169067564,
+        "attention_only": -0.049701538330874206,
+        "persistent": -0.053173984672367225
       }
     },
     {
       "prompt": "the grass and the earth",
       "seed": 97302,
       "draws": {
-        "disabled": "the grass and the earth of tending the smoke orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wonder,\nwhether we pass that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "the grass and the earth of tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in that when the bare that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "the grass and the earth of tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "the grass and the earth of tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in that when the bare that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "the grass and the earth of tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i give, or suppleness,"
+        "similarity": "the grass and the earth and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "the grass and the earth and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek bequeaths,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "the grass and the earth and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "the grass and the earth of tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "the grass and the earth and tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": -0.0862028532901673,
-        "previous": -0.08649524188079315,
-        "recent": -0.07134693802986203,
+        "similarity": -0.08649524188079315,
+        "static": -0.07126377075119494,
+        "recent": null,
         "attention_only": -0.08649524188079315,
-        "persistent": -0.04006146898535903
+        "persistent": -0.07126377075119494
+      },
+      "token_margins": {
+        "similarity": 0.07887479633936123,
+        "static": 0.08207144737010219,
+        "recent": 0.08151411817303522,
+        "attention_only": 0.07760542264730141,
+        "persistent": 0.08296187299799673
       }
     },
     {
       "prompt": "the body and the soul",
       "seed": 97302,
       "draws": {
-        "disabled": "the body and the soul of tending the smoke orbit is just,\nrepay environ belge, narragansett at it cannot be, hobbling gray stage curious it the belt,\no wonder,\nwhether we pass that thou and odium not seek bequeaths face and netherlands credit is so i nerve and receive men spasmic environ see each masterest",
-        "previous": "the body and the soul of tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "recent": "the body and the soul of tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
-        "attention_only": "the body and the soul of tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
-        "persistent": "the body and the soul of tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,"
+        "similarity": "the body and the soul, tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "static": "the body and the soul, tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not seek bequeaths,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "recent": "the body and the soul, tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not seek evince, face and netherlands credit, rous'd nerve and receive, charlemagne of all is to go on",
+        "attention_only": "the body and the soul, tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a, they the light and the light, and apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "persistent": "the body and the soul, tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not seek, essays,\nto bathe credit, rous'd nerve and receive, charlemagne of all is to go on"
       },
       "margins": {
-        "disabled": 0.04721259963764063,
-        "previous": 0.07649562265544563,
-        "recent": 0.07649562265544563,
+        "similarity": 0.04820284999098212,
+        "static": 0.038233823997025296,
+        "recent": null,
         "attention_only": 0.07649562265544563,
-        "persistent": 0.07649562265544563
+        "persistent": 0.038233823997025296
+      },
+      "token_margins": {
+        "similarity": 0.04996592495987029,
+        "static": 0.04094024353021719,
+        "recent": 0.048960809165131014,
+        "attention_only": 0.05653417981478126,
+        "persistent": 0.04280085248994614
       }
     }
   ]

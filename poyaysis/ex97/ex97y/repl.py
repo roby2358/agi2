@@ -9,7 +9,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import json
 import numpy as np
 from construction import Memory, Writer
-from corpus import BUILD
+from construction import BUILD
 
 
 def main():

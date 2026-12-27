@@ -1,0 +1,2 @@
+cc-roles:
+    cd .. && PYTHONPATH=. OPENBLAS_NUM_THREADS=1 uv run --locked python ex97ah/study.py

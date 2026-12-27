@@ -5,7 +5,7 @@ import json
 import numpy as np
 from scipy.sparse import csr_matrix
 from tokenizers import Tokenizer
-from compile_model import indexed_chunks, windows, statistics
+from compile_model import contextual_chunks, windows, statistics
 from corpus import BUILD, V, START, encode, decode, split, words
 from model import distribution, generate, load, T, WINDOW, poem_state
 
@@ -62,17 +62,7 @@ def evaluation_batches(seqs, model):
         for ids, y, valid in windows(seqs):
             yield ids, y, valid, model
         return
-    traces = None
-    if "topics" in model:
-        traces = [poem_state(s[None, :-1], model)[0] for s in seqs]
-    for ids, y, valid, locations in indexed_chunks(seqs, WINDOW, WINDOW // 2):
-        active = model
-        if traces is not None:
-            batch = np.zeros((*ids.shape, traces[0].shape[-1]), "f")
-            for j, (k, left, n) in enumerate(locations):
-                batch[j, :n] = traces[k][left : left + n]
-            active = dict(model, trace=batch)
-        yield ids, y, valid, active
+    yield from contextual_chunks(seqs, model)
 
 
 def bits(seqs, model, pointer):
@@ -165,36 +155,18 @@ class Style:
         )
 
 
-def prior_middle(model):
-    return {key: value for key, value in model.items() if key != "topics"}
-
-
-def without_middle(model):
-    out = model["out"].copy()
-    out[1] = 0
-    return dict(prior_middle(model), out=out)
-
-
 def compare_heads(test, model):
-    # Disable residual writes across both passes while holding the fitted readout fixed.
+    # Remove one value write at a time, keeping the same readout.
+    n = sum(len(s) - 1 for s in test)
     scores = {}
     for name, enabled in (
-        ("none", (0, 0, 0)),
-        ("short_long", (1, 1, 0)),
-        ("short_pair", (1, 0, 1)),
-        ("long_pair", (0, 1, 1)),
-        ("all", (1, 1, 1)),
+        ("none", (0, 0)),
+        ("short", (1, 0)),
+        ("long", (0, 1)),
+        ("both", (1, 1)),
     ):
         out = model["out"] * np.asarray(enabled, dtype="f")[:, None, None]
-        scores[name] = bits(
-            test, dict(model if enabled[1] else prior_middle(model), out=out), True
-        ) / sum(len(s) - 1 for s in test)
-    scores["prior_middle"] = bits(test, prior_middle(model), True) / sum(
-        len(s) - 1 for s in test
-    )
-    # Preserve the value write and the same visible positions with flat attention.
-    uniform = dict(model, pair_queries=np.zeros_like(model["pair_queries"]))
-    scores["uniform_pair"] = bits(test, uniform, True) / sum(len(s) - 1 for s in test)
+        scores[name] = bits(test, dict(model, out=out), True) / n
     return scores
 
 

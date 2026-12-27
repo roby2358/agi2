@@ -5,7 +5,7 @@ from pathlib import Path
 from dataclasses import replace
 import numpy as np
 from construction import Memory, Writer, condition
-from corpus import BUILD
+from construction import BUILD
 from memory import PEOPLE
 from soundings import held, panel, OPENINGS
 

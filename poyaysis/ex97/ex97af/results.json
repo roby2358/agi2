@@ -1,0 +1,22 @@
+{
+  "tokens": 16159,
+  "triples": 13595,
+  "results": {
+    "left": {
+      "hits": 1835,
+      "changed": 0,
+      "bits": 7.378442269517739
+    },
+    "current": {
+      "hits": 1804,
+      "changed": 971,
+      "bits": 7.3786617403994965
+    },
+    "lag_two": {
+      "hits": 1810,
+      "changed": 873,
+      "bits": 7.378583997288316
+    }
+  },
+  "distinct_pairs": 86148
+}

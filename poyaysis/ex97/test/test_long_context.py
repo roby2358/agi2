@@ -77,8 +77,8 @@ class PairTest(unittest.TestCase):
         q = relation_queries(ids, model)
         maps = relation_maps(ids, model, q)
         self.assertEqual(str(model["pair_rule"]), PAIR_RULE)
-        self.assertEqual(len(maps), 3)
-        self.assertGreater(maps[2][0, -1, 0], 0)
+        self.assertEqual(len(maps), 2)
+        self.assertGreater(maps[1][0, -1, 0], 0)
         for a in maps:
             np.testing.assert_allclose(a[0, 1:].sum(-1), 1, atol=1e-6)
             self.assertFalse(np.triu(a, 1).any())
@@ -86,5 +86,5 @@ class PairTest(unittest.TestCase):
             q[:2, :, -1], relation_queries(ids[:, -3:], model)[:2, :, -1]
         )
         np.testing.assert_allclose(
-            q[2, :, -1], relation_queries(ids[:, -1:], model)[2, :, -1]
+            q[1, :, -1], relation_queries(ids[:, -1:], model)[1, :, -1]
         )

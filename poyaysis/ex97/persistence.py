@@ -3,10 +3,10 @@
 from pathlib import Path
 import json
 import numpy as np
-from corpus import split, encode, decode, words
+from corpus import split, encode, decode, words, V, SPECIAL, NL
 from lexical import draw, tokenizer, load_head
 from model import load
-from evaluate import Style, prior_middle, without_middle, bits
+from evaluate import Style, bits
 
 OPENINGS = (
     "i remember the sea",
@@ -31,18 +31,54 @@ def score(style, anchors, index, text):
     return float(sim[index] - np.delete(sim, index).mean())
 
 
+class TokenProfiles:
+    """Independent co-occurrence by verse line, directly on the BPE stream."""
+
+    def __init__(self, train, tok):
+        counts = np.zeros((V, V))
+        for poem in train:
+            ids = np.asarray(encode(tok, poem))
+            for line in np.split(ids, np.flatnonzero(ids == NL)):
+                present = np.unique(line[line > len(SPECIAL)])
+                counts[np.ix_(present, present)] += 1
+        freq = counts.diagonal().copy()
+        counts *= np.log((1 + freq.max()) / (1 + freq))
+        np.fill_diagonal(counts, 0)
+        counts /= np.maximum(1, np.linalg.norm(counts, axis=1, keepdims=True))
+        self.profile = counts
+        self.keep = (freq >= 4) & (freq > 0)
+        self.keep[np.argsort(-freq)[:32]] = False
+        self.prompts = [encode(tok, p) for p in OPENINGS]
+        self.anchors = np.stack([self.direction(p) for p in self.prompts])
+        self.keep[np.unique(np.concatenate(self.prompts))] = False
+
+    def direction(self, ids):
+        tokens = np.unique(np.asarray(ids, dtype=int))
+        x = self.profile[tokens[self.keep[tokens]]].sum(0)
+        return x / max(1e-12, np.linalg.norm(x))
+
+    def margin(self, generated, index):
+        # Fixed BPE interval avoids dependence on the generator's line breaks.
+        late = self.direction(generated[48:96])
+        if not late.any():
+            return None
+        similarity = self.anchors @ late
+        return float(similarity[index] - np.delete(similarity, index).mean())
+
+
 def main():
     tok = tokenizer()
     lexical = load_head(tok)
     model = load("loop")
     train, held = split()
     style = Style(train)
+    profiles = TokenProfiles(train, tok)
     anchors = [style.content(text) for text in OPENINGS]
     if not all(anchors):
         raise ValueError([text for text, a in zip(OPENINGS, anchors) if not a])
     arms = dict(
-        disabled=without_middle(model),
-        previous=prior_middle(model),
+        similarity=dict(model, advance=np.zeros_like(model["advance"])),
+        static=dict(model, contrast=np.zeros_like(model["contrast"])),
         recent=dict(model, anchor_weight=0.0),
         attention_only=dict(model, theme_readout=False),
         persistent=model,
@@ -57,9 +93,12 @@ def main():
     for seed in range(97300, 97303):
         for j, text in enumerate(OPENINGS):
             ids = encode(tok, text)
-            record = dict(prompt=text, seed=seed, draws={}, margins={})
+            record = dict(
+                prompt=text, seed=seed, draws={}, margins={}, token_margins={}
+            )
             for name, arm in arms.items():
                 full = draw(ids, arm, lexical, np.random.default_rng(seed), 96)
+                record["token_margins"][name] = profiles.margin(full[len(ids) :], j)
                 poem = decode(tok, full)
                 record["draws"][name] = poem
                 record["margins"][name] = score(style, anchors, j, poem)
@@ -67,8 +106,15 @@ def main():
         print(seed, flush=True)
     paired = [row["margins"] for row in samples if None not in row["margins"].values()]
     margins = {name: float(np.mean([r[name] for r in paired])) for name in arms}
-    wins = sum(r["persistent"] > r["previous"] for r in paired)
+    wins = sum(r["persistent"] > r["static"] for r in paired)
+    usable = [
+        r["token_margins"] for r in samples if None not in r["token_margins"].values()
+    ]
+    token_scores = {name: float(np.mean([r[name] for r in usable])) for name in arms}
+    print("Token margins", len(usable), token_scores)
     results = dict(
+        token_pairs=len(usable),
+        token_scores=token_scores,
         held_bits=held_bits,
         paired=len(paired),
         margins=margins,

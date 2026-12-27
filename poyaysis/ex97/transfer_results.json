@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "n": 16159,
+    "bits": 7.382704836746745,
+    "novel_n": 2882,
+    "novel_bits": 12.397480420593643
+  },
+  "transfer": {
+    "n": 16159,
+    "bits": 7.381160199669684,
+    "novel_n": 2882,
+    "novel_bits": 12.389527448425408
+  },
+  "endpoint": {
+    "n": 16159,
+    "bits": 7.380127491649654,
+    "novel_n": 2882,
+    "novel_bits": 12.375274322267067
+  },
+  "endpoint_paired": {
+    "pairs": 24,
+    "identical": 12,
+    "scored": 24,
+    "wins": 1,
+    "losses": 10,
+    "ties": 13,
+    "baseline_mean": 0.0007039597563281291,
+    "variant_mean": 9.769404225123494e-05
+  },
+  "paired": {
+    "pairs": 24,
+    "identical": 18,
+    "scored": 24,
+    "wins": 0,
+    "losses": 4,
+    "ties": 20,
+    "baseline_mean": 0.0007039597563281291,
+    "variant_mean": 0.00046472061261790726
+  }
+}

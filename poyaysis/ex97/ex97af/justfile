@@ -1,0 +1,5 @@
+cc-study:
+    cd .. && PYTHONPATH=. OPENBLAS_NUM_THREADS=1 uv run --locked python ex97af/study.py
+
+cc-test:
+    cd .. && PYTHONPATH=. OPENBLAS_NUM_THREADS=1 uv run --locked python -m unittest discover -s ex97af/test

@@ -5,7 +5,8 @@ import numpy as np
 from scipy import sparse
 from scipy.special import xlogy
 from attention_factor import factor
-from corpus import BUILD, split
+from construction import BUILD
+from corpus import split
 from ex97b.dual import Dual
 from ex97x.discovery import merge
 from streams import segments

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from corpus import encode, fit_vocabulary, split
 from compile_model import compile_shared, compile_head
-from evaluate import bits, prior_middle
+from evaluate import bits
 
 
 def main():
@@ -15,11 +15,11 @@ def main():
     seqs = [np.array(encode(tok, p)) for p in train]
     test = [np.array(encode(tok, p)) for p in validation]
     n = sum(len(s) - 1 for s in test)
-    shared = compile_shared(seqs, tok)
+    shared = compile_shared(seqs)
     scores = {}
     for rule in ("raw", "positive", "signed"):
         model = compile_head(seqs, shared, rule)
-        scores[rule] = float(bits(test, prior_middle(model), True) / n)
+        scores[rule] = float(bits(test, model, True) / n)
         print(rule, scores[rule], flush=True)
     result = dict(
         training_poems=len(train),

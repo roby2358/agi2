@@ -1,0 +1,47 @@
+{
+  "rows": 86148,
+  "oracle": {
+    "triples": 13595,
+    "known": 8283,
+    "left_hits": 1143,
+    "oracle_hits": 2828
+  },
+  "baseline": {
+    "n": 16159,
+    "bits": 7.381160199669684,
+    "novel_n": 2882,
+    "novel_bits": 12.389527448425408
+  },
+  "bridge": {
+    "n": 16159,
+    "bits": 7.357739221370901,
+    "novel_n": 2882,
+    "novel_bits": 12.47673985341995
+  },
+  "left": {
+    "n": 16159,
+    "bits": 7.357391817592094,
+    "novel_n": 2882,
+    "novel_bits": 12.476321752798857
+  },
+  "left_paired": {
+    "pairs": 24,
+    "identical": 3,
+    "scored": 24,
+    "wins": 7,
+    "losses": 5,
+    "ties": 12,
+    "baseline_mean": 0.00046472061261790726,
+    "variant_mean": 0.00016065812196149978
+  },
+  "paired": {
+    "pairs": 24,
+    "identical": 5,
+    "scored": 24,
+    "wins": 5,
+    "losses": 5,
+    "ties": 14,
+    "baseline_mean": 0.00046472061261790726,
+    "variant_mean": -3.15265121111676e-05
+  }
+}

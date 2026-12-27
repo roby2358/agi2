@@ -6,9 +6,11 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy.special import softmax
 
-from corpus import BUILD
+from pathlib import Path
 from ex97b.dual import Dual, STOP, unit
 from model import T, vote_logits
+
+BUILD = Path(__file__).resolve().parent / "build"
 
 # A deliberately small grammar. Recall requests never create records.
 CLAUSE = re.compile(

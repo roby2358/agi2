@@ -52,7 +52,7 @@ Next
         for copy in [True, False]:
             p, maps = distribution(ids, loop, copy, False)
             np.testing.assert_allclose(p.sum(-1), 1, atol=1e-6)
-            self.assertEqual(len(maps), 6)
+            self.assertEqual(len(maps), 4)
             for m in maps:
                 self.assertTrue((np.triu(m, 1) == 0).all())
             q, _ = distribution(ids[:, :5], loop, copy, True)

@@ -3,9 +3,9 @@
   "validation_poems": 35,
   "targets": 37235,
   "bits_per_token": {
-    "raw": 7.599951996923161,
-    "positive": 7.596350587962519,
-    "signed": 7.596796619231536
+    "raw": 7.471506909476653,
+    "positive": 7.479692873821347,
+    "signed": 7.488350308959458
   },
-  "winner": "positive"
+  "winner": "raw"
 }

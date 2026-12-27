@@ -1,0 +1,68 @@
+{
+  "frames": 48,
+  "queries": 192,
+  "whitman": {
+    "source_preferred": 96,
+    "top_four_candidates": 49,
+    "frames_all_four": 0,
+    "pair_correct": 96,
+    "flips": 96,
+    "role_interaction_positive": 38
+  },
+  "table": {
+    "source_preferred": 96,
+    "top_four_candidates": 192,
+    "frames_all_four": 48,
+    "pair_correct": 192,
+    "flips": 96,
+    "role_interaction_positive": 48
+  },
+  "queried_event_first": {
+    "source_preferred": 96,
+    "top_four_candidates": 5,
+    "frames_all_four": 0,
+    "pair_correct": 48,
+    "flips": 48,
+    "role_interaction_positive": 24
+  },
+  "queried_event_last": {
+    "source_preferred": 0,
+    "top_four_candidates": 44,
+    "frames_all_four": 0,
+    "pair_correct": 48,
+    "flips": 48,
+    "role_interaction_positive": 14
+  },
+  "example_candidates": [
+    "mother",
+    "father",
+    "child",
+    "man"
+  ],
+  "example_probs": [
+    [
+      0.010045452043414116,
+      0.006028680130839348,
+      0.0070431409403681755,
+      0.010266442783176899
+    ],
+    [
+      0.010033818893134594,
+      0.006102988496422768,
+      0.0071713863871991634,
+      0.010454192757606506
+    ],
+    [
+      0.007724433206021786,
+      0.008360871113836765,
+      0.007265174295753241,
+      0.010265006683766842
+    ],
+    [
+      0.007770154159516096,
+      0.008377897553145885,
+      0.0073918127454817295,
+      0.010452604852616787
+    ]
+  ]
+}

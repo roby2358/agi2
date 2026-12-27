@@ -1,0 +1,563 @@
+{
+  "n": 16159,
+  "strata": {
+    "separator": {
+      "baseline": 1.895942057790218,
+      "source": 1.8889192834583937,
+      "mass": 2.071078127377029,
+      "treatment": 1.9268837098081328
+    },
+    "seen_piece": {
+      "baseline": 6.170227989808636,
+      "source": 6.197766019959539,
+      "mass": 5.614057320786635,
+      "treatment": 5.677843231640464
+    },
+    "new_piece": {
+      "baseline": 9.903539423966674,
+      "source": 9.903539423966674,
+      "mass": 10.07075824865631,
+      "treatment": 10.07075824865631
+    }
+  },
+  "held_bits": {
+    "baseline": 7.486732632800304,
+    "source": 7.493390121263972,
+    "mass": 7.4492271649136415,
+    "treatment": 7.443027003596699
+  },
+  "copy_mass": {
+    "baseline": 0.01931667501090855,
+    "source": 0.01931667501090855,
+    "mass": 0.15321311396299303,
+    "treatment": 0.15321311396299303
+  },
+  "summary": {
+    "baseline": {
+      "words": 1320,
+      "known_pct": 100.0,
+      "words_per_line": 10.64516129032258,
+      "pairs": 100,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 82,
+      "cosine": 0.13720024176048914,
+      "shuffled_mean": 0.13279253925910608,
+      "shuffled95": 0.13915504656721409,
+      "margin": 0.005485867251550641
+    },
+    "source": {
+      "words": 1320,
+      "known_pct": 100.0,
+      "words_per_line": 10.56,
+      "pairs": 101,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 81,
+      "cosine": 0.13567328668421014,
+      "shuffled_mean": 0.13159565132653425,
+      "shuffled95": 0.13700153059041084,
+      "margin": 0.005914499812276901
+    },
+    "mass": {
+      "words": 1249,
+      "known_pct": 100.0,
+      "words_per_line": 10.322314049586776,
+      "pairs": 97,
+      "parallel": 0,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 68,
+      "cosine": 0.1010736032683225,
+      "shuffled_mean": 0.0962566343491281,
+      "shuffled95": 0.10383672134457071,
+      "margin": 0.006957000267165896
+    },
+    "treatment": {
+      "words": 1272,
+      "known_pct": 100.0,
+      "words_per_line": 9.284671532846716,
+      "pairs": 113,
+      "parallel": 1,
+      "repeated": 0,
+      "copied_8grams": 0,
+      "eligible": 66,
+      "cosine": 0.09664598240601811,
+      "shuffled_mean": 0.09339201809601234,
+      "shuffled95": 0.10067181264745932,
+      "margin": 0.0001464851042467883
+    }
+  },
+  "samples": [
+    {
+      "prompt": "i remember the sea",
+      "seed": 97300,
+      "draws": {
+        "baseline": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, intricate that those",
+        "source": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, intricate that those",
+        "mass": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop fish, and left and of doors, of intricate, doors, doors to procure, doors tiers, doors,\n\nfate the bent and of the great,\ncamps from the however the musings,\nand row bold, some fiat, intricate ate ate",
+        "treatment": "i remember the sea and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop fish, and left and of doors, , amid, my love, right, i come, but again on, tiers, figure, fate the bent and of the great,\ncamps from the however but in a lung and row bold, some fiat, well!\nand that those"
+      },
+      "margins": {
+        "baseline": -0.06153336177868318,
+        "source": -0.06153336177868318,
+        "mass": -0.05651492898298861,
+        "treatment": null
+      }
+    },
+    {
+      "prompt": "i hear the birds singing",
+      "seed": 97300,
+      "draws": {
+        "baseline": "i hear the birds singing,\nlonger?\n\ncome, clang, spacious blunts is to sing.\n\nwherever pried, we have to him of doors, o caprices,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "source": "i hear the birds singing,\nlonger?\n\ncome, clang, spacious blunts is to sing.\n\nwherever pried, we have to him of doors, o caprices,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned, only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "mass": "i hear the birds singing,\nlonger?\n\ncome, clang, clearer.\n\nis to sing.\n\nwherever pried,\nand left and of doors, , amid, my love, my love, to procure, my lines, con,\n\nfate the bent and of the great,\ncamps from the however the musings,\nand row bold, some singers, con their place the older",
+        "treatment": "i hear the birds singing,\nlonger?\n\ncome, clang, clearer.\n\nis to sing.\n\nwherever pried,\nand left and of doors, clinch my love,\nintent,\nagain on, tiers, classics along the bent and of the great,\ncamps from the however the musings,\nand row bold, some fiat, inhale and that those"
+      },
+      "margins": {
+        "baseline": 0.04391786780440937,
+        "source": 0.04391786780440937,
+        "mass": 0.03952141636286524,
+        "treatment": 0.01621933338231668
+      }
+    },
+    {
+      "prompt": "the soldier and the battle",
+      "seed": 97300,
+      "draws": {
+        "baseline": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "source": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop, how we have to him of doors, soldier, my love,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "mass": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop fish, and left and of doors, soldier, my love, my love, my care the strong, tiers, soldier,\nfate the bent and of the great,\ncamps warp however the musings,\nand row bold, soldier.\n.\n\nand that those",
+        "treatment": "the soldier and the battle and satisfied processes the elsewhere the size fiat the ships of thy right is a confident, i stop fish, and left and of doors, soldier, my love, right, i come, but again on, tiers, soldier,\nfate the bent and of the great,\ncamps warp however but in a lung and row bold, soldier.\ncamp their place the older"
+      },
+      "margins": {
+        "baseline": 0.03697626035302903,
+        "source": 0.03697626035302903,
+        "mass": 0.013335076855854833,
+        "treatment": -0.004716484092273349
+      }
+    },
+    {
+      "prompt": "the mother and the child",
+      "seed": 97300,
+      "draws": {
+        "baseline": "the mother and the child and satisfied processes the elsewhere the size her birth even that makest is a confident, i stop, how we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, intricate the night",
+        "source": "the mother and the child and satisfied processes the elsewhere the size her birth even that makest is a confident, i stop, how we have to him of doors, they intricate,\nunquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, intricate the night",
+        "mass": "the mother and the child and satisfied processes the elsewhere the size her birth even that makest is a confident, i stop, , we have to him of doors, , amid, my love, my love him to procure, my lines, con,\n\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, protected that those",
+        "treatment": "the mother and the child and satisfied processes the elsewhere the size her birth even that makest is a confident, i stop and how we have to him of doors, , i, my love, my inkling, but the strong, tiers, , i ascend fate the bent and you mean, ,\nthe great laurel but in a lung and row bold, some fiat, inhale and that those"
+      },
+      "margins": {
+        "baseline": 0.012030826969249092,
+        "source": 0.012030826969249092,
+        "mass": 0.03582173108693269,
+        "treatment": 0.0075888348434080405
+      }
+    },
+    {
+      "prompt": "the city and the streets",
+      "seed": 97300,
+      "draws": {
+        "baseline": "the city and the streets, but this?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tunes the only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "source": "the city and the streets, but this?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tunes the only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "mass": "the city and the streets, but this?\n\ncome with clang fiat the ships of thy right is to sing.\n.\ni stop, but archipelagoes, amid, my friendly, my intent, but the strong, tiers, you see,\nfate the bent and you mean, this tunes the only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "treatment": "the city and the streets, but this?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried,\nand to him of doors, , amid, my love, right, him to procure, right tiers, him,\n\nfate the bent and\n\n, protected wares at i but in a lung and row bold, some fiat, protected the tutti"
+      },
+      "margins": {
+        "baseline": 0.007524192454216233,
+        "source": 0.007524192454216233,
+        "mass": 0.028930058305206008,
+        "treatment": 0.017534644754505557
+      }
+    },
+    {
+      "prompt": "the sun and the stars",
+      "seed": 97300,
+      "draws": {
+        "baseline": "the sun and the stars,\nlonger?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni do i see, but again on, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, inhale and that those",
+        "source": "the sun and the stars,\nlonger?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni do i see, but again on, tiers, you see,\nfate the bent and you mean, protected warp however but in a lung and row bold, some fiat, inhale and that those",
+        "mass": "the sun and the stars,\nlonger?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried,\nand left and of doors, of intricate, doors, doors to procure, doors tiers, doors,\n\nfate the bent and of the great,\ncamps from the however the musings,\nand row bold, some fiat, intricate ate ate",
+        "treatment": "the sun and the stars,\nlonger?\n\ncome with clang fiat the ships of thy right is to sing.\n\nwherever pried,\nand left and of doors, ,\nand my love,\nunquiet of the strong, tiers,\nsee\n\nfate the bent and of the great,\nunfolded the only the great but in a lung and row bold, some fiat,\n\n\nand that those"
+      },
+      "margins": {
+        "baseline": 0.017174005705884537,
+        "source": 0.017174005705884537,
+        "mass": 0.018556856780410746,
+        "treatment": -0.04527719487112272
+      }
+    },
+    {
+      "prompt": "the grass and the earth",
+      "seed": 97300,
+      "draws": {
+        "baseline": "the grass and the earth,\nlonger?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid the smoke of one's unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only the endless but in a lung and row bold, some fiat, inhale and that those",
+        "source": "the grass and the earth,\nlonger?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried, we have to him of doors,\namid the smoke\n\ni do i see, but again on, tiers, you see,\nfate the bent and you mean, this tuned, only know i but in a lung and row bold, some fiat, inhale and that those",
+        "mass": "the grass and the earth,\nlonger?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried,\nand left and of doors, , amid, my love, my love, to procure, my lines, con,\n\nfate the bent and of the great,\ncamps from the however the musings,\nand row bold, some fiat, con their place the older",
+        "treatment": "the grass and the earth,\nlonger?\n\ncome, clang fiat the ships,\n\nis to sing.\n\nwherever pried,\nand left and of doors, ,\nand my love,\nunquiet of the strong, tiers,\nsee\n\nfate the bent and of the great,\nunfolded from the however the musings,\nand row bold, some fiat,\n\n\nand that those"
+      },
+      "margins": {
+        "baseline": -0.032262455825436714,
+        "source": -0.021975274368006475,
+        "mass": -0.05902795102278108,
+        "treatment": -0.08098140993700861
+      }
+    },
+    {
+      "prompt": "the body and the soul",
+      "seed": 97300,
+      "draws": {
+        "baseline": "the body and the soul, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold, some singers, inhale and that those",
+        "source": "the body and the soul, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried, we have to him of doors, imbonded\n\nshe unquiet of the strong, tiers, you see,\nfate the bent and you mean, this tuned the only know i but in a lung and row bold, some singers, inhale and that those",
+        "mass": "the body and the soul, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n.\ni stop, but we have to him of doors, , , , ,\nleave the unquiet but the strong, tiers, , ,\n\nfate the bent and you mean, this tuned, ,\ni but i know the old, and row bold, some singers, inhale and that those",
+        "treatment": "the body and the soul, but this?\n\ncome not leave you all her birth.\none is right is to sing.\n\nwherever pried,\nand left and of doors, ,\nand my love, .\ni come, but again on, tiers, .\n\n\nfate the bent and of the great,\ncamps from the however but in a lung and row bold, some singers, .\n\nand that those"
+      },
+      "margins": {
+        "baseline": 0.058929186386451476,
+        "source": 0.058929186386451476,
+        "mass": 0.05936349563486437,
+        "treatment": 0.022300982845801648
+      }
+    },
+    {
+      "prompt": "i remember the sea",
+      "seed": 97301,
+      "draws": {
+        "baseline": "i remember the sea, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the americanos",
+        "source": "i remember the sea, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed to the americanos",
+        "mass": "i remember the sea, nor and thread laziness?\nremember'd, to the sweet the deluded all, enrich'd. to see it, intent, mystical such i indoor\nto of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the americanos",
+        "treatment": "i remember the sea, nor and thread laziness?\nremember'd, to the sweet the deluded all, enrich'd. to see it, intent, mystical such i indoor\nto of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the americanos"
+      },
+      "margins": {
+        "baseline": -0.13759021511654715,
+        "source": -0.13759021511654715,
+        "mass": -0.029165415682284195,
+        "treatment": -0.029165415682284195
+      }
+    },
+    {
+      "prompt": "i hear the birds singing",
+      "seed": 97301,
+      "draws": {
+        "baseline": "i hear the birds singing, nor and threshold it is for my body, propels, some, the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "source": "i hear the birds singing, nor and threshold it is for my body, propels, some, the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "mass": "i hear the birds singing, nor and threshold it is for my body, respite, some, the deluded all, enrich'd.\nbirds, , some the prostitute, the delaying, environ citadel the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the american,",
+        "treatment": "i hear the birds singing, nor and threshold it is for my body, respite, the sweet the deluded all, enrich'd.\nbirds, , enrich'd.\nall men,\nindoor\nall of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the american,"
+      },
+      "margins": {
+        "baseline": 0.08652967264300779,
+        "source": 0.08652967264300779,
+        "mass": 0.07354694116474647,
+        "treatment": 0.05922467335866172
+      }
+    },
+    {
+      "prompt": "the soldier and the battle",
+      "seed": 97301,
+      "draws": {
+        "baseline": "the soldier and the battle, nor and thread lap of the march, where i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "source": "the soldier and the battle, nor and thread lap of the march, where i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "mass": "the soldier and the battle, nor and thread lap of the march, where i may, to the sweet the deluded all, enrich'd. to see it, enrich'd.\nenrich'd. . ,\nenviron citadel the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, cinder,",
+        "treatment": "the soldier and the battle, nor and thread lap of the march, nor propels, the sweet the deluded all, enrich'd. of poems, , enrich'd.\nlake to my indoor\nmarch of beauty!\nmarch of! the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , march lag'd'st oracle of a losings and fed, the american,"
+      },
+      "margins": {
+        "baseline": -0.02581898865295902,
+        "source": -0.02581898865295902,
+        "mass": -0.018267008688460103,
+        "treatment": 0.022834702814770624
+      }
+    },
+    {
+      "prompt": "the mother and the child",
+      "seed": 97301,
+      "draws": {
+        "baseline": "the mother and the child, nor and threshold it was ever my body, propels, the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "source": "the mother and the child, nor and threshold it was ever my body, propels, the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "mass": "the mother and the child, mother and threshold it was ever my body, mother and mother, the sweet the deluded all, enrich'd.\n.\n, enrich'd.\nall men to my indoor\nmother of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the american,",
+        "treatment": "the mother and the child, mother and threshold it was ever my body, mother and the sky the sweet the deluded all, enrich'd.\nwhat it, enrich'd.\nall men to my indoor\nmother of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, sky, down,"
+      },
+      "margins": {
+        "baseline": 0.013588400915718571,
+        "source": 0.013588400915718571,
+        "mass": -0.010858789255176998,
+        "treatment": -0.007960582402257221
+      }
+    },
+    {
+      "prompt": "the city and the streets",
+      "seed": 97301,
+      "draws": {
+        "baseline": "the city and the streets, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "source": "the city and the streets, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "mass": "the city and the streets, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd. to see it, intent, mystical such i indoor\nto of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the american,",
+        "treatment": "the city and the streets, nor and thread laziness?\nwhere i may, to the great the deluded all, enrich'd. to see it, intent, mystical such i indoor\nto of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the american,"
+      },
+      "margins": {
+        "baseline": 0.018357994419292117,
+        "source": 0.018357994419292117,
+        "mass": 0.047655673126321615,
+        "treatment": 0.047655673126321615
+      }
+    },
+    {
+      "prompt": "the sun and the stars",
+      "seed": 97301,
+      "draws": {
+        "baseline": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "source": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and fed, the american,",
+        "mass": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd. to see it, intent, mystical such i indoor\nto of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the american,",
+        "treatment": "the sun and the stars, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd. to see it, intent, mystical such i indoor\nto of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and fed, the american,"
+      },
+      "margins": {
+        "baseline": 0.10697457916040914,
+        "source": 0.10697457916040914,
+        "mass": 0.007262696266722976,
+        "treatment": 0.007262696266722976
+      }
+    },
+    {
+      "prompt": "the grass and the earth",
+      "seed": 97301,
+      "draws": {
+        "baseline": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "source": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "mass": "the grass and the earth, nor and thread laziness?\nwhere i may, to the sweet the deluded all, uvr'd to see it, intent, mystical such i indoor\nto of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and surely be secure down,",
+        "treatment": "the grass and the earth, nor and thread laziness?\nwhere i may, to the earth the deluded all, enrich'd. to see it, intent, mystical such i indoor\nearth of beauty!\nbut the walk the gray lesson and star!\nearth nor the grass?\nto each is chalk'd\n, , with lag'd'st oracle of a losings and surely be secure down,"
+      },
+      "margins": {
+        "baseline": -0.06185628558361994,
+        "source": -0.06185628558361994,
+        "mass": -0.07672096638044032,
+        "treatment": -0.0750068117096407
+      }
+    },
+    {
+      "prompt": "the body and the soul",
+      "seed": 97301,
+      "draws": {
+        "baseline": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "source": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd.\nwhat it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\nsoon, with lag'd'st oracle of a losings and surely be secure down,",
+        "mass": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd. to see it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and surely be secure down,",
+        "treatment": "the body and the soul, nor and thread laziness?\nwhere i may, to the sweet the deluded all, enrich'd. to see it, intent, mystical such i indoor\naccount of beauty!\nbut the walk the gray lesson and star!\nscience,\n\nevery to each is chalk'd\n, , with lag'd'st oracle of a losings and surely be secure down,"
+      },
+      "margins": {
+        "baseline": 0.022121099896422802,
+        "source": 0.022121099896422802,
+        "mass": 0.03842402850752749,
+        "treatment": 0.03842402850752749
+      }
+    },
+    {
+      "prompt": "i remember the sea",
+      "seed": 97302,
+      "draws": {
+        "baseline": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill my, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "source": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill my, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "mass": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill my, throbbings, passing the credit, throbbings, and receive,\ndolorosa calmer,",
+        "treatment": "i remember the sea and tending the great orbit, where it, redstart,\nbelge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill my, throbbings, passing the credit, throbbings, and receive,\ndolorosa calmer,"
+      },
+      "margins": {
+        "baseline": -0.10491602403127422,
+        "source": -0.10491602403127422,
+        "mass": null,
+        "treatment": null
+      }
+    },
+    {
+      "prompt": "i hear the birds singing",
+      "seed": 97302,
+      "draws": {
+        "baseline": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "source": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "mass": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nbelge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,",
+        "treatment": "i hear the birds singing by tending the smoke orbit, where it, redstart,\nsmoke of man, the retarding and peak, where i give it shall not a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,"
+      },
+      "margins": {
+        "baseline": 0.028378423300587013,
+        "source": 0.028378423300587013,
+        "mass": null,
+        "treatment": null
+      }
+    },
+    {
+      "prompt": "the soldier and the battle",
+      "seed": 97302,
+      "draws": {
+        "baseline": "the soldier and the battle and tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to fled,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "source": "the soldier and the battle and tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to fled,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rous'd nerve and receive,\nand i too, or suppleness,",
+        "mass": "the soldier and the battle and tending the smoke orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to fled, flaring as the bare that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receive,\ndolorosa calmer,",
+        "treatment": "the soldier and the battle and tending the smoke orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to fled, plain, removes and that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,"
+      },
+      "margins": {
+        "baseline": -0.020020323561955572,
+        "source": -0.020020323561955572,
+        "mass": null,
+        "treatment": null
+      }
+    },
+    {
+      "prompt": "the mother and the child",
+      "seed": 97302,
+      "draws": {
+        "baseline": "the mother and the child by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "source": "the mother and the child by tending the smoke orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verifies in wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "mass": "the mother and the child by tending the smoke orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,",
+        "treatment": "the mother and the child by tending the smoke orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,"
+      },
+      "margins": {
+        "baseline": 0.034408262892310665,
+        "source": 0.034408262892310665,
+        "mass": null,
+        "treatment": null
+      }
+    },
+    {
+      "prompt": "the city and the streets",
+      "seed": 97302,
+      "draws": {
+        "baseline": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "source": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "mass": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,",
+        "treatment": "the city and the streets and tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,"
+      },
+      "margins": {
+        "baseline": 0.025421519822330485,
+        "source": 0.025421519822330485,
+        "mass": null,
+        "treatment": null
+      }
+    },
+    {
+      "prompt": "the sun and the stars",
+      "seed": 97302,
+      "draws": {
+        "baseline": "the sun and the stars and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a shrill it the yea song,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "source": "the sun and the stars and tending the smoke orbit, where it, redstart,\nbelge, narragansett to be i have present, plain a shrill it the yea song,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "mass": "the sun and the stars and tending the stars orbit, where it, redstart,\nbelge, narragansett to it i have present, plain a shrill it the a made, where apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receive,\nill, science of all is to go,",
+        "treatment": "the sun and the stars and tending the stars orbit, where it, redstart,\nbelge, narragansett to it i have present, plain a shrill it the belt, napoleon's as the bare that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receive,\nill, science of all is to go,"
+      },
+      "margins": {
+        "baseline": 0.02689202219428627,
+        "source": 0.02689202219428627,
+        "mass": 0.006406090462499084,
+        "treatment": 0.006406090462499084
+      }
+    },
+    {
+      "prompt": "the grass and the earth",
+      "seed": 97302,
+      "draws": {
+        "baseline": "the grass and the earth of tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i give, or suppleness,",
+        "source": "the grass and the earth of tending the smoke orbit, where it, redstart, abash'd, narragansett to be i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i give, or suppleness,",
+        "mass": "the grass and the earth of tending the smoke orbit, where it, redstart, abash'd, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,",
+        "treatment": "the grass and the earth of tending the smoke orbit, where it, redstart, abash'd, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receives,\ndolorosa calmer,"
+      },
+      "margins": {
+        "baseline": -0.04006146898535903,
+        "source": -0.04006146898535903,
+        "mass": null,
+        "treatment": null
+      }
+    },
+    {
+      "prompt": "the body and the soul",
+      "seed": 97302,
+      "draws": {
+        "baseline": "the body and the soul of tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "source": "the body and the soul of tending the great orbit, where it, redstart, she belge, narragansett to be i have present, plain a resistlessly before to verge,\nto wrestlers that thou and odium not to fill them, throbbings, passing the credit, rousing nerve and receive,\nand i too, or suppleness,",
+        "mass": "the body and the soul of tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receive,\ndolorosa calmer,",
+        "treatment": "the body and the soul of tending the great orbit, where it, redstart, she belge, narragansett to it i have present, plain a resistlessly before to flour apathy wrestlers that thou and odium not to fill them, throbbings, passing the credit, throbbings, and receive,\ndolorosa calmer,"
+      },
+      "margins": {
+        "baseline": 0.07649562265544563,
+        "source": 0.07649562265544563,
+        "mass": null,
+        "treatment": null
+      }
+    }
+  ],
+  "strength": [
+    0.004035205186827674,
+    0.03454477063136615,
+    0.012261680330682641,
+    0.06334107278989101,
+    0.040578698232581825,
+    0.6930826796231903,
+    0.05118170106366235,
+    0.7980878045050308,
+    0.13001800603348845,
+    0.0,
+    0.12577135821577506,
+    0.25178566633078353,
+    0.09623513430852837,
+    0.465817063286689,
+    0.08776779986227505,
+    0.5675537237642495,
+    0.10390150919130817,
+    0.0473972463743607,
+    0.24658269007124728,
+    0.24020907475381084,
+    0.2670688373732469,
+    0.366474910100387,
+    0.23463156839193777,
+    0.5649279589162561,
+    0.10583142327637084,
+    0.0,
+    0.22965270788141762,
+    0.05457983244021635,
+    0.4174233837888052,
+    0.4879939221984699,
+    0.4000742002205337,
+    0.5103330293154688
+  ],
+  "location": [
+    -8.26655853847807,
+    -5.25874504371533,
+    -5.870143335076233,
+    -5.768985175423787,
+    -5.522894452468106,
+    -5.074104803643808,
+    -5.952488020260101,
+    -5.0312628729017606,
+    -6.376967095332877,
+    -5.331484954492565,
+    -6.5535852574264695,
+    -5.5363374770277645,
+    -4.718498871295094,
+    -7.400009517162692,
+    -3.3918603552680744,
+    -3.0093934175876402,
+    -2.768435603314988,
+    -4.165918447356018,
+    -3.344070950573318,
+    -2.8499034402765417,
+    -4.543252536207423,
+    -3.1448174580907797,
+    -4.9350060357420915,
+    -3.409607477968484,
+    -3.871201010907891,
+    -3.871201010907891,
+    -3.2746928604897607,
+    -2.5807545024110534,
+    -1.829576831842076,
+    -2.953455424308387,
+    -2.199392413195303,
+    -2.741057818607405,
+    -3.3202516401270388,
+    -2.7911173806410257,
+    -3.822104143087528,
+    -2.9230551467092423,
+    -3.871201010907891,
+    -3.871201010907891,
+    -2.580797230084947,
+    -2.621417454586524,
+    -1.899139828255284,
+    -2.9541771655004982,
+    -1.643850816984982,
+    -2.475321395812966,
+    -2.476442333135147,
+    -2.503129669101523,
+    -2.786274028279914,
+    -2.5664106153467707
+  ]
+}

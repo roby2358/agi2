@@ -9,4 +9,19 @@ i see the sea
 /copy boundary 1
 /inspect i hear the sea, i hear the wind,
 /copy native 1
+/length 20
+/inspect the mother heard the birds | the father saw the birds | the mother remembers the
+/seed 9702
+the mother heard the birds | the father saw the birds | the mother remembers the
+/seed 9702
+the mother saw the birds | the father heard the birds | the mother remembers the
+/experience off
+/seed 9702
+the mother heard the birds | the father saw the birds | the mother remembers the
+/experience auto
+/length 1
+to the boy goes the song from the woman | who gave the song?
+to the boy goes the song from the woman | who received the song?
+the woman gives the song to the boy | who gave the song?
+/inspect the child saw the stars | the boy heard the birds | to the child goes the song from the boy | who received the song?
 /exit

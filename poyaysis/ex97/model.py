@@ -1,11 +1,11 @@
 """One phase-blind block, two passes. All state is prefix-local."""
 
 import numpy as np
-from scipy.special import softmax, logsumexp
+from scipy.special import softmax, logsumexp, expit
 from scipy.signal import lfilter
-from corpus import BUILD, START, NL, V
+from corpus import BUILD, SPECIAL, START, NL, V
 from scipy.linalg import eigh
-
+from scipy.sparse import csr_matrix
 
 D, T = 128, 128
 PAIR_LIMIT = 256
@@ -52,15 +52,14 @@ def block(x, weights):
 
 
 HEAD_WIDTH = 64
-CONTEXTS = (2, 5, PAIR_LIMIT)
-LINE_CONTEXTS = CONTEXTS[:2]
+SHORT = 2
 
 
 def suffix_codes(ids):
-    """Pack up to five BPE IDs, stopping at a verse boundary or left padding."""
+    """Pack up to two BPE IDs, stopping at a verse boundary or left padding."""
     code = np.zeros(ids.shape, dtype=np.int64)
     valid = np.ones(ids.shape, dtype=bool)
-    for offset in range(min(max(LINE_CONTEXTS), ids.shape[1])):
+    for offset in range(min(SHORT, ids.shape[1])):
         previous = ids[:, : ids.shape[1] - offset]
         part = code[:, offset:]
         mask = valid[:, offset:]
@@ -69,42 +68,56 @@ def suffix_codes(ids):
         yield offset + 1, np.where(mask, part, 0)
 
 
-def relation_queries(ids, model):
-    # The most recent token supplies the base query. Longer observed
-    # suffixes refine it with weight n/(n+8). Missing suffixes abstain.
-    q = np.zeros((len(CONTEXTS), *ids.shape, HEAD_WIDTH), dtype=np.float32)
+def suffix_lookup(ids, model):
+    """Each observed suffix contributes only in proportion to its support."""
     for width, codes in suffix_codes(ids):
         index = model[f"codes{width}"]
-        pos = np.searchsorted(index, codes)
-        pos = np.minimum(pos, len(index) - 1)
-        hit = (index[pos] == codes) & (codes != 0)
-        weight = (model[f"mix{width}"][pos] * hit)[..., None]
-        for h, limit in enumerate(LINE_CONTEXTS):
-            if width <= limit:
-                target = q[h, :, width - 1 :]
-                candidate = model[f"q{h}_{width}"][pos]
-                target += weight * (candidate - target)
-    q[2] = model["pair_queries"][ids]
-    return q
+        if len(index) == 0:
+            continue
+        pos = np.minimum(np.searchsorted(index, codes), len(index) - 1)
+        weight = model[f"mix{width}"][pos] * (index[pos] == codes) * (codes != 0)
+        yield width, pos, weight[..., None]
+
+
+def token_context(ids, model):
+    # Change the interpretation of this occurrence by the incremental
+    # successor evidence supplied by its predecessor.
+    context = model["topics"][ids].copy()
+    for width, pos, weight in suffix_lookup(ids, model):
+        if width == 2:
+            context[:, 1:] += weight * model["contrast"][pos]
+    return context
+
+
+def relation_queries(ids, model):
+    short = np.zeros((*ids.shape, HEAD_WIDTH), dtype=np.float32)
+    for width, pos, weight in suffix_lookup(ids, model):
+        current = short[:, width - 1 :]
+        current += weight * (model[f"query{width}"][pos] - current)
+    return np.stack([short, model["pair_queries"][ids]])
+
+
+def addressed_maps(ids, q, keys):
+    n = ids.shape[1]
+    scores = q[0] @ keys[0].swapaxes(-1, -2) / np.float32(np.sqrt(HEAD_WIDTH))
+    return [
+        softmax(scores + LOCAL[:n, :n], axis=-1),
+        long_map(ids, q[1], keys[1]),
+    ]
 
 
 def relation_maps(ids, model, q):
-    length = ids.shape[1]
-    maps = []
-    for h, bias in enumerate((LOCAL, WIDE)):
-        keys = model["keys"][h][ids]
-        scores = q[h] @ keys.swapaxes(-1, -2) / np.float32(np.sqrt(HEAD_WIDTH))
-        maps.append(softmax(scores + bias[:length, :length], axis=-1))
-    maps.append(pair_attention(ids, q[2], model["keys"][2]))
-    return maps
+    return addressed_maps(ids, q, model["keys"][:, ids])
 
 
 def pair_attention(ids, queries, keys):
+    return long_map(ids, queries, keys[ids])
+
+
+def long_map(ids, queries, keys):
     """At destination j, read earlier sources i with the score A[i,j]."""
     n = ids.shape[1]
-    scores = (
-        queries @ keys[ids].swapaxes(-1, -2) / np.sqrt(queries.shape[-1]).astype("f")
-    )
+    scores = queries @ keys.swapaxes(-1, -2) / np.sqrt(queries.shape[-1]).astype("f")
     allowed = (LAG[:n, :n] > 0) & (ids[:, None, :] != START)
     # An empty history has no value to write.
     scores = np.where(allowed, scores, -np.inf)
@@ -116,37 +129,25 @@ def unit(x):
     return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-8)
 
 
-def middle_state(ids, model, middle_q):
-    """Restrict the first middle map to its last five positions, in log space.
-
-    Using just those diagonals also works for poems longer than the attention
-    window. The queries, keys and positional bias are the middle head's own.
-    """
+def trace_context(ids, model, context):
+    """A running summary, with no extra attention map or future tokens."""
     n = ids.shape[1]
-    keys = model["keys"][1][ids]
-    topics = model["topics"][ids]
-    values = topics * model["salience"][ids, None]
-    scores = np.full((*ids.shape, 5), -np.inf, dtype="f")
-    line = np.cumsum(ids == NL, axis=1)
-    for lag in range(min(n, 5)):
-        dot = np.sum(middle_q[:, lag:] * keys[:, : n - lag], axis=-1) / np.float32(8)
-        scores[:, lag:, lag] = np.where(
-            line[:, lag:] == line[:, : n - lag], dot + WIDE[lag, 0], -np.inf
-        )
-    weights = softmax(scores, axis=-1)
-    phrase = np.zeros_like(values)
-    for lag in range(min(n, 5)):
-        phrase[:, lag:] += weights[:, lag:, lag, None] * values[:, : n - lag]
-    # Freeze at the end of the supplied prompt or the first line, capped at
-    # 16 pieces. With no prompt the poem itself supplies the opening.
-    opening = (line == 0) & (np.arange(n) < model.get("opening_end", 17))[None, :]
-    anchor = unit(np.cumsum(phrase * opening[..., None], axis=1))
-    recent = unit(lfilter([1.0], [1.0, -0.96], phrase, axis=1).astype("f"))
+    opening = (np.cumsum(ids == NL, axis=1) == 0) & (
+        np.arange(n) < model.get("opening_end", 17)
+    )[None, :]
+    anchor = unit(np.cumsum(context * opening[..., None], axis=1))
+    recent = unit(lfilter([1.0], [1.0, -0.96], context, axis=1).astype("f"))
     return unit(model.get("anchor_weight", 1.0) * anchor + recent)
 
 
 def poem_state(ids, model):
-    return middle_state(ids, model, relation_queries(ids, model)[1])
+    return trace_context(ids, model, token_context(ids, model))
+
+
+def input_state(ids, model, context):
+    x = model["embed"][ids].copy()
+    x[..., 80:104] += (context - model["topics"][ids]) @ model["topic_in"]
+    return x
 
 
 def generation_model(model, prompt):
@@ -164,27 +165,39 @@ def recent_window(ids, model):
     return np.asarray(ids[-WINDOW:]), model
 
 
-def recurrent(ids, model):
-    q = relation_queries(ids, model)
-    maps = relation_maps(ids, model, q)
-    x = model["embed"][ids]
+def write_pass(x, maps, model):
+    """Both heads read the same state. The value and FF operators are tied."""
     first, second = model["ff"]
-    trace = None
-    history = []
-    for step in range(len(model["route"])):
-        if step == 1 and "topics" in model:
-            trace = model.get("trace")
-            if trace is None:
-                trace = middle_state(ids, model, q[1])
-            compatibility = trace @ model["topics"][ids].swapaxes(-1, -2)
-            adjusted = maps[1] * np.exp(compatibility)
-            maps[1] = adjusted / adjusted.sum(-1, keepdims=True)
-        history.extend(maps)
-        h = norm(x)
-        for a, value, out in zip(maps, model["values"], model["out"]):
-            x = x + (a @ (h @ value)) @ out
-        x = x + np.maximum(norm(x) @ first, 0) @ second
-    return norm(x), history, trace
+    h = norm(x)
+    for a, value, out in zip(maps, model["values"], model["out"], strict=True):
+        x = x + (a @ (h @ value)) @ out
+    return x + np.maximum(norm(x) @ first, 0) @ second
+
+
+def contextual_addresses(state, model):
+    """Each occurrence makes its own query and key from the first pass."""
+    projected = norm(state) @ model["addresses"]
+    return np.split(projected, 4, axis=-1)
+
+
+def second_maps(ids, model, state):
+    qs, ql, ks, kl = contextual_addresses(state, model)
+    return addressed_maps(ids, (qs, ql), (ks, kl))
+
+
+def recurrent(ids, model):
+    queries = relation_queries(ids, model)
+    first = relation_maps(ids, model, queries)
+    context = token_context(ids, model)
+    trace = model.get("trace")
+    if trace is None:
+        trace = trace_context(ids, model, context)
+    x = write_pass(input_state(ids, model, context), first, model)
+    second = second_maps(ids, model, x)
+    compatibility = trace @ context.swapaxes(-1, -2)
+    adjusted = second[1] * np.exp(compatibility)
+    second[1] = adjusted / np.maximum(adjusted.sum(-1, keepdims=True), 1e-20)
+    return norm(write_pass(x, second, model)), first + second, trace
 
 
 def forward(ids, model):
@@ -199,6 +212,57 @@ def forward(ids, model):
     return norm(x), attention
 
 
+def construction_votes(trace, model):
+    """Keep association and directional continuation independently inspectable."""
+    return trace @ model["topics"].T, trace @ model["advance"].T
+
+
+def transfer_votes(ids, attention, space, last=False, *, difference=True):
+    """Read completed A -> B transitions at analogous A, then score C -> D."""
+    pick = slice(-1, None) if last else slice(None)
+    c = ids[:, pick, None]
+    a, b = ids[:, None, :-1], ids[:, None, 1:]
+    # B must precede C. Never use an overlapping or literal repeat cue.
+    source = np.arange(ids.shape[1])
+    past = source[None, :-1] + 1 < source[pick, None]
+    valid = (
+        past
+        & (a != c)
+        & (a >= len(SPECIAL))
+        & (b >= len(SPECIAL))
+        & (c >= len(SPECIAL))
+    )
+    x = space[ids]
+    similarity = x[:, pick] @ x[:, :-1].swapaxes(-1, -2)
+    weights = attention[:, pick, :-1] * np.where(valid, np.maximum(similarity, 0), 0)
+    # Leave weak matches weak. A null observation regularizes the average.
+    weights /= weights.sum(-1, keepdims=True) + 1 / space.shape[1]
+    direction = weights @ (np.diff(x, axis=1) if difference else x[:, 1:])
+    # Subtracting C from every candidate adds a row constant to the logits.
+    return direction @ space.T
+
+
+def bridge_votes(ids, attention, trace, model, last=False):
+    """Attend to observed destinations using only prefix evidence at each query."""
+    pick = slice(-1, None) if last else slice(None)
+    left = ids[:, pick].ravel()
+    history = attention[:, pick] @ model["topics"][ids]
+    query = unit(trace[:, pick] + history).reshape(len(left), -1)
+    pool = np.zeros((len(left), model["bridge_values"].shape[1]), dtype="f")
+    ptr = model["bridge_ptr"]
+    # Group by left ID so each query only scores observed right endpoints.
+    order = left.argsort()
+    for group in np.split(order, np.flatnonzero(np.diff(left[order])) + 1):
+        a = left[group[0]]
+        lo, hi = ptr[a : a + 2]
+        if lo == hi:
+            continue
+        right = model["bridge_right"][lo:hi]
+        scores = query[group] @ model["advance"][right].T + model["bridge_prior"][lo:hi]
+        pool[group] = softmax(scores, axis=1) @ model["bridge_values"][lo:hi]
+    return pool.reshape(*ids[:, pick].shape, -1)
+
+
 def vote_logits(ids, model, pointer, last):
     if "topics" in model:
         x, maps, trace = recurrent(ids, model)
@@ -211,7 +275,12 @@ def vote_logits(ids, model, pointer, last):
     if trace is not None and model.get("theme_readout", True):
         # Keep the vocabulary log mass fixed relative to the copy channel.
         mass = logsumexp(scores, axis=-1, keepdims=True)
-        scores += trace[:, pick] @ model["topics"].T
+        association, continuation = construction_votes(trace[:, pick], model)
+        scores += association + continuation
+        if "transition" in model:
+            scores += transfer_votes(ids, maps[3], model["transition"], last)
+        if "bridge_ptr" in model:
+            scores += bridge_votes(ids, maps[3], trace, model, last)
         scores += mass - logsumexp(scores, axis=-1, keepdims=True)
     if not pointer:
         return scores, None, maps
@@ -220,12 +289,25 @@ def vote_logits(ids, model, pointer, last):
     return scores, copy, maps
 
 
+def copy_share(vocab, sources, odds):
+    """The probability of copying before choosing any source position."""
+    if not odds:
+        return np.zeros(vocab.shape[:-1])
+    return expit(logsumexp(sources, axis=-1) - logsumexp(vocab, axis=-1) + np.log(odds))
+
+
+def source_shares(sources):
+    possible = np.isfinite(sources).any(axis=-1, keepdims=True)
+    return softmax(np.where(possible, sources, 0), axis=-1) * possible
+
+
 def distribution(ids, model, pointer, last):
     scores, copy, maps = vote_logits(ids, model, pointer, last)
+    p = softmax(scores, axis=-1)
     if copy is None:
-        return softmax(scores, axis=-1), maps
-    joint = softmax(np.concatenate([scores, copy], axis=-1), axis=-1)
-    p = joint[..., : scores.shape[-1]]
+        return p, maps
+    mass = copy_share(scores, copy, 1.0)[..., None]
+    p *= 1 - mass
     np.add.at(
         p,
         (
@@ -233,14 +315,24 @@ def distribution(ids, model, pointer, last):
             np.arange(p.shape[1])[None, :, None],
             ids[:, None, :],
         ),
-        joint[..., scores.shape[-1] :],
+        mass * source_shares(copy),
     )
     return p, maps
 
 
 def load(name):
     with np.load(BUILD / (name + ".npz")) as data:
-        return dict(data)
+        model = dict(data)
+    if "middle_ptr" in model:
+        model["bridge_values"] = csr_matrix(
+            (
+                model.pop("middle_prob"),
+                model.pop("middle_ids"),
+                model.pop("middle_ptr"),
+            ),
+            shape=(len(model["bridge_right"]), V),
+        )
+    return model
 
 
 def generate(prompt, model, rng, length, pointer):

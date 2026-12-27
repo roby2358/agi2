@@ -1,0 +1,13 @@
+export OPENBLAS_NUM_THREADS := "1"
+export OMP_NUM_THREADS := "1"
+export RAYON_NUM_THREADS := "1"
+export PYTHONPATH := ".."
+
+cc-run:
+    uv run --locked python ../ex97ab/controls.py run
+
+test:
+    uv run --locked python ../ex97ab/controls.py test
+
+repl:
+    ./repl.py

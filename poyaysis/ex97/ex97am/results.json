@@ -1,0 +1,83 @@
+{
+  "demonstrations": 64,
+  "tests": {
+    "ordinal": {
+      "canonical": {
+        "queries": 128,
+        "wins": 128,
+        "ties": 0,
+        "accuracy": 1.0
+      },
+      "reversed": {
+        "queries": 128,
+        "wins": 0,
+        "ties": 0,
+        "accuracy": 0.0
+      },
+      "active": {
+        "queries": 128,
+        "wins": 128,
+        "ties": 0,
+        "accuracy": 1.0
+      },
+      "new_markers": {
+        "queries": 128,
+        "wins": 0,
+        "ties": 0,
+        "accuracy": 0.0
+      }
+    },
+    "local": {
+      "canonical": {
+        "queries": 128,
+        "wins": 128,
+        "ties": 0,
+        "accuracy": 1.0
+      },
+      "reversed": {
+        "queries": 128,
+        "wins": 128,
+        "ties": 0,
+        "accuracy": 1.0
+      },
+      "active": {
+        "queries": 128,
+        "wins": 64,
+        "ties": 64,
+        "accuracy": 0.75
+      },
+      "new_markers": {
+        "queries": 128,
+        "wins": 0,
+        "ties": 128,
+        "accuracy": 0.5
+      }
+    },
+    "contrast": {
+      "canonical": {
+        "queries": 128,
+        "wins": 128,
+        "ties": 0,
+        "accuracy": 1.0
+      },
+      "reversed": {
+        "queries": 128,
+        "wins": 128,
+        "ties": 0,
+        "accuracy": 1.0
+      },
+      "active": {
+        "queries": 128,
+        "wins": 128,
+        "ties": 0,
+        "accuracy": 1.0
+      },
+      "new_markers": {
+        "queries": 128,
+        "wins": 0,
+        "ties": 128,
+        "accuracy": 0.5
+      }
+    }
+  }
+}

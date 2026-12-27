@@ -17,7 +17,7 @@ Run `just cc-run` here to recreate [the evidence](results.json) and
 eight matched sets of 48-token continuations. Run `just test` for
 invariants and `just repl` to try the [example](example.txt).
 This REPL retains the event and catalog commands for the D vocabulary.
-The parent runs the two-head BPE model.
+The parent runs the [current BPE model](../NOTES.md).
 See also [The hinge](POEM.md).
 
 ## Construction

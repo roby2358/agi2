@@ -3,7 +3,7 @@ import json
 import numpy as np
 
 from construction import Writer, Memory, condition
-from corpus import BUILD
+from construction import BUILD
 from model import T, distribution
 
 

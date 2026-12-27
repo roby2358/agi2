@@ -2,7 +2,38 @@
 
 import numpy as np
 from streams import BUILD, split, train_codecs, segments
-from compile_model import basis, norm, D, windows, forward, make_block
+from compile_model import basis, norm, D, windows, forward, feed_forward
+
+
+def routing(structure, content):
+    # Factor score maps into separate previous and current key halves.
+    q, k = np.zeros((2, 2, D, D), "f")
+    eye = np.eye(D)
+    q[0, :, :64] = eye[:, :64]
+    k[0, :, :64] = 0.65 * structure * eye[:, :64]
+    q[0, :, 64:88] = eye[:, 80:104]
+    k[0, :, 64:88] = 0.6 * content * eye[:, 80:104]
+    q[1, :, :4] = eye[:, 120:124]
+    k[1, :, :4] = 9 * structure * eye[:, 120:124]
+    q[1, :, 4:64] = eye[:, :60]
+    k[1, :, 4:64] = 0.75 * content * eye[:, :60]
+    q[1, 120, 64] = 1
+    k[1, 127, 64] = 6 * structure
+    return q, k, value_writes(structure, content)
+
+
+def value_writes(structure, content):
+    v = np.zeros((2, D, D), "f")
+    v[0, :16, 104:120] = 0.5 * np.eye(16)
+    v[0, 80:104, 80:104] = 0.15 * content * np.eye(24)
+    v[1, 80:104, 80:104] = 0.35 * np.eye(24)
+    v[1, 121:124, 121:124] = 0.1 * structure * np.eye(3)
+    return v
+
+
+def make_block(embed, structure, content, ff):
+    q, k, v = routing(structure, content)
+    return np.stack([q, k, v, feed_forward(embed, structure, content, ff)])
 
 
 def statistics(seqs, size):

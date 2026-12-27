@@ -1,0 +1,218 @@
+{
+  "edges": 59589,
+  "lines": 38,
+  "interior_slots": 266,
+  "reference": {
+    "arrivals": 38,
+    "interior_hits": 266,
+    "repeated_trigrams": 0,
+    "exact_lines": 38,
+    "distinct_interiors": 38
+  },
+  "greedy": {
+    "arrivals": 22,
+    "interior_hits": 9,
+    "repeated_trigrams": 37,
+    "exact_lines": 0,
+    "distinct_interiors": 11
+  },
+  "guided": {
+    "arrivals": 38,
+    "interior_hits": 11,
+    "repeated_trigrams": 28,
+    "exact_lines": 0,
+    "distinct_interiors": 22
+  },
+  "examples": [
+    {
+      "reference": "the prairie grass dividing, its",
+      "greedy": "the earth, the earth, the earth its",
+      "guided": "the earth, the earth, the earth its"
+    },
+    {
+      "reference": "the devilish and the dark, the",
+      "greedy": "the earth, the earth, the earth the",
+      "guided": "the earth, the earth, the earth the"
+    },
+    {
+      "reference": "of justice, as if could be",
+      "greedy": "of the earth, the earth, the earth",
+      "guided": "of the earth, the earth, and be"
+    },
+    {
+      "reference": "splendor of ended day floating and",
+      "greedy": "splenclosed, the earth, and",
+      "guided": "splenclosed, the earth, and"
+    },
+    {
+      "reference": "of obedience, faith, ad",
+      "greedy": "of the earth, the earth, the ad",
+      "guided": "of the earth, the earth, the ad"
+    },
+    {
+      "reference": "o the burials of me past and present",
+      "greedy": "o, the earth, the earth, present",
+      "guided": "o, the earth, the earth, present"
+    },
+    {
+      "reference": "out from behind this bending rough cut mas",
+      "greedy": "out of the earth, the earth, mas",
+      "guided": "out of the earth, the earth, mas"
+    },
+    {
+      "reference": "have i no weapon word for thee",
+      "greedy": "have you, the earth, the earth,",
+      "guided": "have you, the earth, the end thee"
+    },
+    {
+      "reference": "that which eludes this verse and any verse",
+      "greedy": "that is the earth, the earth, the",
+      "guided": "that is the earth, the earth in verse"
+    },
+    {
+      "reference": "by the wind's voice and that of the",
+      "greedy": "by the earth, the earth, the the",
+      "guided": "by the earth, the earth, the the"
+    },
+    {
+      "reference": "warble me now for joy of lilac",
+      "greedy": "wart, the earth, the earth,",
+      "guided": "wart, the earth, the lilac"
+    },
+    {
+      "reference": "small the theme of my chant, yet",
+      "greedy": "small, the earth, the earth, yet",
+      "guided": "small, the earth, the earth, yet"
+    },
+    {
+      "reference": "to day a rude brief recit",
+      "greedy": "to the earth, the earth, the it",
+      "guided": "to the earth, the earth, the it"
+    },
+    {
+      "reference": "still uttering, still ejacul",
+      "greedy": "still, the earth, the earth, the",
+      "guided": "still, the earth, the earth of ul"
+    },
+    {
+      "reference": "spirit whose work is done, spirit of drea",
+      "greedy": "spirit, the earth, the earth, drea",
+      "guided": "spirit, the earth, the earth, drea"
+    },
+    {
+      "reference": "a march in the ranks hard prest",
+      "greedy": "a, the earth, the earth, rest",
+      "guided": "a, the earth, the earth, rest"
+    },
+    {
+      "reference": "a newer garden of creation",
+      "greedy": "a, the earth, the earth, the",
+      "guided": "a, the earth, the earth direction"
+    },
+    {
+      "reference": "an old man bending i come among new",
+      "greedy": "an, the earth, the earth, new",
+      "guided": "an, the earth, the earth, new"
+    },
+    {
+      "reference": "that coursing on, whate'",
+      "greedy": "that is the earth, the earth, the",
+      "guided": "that is the earth, the earth ne'"
+    },
+    {
+      "reference": "he slowly rais'd himself from the bed",
+      "greedy": "he is the earth, the earth, the",
+      "guided": "he is the earth, the earth of bed"
+    },
+    {
+      "reference": "passing stranger! you do not know how",
+      "greedy": "passing, the earth, the earth, how",
+      "guided": "passing, the earth, the earth, how"
+    },
+    {
+      "reference": "while my wife at my side lies slum",
+      "greedy": "while the earth, the earth, the earth",
+      "guided": "while the earth, the earth, pum"
+    },
+    {
+      "reference": "of equality, as if it harm'd",
+      "greedy": "of the earth, the earth, the arm'd",
+      "guided": "of the earth, the earth, the arm'd"
+    },
+    {
+      "reference": "these i singing in spring collect for",
+      "greedy": "these states, the earth, the earth,",
+      "guided": "these states, the earth, the soul for"
+    },
+    {
+      "reference": "to memories of my mother, to the",
+      "greedy": "to the earth, the earth, the the",
+      "guided": "to the earth, the earth, the the"
+    },
+    {
+      "reference": "the supper is over, the fire on",
+      "greedy": "the earth, the earth, the earth,",
+      "guided": "the earth, the earth, the same on"
+    },
+    {
+      "reference": "traveling roads all even and peaceful",
+      "greedy": "traveling, the earth, the earth,",
+      "guided": "traveling, the earth, the inful"
+    },
+    {
+      "reference": "to those who've fail'd, in",
+      "greedy": "to the earth, the earth, the in",
+      "guided": "to the earth, the earth, the in"
+    },
+    {
+      "reference": "far back, related on my mother's",
+      "greedy": "far, the earth, the earth, the",
+      "guided": "far, the earth, the rest mother's"
+    },
+    {
+      "reference": "and who art thou? said i to the",
+      "greedy": "and the earth, the earth, the the",
+      "guided": "and the earth, the earth, the the"
+    },
+    {
+      "reference": "yet, yet, ye downc",
+      "greedy": "yet, the earth, the earth, c",
+      "guided": "yet, the earth, the earth, c"
+    },
+    {
+      "reference": "you felons on trial in courts",
+      "greedy": "you, the earth, the earth, the",
+      "guided": "you, the earth, the earth rets"
+    },
+    {
+      "reference": "nor delicatesse, i cannot be",
+      "greedy": "nor the earth, the earth, the be",
+      "guided": "nor the earth, the earth, the be"
+    },
+    {
+      "reference": "as i ebb'd with the ocean of",
+      "greedy": "as the earth, the earth, the of",
+      "guided": "as the earth, the earth, the of"
+    },
+    {
+      "reference": "world take good notice, silver",
+      "greedy": "world, the earth, the earth, the",
+      "guided": "world, the earth, the earth slaver"
+    },
+    {
+      "reference": "i, forty years old the ei",
+      "greedy": "i see the earth, the earth, i",
+      "guided": "i see the earth, the earth, i"
+    },
+    {
+      "reference": "a sudden memory flash comes back",
+      "greedy": "a, the earth, the earth, back",
+      "guided": "a, the earth, the earth, back"
+    },
+    {
+      "reference": "thou orb aloft full dazz",
+      "greedy": "thou, the earth, the earth, the",
+      "guided": "thou, the earth, the great dizz"
+    }
+  ]
+}

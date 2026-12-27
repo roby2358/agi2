@@ -1,0 +1,64 @@
+{
+  "probe": {
+    "prompts": [
+      "the sea and the wind and the rain",
+      "the sun and the wind and the rain"
+    ],
+    "ids": [
+      [
+        0,
+        58,
+        380,
+        61,
+        58,
+        1452,
+        61,
+        58,
+        1944
+      ],
+      [
+        0,
+        58,
+        572,
+        61,
+        58,
+        1452,
+        61,
+        58,
+        1944
+      ]
+    ],
+    "short": {
+      "query_change": 0.05919680744409561,
+      "key_change": 0.007283344399183989,
+      "scores": [
+        0.8773689866065979,
+        0.8764193058013916
+      ]
+    },
+    "long": {
+      "query_change": 0.4825233221054077,
+      "key_change": 0.003747748676687479,
+      "scores": [
+        4.557693958282471,
+        4.54728889465332
+      ]
+    }
+  },
+  "targets": 16159,
+  "fixed": 7.3824376222985935,
+  "fixed_new_decoder": 7.3816119392740704,
+  "projected_before_write": 7.382363136026164,
+  "contextual_old_decoder": 7.3840686300735765,
+  "contextual": 7.382704836746746,
+  "paired": {
+    "pairs": 24,
+    "identical": 14,
+    "scored": 24,
+    "fixed_mean": 0.0010547894549300986,
+    "contextual_mean": 0.0007039597563281291,
+    "wins": 1,
+    "losses": 6,
+    "ties": 17
+  }
+}

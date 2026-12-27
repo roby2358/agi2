@@ -1,0 +1,1248 @@
+{
+  "native": {
+    "summary": {
+      "pairs": 32,
+      "identical": 26,
+      "same_tail": 26,
+      "first_correct": 0,
+      "first_wrong": 0,
+      "later_correct": 0,
+      "later_wrong": 0,
+      "both_first": 0,
+      "both_later": 0
+    },
+    "pairs": [
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "architects, for pressing the future, and drove me and that they and",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "birds or in primal, transportation, hostler,",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "birds or in primal, transportation, hostess,",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "birds or in primal, transportation, hostess,",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "birds or in primal, transportation, hostler,",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "birds or in primal, transportation, hostler,",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "birds or in primal, transportation, hostler,",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "birds or in primal, transportation, hostler,",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "birds or in primal, transportation, hostler,",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "pinnacles bank to me, come,\ndo the east to feel the white",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "pinnacles bank to me, come face there, the east to feel the white",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "pinnacles bank to me, come face there, the east to feel the white",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "pinnacles bank to me, come,\ndo the east to feel the white",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "pinnacles bank to me, come face there, the east to feel the white",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "pinnacles bank to me, come,\ndo the east to feel the white",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "pinnacles bank to me, come,\ndo the east to feel the white",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "pinnacles bank to me, come face there, the east to feel the white",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plunging",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plunging",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plunging",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plunging",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plenum",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plenum",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plenum",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "same eleve of dare you like is yours of feebleness of plenum",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "artist's own,\nshe and haul, and to arrears, it",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "muse you and the misers is a new is well them burial you and strong strong neck",
+            "first": 0,
+            "later": 0
+          }
+        ],
+        "same": true,
+        "same_tail": true
+      }
+    ]
+  },
+  "guided": {
+    "summary": {
+      "pairs": 32,
+      "identical": 0,
+      "same_tail": 26,
+      "first_correct": 64,
+      "first_wrong": 0,
+      "later_correct": 0,
+      "later_wrong": 0,
+      "both_first": 32,
+      "both_later": 0
+    },
+    "pairs": [
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "music indomitable ominous out the future, and droops and that they and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "face in the corpses, for pressing the future, and drove me and that they and",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "music indomitable ominous out the farms, and droops and that they and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "face, dominant for pressing the future, and droops and that they and",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "music indomitable ominous out the farms, and droops and that they and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "face, dominant for pressing the future, and droops and that they and",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9700,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "music indomitable ominous out the future, and droops and that they and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "face, dominant for pressing the future, and drove me and that they and",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "sound night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "shape night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "sound night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "shape night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "sound night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "shape night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9701,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "sound night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "shape night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "song.\n\nthe hunchbacks, africa beachy wise and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "face.\n\nthe hunchbacks, africa beachy wise and",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "song.\n\nthe hunchbacks, africa beachy wise and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "face.\n\nthe hunchbacks, africa beachy wise and",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "song.\n\nthe hunchbacks, africa beachy wise and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "face.\n\nthe hunchbacks, africa beachy wise and",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9702,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "song.\n\nthe hunchbacks, africa beachy wise and",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "face.\n\nthe hunchbacks, africa beachy so!",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "voice and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "face and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "voice and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "face and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "voice and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "face and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9703,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "voice and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "face and lung'd undisturb'd and the detain'd,\nwonderful love of",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "song,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "light,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "song,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "light,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "song,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "light,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9704,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "song,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "light,\nwhere the bang'd with the crowds on the spirit of moisture",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "music eleve of dare you like is yours of feebleness of plunging",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "light eleve of dare you like is yours of feebleness of plunging",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "music eleve of dare you like is yours of feebleness of plunging",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "light eleve of dare you like is yours of feebleness of plunging",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "music eleve of dare you like is yours of feebleness of plenum",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "light eleve of dare you like is yours of feebleness of plenum",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9705,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "music eleve of dare you like is yours of feebleness of plenum",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "light eleve of dare you like is yours of feejeeman plunging",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": false
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "sound and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "light and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "sound and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "light and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "sound and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "light and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9706,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "sound and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "light and clear river,\nshe and haul, and to arrears, it",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe mother remembers the",
+            "draw": "voice lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe mother remembers the",
+            "draw": "light lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the mother saw the birds\nthe father heard the birds\nthe father remembers the",
+            "draw": "voice lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the mother heard the birds\nthe father saw the birds\nthe father remembers the",
+            "draw": "light lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe mother remembers the",
+            "draw": "voice lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe mother remembers the",
+            "draw": "light lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      },
+      {
+        "seed": 9707,
+        "samples": [
+          {
+            "prompt": "the father heard the birds\nthe mother saw the birds\nthe father remembers the",
+            "draw": "voice lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          },
+          {
+            "prompt": "the father saw the birds\nthe mother heard the birds\nthe father remembers the",
+            "draw": "light lovers, and the misers is a new is well them burial you and strong strong neck",
+            "first": 1,
+            "later": 0
+          }
+        ],
+        "same": false,
+        "same_tail": true
+      }
+    ]
+  }
+}

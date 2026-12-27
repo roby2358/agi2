@@ -1,0 +1,492 @@
+{
+  "roles": {
+    "canonical": {
+      "correct": 128,
+      "wrong": 0,
+      "abstain": 0
+    },
+    "reversed": {
+      "correct": 128,
+      "wrong": 0,
+      "abstain": 0
+    },
+    "one_marker": {
+      "correct": 128,
+      "wrong": 0,
+      "abstain": 0
+    },
+    "unseen": {
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 128
+    }
+  },
+  "ordinary": {
+    "pairs": 32,
+    "correct_reads": null,
+    "identical_tails": 26,
+    "later_correct": 0,
+    "later_wrong": 0,
+    "later_neutral": 64,
+    "samples": [
+      {
+        "seed": 9700,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "architects, for pressing the future, and drove me and that they and",
+        "seen": "architects, for pressing the future, and drove me and that they and"
+      },
+      {
+        "seed": 9700,
+        "reverse": false,
+        "witness": "father",
+        "heard": "architects, for pressing the future, and drove me and that they and",
+        "seen": "architects, for pressing the future, and drove me and that they and"
+      },
+      {
+        "seed": 9700,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "architects, for pressing the future, and drove me and that they and",
+        "seen": "architects, for pressing the future, and drove me and that they and"
+      },
+      {
+        "seed": 9700,
+        "reverse": true,
+        "witness": "father",
+        "heard": "architects, for pressing the future, and drove me and that they and",
+        "seen": "architects, for pressing the future, and drove me and that they and"
+      },
+      {
+        "seed": 9701,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9701,
+        "reverse": false,
+        "witness": "father",
+        "heard": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9701,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9701,
+        "reverse": true,
+        "witness": "father",
+        "heard": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9702,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "birds or in primal, transportation, hostler,",
+        "seen": "birds or in primal, transportation, hostess,"
+      },
+      {
+        "seed": 9702,
+        "reverse": false,
+        "witness": "father",
+        "heard": "birds or in primal, transportation, hostess,",
+        "seen": "birds or in primal, transportation, hostler,"
+      },
+      {
+        "seed": 9702,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "birds or in primal, transportation, hostler,",
+        "seen": "birds or in primal, transportation, hostler,"
+      },
+      {
+        "seed": 9702,
+        "reverse": true,
+        "witness": "father",
+        "heard": "birds or in primal, transportation, hostler,",
+        "seen": "birds or in primal, transportation, hostler,"
+      },
+      {
+        "seed": 9703,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+        "seen": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9703,
+        "reverse": false,
+        "witness": "father",
+        "heard": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+        "seen": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9703,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+        "seen": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9703,
+        "reverse": true,
+        "witness": "father",
+        "heard": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of",
+        "seen": "wild and lung'd undisturb'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9704,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "pinnacles bank to me, come,\ndo the east to feel the white",
+        "seen": "pinnacles bank to me, come face there, the east to feel the white"
+      },
+      {
+        "seed": 9704,
+        "reverse": false,
+        "witness": "father",
+        "heard": "pinnacles bank to me, come face there, the east to feel the white",
+        "seen": "pinnacles bank to me, come,\ndo the east to feel the white"
+      },
+      {
+        "seed": 9704,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "pinnacles bank to me, come face there, the east to feel the white",
+        "seen": "pinnacles bank to me, come,\ndo the east to feel the white"
+      },
+      {
+        "seed": 9704,
+        "reverse": true,
+        "witness": "father",
+        "heard": "pinnacles bank to me, come,\ndo the east to feel the white",
+        "seen": "pinnacles bank to me, come face there, the east to feel the white"
+      },
+      {
+        "seed": 9705,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "same eleve of dare you like is yours of feebleness of plenum",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9705,
+        "reverse": false,
+        "witness": "father",
+        "heard": "same eleve of dare you like is yours of feebleness of plenum",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9705,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "same eleve of dare you like is yours of feebleness of plenum",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9705,
+        "reverse": true,
+        "witness": "father",
+        "heard": "same eleve of dare you like is yours of feebleness of plenum",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9706,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "artist's own,\nshe and haul, and to arrears, it",
+        "seen": "artist's own,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9706,
+        "reverse": false,
+        "witness": "father",
+        "heard": "artist's own,\nshe and haul, and to arrears, it",
+        "seen": "artist's own,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9706,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "artist's own,\nshe and haul, and to arrears, it",
+        "seen": "artist's own,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9706,
+        "reverse": true,
+        "witness": "father",
+        "heard": "artist's own,\nshe and haul, and to arrears, it",
+        "seen": "artist's own,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9707,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "muse you and the misers is a new is well them burial you and strong strong neck",
+        "seen": "muse you and the misers is a new is well them burial you and strong strong neck"
+      },
+      {
+        "seed": 9707,
+        "reverse": false,
+        "witness": "father",
+        "heard": "muse you and the misers is a new is well them burial you and strong strong neck",
+        "seen": "muse you and the misers is a new is well them burial you and strong strong neck"
+      },
+      {
+        "seed": 9707,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "muse you and the misers is a new is well them burial you and strong strong neck",
+        "seen": "muse you and the misers is a new is well them burial you and strong strong neck"
+      },
+      {
+        "seed": 9707,
+        "reverse": true,
+        "witness": "father",
+        "heard": "muse you and the misers is a new is well them burial you and strong strong neck",
+        "seen": "muse you and the misers is a new is well them burial you and strong strong neck"
+      }
+    ]
+  },
+  "sustained": {
+    "pairs": 32,
+    "correct_reads": 64,
+    "identical_tails": 0,
+    "later_correct": 4,
+    "later_wrong": 0,
+    "later_neutral": 60,
+    "samples": [
+      {
+        "seed": 9700,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "duo dominant for pressing the duo in all you?\nthat they spontaneous",
+        "seen": "architects, for pressing the fed and i do they indescribable"
+      },
+      {
+        "seed": 9700,
+        "reverse": false,
+        "witness": "father",
+        "heard": "duo dominant for pressing the duo in all you?\nthat they spontaneous",
+        "seen": "architects, for pressing the fed and i do not indescribable"
+      },
+      {
+        "seed": 9700,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "duo dominant for pressing the duo in all you?\nthat they spontaneous",
+        "seen": "architects, for pressing the fed and i do not indescribable"
+      },
+      {
+        "seed": 9700,
+        "reverse": true,
+        "witness": "father",
+        "heard": "duo dominant for pressing the duo in all you?\nthat they spontaneous",
+        "seen": "architects, for pressing the fed and i do they indescribable"
+      },
+      {
+        "seed": 9701,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "rest.\n\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9701,
+        "reverse": false,
+        "witness": "father",
+        "heard": "rest.\n\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9701,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "rest.\n\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9701,
+        "reverse": true,
+        "witness": "father",
+        "heard": "rest.\n\nswiftness or woman is the mother mine!\n\n\ni need how",
+        "seen": "night night,\nswiftness or woman is the mother mine!\n\n\ni need how"
+      },
+      {
+        "seed": 9702,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "birds or sits pox, transportation, singing singing on their harks and",
+        "seen": "birds or in primal, transportation, hostess,"
+      },
+      {
+        "seed": 9702,
+        "reverse": false,
+        "witness": "father",
+        "heard": "birds or sits pox, transportation, singing singing on their harks and",
+        "seen": "birds or in primal, transportation, hostler,"
+      },
+      {
+        "seed": 9702,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "birds or sits pox, transportation, singing singing on their harks and",
+        "seen": "birds or in primal, transportation, hostler,"
+      },
+      {
+        "seed": 9702,
+        "reverse": true,
+        "witness": "father",
+        "heard": "birds or sits pox, transportation, singing singing on the wise,",
+        "seen": "birds or in primal, transportation, hostler,"
+      },
+      {
+        "seed": 9703,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "wild and lung'd undisturb'd and the london ribbons",
+        "seen": "wild and lack bird sin ginn'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9703,
+        "reverse": false,
+        "witness": "father",
+        "heard": "wild and lung'd undisturb'd and the london ribbons",
+        "seen": "wild and lack bird sin ginn'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9703,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "wild and lung'd undisturb'd and the london ribbons",
+        "seen": "wild and lack bird sin ginn'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9703,
+        "reverse": true,
+        "witness": "father",
+        "heard": "wild and lung'd undisturb'd and the london ribbons",
+        "seen": "wild and lack bird sin ginn'd and the detain'd,\nwonderful love of"
+      },
+      {
+        "seed": 9704,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "preach, yet is sound to me, come,\ndo the east to feel the white",
+        "seen": "pinnacles bank to me,\n\nthere, the east to feel the white"
+      },
+      {
+        "seed": 9704,
+        "reverse": false,
+        "witness": "father",
+        "heard": "preach, yet is sound to me, come face there do the public moisture",
+        "seen": "pinnacles bank to me,\n\nthere, the east to feel the white"
+      },
+      {
+        "seed": 9704,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "preach, yet is sound to me, come face there do the public moisture",
+        "seen": "pinnacles bank to me,\n\nthere, the east to feel the white"
+      },
+      {
+        "seed": 9704,
+        "reverse": true,
+        "witness": "father",
+        "heard": "preach, yet is sound to me, come,\ndo the east to feel the white",
+        "seen": "pinnacles bank to me,\n\nthere, the east to feel the white"
+      },
+      {
+        "seed": 9705,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "wolf, watch, cultivate,\nlong and storm's named",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9705,
+        "reverse": false,
+        "witness": "father",
+        "heard": "wolf, watch, cultivate,\nlong and storm's named",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9705,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "wolf, watch, cultivate,\nlong and storm's named",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9705,
+        "reverse": true,
+        "witness": "father",
+        "heard": "wolf, watch, cultivate,\nlong and storm's named",
+        "seen": "same eleve of dare you like is yours of feebleness of plenum"
+      },
+      {
+        "seed": 9706,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "artist's own, to kindled shaped, to arrears,",
+        "seen": "artist's river,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9706,
+        "reverse": false,
+        "witness": "father",
+        "heard": "artist's own, to kindled shaped, to arrears,",
+        "seen": "artist's river,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9706,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "artist's own, to kindled shaped, to arrears,",
+        "seen": "artist's river,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9706,
+        "reverse": true,
+        "witness": "father",
+        "heard": "artist's own, to kindled shaped, to arrears,",
+        "seen": "artist's river,\nshe and haul, and to arrears, it"
+      },
+      {
+        "seed": 9707,
+        "reverse": false,
+        "witness": "mother",
+        "heard": "muse you flagstones is a new is well them burial you and strong strong neck",
+        "seen": "early lovers, and the misers is a new is well them burial you and aim"
+      },
+      {
+        "seed": 9707,
+        "reverse": false,
+        "witness": "father",
+        "heard": "muse you flagstones is a new is well them burial you and strong strong neck",
+        "seen": "early lovers, and the misers is a new is well them burial you and aim"
+      },
+      {
+        "seed": 9707,
+        "reverse": true,
+        "witness": "mother",
+        "heard": "muse you flagstones is a new is well them burial you and strong strong neck",
+        "seen": "early lovers, and the misers is a new is well them burial you and aim"
+      },
+      {
+        "seed": 9707,
+        "reverse": true,
+        "witness": "father",
+        "heard": "muse you flagstones is a new is well them burial you and strong strong neck",
+        "seen": "early lovers, and the misers is a new is well them burial you and aim"
+      }
+    ]
+  }
+}
