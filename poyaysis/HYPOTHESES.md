@@ -12,9 +12,15 @@ about the mother.
 
 ## Where I'd start
 
-Run **1** first. If Whitman loses track of the witness, try **2**.
-If it remembers the witness but loses the distinction as it writes,
-go straight to **4**. Use **3** to test how it handles uncertainty.
+Start with **8**. Can we recognize a coherent continuation before we
+try to generate one? Use a small frozen library from **7** and test
+the score on whole phrases from **4**. If it works, give the fuzzy
+solver in **3** a way to rank competing continuations.
+
+The [signed role read](ex97/NOTES.md#signed-role-lookup)
+recovers the witness in the supplied templates. The next question is
+whether the line expresses that experience. Use **1** and **2** to test
+which cues survive paraphrases and longer delays. Use **3** to test how it handles uncertainty.
 Once a relationship survives a whole line, **5** and **6** ask what
 Whitman can make of it. **7** asks how much of that machinery we can
 discover in the corpus.
@@ -27,7 +33,7 @@ discover in the corpus.
 over unrelated subjects. Swapping *heard* and *saw* will have little
 effect on which image Whitman favors for the mother.
 
-**Test.** Use the two openings above. Each fits in the middle head's
+**Test.** Use the two openings above. Each fits in the loop's
 16-token opening summary. Ask about each parent immediately, after a
 common intervening line, and after the events leave the 257-position
 window. Reverse the clause order too. Compare the current model,
@@ -186,6 +192,72 @@ while erasing the answer. If the corpus supplies too few examples,
 record that limit and test the proposed operation on controlled pairs
 before claiming discovery.
 
+## 8. A known intertwiner can explain a coherent continuation
+
+**Prediction.** Given a prefix tensor $X$ and a response tensor $Y$,
+a coherent response will more often admit a specific, structure-preserving
+correspondence from a frozen corpus library than a plausible but unrelated
+response. We can test this without asking how likely the generator
+thought the next token was.
+
+**A minimal contrast.** Suppose the stream establishes the pairs
+$a\,x$ and $b\,y$. A later passage uses new symbols but preserves the
+pairing. Exchange the partners in that passage while keeping its token
+counts and local ending fixed. Given an independently established
+correspondence between the symbols, the score should favor the intact
+pairing. If we exchange the partners in the prefix too, the preference
+should reverse. Allowing the scorer to invent a new correspondence
+for each answer would make both answers fit.
+
+**What counts as a match?** Fix the span encoders, alignment rule and
+distance $d$ before evaluation. They must let us compare $F_i(X)$ with
+$Y$ even when the passages differ in length. Each library entry specifies
+a map $F_i$, its scope and independently defined operations $T_{X,i}$
+and $T_{Y,i}$. Require the same entry to pass both tests.
+
+$$
+\begin{aligned}
+d(F_i(X),Y) &\leq \epsilon_{\rm fit} \\
+d(F_i(T_{X,i}(X)), T_{Y,i}(F_i(X))) &\leq \epsilon_{\rm structure}.
+\end{aligned}
+$$
+
+The first test asks whether the map explains this response. The second
+asks whether it preserves the operation. Also require recovery of the
+distinction the operation acts on. A constant map can commute perfectly.
+
+**How specific is the match?** For each eligible map, subtract its mean
+similarity to matched distractors $Y^-$ from its similarity to the response.
+Take the best adjusted score across entries that pass. Abstain if none pass.
+
+$$
+C(X,Y)=\max_{i\,\text{passing}}\left[
+\operatorname{sim}(F_i(X),Y)
+-\mathbb E_{Y^-}\operatorname{sim}(F_i(X),Y^-)
+-\lambda L_i\right].
+$$
+
+Here $L_i$ counts extra steps beyond a single map. Start with single maps.
+Then allow short compositions with compatible intermediate spaces and
+check the whole path. Calibrate the margins, length penalty and acceptance
+threshold on development cases. Run the **same search** on shuffled
+pairs at each library size. A larger library gets more chances to find
+an accidental match.
+
+**Test.** Freeze the library before scoring fresh passages. Include
+same-poem distractors matched for length, punctuation and token overlap,
+copies of the prefix, and continuations that preserve the topic but
+reverse a binding. Compare with cosine similarity, token likelihood
+and a shuffled library. Report paired preferences, false matches,
+abstentions and agreement with blinded readers. Permit several valid
+continuations. A genuine poem can also make a turn our library cannot
+yet explain.
+
+**Decision.** Use the score to rerank generated phrases only if it
+beats the simpler controls on reserved families and tracks the intended
+exchange in both directions. If it mostly rewards repetition or accepts
+unrelated pairs as the search expands, reject this measure of coherence.
+
 ## Ground rules
 
 Keep one Whitman core. Use the same BPE vocabulary, corpus split,
@@ -198,16 +270,20 @@ cases for confirmation. Treat permutations of one example as related
 observations. Report how often the model abstains and how many cases
 remain after exclusions.
 
-## Why these seven
+## Why these eight
 
-- [Whitman's middle head](ex97/NOTES.md#does-the-middle-head-help)
-  improved held loss from 7.505 to 7.487 bits per token. Recent phrases
-  alone scored 7.477. Adding the opening helped 10 late-line comparisons,
-  hurt 4 and tied 10. [Adjacent lines](ex97/lexical_results.json) still
-  scored about the same as shuffled lines.
-- [The external event study](ex97/ex97y/NOTES.md) recovered 22 of 24
-  controlled switches with a parser and supplied structure. It used a
-  different vocabulary. That result gives the current model a target.
+- [Line order](ex97/ex97ag/NOTES.md) illustrates the gap between
+  similarity and coherence. Without shared token IDs, the directed
+  relation preferred the actual order over its reversal only 49.6%
+  of the time. Hypothesis 8 asks what additional structure survives.
+
+- [Whitman](ex97/NOTES.md#results-and-limits) scores 7.358 bits per
+  held-out BPE token, with a penalty on unseen pairs. [Adjacent lines](ex97/lexical_results.json)
+  remain within the shuffled range.
+- [Counterfactual probes](ex97/coherence_results.json) recovered all
+  64 sensory records, but 60 continuations were neutral on the later
+  sensory check. Removing both familiar transfer markers made the signed
+  read abstain on all 128 questions.
 - [The information-loss study](ex97/ex97w/NOTES.md) found two partitions
   with the same intertwining defect and the same loss of event identity.
   Only one preserved the hearing-versus-seeing distinction. That is why

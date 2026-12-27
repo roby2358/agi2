@@ -1,0 +1,4187 @@
+{
+  "tokens": 112971,
+  "unknown": 19052,
+  "vocabulary": 2048,
+  "probes": {
+    "ocean": [
+      28,
+      420
+    ],
+    "water": [
+      49,
+      256
+    ],
+    "beach": [
+      19,
+      648
+    ],
+    "sand": [
+      16,
+      743
+    ],
+    "field": [
+      23,
+      537
+    ],
+    "dirt": [
+      6,
+      1990
+    ],
+    "mountain": [
+      15,
+      785
+    ],
+    "stone": [
+      12,
+      1037
+    ],
+    "tree": [
+      27,
+      440
+    ],
+    "wood": [
+      19,
+      639
+    ],
+    "window": [
+      8,
+      1527
+    ],
+    "glass": [
+      7,
+      1681
+    ],
+    "ring": [
+      7,
+      1816
+    ],
+    "gold": [
+      23,
+      530
+    ],
+    "body": [
+      119,
+      107
+    ],
+    "flesh": [
+      23,
+      545
+    ],
+    "soil": [
+      23,
+      546
+    ]
+  },
+  "proximity": {
+    "ocean water": {
+      "nearest": 30,
+      "within8": 0,
+      "topic": 0
+    },
+    "ocean sand": {
+      "nearest": 60,
+      "within8": 0,
+      "topic": 0
+    },
+    "ocean dirt": {
+      "nearest": 1165,
+      "within8": 0,
+      "topic": 0
+    },
+    "ocean soil": {
+      "nearest": 34,
+      "within8": 0,
+      "topic": 0
+    },
+    "beach water": {
+      "nearest": 7,
+      "within8": 2,
+      "topic": 4
+    },
+    "beach sand": {
+      "nearest": 3,
+      "within8": 1,
+      "topic": 1
+    },
+    "beach dirt": {
+      "nearest": 1269,
+      "within8": 0,
+      "topic": 0
+    },
+    "beach soil": {
+      "nearest": 2540,
+      "within8": 0,
+      "topic": 0
+    },
+    "field water": {
+      "nearest": 13,
+      "within8": 0,
+      "topic": 1
+    },
+    "field sand": {
+      "nearest": 93,
+      "within8": 0,
+      "topic": 0
+    },
+    "field dirt": {
+      "nearest": 566,
+      "within8": 0,
+      "topic": 0
+    },
+    "field soil": {
+      "nearest": 704,
+      "within8": 0,
+      "topic": 0
+    }
+  },
+  "open_search": {
+    "ocean": [
+      "waves",
+      "feel",
+      "safe",
+      "liquid",
+      "streams",
+      "lonesome",
+      "hidden",
+      "pour'd",
+      "pensive",
+      "tender",
+      "wind",
+      "sea"
+    ],
+    "beach": [
+      "dancing",
+      "fishermen",
+      "wind",
+      "thick",
+      "water",
+      "ice",
+      "edge",
+      "distance",
+      "along",
+      "sailing",
+      "naked",
+      "snow"
+    ],
+    "field": [
+      "farm",
+      "sugar",
+      "over",
+      "hard",
+      "cattle",
+      "became",
+      "grain",
+      "rice",
+      "corn",
+      "sprouts",
+      "grape",
+      "feeding"
+    ],
+    "mountain": [
+      "sides",
+      "mountains",
+      "airs",
+      "fields",
+      "rocks",
+      "peaks",
+      "range",
+      "noble",
+      "huge",
+      "skies",
+      "autumn",
+      "wide"
+    ],
+    "tree": [
+      "flowers",
+      "roots",
+      "dense",
+      "moss",
+      "yellow",
+      "woods",
+      "trees",
+      "fields",
+      "branches",
+      "white",
+      "range",
+      "below"
+    ],
+    "window": [
+      "facades",
+      "rows",
+      "sudden",
+      "iron",
+      "wharves",
+      "accepting",
+      "built",
+      "bright",
+      "stone",
+      "houses",
+      "brave",
+      "gently"
+    ],
+    "ring": [
+      "dearest",
+      "mournful",
+      "england",
+      "refrain",
+      "bells",
+      "box",
+      "orb",
+      "home",
+      "throwing",
+      "speeding",
+      "delicate",
+      "band"
+    ],
+    "body": [
+      "real",
+      "man",
+      "it",
+      "materials",
+      "curious",
+      "divine",
+      "woman's",
+      "is",
+      "woman",
+      "purport",
+      "soul",
+      "may"
+    ]
+  },
+  "clusters": [
+    {
+      "size": 361,
+      "nearest": [
+        [
+          "the",
+          "lord"
+        ],
+        [
+          "the",
+          "eternal"
+        ],
+        [
+          "the",
+          "least"
+        ],
+        [
+          "the",
+          "mystic"
+        ],
+        [
+          "the",
+          "glory"
+        ]
+      ],
+      "independent": 9,
+      "examples": [
+        [
+          "of",
+          "materials"
+        ],
+        [
+          "of",
+          "years"
+        ],
+        [
+          "of",
+          "nature"
+        ],
+        [
+          "of",
+          "war"
+        ],
+        [
+          "of",
+          "life"
+        ]
+      ]
+    },
+    {
+      "size": 196,
+      "nearest": [
+        [
+          "and",
+          "know"
+        ],
+        [
+          "and",
+          "not"
+        ],
+        [
+          "and",
+          "am"
+        ],
+        [
+          "and",
+          "do"
+        ],
+        [
+          "and",
+          "never"
+        ]
+      ],
+      "independent": 64,
+      "examples": [
+        [
+          "of",
+          "france"
+        ],
+        [
+          "of",
+          "asia"
+        ],
+        [
+          "of",
+          "heroes"
+        ],
+        [
+          "of",
+          "centuries"
+        ],
+        [
+          "of",
+          "thee"
+        ]
+      ]
+    },
+    {
+      "size": 144,
+      "nearest": [
+        [
+          "son",
+          "of"
+        ],
+        [
+          "think",
+          "of"
+        ],
+        [
+          "not",
+          "of"
+        ],
+        [
+          "odor",
+          "of"
+        ],
+        [
+          "am",
+          "of"
+        ]
+      ],
+      "independent": 3,
+      "examples": [
+        [
+          "where",
+          "the"
+        ],
+        [
+          "not",
+          "all"
+        ],
+        [
+          "at",
+          "their"
+        ]
+      ]
+    },
+    {
+      "size": 110,
+      "nearest": [
+        [
+          "with",
+          "it"
+        ],
+        [
+          "face",
+          "is"
+        ],
+        [
+          "from",
+          "that"
+        ],
+        [
+          "where",
+          "is"
+        ],
+        [
+          "from",
+          "it"
+        ]
+      ],
+      "independent": 90,
+      "examples": [
+        [
+          "face",
+          "is"
+        ],
+        [
+          "from",
+          "that"
+        ],
+        [
+          "where",
+          "is"
+        ],
+        [
+          "war",
+          "is"
+        ],
+        [
+          "of",
+          "that"
+        ]
+      ]
+    },
+    {
+      "size": 100,
+      "nearest": [
+        [
+          "ever",
+          "the"
+        ],
+        [
+          "too",
+          "the"
+        ],
+        [
+          "yet",
+          "the"
+        ],
+        [
+          "chant",
+          "the"
+        ],
+        [
+          "call",
+          "the"
+        ]
+      ],
+      "independent": 0,
+      "examples": []
+    },
+    {
+      "size": 99,
+      "nearest": [
+        [
+          "tender",
+          "and"
+        ],
+        [
+          "rain",
+          "and"
+        ],
+        [
+          "dream",
+          "and"
+        ],
+        [
+          "appearing",
+          "and"
+        ],
+        [
+          "steady",
+          "and"
+        ]
+      ],
+      "independent": 1,
+      "examples": [
+        [
+          "better",
+          "than"
+        ]
+      ]
+    },
+    {
+      "size": 97,
+      "nearest": [
+        [
+          "i",
+          "stood"
+        ],
+        [
+          "i",
+          "lean"
+        ],
+        [
+          "i",
+          "stand"
+        ],
+        [
+          "i",
+          "speak"
+        ],
+        [
+          "i",
+          "make"
+        ]
+      ],
+      "independent": 17,
+      "examples": [
+        [
+          "for",
+          "thee"
+        ],
+        [
+          "am",
+          "he"
+        ],
+        [
+          "you",
+          "stand"
+        ],
+        [
+          "for",
+          "thy"
+        ],
+        [
+          "one",
+          "side"
+        ]
+      ]
+    },
+    {
+      "size": 97,
+      "nearest": [
+        [
+          "that",
+          "the"
+        ],
+        [
+          "not",
+          "the"
+        ],
+        [
+          "you",
+          "the"
+        ],
+        [
+          "will",
+          "the"
+        ],
+        [
+          "to",
+          "the"
+        ]
+      ],
+      "independent": 9,
+      "examples": [
+        [
+          "you",
+          "on"
+        ],
+        [
+          "you",
+          "see"
+        ],
+        [
+          "not",
+          "see"
+        ],
+        [
+          "will",
+          "see"
+        ],
+        [
+          "all",
+          "of"
+        ]
+      ]
+    },
+    {
+      "size": 95,
+      "nearest": [
+        [
+          "not",
+          "a"
+        ],
+        [
+          "what",
+          "a"
+        ],
+        [
+          "is",
+          "a"
+        ],
+        [
+          "not",
+          "as"
+        ],
+        [
+          "than",
+          "a"
+        ]
+      ],
+      "independent": 64,
+      "examples": [
+        [
+          "what",
+          "was"
+        ],
+        [
+          "what",
+          "he"
+        ],
+        [
+          "you",
+          "as"
+        ],
+        [
+          "you",
+          "with"
+        ],
+        [
+          "or",
+          "with"
+        ]
+      ]
+    },
+    {
+      "size": 94,
+      "nearest": [
+        [
+          "you",
+          "for"
+        ],
+        [
+          "you",
+          "all"
+        ],
+        [
+          "you",
+          "have"
+        ],
+        [
+          "you",
+          "now"
+        ],
+        [
+          "you",
+          "call"
+        ]
+      ],
+      "independent": 54,
+      "examples": [
+        [
+          "are",
+          "all"
+        ],
+        [
+          "they",
+          "all"
+        ],
+        [
+          "with",
+          "thee"
+        ],
+        [
+          "me",
+          "again"
+        ],
+        [
+          "they",
+          "had"
+        ]
+      ]
+    },
+    {
+      "size": 91,
+      "nearest": [
+        [
+          "my",
+          "country"
+        ],
+        [
+          "my",
+          "city"
+        ],
+        [
+          "my",
+          "lover"
+        ],
+        [
+          "my",
+          "race"
+        ],
+        [
+          "my",
+          "feet"
+        ]
+      ],
+      "independent": 54,
+      "examples": [
+        [
+          "o",
+          "ship"
+        ],
+        [
+          "o",
+          "god"
+        ],
+        [
+          "o",
+          "pioneers"
+        ],
+        [
+          "as",
+          "she"
+        ],
+        [
+          "me",
+          "what"
+        ]
+      ]
+    },
+    {
+      "size": 86,
+      "nearest": [
+        [
+          "me",
+          "in"
+        ],
+        [
+          "that",
+          "in"
+        ],
+        [
+          "but",
+          "in"
+        ],
+        [
+          "it",
+          "in"
+        ],
+        [
+          "be",
+          "in"
+        ]
+      ],
+      "independent": 23,
+      "examples": [
+        [
+          "you",
+          "or"
+        ],
+        [
+          "love",
+          "or"
+        ],
+        [
+          "it",
+          "or"
+        ],
+        [
+          "give",
+          "up"
+        ],
+        [
+          "day",
+          "or"
+        ]
+      ]
+    },
+    {
+      "size": 85,
+      "nearest": [
+        [
+          "is",
+          "yet"
+        ],
+        [
+          "is",
+          "as"
+        ],
+        [
+          "is",
+          "your"
+        ],
+        [
+          "is",
+          "over"
+        ],
+        [
+          "is",
+          "done"
+        ]
+      ],
+      "independent": 47,
+      "examples": [
+        [
+          "it",
+          "with"
+        ],
+        [
+          "that",
+          "thou"
+        ],
+        [
+          "it",
+          "from"
+        ],
+        [
+          "that",
+          "we"
+        ],
+        [
+          "that",
+          "those"
+        ]
+      ]
+    },
+    {
+      "size": 85,
+      "nearest": [
+        [
+          "beautiful",
+          "to"
+        ],
+        [
+          "soon",
+          "to"
+        ],
+        [
+          "night",
+          "to"
+        ],
+        [
+          "down",
+          "to"
+        ],
+        [
+          "nigh",
+          "to"
+        ]
+      ],
+      "independent": 16,
+      "examples": [
+        [
+          "waits",
+          "for"
+        ],
+        [
+          "became",
+          "part"
+        ],
+        [
+          "provided",
+          "for"
+        ],
+        [
+          "o",
+          "for"
+        ],
+        [
+          "death",
+          "for"
+        ]
+      ]
+    },
+    {
+      "size": 83,
+      "nearest": [
+        [
+          "thee",
+          "i"
+        ],
+        [
+          "good",
+          "i"
+        ],
+        [
+          "well",
+          "i"
+        ],
+        [
+          "soul",
+          "i"
+        ],
+        [
+          "things",
+          "i"
+        ]
+      ],
+      "independent": 1,
+      "examples": [
+        [
+          "beautiful",
+          "than"
+        ]
+      ]
+    },
+    {
+      "size": 80,
+      "nearest": [
+        [
+          "be",
+          "not"
+        ],
+        [
+          "them",
+          "my"
+        ],
+        [
+          "shall",
+          "not"
+        ],
+        [
+          "as",
+          "my"
+        ],
+        [
+          "by",
+          "my"
+        ]
+      ],
+      "independent": 62,
+      "examples": [
+        [
+          "them",
+          "my"
+        ],
+        [
+          "as",
+          "my"
+        ],
+        [
+          "by",
+          "my"
+        ],
+        [
+          "at",
+          "my"
+        ],
+        [
+          "through",
+          "my"
+        ]
+      ]
+    },
+    {
+      "size": 73,
+      "nearest": [
+        [
+          "of",
+          "you"
+        ],
+        [
+          "from",
+          "you"
+        ],
+        [
+          "with",
+          "you"
+        ],
+        [
+          "by",
+          "you"
+        ],
+        [
+          "through",
+          "me"
+        ]
+      ],
+      "independent": 46,
+      "examples": [
+        [
+          "through",
+          "me"
+        ],
+        [
+          "with",
+          "me"
+        ],
+        [
+          "by",
+          "me"
+        ],
+        [
+          "the",
+          "women"
+        ],
+        [
+          "upon",
+          "me"
+        ]
+      ]
+    },
+    {
+      "size": 67,
+      "nearest": [
+        [
+          "over",
+          "all"
+        ],
+        [
+          "o'er",
+          "all"
+        ],
+        [
+          "with",
+          "all"
+        ],
+        [
+          "from",
+          "all"
+        ],
+        [
+          "with",
+          "them"
+        ]
+      ],
+      "independent": 53,
+      "examples": [
+        [
+          "with",
+          "them"
+        ],
+        [
+          "see",
+          "them"
+        ],
+        [
+          "from",
+          "them"
+        ],
+        [
+          "by",
+          "them"
+        ],
+        [
+          "never",
+          "be"
+        ]
+      ]
+    },
+    {
+      "size": 67,
+      "nearest": [
+        [
+          "for",
+          "others"
+        ],
+        [
+          "for",
+          "me"
+        ],
+        [
+          "for",
+          "his"
+        ],
+        [
+          "for",
+          "they"
+        ],
+        [
+          "for",
+          "my"
+        ]
+      ],
+      "independent": 38,
+      "examples": [
+        [
+          "all",
+          "so"
+        ],
+        [
+          "all",
+          "their"
+        ],
+        [
+          "all",
+          "those"
+        ],
+        [
+          "all",
+          "you"
+        ],
+        [
+          "all",
+          "night"
+        ]
+      ]
+    },
+    {
+      "size": 66,
+      "nearest": [
+        [
+          "think",
+          "you"
+        ],
+        [
+          "understand",
+          "you"
+        ],
+        [
+          "if",
+          "you"
+        ],
+        [
+          "do",
+          "you"
+        ],
+        [
+          "know",
+          "you"
+        ]
+      ],
+      "independent": 43,
+      "examples": [
+        [
+          "pleas'd",
+          "with"
+        ],
+        [
+          "content",
+          "with"
+        ],
+        [
+          "look'd",
+          "on"
+        ],
+        [
+          "fill'd",
+          "with"
+        ],
+        [
+          "just",
+          "as"
+        ]
+      ]
+    },
+    {
+      "size": 65,
+      "nearest": [
+        [
+          "to",
+          "drink"
+        ],
+        [
+          "to",
+          "her"
+        ],
+        [
+          "to",
+          "face"
+        ],
+        [
+          "to",
+          "his"
+        ],
+        [
+          "to",
+          "another"
+        ]
+      ],
+      "independent": 10,
+      "examples": [
+        [
+          "be",
+          "eluded"
+        ],
+        [
+          "will",
+          "soon"
+        ],
+        [
+          "me",
+          "o"
+        ],
+        [
+          "more",
+          "beautiful"
+        ],
+        [
+          "have",
+          "seen"
+        ]
+      ]
+    },
+    {
+      "size": 65,
+      "nearest": [
+        [
+          "to",
+          "and"
+        ],
+        [
+          "is",
+          "and"
+        ],
+        [
+          "one",
+          "and"
+        ],
+        [
+          "i",
+          "and"
+        ],
+        [
+          "myself",
+          "and"
+        ]
+      ],
+      "independent": 0,
+      "examples": []
+    },
+    {
+      "size": 59,
+      "nearest": [
+        [
+          "in",
+          "that"
+        ],
+        [
+          "in",
+          "it"
+        ],
+        [
+          "in",
+          "me"
+        ],
+        [
+          "in",
+          "you"
+        ],
+        [
+          "in",
+          "all"
+        ]
+      ],
+      "independent": 20,
+      "examples": [
+        [
+          "or",
+          "to"
+        ],
+        [
+          "or",
+          "any"
+        ],
+        [
+          "or",
+          "what"
+        ],
+        [
+          "or",
+          "woman"
+        ],
+        [
+          "or",
+          "for"
+        ]
+      ]
+    },
+    {
+      "size": 54,
+      "nearest": [
+        [
+          "a",
+          "poem"
+        ],
+        [
+          "a",
+          "million"
+        ],
+        [
+          "a",
+          "word"
+        ],
+        [
+          "a",
+          "phantom"
+        ],
+        [
+          "a",
+          "dream"
+        ]
+      ],
+      "independent": 25,
+      "examples": [
+        [
+          "at",
+          "intervals"
+        ],
+        [
+          "at",
+          "random"
+        ],
+        [
+          "as",
+          "thine"
+        ],
+        [
+          "as",
+          "if"
+        ],
+        [
+          "his",
+          "own"
+        ]
+      ]
+    }
+  ],
+  "bpe_ids": {
+    "ocean": [
+      1426
+    ],
+    "water": [
+      940
+    ],
+    "beach": [
+      1891
+    ],
+    "sand": [
+      804
+    ],
+    "field": [
+      1622
+    ],
+    "dirt": [
+      130,
+      25,
+      35
+    ],
+    "mountain": [
+      676,
+      715
+    ],
+    "stone": [
+      75,
+      160
+    ],
+    "tree": [
+      1456
+    ],
+    "wood": [
+      1643
+    ],
+    "window": [
+      399,
+      329,
+      46
+    ],
+    "glass": [
+      498,
+      770
+    ],
+    "ring": [
+      870
+    ],
+    "gold": [
+      1636
+    ],
+    "body": [
+      451
+    ],
+    "flesh": [
+      1683
+    ],
+    "soil": [
+      1614
+    ]
+  },
+  "dirt": {
+    "topics": {
+      "retrieval": {
+        "first": 1,
+        "centered": [
+          4,
+          3,
+          7,
+          5,
+          5,
+          2,
+          7,
+          1
+        ],
+        "top3": 4,
+        "choices": {
+          "ocean": [
+            "sand",
+            3
+          ],
+          "beach": [
+            "water",
+            2
+          ],
+          "field": [
+            "gold",
+            8
+          ],
+          "mountain": [
+            "wood",
+            4
+          ],
+          "tree": [
+            "sand",
+            4
+          ],
+          "window": [
+            "stone",
+            2
+          ],
+          "ring": [
+            "water",
+            6
+          ],
+          "body": [
+            "flesh",
+            1
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.12369126850135466,
+                0.20087706166272076,
+                -0.05446393217390808
+              ],
+              [
+                0.454764285519812,
+                0.27425243563054047,
+                -0.0986886059416274
+              ],
+              [
+                0.13855670604193385,
+                0.18208420831791866,
+                -0.13926474089698765
+              ]
+            ],
+            "ranks8": [
+              3,
+              2,
+              8
+            ],
+            "assignments": {
+              "water sand dirt": 0.25867896323490747,
+              "water dirt sand": 0.20708687087764593,
+              "sand water dirt": 0.516376606285545,
+              "sand dirt water": 0.2407451617630272,
+              "dirt water sand": 0.5823845616638226,
+              "dirt sand water": 0.35834520949856624
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.3021038527399182,
+                0.24693055395104402,
+                0.21334778917928202
+              ],
+              [
+                0.26825234551888905,
+                0.25052235740226203,
+                0.093368340080185
+              ],
+              [
+                0.3158536536803564,
+                0.22767535467239167,
+                0.3753177191145928
+              ]
+            ],
+            "ranks8": [
+              5,
+              6,
+              5
+            ],
+            "assignments": {
+              "water sand dirt": 0.9279439292567729,
+              "water dirt sand": 0.6231475474924949,
+              "sand water dirt": 0.8905006185845258,
+              "sand dirt water": 0.6561525477115855,
+              "dirt water sand": 0.7092754893705627,
+              "dirt sand water": 0.7797238002619005
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.24691662270627546,
+                0.9642409041068556,
+                0.4211896429375471
+              ],
+              [
+                0.9662524594661647,
+                0.22113383968035424,
+                -0.27774738066148796
+              ],
+              [
+                0.646645965654887,
+                -0.5559092929143192,
+                -0.1495694045810665
+              ]
+            ],
+            "ranks8": [
+              3,
+              3,
+              7
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "sand",
+            "flesh",
+            "water",
+            "gold",
+            "stone",
+            "dirt",
+            "wood",
+            "glass"
+          ],
+          "beach": [
+            "water",
+            "sand",
+            "wood",
+            "flesh",
+            "stone",
+            "gold",
+            "glass",
+            "dirt"
+          ],
+          "field": [
+            "gold",
+            "sand",
+            "water",
+            "stone",
+            "wood",
+            "glass",
+            "flesh",
+            "dirt"
+          ],
+          "mountain": [
+            "wood",
+            "sand",
+            "water",
+            "stone",
+            "dirt",
+            "glass",
+            "flesh",
+            "gold"
+          ],
+          "tree": [
+            "sand",
+            "gold",
+            "water",
+            "wood",
+            "stone",
+            "glass",
+            "dirt",
+            "flesh"
+          ],
+          "window": [
+            "stone",
+            "glass",
+            "gold",
+            "wood",
+            "sand",
+            "dirt",
+            "flesh",
+            "water"
+          ],
+          "ring": [
+            "water",
+            "dirt",
+            "sand",
+            "flesh",
+            "wood",
+            "gold",
+            "glass",
+            "stone"
+          ],
+          "body": [
+            "flesh",
+            "dirt",
+            "water",
+            "glass",
+            "gold",
+            "stone",
+            "wood",
+            "sand"
+          ]
+        },
+        "disjoint": [
+          17.0,
+          28
+        ],
+        "seen_disjoint": [
+          17.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.6116071428571429,
+          "linear": 0.7232142857142857
+        },
+        "4": {
+          "translation": 0.6116071428571429,
+          "linear": 0.8214285714285714
+        },
+        "6": {
+          "translation": 0.6071428571428571,
+          "linear": 0.8571428571428571
+        }
+      },
+      "alignment": {
+        "observed": 0.027731677527175678,
+        "shuffle_mean": 0.018734164037939482,
+        "shuffle_95": [
+          0.003423537914077346,
+          0.036287904694529256
+        ],
+        "upper_tail": 0.151
+      },
+      "energy": {
+        "observed": 0.543878316777086,
+        "shuffle_mean": 0.5415981062799562,
+        "shuffle_95": [
+          0.5090864988363641,
+          0.573026776054092
+        ],
+        "upper_tail": 0.449
+      },
+      "direct": {
+        "observed": 0.6071428571428571,
+        "shuffle_mean": 0.4961389961389961,
+        "shuffle_95": [
+          0.17857142857142858,
+          0.7857142857142857
+        ],
+        "upper_tail": 0.297
+      },
+      "linear6": {
+        "observed": 0.8571428571428571,
+        "shuffle_mean": 0.4983197483197483,
+        "shuffle_95": [
+          0.10714285714285714,
+          0.8928571428571429
+        ],
+        "upper_tail": 0.053
+      }
+    },
+    "near": {
+      "retrieval": {
+        "first": 1,
+        "centered": [
+          3,
+          5,
+          3,
+          1,
+          2,
+          8,
+          3,
+          1
+        ],
+        "top3": 5,
+        "choices": {
+          "ocean": [
+            "sand",
+            3
+          ],
+          "beach": [
+            "glass",
+            4
+          ],
+          "field": [
+            "sand",
+            5
+          ],
+          "mountain": [
+            "stone",
+            1
+          ],
+          "tree": [
+            "water",
+            2
+          ],
+          "window": [
+            "flesh",
+            8
+          ],
+          "ring": [
+            "dirt",
+            3
+          ],
+          "body": [
+            "gold",
+            2
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.14323255448273442,
+                0.26117009597361823,
+                -7.035516549681875e-05
+              ],
+              [
+                0.07058832260814013,
+                0.201855635357575,
+                0.16749700790629515
+              ],
+              [
+                0.2353606019853428,
+                0.3599850633008707,
+                0.21171210910598398
+              ]
+            ],
+            "ranks8": [
+              3,
+              4,
+              5
+            ],
+            "assignments": {
+              "water sand dirt": 0.5568002989462935,
+              "water dirt sand": 0.6707146256899004,
+              "sand water dirt": 0.5434705276877423,
+              "sand dirt water": 0.6640277058652562,
+              "dirt water sand": 0.43050303074351404,
+              "dirt sand water": 0.437145882177421
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.04801147311255191,
+                0.19053225365074938,
+                0.28431543224353134
+              ],
+              [
+                0.2081211289938977,
+                0.32277294173701165,
+                0.48276868862767924
+              ],
+              [
+                0.17529636540375435,
+                0.31920796942580887,
+                0.28126202518945226
+              ]
+            ],
+            "ranks8": [
+              7,
+              5,
+              4
+            ],
+            "assignments": {
+              "water sand dirt": 0.6520464400390158,
+              "water dirt sand": 0.84998813116604,
+              "sand water dirt": 0.6799154078340994,
+              "sand dirt water": 0.848597307682183,
+              "dirt water sand": 0.8116445306632379,
+              "dirt sand water": 0.7823847393842974
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.2047921771950273,
+                0.9595497318236146,
+                0.0882785586250153
+              ],
+              [
+                0.9333844490999936,
+                0.332048568669505,
+                0.46597766039967026
+              ],
+              [
+                -0.43612191442992737,
+                0.778955433320379,
+                0.26165523569811316
+              ]
+            ],
+            "ranks8": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "sand",
+            "stone",
+            "water",
+            "flesh",
+            "wood",
+            "dirt",
+            "gold",
+            "glass"
+          ],
+          "beach": [
+            "glass",
+            "stone",
+            "gold",
+            "sand",
+            "dirt",
+            "water",
+            "flesh",
+            "wood"
+          ],
+          "field": [
+            "sand",
+            "water",
+            "flesh",
+            "gold",
+            "dirt",
+            "wood",
+            "stone",
+            "glass"
+          ],
+          "mountain": [
+            "stone",
+            "sand",
+            "gold",
+            "wood",
+            "dirt",
+            "glass",
+            "water",
+            "flesh"
+          ],
+          "tree": [
+            "water",
+            "wood",
+            "gold",
+            "sand",
+            "stone",
+            "flesh",
+            "dirt",
+            "glass"
+          ],
+          "window": [
+            "flesh",
+            "stone",
+            "sand",
+            "gold",
+            "water",
+            "wood",
+            "dirt",
+            "glass"
+          ],
+          "ring": [
+            "dirt",
+            "glass",
+            "gold",
+            "sand",
+            "water",
+            "stone",
+            "wood",
+            "flesh"
+          ],
+          "body": [
+            "gold",
+            "flesh",
+            "sand",
+            "stone",
+            "wood",
+            "water",
+            "dirt",
+            "glass"
+          ]
+        },
+        "disjoint": [
+          21.0,
+          28
+        ],
+        "seen_disjoint": [
+          21.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.7433035714285714,
+          "linear": 0.4486607142857143
+        },
+        "4": {
+          "translation": 0.7455357142857143,
+          "linear": 0.43080357142857145
+        },
+        "6": {
+          "translation": 0.75,
+          "linear": 0.32142857142857145
+        }
+      },
+      "alignment": {
+        "observed": 0.00785631755835021,
+        "shuffle_mean": -0.0029655565724589538,
+        "shuffle_95": [
+          -0.014624056981843214,
+          0.012239502092450978
+        ],
+        "upper_tail": 0.086
+      },
+      "energy": {
+        "observed": 0.518157757297949,
+        "shuffle_mean": 0.5388205460190109,
+        "shuffle_95": [
+          0.5023722849025941,
+          0.5763997139161754
+        ],
+        "upper_tail": 0.862
+      },
+      "direct": {
+        "observed": 0.75,
+        "shuffle_mean": 0.4963177463177463,
+        "shuffle_95": [
+          0.21428571428571427,
+          0.7857142857142857
+        ],
+        "upper_tail": 0.083
+      },
+      "linear6": {
+        "observed": 0.32142857142857145,
+        "shuffle_mean": 0.5006792506792507,
+        "shuffle_95": [
+          0.14285714285714285,
+          0.8571428571428571
+        ],
+        "upper_tail": 0.825
+      }
+    },
+    "wide": {
+      "retrieval": {
+        "first": 4,
+        "centered": [
+          4,
+          1,
+          3,
+          3,
+          4,
+          1,
+          5,
+          1
+        ],
+        "top3": 5,
+        "choices": {
+          "ocean": [
+            "flesh",
+            3
+          ],
+          "beach": [
+            "sand",
+            1
+          ],
+          "field": [
+            "sand",
+            5
+          ],
+          "mountain": [
+            "wood",
+            4
+          ],
+          "tree": [
+            "wood",
+            1
+          ],
+          "window": [
+            "glass",
+            1
+          ],
+          "ring": [
+            "water",
+            6
+          ],
+          "body": [
+            "flesh",
+            1
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.16456727965347073,
+                0.22554105257998946,
+                0.04637313084349154
+              ],
+              [
+                0.3195911723814461,
+                0.3525992085054263,
+                0.11789889110917522
+              ],
+              [
+                0.25749722431903943,
+                0.28628396572915193,
+                0.16545233988595592
+              ]
+            ],
+            "ranks8": [
+              3,
+              1,
+              5
+            ],
+            "assignments": {
+              "water sand dirt": 0.6826188280448531,
+              "water dirt sand": 0.568750136491798,
+              "sand water dirt": 0.7105845648473914,
+              "sand dirt water": 0.6009371680082041,
+              "dirt water sand": 0.6522482689540896,
+              "dirt sand water": 0.6564695636679573
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.29562581191642134,
+                0.2619094235960474,
+                -0.06579760752705097
+              ],
+              [
+                0.021496951680572494,
+                0.3119215655248812,
+                -0.04171582672730981
+              ],
+              [
+                0.19400921914998756,
+                -0.04623591728621154,
+                0.10586224584748877
+              ]
+            ],
+            "ranks8": [
+              4,
+              4,
+              5
+            ],
+            "assignments": {
+              "water sand dirt": 0.7134096232887912,
+              "water dirt sand": 0.20767406790290002,
+              "sand water dirt": 0.38926862112410865,
+              "sand dirt water": 0.41420281601872516,
+              "dirt water sand": -0.09053657313269001,
+              "dirt sand water": 0.4401331771478178
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.30406931054253983,
+                0.8806685418309337,
+                -0.1905894334778104
+              ],
+              [
+                0.9888612694057679,
+                0.3402963329406621,
+                0.15706995852687816
+              ],
+              [
+                -0.9499913548933305,
+                0.01313654033372551,
+                0.08855498742144569
+              ]
+            ],
+            "ranks8": [
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "flesh",
+            "sand",
+            "water",
+            "dirt",
+            "glass",
+            "stone",
+            "wood",
+            "gold"
+          ],
+          "beach": [
+            "sand",
+            "water",
+            "glass",
+            "flesh",
+            "dirt",
+            "wood",
+            "stone",
+            "gold"
+          ],
+          "field": [
+            "sand",
+            "water",
+            "gold",
+            "wood",
+            "dirt",
+            "stone",
+            "glass",
+            "flesh"
+          ],
+          "mountain": [
+            "wood",
+            "glass",
+            "water",
+            "stone",
+            "sand",
+            "gold",
+            "flesh",
+            "dirt"
+          ],
+          "tree": [
+            "wood",
+            "sand",
+            "stone",
+            "gold",
+            "dirt",
+            "water",
+            "glass",
+            "flesh"
+          ],
+          "window": [
+            "glass",
+            "stone",
+            "gold",
+            "wood",
+            "flesh",
+            "water",
+            "dirt",
+            "sand"
+          ],
+          "ring": [
+            "water",
+            "wood",
+            "stone",
+            "sand",
+            "dirt",
+            "gold",
+            "flesh",
+            "glass"
+          ],
+          "body": [
+            "flesh",
+            "water",
+            "wood",
+            "glass",
+            "gold",
+            "stone",
+            "dirt",
+            "sand"
+          ]
+        },
+        "disjoint": [
+          22.0,
+          28
+        ],
+        "seen_disjoint": [
+          22.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.7857142857142857,
+          "linear": 0.703125
+        },
+        "4": {
+          "translation": 0.7857142857142857,
+          "linear": 0.8348214285714286
+        },
+        "6": {
+          "translation": 0.7857142857142857,
+          "linear": 0.8928571428571429
+        }
+      },
+      "alignment": {
+        "observed": 0.054455047136099735,
+        "shuffle_mean": 0.026937709660698535,
+        "shuffle_95": [
+          0.009785340958749238,
+          0.04947328654118454
+        ],
+        "upper_tail": 0.01
+      },
+      "energy": {
+        "observed": 0.5687531048161703,
+        "shuffle_mean": 0.5525280925886794,
+        "shuffle_95": [
+          0.5152154921347453,
+          0.5877193286838844
+        ],
+        "upper_tail": 0.202
+      },
+      "direct": {
+        "observed": 0.7857142857142857,
+        "shuffle_mean": 0.5012512512512513,
+        "shuffle_95": [
+          0.21428571428571427,
+          0.8214285714285714
+        ],
+        "upper_tail": 0.047
+      },
+      "linear6": {
+        "observed": 0.8928571428571429,
+        "shuffle_mean": 0.505934505934506,
+        "shuffle_95": [
+          0.14285714285714285,
+          0.8571428571428571
+        ],
+        "upper_tail": 0.021
+      }
+    },
+    "matched_bpe": {
+      "retrieval": {
+        "first": 1,
+        "centered": [
+          6,
+          3,
+          4,
+          7,
+          4,
+          1,
+          4,
+          1
+        ],
+        "top3": 3,
+        "choices": {
+          "ocean": [
+            "dirt",
+            4
+          ],
+          "beach": [
+            "water",
+            3
+          ],
+          "field": [
+            "sand",
+            4
+          ],
+          "mountain": [
+            "wood",
+            7
+          ],
+          "tree": [
+            "gold",
+            5
+          ],
+          "window": [
+            "glass",
+            1
+          ],
+          "ring": [
+            "water",
+            4
+          ],
+          "body": [
+            "stone",
+            2
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.027473850219844748,
+                0.20815482538965652,
+                0.22183112875543348
+              ],
+              [
+                0.4256079343236763,
+                0.3304699229458869,
+                0.1478826248625715
+              ],
+              [
+                0.20733763599249927,
+                0.3941894800475657,
+                0.13475626953265807
+              ]
+            ],
+            "ranks8": [
+              4,
+              3,
+              4
+            ],
+            "assignments": {
+              "water sand dirt": 0.49270004269838974,
+              "water dirt sand": 0.569545955129982,
+              "sand water dirt": 0.7685190292459909,
+              "sand dirt water": 0.5633750862447273,
+              "dirt water sand": 1.0416285431266754,
+              "dirt sand water": 0.7596386876938197
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.2410662791230221,
+                0.12978632268665352,
+                0.3384155557518162
+              ],
+              [
+                0.21482646947200615,
+                0.2294632371070105,
+                0.19504503263997652
+              ],
+              [
+                0.35876258365795466,
+                0.18919567951076519,
+                0.18542541213638936
+              ]
+            ],
+            "ranks8": [
+              5,
+              5,
+              7
+            ],
+            "assignments": {
+              "water sand dirt": 0.6559549283664219,
+              "water dirt sand": 0.6253069912737638,
+              "sand water dirt": 0.5300382042950491,
+              "sand dirt water": 0.6835939389845846,
+              "dirt water sand": 0.7424377047345876,
+              "dirt sand water": 0.9266413765167814
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                -0.03377226133469941,
+                0.7459975733323359,
+                -0.5538073212887364
+              ],
+              [
+                0.8554159170107081,
+                0.20514295387354362,
+                0.7358926604504334
+              ],
+              [
+                -0.6595805458428556,
+                0.6183747693206405,
+                -0.11478575020709278
+              ]
+            ],
+            "ranks8": [
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "dirt",
+            "sand",
+            "stone",
+            "water",
+            "flesh",
+            "gold",
+            "wood",
+            "glass"
+          ],
+          "beach": [
+            "water",
+            "wood",
+            "sand",
+            "flesh",
+            "dirt",
+            "stone",
+            "glass",
+            "gold"
+          ],
+          "field": [
+            "sand",
+            "gold",
+            "water",
+            "dirt",
+            "wood",
+            "stone",
+            "glass",
+            "flesh"
+          ],
+          "mountain": [
+            "wood",
+            "water",
+            "glass",
+            "gold",
+            "dirt",
+            "sand",
+            "stone",
+            "flesh"
+          ],
+          "tree": [
+            "gold",
+            "sand",
+            "dirt",
+            "water",
+            "wood",
+            "flesh",
+            "stone",
+            "glass"
+          ],
+          "window": [
+            "glass",
+            "stone",
+            "flesh",
+            "wood",
+            "water",
+            "gold",
+            "dirt",
+            "sand"
+          ],
+          "ring": [
+            "water",
+            "wood",
+            "sand",
+            "gold",
+            "glass",
+            "dirt",
+            "stone",
+            "flesh"
+          ],
+          "body": [
+            "stone",
+            "flesh",
+            "glass",
+            "water",
+            "dirt",
+            "gold",
+            "sand",
+            "wood"
+          ]
+        },
+        "disjoint": [
+          16.0,
+          28
+        ],
+        "seen_disjoint": [
+          16.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.5714285714285714,
+          "linear": 0.5066964285714286
+        },
+        "4": {
+          "translation": 0.5714285714285714,
+          "linear": 0.5825892857142857
+        },
+        "6": {
+          "translation": 0.5714285714285714,
+          "linear": 0.6785714285714286
+        }
+      },
+      "alignment": {
+        "observed": 0.025224870516798528,
+        "shuffle_mean": 0.017493593199136882,
+        "shuffle_95": [
+          0.0016486273681675307,
+          0.036607737401340976
+        ],
+        "upper_tail": 0.191
+      },
+      "energy": {
+        "observed": 0.5777249580618512,
+        "shuffle_mean": 0.5441685587685616,
+        "shuffle_95": [
+          0.5081937840460409,
+          0.5783372578032638
+        ],
+        "upper_tail": 0.027
+      },
+      "direct": {
+        "observed": 0.5714285714285714,
+        "shuffle_mean": 0.5000357500357501,
+        "shuffle_95": [
+          0.17857142857142858,
+          0.8214285714285714
+        ],
+        "upper_tail": 0.366
+      },
+      "linear6": {
+        "observed": 0.6785714285714286,
+        "shuffle_mean": 0.504933504933505,
+        "shuffle_95": [
+          0.14285714285714285,
+          0.8928571428571429
+        ],
+        "upper_tail": 0.223
+      }
+    },
+    "bpe": {
+      "retrieval": {
+        "first": 3,
+        "centered": [
+          6,
+          1,
+          8,
+          6,
+          1,
+          3,
+          1,
+          1
+        ],
+        "top3": 5,
+        "choices": {
+          "ocean": [
+            "dirt",
+            7
+          ],
+          "beach": [
+            "sand",
+            1
+          ],
+          "field": [
+            "sand",
+            4
+          ],
+          "mountain": [
+            "dirt",
+            3
+          ],
+          "tree": [
+            "wood",
+            1
+          ],
+          "window": [
+            "dirt",
+            3
+          ],
+          "ring": [
+            "gold",
+            1
+          ],
+          "body": [
+            "stone",
+            5
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.007116197593989931,
+                0.2549881566157298,
+                0.2935379525297777
+              ],
+              [
+                0.2744755650743712,
+                0.47541082220939423,
+                0.27980216560436266
+              ],
+              [
+                0.007631479329391351,
+                0.2687063909006106,
+                0.17771861718286636
+              ]
+            ],
+            "ranks8": [
+              7,
+              1,
+              4
+            ],
+            "assignments": {
+              "water sand dirt": 0.6602456369862506,
+              "water dirt sand": 0.5556247540989632,
+              "sand water dirt": 0.7071823388729674,
+              "sand dirt water": 0.5424218015494838,
+              "dirt water sand": 0.8367199085047596,
+              "dirt sand water": 0.7765802540685632
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.0968016516513108,
+                0.3109577267132488,
+                0.5860812912488929
+              ],
+              [
+                0.04988750322353851,
+                0.22351812602469961,
+                0.33296252387791453
+              ],
+              [
+                0.31951588261907177,
+                0.3256109639230057,
+                0.4084590230355475
+              ]
+            ],
+            "ranks8": [
+              8,
+              6,
+              4
+            ],
+            "assignments": {
+              "water sand dirt": 0.7287788007115579,
+              "water dirt sand": 0.755375139452231,
+              "sand water dirt": 0.7693042529723348,
+              "sand dirt water": 0.963436133210235,
+              "dirt water sand": 0.9615797583954371,
+              "dirt sand water": 1.1291152998926643
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.2270720183158944,
+                0.8832651998871406,
+                0.6408386287479599
+              ],
+              [
+                0.9512640349792931,
+                0.21743592598477068,
+                0.4863709748894499
+              ],
+              [
+                0.8879477728940525,
+                0.6053546679414554,
+                0.2523197851960291
+              ]
+            ],
+            "ranks8": [
+              6,
+              7,
+              4
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "dirt",
+            "sand",
+            "stone",
+            "glass",
+            "flesh",
+            "gold",
+            "water",
+            "wood"
+          ],
+          "beach": [
+            "sand",
+            "stone",
+            "dirt",
+            "water",
+            "wood",
+            "gold",
+            "flesh",
+            "glass"
+          ],
+          "field": [
+            "sand",
+            "gold",
+            "stone",
+            "dirt",
+            "wood",
+            "glass",
+            "flesh",
+            "water"
+          ],
+          "mountain": [
+            "dirt",
+            "sand",
+            "stone",
+            "gold",
+            "glass",
+            "wood",
+            "water",
+            "flesh"
+          ],
+          "tree": [
+            "wood",
+            "glass",
+            "sand",
+            "gold",
+            "dirt",
+            "flesh",
+            "water",
+            "stone"
+          ],
+          "window": [
+            "dirt",
+            "stone",
+            "glass",
+            "wood",
+            "gold",
+            "sand",
+            "water",
+            "flesh"
+          ],
+          "ring": [
+            "gold",
+            "stone",
+            "dirt",
+            "glass",
+            "sand",
+            "water",
+            "wood",
+            "flesh"
+          ],
+          "body": [
+            "stone",
+            "dirt",
+            "glass",
+            "sand",
+            "flesh",
+            "gold",
+            "water",
+            "wood"
+          ]
+        },
+        "disjoint": [
+          23.0,
+          28
+        ],
+        "seen_disjoint": [
+          23.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.8214285714285714,
+          "linear": 0.4955357142857143
+        },
+        "4": {
+          "translation": 0.8214285714285714,
+          "linear": 0.5290178571428571
+        },
+        "6": {
+          "translation": 0.8214285714285714,
+          "linear": 0.5
+        }
+      },
+      "alignment": {
+        "observed": 0.00101112526463365,
+        "shuffle_mean": -0.01553880063317126,
+        "shuffle_95": [
+          -0.026147294471210836,
+          -0.0025754853440559055
+        ],
+        "upper_tail": 0.008
+      },
+      "energy": {
+        "observed": 0.5431567309143267,
+        "shuffle_mean": 0.5361223761405928,
+        "shuffle_95": [
+          0.5065684786191089,
+          0.567517267812079
+        ],
+        "upper_tail": 0.321
+      },
+      "direct": {
+        "observed": 0.8214285714285714,
+        "shuffle_mean": 0.49960674960674956,
+        "shuffle_95": [
+          0.17857142857142858,
+          0.7857142857142857
+        ],
+        "upper_tail": 0.02
+      },
+      "linear6": {
+        "observed": 0.5,
+        "shuffle_mean": 0.5021450021450021,
+        "shuffle_95": [
+          0.14285714285714285,
+          0.8571428571428571
+        ],
+        "upper_tail": 0.543
+      }
+    }
+  },
+  "soil": {
+    "topics": {
+      "retrieval": {
+        "first": 1,
+        "centered": [
+          5,
+          3,
+          4,
+          5,
+          4,
+          2,
+          7,
+          1
+        ],
+        "top3": 3,
+        "choices": {
+          "ocean": [
+            "sand",
+            4
+          ],
+          "beach": [
+            "water",
+            2
+          ],
+          "field": [
+            "gold",
+            5
+          ],
+          "mountain": [
+            "wood",
+            5
+          ],
+          "tree": [
+            "sand",
+            4
+          ],
+          "window": [
+            "stone",
+            2
+          ],
+          "ring": [
+            "water",
+            6
+          ],
+          "body": [
+            "flesh",
+            1
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.12369126850135466,
+                0.20087706166272076,
+                0.16825401322671243
+              ],
+              [
+                0.454764285519812,
+                0.27425243563054047,
+                -0.03219954728416355
+              ],
+              [
+                0.13855670604193385,
+                0.18208420831791866,
+                0.05722560290044043
+              ]
+            ],
+            "ranks8": [
+              4,
+              2,
+              5
+            ],
+            "assignments": {
+              "water sand soil": 0.45516930703233555,
+              "water soil sand": 0.2735759295351098,
+              "sand water soil": 0.7128669500829732,
+              "sand soil water": 0.3072342204204911,
+              "soil water sand": 0.8051025070644431,
+              "soil sand water": 0.5810631548991867
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.3021038527399182,
+                0.24693055395104402,
+                0.08344956886874251
+              ],
+              [
+                0.26825234551888905,
+                0.25052235740226203,
+                -0.02901353016592559
+              ],
+              [
+                0.3158536536803564,
+                0.22767535467239167,
+                0.05584057934083865
+              ]
+            ],
+            "ranks8": [
+              5,
+              6,
+              8
+            ],
+            "assignments": {
+              "water sand soil": 0.6084667894830188,
+              "water soil sand": 0.5007656772463842,
+              "sand water soil": 0.5710234788107716,
+              "sand soil water": 0.5337706774654748,
+              "soil water sand": 0.5793772690600232,
+              "soil sand water": 0.6498255799513609
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.3505804131888731,
+                0.9605899829311354,
+                0.3083833482152961
+              ],
+              [
+                0.9634932625586835,
+                0.28047959107377307,
+                0.05560420735407874
+              ],
+              [
+                0.646645965654887,
+                -0.5559092929143192,
+                0.2521695114886194
+              ]
+            ],
+            "ranks8": [
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "sand",
+            "flesh",
+            "soil",
+            "water",
+            "gold",
+            "stone",
+            "wood",
+            "glass"
+          ],
+          "beach": [
+            "water",
+            "sand",
+            "wood",
+            "flesh",
+            "stone",
+            "gold",
+            "soil",
+            "glass"
+          ],
+          "field": [
+            "gold",
+            "sand",
+            "water",
+            "stone",
+            "soil",
+            "wood",
+            "glass",
+            "flesh"
+          ],
+          "mountain": [
+            "wood",
+            "sand",
+            "soil",
+            "water",
+            "stone",
+            "glass",
+            "flesh",
+            "gold"
+          ],
+          "tree": [
+            "sand",
+            "gold",
+            "water",
+            "wood",
+            "stone",
+            "glass",
+            "soil",
+            "flesh"
+          ],
+          "window": [
+            "stone",
+            "glass",
+            "gold",
+            "wood",
+            "sand",
+            "flesh",
+            "water",
+            "soil"
+          ],
+          "ring": [
+            "water",
+            "sand",
+            "soil",
+            "flesh",
+            "wood",
+            "gold",
+            "glass",
+            "stone"
+          ],
+          "body": [
+            "flesh",
+            "water",
+            "glass",
+            "gold",
+            "stone",
+            "soil",
+            "wood",
+            "sand"
+          ]
+        },
+        "disjoint": [
+          19.0,
+          28
+        ],
+        "seen_disjoint": [
+          19.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.6785714285714286,
+          "linear": 0.6294642857142857
+        },
+        "4": {
+          "translation": 0.6785714285714286,
+          "linear": 0.6941964285714286
+        },
+        "6": {
+          "translation": 0.6785714285714286,
+          "linear": 0.7142857142857143
+        }
+      },
+      "alignment": {
+        "observed": 0.022598996431765946,
+        "shuffle_mean": 0.010746491229500374,
+        "shuffle_95": [
+          -0.004055130260460893,
+          0.028944244766858335
+        ],
+        "upper_tail": 0.09
+      },
+      "energy": {
+        "observed": 0.5474476268114431,
+        "shuffle_mean": 0.5336290355137449,
+        "shuffle_95": [
+          0.5019470601668024,
+          0.5678410147605467
+        ],
+        "upper_tail": 0.209
+      },
+      "direct": {
+        "observed": 0.6785714285714286,
+        "shuffle_mean": 0.49957099957099954,
+        "shuffle_95": [
+          0.21250000000000008,
+          0.8214285714285714
+        ],
+        "upper_tail": 0.177
+      },
+      "linear6": {
+        "observed": 0.7142857142857143,
+        "shuffle_mean": 0.4984984984984985,
+        "shuffle_95": [
+          0.10714285714285714,
+          0.8928571428571429
+        ],
+        "upper_tail": 0.168
+      }
+    },
+    "near": {
+      "retrieval": {
+        "first": 1,
+        "centered": [
+          3,
+          5,
+          7,
+          1,
+          2,
+          8,
+          3,
+          2
+        ],
+        "top3": 5,
+        "choices": {
+          "ocean": [
+            "sand",
+            3
+          ],
+          "beach": [
+            "glass",
+            4
+          ],
+          "field": [
+            "sand",
+            7
+          ],
+          "mountain": [
+            "stone",
+            1
+          ],
+          "tree": [
+            "water",
+            2
+          ],
+          "window": [
+            "flesh",
+            8
+          ],
+          "ring": [
+            "glass",
+            3
+          ],
+          "body": [
+            "soil",
+            3
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.14323255448273442,
+                0.26117009597361823,
+                -0.08942029679104815
+              ],
+              [
+                0.07058832260814013,
+                0.201855635357575,
+                0.13122964677334864
+              ],
+              [
+                0.2353606019853428,
+                0.3599850633008707,
+                -0.0073478947560875335
+              ]
+            ],
+            "ranks8": [
+              3,
+              4,
+              7
+            ],
+            "assignments": {
+              "water sand soil": 0.3377402950842219,
+              "water soil sand": 0.6344472645569538,
+              "sand water soil": 0.3244105238256708,
+              "sand soil water": 0.6277603447323097,
+              "soil water sand": 0.3411530891179627,
+              "soil sand water": 0.3477959405518697
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.04801147311255191,
+                0.19053225365074938,
+                -0.0062748197415462975
+              ],
+              [
+                0.2081211289938977,
+                0.32277294173701165,
+                0.24531157641843404
+              ],
+              [
+                0.17529636540375435,
+                0.31920796942580887,
+                -0.01315180678089535
+              ]
+            ],
+            "ranks8": [
+              6,
+              4,
+              8
+            ],
+            "assignments": {
+              "water sand soil": 0.35763260806866826,
+              "water soil sand": 0.6125310189567948,
+              "sand water soil": 0.3855015758637518,
+              "sand soil water": 0.6111401954729377,
+              "soil water sand": 0.5210542786781602,
+              "soil sand water": 0.4917944873992197
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.18161219489017652,
+                0.9634689287295992,
+                -0.31958584858182665
+              ],
+              [
+                0.9333878872477075,
+                0.18052568813554182,
+                0.46601951991754686
+              ],
+              [
+                -0.43612191442992737,
+                0.778955433320379,
+                -0.12558025941260778
+              ]
+            ],
+            "ranks8": [
+              4,
+              4,
+              7
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "sand",
+            "stone",
+            "water",
+            "flesh",
+            "wood",
+            "gold",
+            "glass",
+            "soil"
+          ],
+          "beach": [
+            "glass",
+            "stone",
+            "gold",
+            "sand",
+            "soil",
+            "water",
+            "flesh",
+            "wood"
+          ],
+          "field": [
+            "sand",
+            "water",
+            "flesh",
+            "gold",
+            "wood",
+            "stone",
+            "soil",
+            "glass"
+          ],
+          "mountain": [
+            "stone",
+            "sand",
+            "gold",
+            "wood",
+            "soil",
+            "glass",
+            "water",
+            "flesh"
+          ],
+          "tree": [
+            "water",
+            "wood",
+            "gold",
+            "sand",
+            "stone",
+            "soil",
+            "flesh",
+            "glass"
+          ],
+          "window": [
+            "flesh",
+            "stone",
+            "sand",
+            "gold",
+            "water",
+            "wood",
+            "soil",
+            "glass"
+          ],
+          "ring": [
+            "glass",
+            "soil",
+            "gold",
+            "sand",
+            "water",
+            "stone",
+            "wood",
+            "flesh"
+          ],
+          "body": [
+            "soil",
+            "gold",
+            "flesh",
+            "sand",
+            "stone",
+            "wood",
+            "water",
+            "glass"
+          ]
+        },
+        "disjoint": [
+          19.0,
+          28
+        ],
+        "seen_disjoint": [
+          19.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.6830357142857143,
+          "linear": 0.40625
+        },
+        "4": {
+          "translation": 0.6875,
+          "linear": 0.36830357142857145
+        },
+        "6": {
+          "translation": 0.6785714285714286,
+          "linear": 0.21428571428571427
+        }
+      },
+      "alignment": {
+        "observed": -0.02671728134043578,
+        "shuffle_mean": -0.031804041224239195,
+        "shuffle_95": [
+          -0.04213303243719976,
+          -0.018552429111233303
+        ],
+        "upper_tail": 0.191
+      },
+      "energy": {
+        "observed": 0.5285840623694494,
+        "shuffle_mean": 0.5427912104900021,
+        "shuffle_95": [
+          0.5061285224341481,
+          0.5829762753213112
+        ],
+        "upper_tail": 0.762
+      },
+      "direct": {
+        "observed": 0.6785714285714286,
+        "shuffle_mean": 0.49774774774774777,
+        "shuffle_95": [
+          0.17857142857142858,
+          0.8214285714285714
+        ],
+        "upper_tail": 0.169
+      },
+      "linear6": {
+        "observed": 0.21428571428571427,
+        "shuffle_mean": 0.49302874302874306,
+        "shuffle_95": [
+          0.14285714285714285,
+          0.8571428571428571
+        ],
+        "upper_tail": 0.923
+      }
+    },
+    "wide": {
+      "retrieval": {
+        "first": 4,
+        "centered": [
+          4,
+          1,
+          6,
+          4,
+          4,
+          1,
+          5,
+          1
+        ],
+        "top3": 4,
+        "choices": {
+          "ocean": [
+            "flesh",
+            4
+          ],
+          "beach": [
+            "sand",
+            1
+          ],
+          "field": [
+            "sand",
+            6
+          ],
+          "mountain": [
+            "wood",
+            5
+          ],
+          "tree": [
+            "wood",
+            1
+          ],
+          "window": [
+            "glass",
+            1
+          ],
+          "ring": [
+            "water",
+            6
+          ],
+          "body": [
+            "flesh",
+            1
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.16456727965347073,
+                0.22554105257998946,
+                0.228630923962315
+              ],
+              [
+                0.3195911723814461,
+                0.3525992085054263,
+                -0.009910990584563475
+              ],
+              [
+                0.25749722431903943,
+                0.28628396572915193,
+                0.051284781175547044
+              ]
+            ],
+            "ranks8": [
+              4,
+              1,
+              6
+            ],
+            "assignments": {
+              "water sand soil": 0.5684512693344441,
+              "water soil sand": 0.4409402547980592,
+              "sand water soil": 0.5964170061369826,
+              "sand soil water": 0.47312728631446543,
+              "soil water sand": 0.834506062072913,
+              "soil sand water": 0.8387273567867808
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.29562581191642134,
+                0.2619094235960474,
+                0.15198217004453146
+              ],
+              [
+                0.021496951680572494,
+                0.3119215655248812,
+                -0.1870341220885045
+              ],
+              [
+                0.19400921914998756,
+                -0.04623591728621154,
+                0.12361803439267197
+              ]
+            ],
+            "ranks8": [
+              4,
+              4,
+              5
+            ],
+            "assignments": {
+              "water sand soil": 0.7311654118339744,
+              "water soil sand": 0.062355772541705295,
+              "sand water soil": 0.4070244096692919,
+              "sand soil water": 0.26888452065753043,
+              "soil water sand": 0.12724320443889242,
+              "soil sand water": 0.6579129547194003
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.07610018363908504,
+                0.9030990452703261,
+                -0.45621418201319297
+              ],
+              [
+                0.9920853748142057,
+                0.27455707679279495,
+                0.5530429487495772
+              ],
+              [
+                -0.9499913548933305,
+                0.01313654033372551,
+                -0.47519286044191555
+              ]
+            ],
+            "ranks8": [
+              5,
+              3,
+              7
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "flesh",
+            "soil",
+            "sand",
+            "water",
+            "glass",
+            "stone",
+            "wood",
+            "gold"
+          ],
+          "beach": [
+            "sand",
+            "water",
+            "glass",
+            "flesh",
+            "wood",
+            "stone",
+            "gold",
+            "soil"
+          ],
+          "field": [
+            "sand",
+            "water",
+            "gold",
+            "wood",
+            "stone",
+            "soil",
+            "glass",
+            "flesh"
+          ],
+          "mountain": [
+            "wood",
+            "glass",
+            "soil",
+            "water",
+            "stone",
+            "sand",
+            "gold",
+            "flesh"
+          ],
+          "tree": [
+            "wood",
+            "sand",
+            "stone",
+            "gold",
+            "soil",
+            "water",
+            "glass",
+            "flesh"
+          ],
+          "window": [
+            "glass",
+            "stone",
+            "gold",
+            "wood",
+            "flesh",
+            "water",
+            "soil",
+            "sand"
+          ],
+          "ring": [
+            "water",
+            "soil",
+            "wood",
+            "stone",
+            "sand",
+            "gold",
+            "flesh",
+            "glass"
+          ],
+          "body": [
+            "flesh",
+            "water",
+            "soil",
+            "wood",
+            "glass",
+            "gold",
+            "stone",
+            "sand"
+          ]
+        },
+        "disjoint": [
+          19.0,
+          28
+        ],
+        "seen_disjoint": [
+          19.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.6651785714285714,
+          "linear": 0.5513392857142857
+        },
+        "4": {
+          "translation": 0.6785714285714286,
+          "linear": 0.6339285714285714
+        },
+        "6": {
+          "translation": 0.6785714285714286,
+          "linear": 0.8214285714285714
+        }
+      },
+      "alignment": {
+        "observed": 0.043067598917420326,
+        "shuffle_mean": 0.022718153007691144,
+        "shuffle_95": [
+          0.006216764138215386,
+          0.04334428999698576
+        ],
+        "upper_tail": 0.031
+      },
+      "energy": {
+        "observed": 0.552478602677448,
+        "shuffle_mean": 0.5556473361642357,
+        "shuffle_95": [
+          0.5200465235390486,
+          0.593882106012891
+        ],
+        "upper_tail": 0.543
+      },
+      "direct": {
+        "observed": 0.6785714285714286,
+        "shuffle_mean": 0.5013585013585014,
+        "shuffle_95": [
+          0.21428571428571427,
+          0.7857142857142857
+        ],
+        "upper_tail": 0.183
+      },
+      "linear6": {
+        "observed": 0.8214285714285714,
+        "shuffle_mean": 0.5015015015015015,
+        "shuffle_95": [
+          0.14285714285714285,
+          0.8571428571428571
+        ],
+        "upper_tail": 0.079
+      }
+    },
+    "matched_bpe": {
+      "retrieval": {
+        "first": 1,
+        "centered": [
+          6,
+          3,
+          8,
+          7,
+          4,
+          1,
+          5,
+          1
+        ],
+        "top3": 3,
+        "choices": {
+          "ocean": [
+            "sand",
+            4
+          ],
+          "beach": [
+            "water",
+            3
+          ],
+          "field": [
+            "sand",
+            8
+          ],
+          "mountain": [
+            "wood",
+            7
+          ],
+          "tree": [
+            "gold",
+            5
+          ],
+          "window": [
+            "glass",
+            1
+          ],
+          "ring": [
+            "water",
+            5
+          ],
+          "body": [
+            "stone",
+            2
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.027473850219844748,
+                0.20815482538965652,
+                0.11105540825357538
+              ],
+              [
+                0.4256079343236763,
+                0.3304699229458869,
+                -0.04191841145932938
+              ],
+              [
+                0.20733763599249927,
+                0.3941894800475657,
+                -0.0442172069406646
+              ]
+            ],
+            "ranks8": [
+              4,
+              3,
+              8
+            ],
+            "assignments": {
+              "water sand soil": 0.31372656622506706,
+              "water soil sand": 0.3797449188080811,
+              "sand water soil": 0.5895455527726683,
+              "sand soil water": 0.3735740499228264,
+              "soil water sand": 0.9308528226248174,
+              "soil sand water": 0.6488629671919615
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.2410662791230221,
+                0.12978632268665352,
+                0.011449820953437537
+              ],
+              [
+                0.21482646947200615,
+                0.2294632371070105,
+                0.12391155285664686
+              ],
+              [
+                0.35876258365795466,
+                0.18919567951076519,
+                0.1763748860212601
+              ]
+            ],
+            "ranks8": [
+              4,
+              5,
+              8
+            ],
+            "assignments": {
+              "water sand soil": 0.6469044022512926,
+              "water soil sand": 0.5541735114904341,
+              "sand water soil": 0.5209876781799199,
+              "sand soil water": 0.612460459201255,
+              "soil water sand": 0.41547196993620883,
+              "soil sand water": 0.5996756417184027
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                -0.043932907979000055,
+                0.8045634421696397,
+                -0.6698241316349255
+              ],
+              [
+                0.8604178686823334,
+                0.07540403411712512,
+                0.7457918703763861
+              ],
+              [
+                -0.6595805458428556,
+                0.6183747693206405,
+                -0.31646864799927904
+              ]
+            ],
+            "ranks8": [
+              7,
+              7,
+              7
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "sand",
+            "soil",
+            "stone",
+            "water",
+            "flesh",
+            "gold",
+            "wood",
+            "glass"
+          ],
+          "beach": [
+            "water",
+            "wood",
+            "sand",
+            "flesh",
+            "stone",
+            "glass",
+            "gold",
+            "soil"
+          ],
+          "field": [
+            "sand",
+            "gold",
+            "water",
+            "wood",
+            "stone",
+            "glass",
+            "flesh",
+            "soil"
+          ],
+          "mountain": [
+            "wood",
+            "soil",
+            "water",
+            "glass",
+            "gold",
+            "sand",
+            "stone",
+            "flesh"
+          ],
+          "tree": [
+            "gold",
+            "sand",
+            "soil",
+            "water",
+            "wood",
+            "flesh",
+            "stone",
+            "glass"
+          ],
+          "window": [
+            "glass",
+            "stone",
+            "flesh",
+            "wood",
+            "water",
+            "gold",
+            "soil",
+            "sand"
+          ],
+          "ring": [
+            "water",
+            "wood",
+            "soil",
+            "sand",
+            "gold",
+            "glass",
+            "stone",
+            "flesh"
+          ],
+          "body": [
+            "stone",
+            "flesh",
+            "glass",
+            "water",
+            "soil",
+            "gold",
+            "sand",
+            "wood"
+          ]
+        },
+        "disjoint": [
+          16.0,
+          28
+        ],
+        "seen_disjoint": [
+          16.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.5803571428571429,
+          "linear": 0.5535714285714286
+        },
+        "4": {
+          "translation": 0.5714285714285714,
+          "linear": 0.5959821428571429
+        },
+        "6": {
+          "translation": 0.5714285714285714,
+          "linear": 0.6785714285714286
+        }
+      },
+      "alignment": {
+        "observed": 0.012795445897694688,
+        "shuffle_mean": 0.007084239356751362,
+        "shuffle_95": [
+          -0.008163329697075032,
+          0.02571747510100109
+        ],
+        "upper_tail": 0.251
+      },
+      "energy": {
+        "observed": 0.5648712525196373,
+        "shuffle_mean": 0.5470674587479711,
+        "shuffle_95": [
+          0.5117839072426859,
+          0.5819649531430054
+        ],
+        "upper_tail": 0.169
+      },
+      "direct": {
+        "observed": 0.5714285714285714,
+        "shuffle_mean": 0.5002860002860003,
+        "shuffle_95": [
+          0.17857142857142858,
+          0.8214285714285714
+        ],
+        "upper_tail": 0.379
+      },
+      "linear6": {
+        "observed": 0.6785714285714286,
+        "shuffle_mean": 0.49907049907049905,
+        "shuffle_95": [
+          0.10714285714285714,
+          0.8571428571428571
+        ],
+        "upper_tail": 0.234
+      }
+    },
+    "bpe": {
+      "retrieval": {
+        "first": 3,
+        "centered": [
+          6,
+          1,
+          1,
+          6,
+          1,
+          2,
+          1,
+          1
+        ],
+        "top3": 5,
+        "choices": {
+          "ocean": [
+            "sand",
+            7
+          ],
+          "beach": [
+            "sand",
+            1
+          ],
+          "field": [
+            "sand",
+            4
+          ],
+          "mountain": [
+            "sand",
+            2
+          ],
+          "tree": [
+            "wood",
+            1
+          ],
+          "window": [
+            "stone",
+            2
+          ],
+          "ring": [
+            "gold",
+            1
+          ],
+          "body": [
+            "stone",
+            4
+          ]
+        },
+        "trio": {
+          "direct": {
+            "cosines": [
+              [
+                0.007116197593989931,
+                0.2549881566157298,
+                0.10240357819234183
+              ],
+              [
+                0.2744755650743712,
+                0.47541082220939423,
+                -0.04525945386436799
+              ],
+              [
+                0.007631479329391351,
+                0.2687063909006106,
+                0.201966742176871
+              ]
+            ],
+            "ranks8": [
+              7,
+              1,
+              4
+            ],
+            "assignments": {
+              "water sand soil": 0.6844937619802551,
+              "water soil sand": 0.23056313463023254,
+              "sand water soil": 0.731430463866972,
+              "sand soil water": 0.21736018208075317,
+              "soil water sand": 0.6455855341673236,
+              "soil sand water": 0.5854458797311274
+            }
+          },
+          "other5": {
+            "cosines": [
+              [
+                0.0968016516513108,
+                0.3109577267132488,
+                0.1944422850996416
+              ],
+              [
+                0.04988750322353851,
+                0.22351812602469961,
+                0.08034355557723032
+              ],
+              [
+                0.31951588261907177,
+                0.3256109639230057,
+                0.11754190023377181
+              ]
+            ],
+            "ranks8": [
+              8,
+              5,
+              8
+            ],
+            "assignments": {
+              "water sand soil": 0.4378616779097822,
+              "water soil sand": 0.5027561711515468,
+              "sand water soil": 0.4783871301705591,
+              "sand soil water": 0.7108171649095509,
+              "soil water sand": 0.5699407522461858,
+              "soil sand water": 0.737476293743413
+            }
+          },
+          "rotate_two": {
+            "cosines": [
+              [
+                0.33200887774603266,
+                0.8776681417346304,
+                0.6198816994879786
+              ],
+              [
+                0.9622213495365672,
+                0.19439816605908483,
+                0.6363006794124851
+              ],
+              [
+                0.8879477728940525,
+                0.6053546679414554,
+                0.40338021118894307
+              ]
+            ],
+            "ranks8": [
+              5,
+              4,
+              3
+            ]
+          }
+        },
+        "ranks_by_source": {
+          "ocean": [
+            "sand",
+            "stone",
+            "glass",
+            "soil",
+            "flesh",
+            "gold",
+            "water",
+            "wood"
+          ],
+          "beach": [
+            "sand",
+            "stone",
+            "water",
+            "wood",
+            "gold",
+            "flesh",
+            "glass",
+            "soil"
+          ],
+          "field": [
+            "sand",
+            "gold",
+            "stone",
+            "soil",
+            "wood",
+            "glass",
+            "flesh",
+            "water"
+          ],
+          "mountain": [
+            "sand",
+            "stone",
+            "gold",
+            "glass",
+            "soil",
+            "wood",
+            "water",
+            "flesh"
+          ],
+          "tree": [
+            "wood",
+            "glass",
+            "sand",
+            "gold",
+            "flesh",
+            "soil",
+            "water",
+            "stone"
+          ],
+          "window": [
+            "stone",
+            "glass",
+            "wood",
+            "gold",
+            "sand",
+            "water",
+            "flesh",
+            "soil"
+          ],
+          "ring": [
+            "gold",
+            "stone",
+            "glass",
+            "sand",
+            "water",
+            "soil",
+            "wood",
+            "flesh"
+          ],
+          "body": [
+            "stone",
+            "glass",
+            "sand",
+            "flesh",
+            "gold",
+            "soil",
+            "water",
+            "wood"
+          ]
+        },
+        "disjoint": [
+          26.0,
+          28
+        ],
+        "seen_disjoint": [
+          26.0,
+          28
+        ]
+      },
+      "curve": {
+        "2": {
+          "translation": 0.9285714285714286,
+          "linear": 0.49107142857142855
+        },
+        "4": {
+          "translation": 0.9285714285714286,
+          "linear": 0.5
+        },
+        "6": {
+          "translation": 0.9285714285714286,
+          "linear": 0.6428571428571429
+        }
+      },
+      "alignment": {
+        "observed": 0.016733758743910317,
+        "shuffle_mean": -0.004983561533385152,
+        "shuffle_95": [
+          -0.01588018203152811,
+          0.007451687671327376
+        ],
+        "upper_tail": 0.001
+      },
+      "energy": {
+        "observed": 0.538848097976332,
+        "shuffle_mean": 0.5266255031811475,
+        "shuffle_95": [
+          0.49555761722091984,
+          0.5602251669984812
+        ],
+        "upper_tail": 0.225
+      },
+      "direct": {
+        "observed": 0.9285714285714286,
+        "shuffle_mean": 0.501072501072501,
+        "shuffle_95": [
+          0.17857142857142858,
+          0.7857142857142857
+        ],
+        "upper_tail": 0.002
+      },
+      "linear6": {
+        "observed": 0.6428571428571429,
+        "shuffle_mean": 0.49524524524524527,
+        "shuffle_95": [
+          0.10714285714285714,
+          0.8928571428571429
+        ],
+        "upper_tail": 0.264
+      }
+    }
+  }
+}

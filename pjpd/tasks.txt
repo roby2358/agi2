@@ -1,3 +1,47 @@
+Priority:   80
+Status: ToDo
+ID: generators-7wvq
+Created: 2026-12-27T19:09:44Z
+Updated: 2026-12-27T19:09:44Z
+
+Whitman · Test small generating sets and the proposed consequence and path criteria (R-13 through R-15, X-7 and X-8)
+Use ../whitman/ONTOLOGY.md and ../whitman/CRITERIA.md. Compare supplied and selected compositions on opaque streams under common storage and execution budgets. Test a removable primitive, a distinguishing continuation that splits a collapsed class, and locally compatible steps with no consistent full path. Report primitive count separately from head count. No subjects or grammar required.
+----
+Priority:   75
+Status: ToDo
+ID: stream-check-9tcx
+Created: 2026-12-27T18:15:56Z
+Updated: 2026-12-27T18:15:56Z
+
+Whitman · Check opaque stream and compilation contracts R-1 to R-3 and R-8
+Use ../whitman/ONTOLOGY.md and ../whitman/CRITERIA.md. Verify opaque ID admission, stream separation, incremental counts, direct versus compiled values, and prefix causality. Track X-6. Add rule-owned test directories and two-way instrument coverage checks to the normal suite when implementing. Keep discovery assumptions visible.
+----
+Priority:   70
+Status: ToDo
+ID: trace-check-v23i
+Created: 2026-12-27T18:15:56Z
+Updated: 2026-12-27T18:15:56Z
+
+Whitman · Check context retrieval and selective removal R-4 to R-7 and R-10
+Use the anonymous contrast in ../whitman/CRITERIA.md. Separate explicit task assistance from discovery. Test reordered occurrences, scoped exclusion, reset, preserved information and collapse. Measure X-1, X-2 and X-5. No parser, subjects or word boundaries required.
+----
+Priority:   70
+Status: ToDo
+ID: compile-test-48zr
+Created: 2026-12-27T19:14:13Z
+Updated: 2026-12-27T19:14:13Z
+
+Whitman · Verify compilation and emission stages R-16 through R-21 in ../whitman/CRITERIA.md. Check split isolation and codec compatibility, local and topical statistics, batch versus incremental Gram products under each weighting, residual writes and feed-forward signs, projection targets, and vocabulary/copy conservation. Keep supplied adapter assumptions separate from anonymous stream processing.
+----
+Priority:   65
+Status: ToDo
+ID: contrast-tvwb
+Created: 2026-12-27T18:15:56Z
+Updated: 2026-12-27T18:15:56Z
+
+Whitman · Check generation and counterfactual contracts R-9, R-11 and R-12
+Use ../whitman/CRITERIA.md to check legality, replay, side-effect-free inspection and paired reporting. Include manual U-1 through U-4 inspection. Measure X-3 on common-prefix continuations and reserve X-4 for a separate human reading study of verse, without treating any semantic labels as required input.
+----
 Priority:   51
 Status: ToDo
 ID: freeze-emb-t3kq

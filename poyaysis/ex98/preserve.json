@@ -1,0 +1,385 @@
+{
+  "input_cosine": 0.10335249434746151,
+  "output_cosine": 0.2997696554064645,
+  "minimum": {
+    "rank": 2,
+    "singular_range": [
+      1.8356038434540336e-20,
+      1.085365608710508
+    ],
+    "defect": 5.790641982453161e-16,
+    "example_errors": [
+      3.596270986165958e-16,
+      1.0155542976852864e-16
+    ],
+    "example_cosines": [
+      1.0,
+      1.0
+    ],
+    "self_nearest": 1,
+    "tested": 2046,
+    "changed": null,
+    "probes": {
+      "field": {
+        "top": [
+          "wreck",
+          "softly",
+          "tones",
+          "incessant"
+        ],
+        "target": "dirt",
+        "rank": 238,
+        "cosine": 0.08855498742144552,
+        "original": 0.1654523398859559
+      },
+      "mountain": {
+        "top": [
+          "sand",
+          "boats",
+          "water",
+          "drawn"
+        ],
+        "target": "stone",
+        "rank": 89,
+        "cosine": 0.3015461842164784,
+        "original": 0.011033749033727752
+      },
+      "tree": {
+        "top": [
+          "water",
+          "air",
+          "soil",
+          "room"
+        ],
+        "target": "wood",
+        "rank": 145,
+        "cosine": 0.21392044674984884,
+        "original": 0.1123362091298917
+      },
+      "window": {
+        "top": [
+          "sand",
+          "wreck",
+          "tears",
+          "dusky"
+        ],
+        "target": "glass",
+        "rank": 517,
+        "cosine": 0.08034239703537385,
+        "original": 0.3811879076229502
+      },
+      "ring": {
+        "top": [
+          "water",
+          "boats",
+          "path",
+          "air"
+        ],
+        "target": "gold",
+        "rank": 283,
+        "cosine": 0.18958792671233518,
+        "original": -0.01919635087322827
+      },
+      "body": {
+        "top": [
+          "water",
+          "air",
+          "soil",
+          "room"
+        ],
+        "target": "flesh",
+        "rank": 441,
+        "cosine": 0.12655371431235246,
+        "original": 0.480502170820276
+      }
+    }
+  },
+  "closest_identity": {
+    "rank": 64,
+    "singular_range": [
+      0.031738221240745594,
+      1.4336517741820243
+    ],
+    "defect": 3.1788710808389537e-16,
+    "example_errors": [
+      4.605831711591762e-16,
+      2.5059587715015776e-16
+    ],
+    "example_cosines": [
+      1.0,
+      1.0
+    ],
+    "self_nearest": 2044,
+    "tested": 2046,
+    "changed": {
+      "waves": "water",
+      "water": "sand"
+    },
+    "probes": {
+      "field": {
+        "top": [
+          "field",
+          "barn",
+          "driving",
+          "corn"
+        ],
+        "target": "dirt",
+        "rank": 294,
+        "cosine": 0.1654361531646717,
+        "original": 0.1654523398859559
+      },
+      "mountain": {
+        "top": [
+          "mountain",
+          "mountains",
+          "sides",
+          "peaks"
+        ],
+        "target": "stone",
+        "rank": 866,
+        "cosine": 0.08176547762536679,
+        "original": 0.011033749033727752
+      },
+      "tree": {
+        "top": [
+          "tree",
+          "dense",
+          "roots",
+          "flowers"
+        ],
+        "target": "wood",
+        "rank": 262,
+        "cosine": 0.18578162199079362,
+        "original": 0.1123362091298917
+      },
+      "window": {
+        "top": [
+          "window",
+          "facades",
+          "rows",
+          "houses"
+        ],
+        "target": "glass",
+        "rank": 24,
+        "cosine": 0.3945680671295249,
+        "original": 0.3811879076229502
+      },
+      "ring": {
+        "top": [
+          "ring",
+          "speeding",
+          "throwing",
+          "miles"
+        ],
+        "target": "gold",
+        "rank": 1146,
+        "cosine": 0.026856185482055678,
+        "original": -0.01919635087322827
+      },
+      "body": {
+        "top": [
+          "body",
+          "woman's",
+          "woman",
+          "real"
+        ],
+        "target": "flesh",
+        "rank": 15,
+        "cosine": 0.4636136739112379,
+        "original": 0.480502170820276
+      }
+    }
+  },
+  "exact_complement": {
+    "rank": 64,
+    "singular_range": [
+      0.8837096372413584,
+      1.0853656087105077
+    ],
+    "defect": 3.1671836070402463e-16,
+    "example_errors": [
+      4.746285933536575e-16,
+      2.6831390605026875e-16
+    ],
+    "example_cosines": [
+      1.0,
+      1.0
+    ],
+    "self_nearest": 2044,
+    "tested": 2046,
+    "changed": {
+      "waves": "water",
+      "water": "flat"
+    },
+    "probes": {
+      "field": {
+        "top": [
+          "field",
+          "barn",
+          "cattle",
+          "driving"
+        ],
+        "target": "dirt",
+        "rank": 424,
+        "cosine": 0.09338554254777773,
+        "original": 0.1654523398859559
+      },
+      "mountain": {
+        "top": [
+          "mountain",
+          "mountains",
+          "sides",
+          "peaks"
+        ],
+        "target": "stone",
+        "rank": 840,
+        "cosine": 0.09736411139515529,
+        "original": 0.011033749033727752
+      },
+      "tree": {
+        "top": [
+          "tree",
+          "roots",
+          "dense",
+          "flowers"
+        ],
+        "target": "wood",
+        "rank": 217,
+        "cosine": 0.1964058018822584,
+        "original": 0.1123362091298917
+      },
+      "window": {
+        "top": [
+          "window",
+          "facades",
+          "rows",
+          "evening"
+        ],
+        "target": "glass",
+        "rank": 25,
+        "cosine": 0.3896047631236507,
+        "original": 0.3811879076229502
+      },
+      "ring": {
+        "top": [
+          "ring",
+          "speeding",
+          "throwing",
+          "miles"
+        ],
+        "target": "gold",
+        "rank": 1442,
+        "cosine": -0.02195685079648247,
+        "original": -0.01919635087322827
+      },
+      "body": {
+        "top": [
+          "body",
+          "woman's",
+          "soul",
+          "woman"
+        ],
+        "target": "flesh",
+        "rank": 11,
+        "cosine": 0.47720947494280697,
+        "original": 0.480502170820276
+      }
+    }
+  },
+  "orthogonal": {
+    "rank": 64,
+    "singular_range": [
+      0.9999999999999997,
+      1.0000000000000004
+    ],
+    "defect": 2.9557284402079334e-16,
+    "example_errors": [
+      0.10041467221844289,
+      0.10041467221844289
+    ],
+    "example_cosines": [
+      0.9949584468016315,
+      0.9949584468016316
+    ],
+    "self_nearest": 2044,
+    "tested": 2046,
+    "changed": {
+      "waves": "water",
+      "water": "flat"
+    },
+    "probes": {
+      "field": {
+        "top": [
+          "field",
+          "barn",
+          "cattle",
+          "driving"
+        ],
+        "target": "dirt",
+        "rank": 418,
+        "cosine": 0.09505329108091441,
+        "original": 0.1654523398859559
+      },
+      "mountain": {
+        "top": [
+          "mountain",
+          "mountains",
+          "sides",
+          "peaks"
+        ],
+        "target": "stone",
+        "rank": 863,
+        "cosine": 0.09363298281025478,
+        "original": 0.011033749033727752
+      },
+      "tree": {
+        "top": [
+          "tree",
+          "roots",
+          "dense",
+          "flowers"
+        ],
+        "target": "wood",
+        "rank": 211,
+        "cosine": 0.1980028600825135,
+        "original": 0.1123362091298917
+      },
+      "window": {
+        "top": [
+          "window",
+          "facades",
+          "rows",
+          "evening"
+        ],
+        "target": "glass",
+        "rank": 24,
+        "cosine": 0.390014849802405,
+        "original": 0.3811879076229502
+      },
+      "ring": {
+        "top": [
+          "ring",
+          "speeding",
+          "throwing",
+          "miles"
+        ],
+        "target": "gold",
+        "rank": 1458,
+        "cosine": -0.024619577626214677,
+        "original": -0.01919635087322827
+      },
+      "body": {
+        "top": [
+          "body",
+          "woman's",
+          "soul",
+          "woman"
+        ],
+        "target": "flesh",
+        "rank": 11,
+        "cosine": 0.4772599511758282,
+        "original": 0.480502170820276
+      }
+    }
+  }
+}

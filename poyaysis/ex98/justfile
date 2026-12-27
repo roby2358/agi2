@@ -1,0 +1,23 @@
+export PYTHONPATH := "../ex97"
+export OPENBLAS_NUM_THREADS := "1"
+
+cc-run:
+    uv run --locked python study.py
+
+cc-test:
+    uv run --locked python -m unittest discover -s test
+
+cc-geometry:
+    uv run --locked python geometry.py
+
+cc-preserve:
+    uv run --locked python preserve.py
+
+cc-material:
+    uv run --locked python material_svd.py
+
+cc-frame:
+    uv run --locked python frame.py
+
+cc-relations:
+    uv run --locked python relations.py

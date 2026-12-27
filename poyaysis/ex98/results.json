@@ -1,0 +1,274 @@
+{
+  "structure": {
+    "map": [
+      1,
+      3,
+      5,
+      0,
+      2,
+      4
+    ],
+    "defect": 0.0,
+    "compatible": [
+      6,
+      6,
+      1
+    ],
+    "examples": [
+      {
+        "call": [
+          1901,
+          735,
+          1901,
+          837,
+          1901,
+          2037
+        ],
+        "response": [
+          735,
+          837,
+          2037,
+          1901,
+          1901,
+          1901
+        ],
+        "error": 0.0,
+        "accepted": true
+      },
+      {
+        "call": [
+          1093,
+          57,
+          588,
+          57,
+          531,
+          57
+        ],
+        "response": [
+          57,
+          57,
+          57,
+          1093,
+          588,
+          531
+        ],
+        "error": 0.0,
+        "accepted": true
+      },
+      {
+        "call": [
+          949,
+          428,
+          364,
+          1239,
+          25,
+          1442
+        ],
+        "response": [
+          428,
+          1239,
+          1442,
+          949,
+          364,
+          25
+        ],
+        "error": 0.0,
+        "accepted": true
+      },
+      {
+        "call": [
+          949,
+          428,
+          364,
+          1239,
+          25,
+          1442
+        ],
+        "response": [
+          14,
+          357,
+          1726,
+          572,
+          336,
+          247
+        ],
+        "error": 1.0,
+        "accepted": false
+      },
+      {
+        "call": [
+          949,
+          428,
+          364,
+          1239,
+          25,
+          1442
+        ],
+        "response": [
+          1239,
+          428,
+          1442,
+          949,
+          364,
+          25
+        ],
+        "error": 0.3333333333333333,
+        "accepted": false
+      }
+    ],
+    "one_edit_accepted": 6,
+    "orderings": 720,
+    "accepted": 1,
+    "bag_accepted": 720,
+    "commuting_maps": 18,
+    "exact_maps_passing": 1,
+    "commuting_library_accepted": 18,
+    "fit_only_library_accepted": 720,
+    "exchange_both_restores": true
+  },
+  "images": {
+    "rotation": {
+      "folds": 6,
+      "totals": {
+        "wins": 9,
+        "ties": 0,
+        "losses": 3,
+        "abstain": 0,
+        "intact": 0,
+        "swapped": 0
+      },
+      "win_range": [
+        0,
+        2
+      ]
+    },
+    "threshold": 0.5119056085990074,
+    "rank": 4,
+    "pieces": {
+      "tree": 440,
+      "window": 1527,
+      "wood": 639,
+      "glass": 1681,
+      "ring": 1816,
+      "body": 107,
+      "gold": 530,
+      "flesh": 545,
+      "ocean": 420,
+      "beach": 648,
+      "water": 256,
+      "sand": 743,
+      "field": 537,
+      "mountain": 785,
+      "dirt": 1990,
+      "stone": 1037,
+      "days": 200,
+      "eyes": 136
+    },
+    "unrelated": 0.18265992428778235,
+    "unrelated_accepted": false,
+    "n": 2,
+    "preference": {
+      "wins": 2,
+      "ties": 0,
+      "losses": 0
+    },
+    "direct": {
+      "wins": 0,
+      "ties": 0,
+      "losses": 2
+    },
+    "wrong_map": {
+      "wins": 2,
+      "ties": 0,
+      "losses": 0
+    },
+    "intact_accepted": 0,
+    "swapped_accepted": 0,
+    "decoy_accepted": 0,
+    "positive_specificity": 1,
+    "top_rank": 1,
+    "max_defect": 2.03131377881146e-16,
+    "rows": [
+      {
+        "intact": 1.0,
+        "swapped": 0.02381121719801462,
+        "defect": 1.0367828586582138e-16,
+        "text": "tree window wood glass",
+        "intact_accepted": true,
+        "swapped_accepted": false,
+        "direct": {
+          "intact": 0.16225752353523257,
+          "swapped": 0.10964324182599415,
+          "defect": 0.0
+        },
+        "wrong_map": {
+          "intact": 0.02381121719801464,
+          "swapped": 0.9999999999999999,
+          "defect": 1.1043296524310292e-16
+        }
+      },
+      {
+        "intact": 1.0000000000000002,
+        "swapped": 0.006304087940047866,
+        "defect": 1.0714235408802131e-16,
+        "text": "ring body gold flesh",
+        "intact_accepted": true,
+        "swapped_accepted": false,
+        "direct": {
+          "intact": 0.25478639869318265,
+          "swapped": 0.09980626381688501,
+          "defect": 0.0
+        },
+        "wrong_map": {
+          "intact": 0.006304087940047869,
+          "swapped": 1.0,
+          "defect": 1.0222965798957959e-16
+        }
+      },
+      {
+        "intact": 0.31708871547508477,
+        "swapped": 0.30036538848490785,
+        "defect": 2.03131377881146e-16,
+        "text": "ocean beach water sand",
+        "intact_accepted": false,
+        "swapped_accepted": false,
+        "direct": {
+          "intact": 0.19897185206594756,
+          "swapped": 0.32782067359126643,
+          "defect": 0.0
+        },
+        "wrong_map": {
+          "intact": 0.26435162426501724,
+          "swapped": 0.2552257581932156,
+          "defect": 2.4930769700575653e-16
+        },
+        "decoy_mean": 0.43880634315308886,
+        "specificity": -0.12171762767800409,
+        "decoy_accepted": 0,
+        "rank": 2
+      },
+      {
+        "intact": 0.3682750004829567,
+        "swapped": 0.33382107210395334,
+        "defect": 1.7598928326391824e-16,
+        "text": "field mountain dirt stone",
+        "intact_accepted": false,
+        "swapped_accepted": false,
+        "direct": {
+          "intact": -0.017187340408320977,
+          "swapped": 0.09411972250888152,
+          "defect": 0.0
+        },
+        "wrong_map": {
+          "intact": 0.3170772360149712,
+          "swapped": 0.29897439302557877,
+          "defect": 1.60346841515687e-16
+        },
+        "decoy_mean": 0.19086671155540647,
+        "specificity": 0.17740828892755023,
+        "decoy_accepted": 0,
+        "rank": 1
+      }
+    ]
+  }
+}

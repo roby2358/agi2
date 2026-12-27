@@ -1,0 +1,1679 @@
+{
+  "rows": [
+    [
+      "ocean",
+      "water",
+      "fish",
+      "land"
+    ],
+    [
+      "mountain",
+      "stone",
+      "gold",
+      "clouds"
+    ],
+    [
+      "beach",
+      "sand",
+      "shells",
+      "waves"
+    ],
+    [
+      "field",
+      "soil",
+      "wheat",
+      "road"
+    ],
+    [
+      "tree",
+      "wood",
+      "birds",
+      "sky"
+    ],
+    [
+      "house",
+      "stone",
+      "people",
+      "ground"
+    ],
+    [
+      "ship",
+      "wood",
+      "sailors",
+      "water"
+    ],
+    [
+      "body",
+      "flesh",
+      "blood",
+      "air"
+    ]
+  ],
+  "relations": [
+    "is made of",
+    "holds",
+    "touches"
+  ],
+  "ridge": 0.01,
+  "cell": {
+    "subject": {
+      "median": 396.0,
+      "mean_cosine": 0.18685483353119012,
+      "first": 0,
+      "within_relation_first": 5,
+      "assignment": 0.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "fish",
+            "water",
+            "water"
+          ],
+          "ranks": [
+            43,
+            75,
+            852
+          ],
+          "within": [
+            2,
+            2,
+            5
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "clouds",
+            "clouds",
+            "stone"
+          ],
+          "ranks": [
+            261,
+            74,
+            587
+          ],
+          "within": [
+            3,
+            1,
+            4
+          ],
+          "assignment": 0.0
+        },
+        "beach": {
+          "nearest": [
+            "shells",
+            "sand",
+            "sand"
+          ],
+          "ranks": [
+            111,
+            1499,
+            275
+          ],
+          "within": [
+            1,
+            8,
+            3
+          ],
+          "assignment": 0.0
+        },
+        "field": {
+          "nearest": [
+            "road",
+            "road",
+            "wheat"
+          ],
+          "ranks": [
+            310,
+            529,
+            1217
+          ],
+          "within": [
+            2,
+            1,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "birds",
+            "wood",
+            "birds"
+          ],
+          "ranks": [
+            791,
+            822,
+            835
+          ],
+          "within": [
+            5,
+            5,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "house": {
+          "nearest": [
+            "ground",
+            "ground",
+            "stone"
+          ],
+          "ranks": [
+            154,
+            170,
+            717
+          ],
+          "within": [
+            2,
+            1,
+            2
+          ],
+          "assignment": 0.0
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "water",
+            "wood"
+          ],
+          "ranks": [
+            248,
+            1140,
+            482
+          ],
+          "within": [
+            4,
+            8,
+            6
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "air",
+            "air",
+            "blood"
+          ],
+          "ranks": [
+            18,
+            45,
+            658
+          ],
+          "within": [
+            3,
+            1,
+            2
+          ],
+          "assignment": 0.0
+        }
+      }
+    },
+    "relation": {
+      "median": 223.5,
+      "mean_cosine": 0.2776176547584146,
+      "first": 0,
+      "within_relation_first": 0,
+      "assignment": 3.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "stone",
+            "wheat",
+            "air"
+          ],
+          "ranks": [
+            20,
+            1165,
+            234
+          ],
+          "within": [
+            4,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "wood",
+            "afterward",
+            "air"
+          ],
+          "ranks": [
+            3,
+            56,
+            76
+          ],
+          "within": [
+            3,
+            7,
+            8
+          ],
+          "assignment": 1.0
+        },
+        "beach": {
+          "nearest": [
+            "wood",
+            "wheat",
+            "air"
+          ],
+          "ranks": [
+            213,
+            1595,
+            239
+          ],
+          "within": [
+            6,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "field": {
+          "nearest": [
+            "stone",
+            "rich",
+            "air"
+          ],
+          "ranks": [
+            1008,
+            65,
+            895
+          ],
+          "within": [
+            6,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "stone",
+            "gold",
+            "air"
+          ],
+          "ranks": [
+            4,
+            304,
+            84
+          ],
+          "within": [
+            3,
+            8,
+            8
+          ],
+          "assignment": 1.0
+        },
+        "house": {
+          "nearest": [
+            "wood",
+            "gold",
+            "air"
+          ],
+          "ranks": [
+            3,
+            1165,
+            706
+          ],
+          "within": [
+            3,
+            8,
+            8
+          ],
+          "assignment": 1.0
+        },
+        "ship": {
+          "nearest": [
+            "stone",
+            "wheat",
+            "clouds"
+          ],
+          "ranks": [
+            4,
+            1475,
+            131
+          ],
+          "within": [
+            3,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "wood",
+            "gold",
+            "sailing"
+          ],
+          "ranks": [
+            1007,
+            852,
+            28
+          ],
+          "within": [
+            6,
+            8,
+            6
+          ],
+          "assignment": 0.0
+        }
+      }
+    },
+    "additive": {
+      "median": 256.0,
+      "mean_cosine": 0.18881436924514658,
+      "first": 0,
+      "within_relation_first": 1,
+      "assignment": 0.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "fish",
+            "land",
+            "water"
+          ],
+          "ranks": [
+            52,
+            245,
+            1169
+          ],
+          "within": [
+            4,
+            6,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "gold",
+            "stone",
+            "gold"
+          ],
+          "ranks": [
+            23,
+            84,
+            135
+          ],
+          "within": [
+            2,
+            3,
+            6
+          ],
+          "assignment": 0.0
+        },
+        "beach": {
+          "nearest": [
+            "shells",
+            "sand",
+            "sand"
+          ],
+          "ranks": [
+            176,
+            1795,
+            154
+          ],
+          "within": [
+            5,
+            8,
+            5
+          ],
+          "assignment": 0.0
+        },
+        "field": {
+          "nearest": [
+            "road",
+            "soil",
+            "soil"
+          ],
+          "ranks": [
+            1335,
+            267,
+            986
+          ],
+          "within": [
+            6,
+            1,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "sky",
+            "wood",
+            "birds"
+          ],
+          "ranks": [
+            154,
+            969,
+            269
+          ],
+          "within": [
+            5,
+            7,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "house": {
+          "nearest": [
+            "ground",
+            "stone",
+            "people"
+          ],
+          "ranks": [
+            11,
+            389,
+            965
+          ],
+          "within": [
+            2,
+            7,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "wood",
+            "sailors"
+          ],
+          "ranks": [
+            47,
+            1634,
+            1285
+          ],
+          "within": [
+            5,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "blood",
+            "flesh",
+            "flesh"
+          ],
+          "ranks": [
+            42,
+            64,
+            562
+          ],
+          "within": [
+            5,
+            2,
+            5
+          ],
+          "assignment": 0.0
+        }
+      }
+    },
+    "tensor": {
+      "median": 338.5,
+      "mean_cosine": 0.22505525851700917,
+      "first": 0,
+      "within_relation_first": 0,
+      "assignment": 3.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "wood",
+            "sailors",
+            "water"
+          ],
+          "ranks": [
+            300,
+            215,
+            680
+          ],
+          "within": [
+            4,
+            6,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "wood",
+            "birds",
+            "sky"
+          ],
+          "ranks": [
+            16,
+            377,
+            2
+          ],
+          "within": [
+            3,
+            4,
+            2
+          ],
+          "assignment": 1.0
+        },
+        "beach": {
+          "nearest": [
+            "stone",
+            "gold",
+            "ground"
+          ],
+          "ranks": [
+            21,
+            456,
+            476
+          ],
+          "within": [
+            2,
+            5,
+            5
+          ],
+          "assignment": 1.0
+        },
+        "field": {
+          "nearest": [
+            "stone",
+            "people",
+            "ground"
+          ],
+          "ranks": [
+            2022,
+            451,
+            1015
+          ],
+          "within": [
+            6,
+            4,
+            6
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "stone",
+            "gold",
+            "clouds"
+          ],
+          "ranks": [
+            7,
+            88,
+            6
+          ],
+          "within": [
+            3,
+            3,
+            3
+          ],
+          "assignment": 1.0
+        },
+        "house": {
+          "nearest": [
+            "soil",
+            "wheat",
+            "road"
+          ],
+          "ranks": [
+            1174,
+            1038,
+            741
+          ],
+          "within": [
+            6,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "fish",
+            "land"
+          ],
+          "ranks": [
+            20,
+            164,
+            144
+          ],
+          "within": [
+            3,
+            3,
+            4
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "water",
+            "sailors",
+            "water"
+          ],
+          "ranks": [
+            722,
+            379,
+            102
+          ],
+          "within": [
+            5,
+            5,
+            5
+          ],
+          "assignment": 0.0
+        }
+      }
+    },
+    "combined": {
+      "median": 209.0,
+      "mean_cosine": 0.2223893202718772,
+      "first": 0,
+      "within_relation_first": 0,
+      "assignment": 0.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "wood",
+            "land",
+            "water"
+          ],
+          "ranks": [
+            278,
+            109,
+            885
+          ],
+          "within": [
+            4,
+            3,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "wood",
+            "birds",
+            "sky"
+          ],
+          "ranks": [
+            24,
+            119,
+            11
+          ],
+          "within": [
+            3,
+            3,
+            3
+          ],
+          "assignment": 0.0
+        },
+        "beach": {
+          "nearest": [
+            "stone",
+            "sand",
+            "ground"
+          ],
+          "ranks": [
+            34,
+            1594,
+            127
+          ],
+          "within": [
+            2,
+            8,
+            4
+          ],
+          "assignment": 0.0
+        },
+        "field": {
+          "nearest": [
+            "wood",
+            "soil",
+            "soil"
+          ],
+          "ranks": [
+            1557,
+            202,
+            1287
+          ],
+          "within": [
+            5,
+            3,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "stone",
+            "gold",
+            "clouds"
+          ],
+          "ranks": [
+            21,
+            243,
+            19
+          ],
+          "within": [
+            3,
+            4,
+            3
+          ],
+          "assignment": 0.0
+        },
+        "house": {
+          "nearest": [
+            "ground",
+            "stone",
+            "people"
+          ],
+          "ranks": [
+            216,
+            270,
+            955
+          ],
+          "within": [
+            5,
+            5,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "fish",
+            "sailors"
+          ],
+          "ranks": [
+            40,
+            1024,
+            1359
+          ],
+          "within": [
+            3,
+            7,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "blood",
+            "air",
+            "flesh"
+          ],
+          "ranks": [
+            65,
+            73,
+            335
+          ],
+          "within": [
+            5,
+            4,
+            5
+          ],
+          "assignment": 0.0
+        }
+      }
+    }
+  },
+  "subject": {
+    "subject": {
+      "median": 201.0,
+      "mean_cosine": 0.26229862215914806,
+      "first": 1,
+      "within_relation_first": 1,
+      "assignment": 1.3333333333333333,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "wood",
+            "wood",
+            "wood"
+          ],
+          "ranks": [
+            3,
+            282,
+            508
+          ],
+          "within": [
+            3,
+            6,
+            7
+          ],
+          "assignment": 0.16666666666666666
+        },
+        "mountain": {
+          "nearest": [
+            "sky",
+            "sky",
+            "sky"
+          ],
+          "ranks": [
+            118,
+            192,
+            4
+          ],
+          "within": [
+            4,
+            3,
+            2
+          ],
+          "assignment": 0.16666666666666666
+        },
+        "beach": {
+          "nearest": [
+            "stone",
+            "stone",
+            "stone"
+          ],
+          "ranks": [
+            13,
+            453,
+            1269
+          ],
+          "within": [
+            2,
+            5,
+            6
+          ],
+          "assignment": 0.16666666666666666
+        },
+        "field": {
+          "nearest": [
+            "people",
+            "people",
+            "people"
+          ],
+          "ranks": [
+            2007,
+            900,
+            566
+          ],
+          "within": [
+            6,
+            5,
+            5
+          ],
+          "assignment": 0.16666666666666666
+        },
+        "tree": {
+          "nearest": [
+            "gold",
+            "gold",
+            "gold"
+          ],
+          "ranks": [
+            47,
+            46,
+            190
+          ],
+          "within": [
+            3,
+            3,
+            5
+          ],
+          "assignment": 0.16666666666666666
+        },
+        "house": {
+          "nearest": [
+            "soil",
+            "soil",
+            "soil"
+          ],
+          "ranks": [
+            779,
+            1461,
+            271
+          ],
+          "within": [
+            5,
+            8,
+            6
+          ],
+          "assignment": 0.16666666666666666
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "water",
+            "water"
+          ],
+          "ranks": [
+            69,
+            210,
+            1
+          ],
+          "within": [
+            3,
+            5,
+            1
+          ],
+          "assignment": 0.16666666666666666
+        },
+        "body": {
+          "nearest": [
+            "water",
+            "water",
+            "water"
+          ],
+          "ranks": [
+            1415,
+            182,
+            18
+          ],
+          "within": [
+            6,
+            5,
+            3
+          ],
+          "assignment": 0.16666666666666666
+        }
+      }
+    },
+    "relation": {
+      "median": 223.5,
+      "mean_cosine": 0.27761765475841443,
+      "first": 0,
+      "within_relation_first": 0,
+      "assignment": 3.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "stone",
+            "wheat",
+            "air"
+          ],
+          "ranks": [
+            20,
+            1165,
+            234
+          ],
+          "within": [
+            4,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "wood",
+            "afterward",
+            "air"
+          ],
+          "ranks": [
+            3,
+            56,
+            76
+          ],
+          "within": [
+            3,
+            7,
+            8
+          ],
+          "assignment": 1.0
+        },
+        "beach": {
+          "nearest": [
+            "wood",
+            "wheat",
+            "air"
+          ],
+          "ranks": [
+            213,
+            1595,
+            239
+          ],
+          "within": [
+            6,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "field": {
+          "nearest": [
+            "stone",
+            "rich",
+            "air"
+          ],
+          "ranks": [
+            1008,
+            65,
+            895
+          ],
+          "within": [
+            6,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "stone",
+            "gold",
+            "air"
+          ],
+          "ranks": [
+            4,
+            304,
+            84
+          ],
+          "within": [
+            3,
+            8,
+            8
+          ],
+          "assignment": 1.0
+        },
+        "house": {
+          "nearest": [
+            "wood",
+            "gold",
+            "air"
+          ],
+          "ranks": [
+            3,
+            1165,
+            706
+          ],
+          "within": [
+            3,
+            8,
+            8
+          ],
+          "assignment": 1.0
+        },
+        "ship": {
+          "nearest": [
+            "stone",
+            "wheat",
+            "clouds"
+          ],
+          "ranks": [
+            4,
+            1475,
+            131
+          ],
+          "within": [
+            3,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "wood",
+            "gold",
+            "sailing"
+          ],
+          "ranks": [
+            1007,
+            852,
+            28
+          ],
+          "within": [
+            6,
+            8,
+            6
+          ],
+          "assignment": 0.0
+        }
+      }
+    },
+    "additive": {
+      "median": 162.0,
+      "mean_cosine": 0.2587983365316782,
+      "first": 0,
+      "within_relation_first": 0,
+      "assignment": 3.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "wood",
+            "facades",
+            "sky"
+          ],
+          "ranks": [
+            11,
+            793,
+            675
+          ],
+          "within": [
+            3,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "wood",
+            "birds",
+            "sky"
+          ],
+          "ranks": [
+            5,
+            136,
+            6
+          ],
+          "within": [
+            4,
+            7,
+            4
+          ],
+          "assignment": 1.0
+        },
+        "beach": {
+          "nearest": [
+            "stone",
+            "gold",
+            "clouds"
+          ],
+          "ranks": [
+            79,
+            1365,
+            341
+          ],
+          "within": [
+            4,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "field": {
+          "nearest": [
+            "stone",
+            "people",
+            "sky"
+          ],
+          "ranks": [
+            1976,
+            188,
+            603
+          ],
+          "within": [
+            6,
+            5,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "stone",
+            "gold",
+            "air"
+          ],
+          "ranks": [
+            10,
+            116,
+            65
+          ],
+          "within": [
+            3,
+            6,
+            6
+          ],
+          "assignment": 1.0
+        },
+        "house": {
+          "nearest": [
+            "water",
+            "wheat",
+            "waves"
+          ],
+          "ranks": [
+            27,
+            1716,
+            621
+          ],
+          "within": [
+            5,
+            8,
+            8
+          ],
+          "assignment": 1.0
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "wheat",
+            "air"
+          ],
+          "ranks": [
+            9,
+            1064,
+            43
+          ],
+          "within": [
+            3,
+            8,
+            6
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "wood",
+            "wheat",
+            "sailing"
+          ],
+          "ranks": [
+            910,
+            684,
+            29
+          ],
+          "within": [
+            6,
+            8,
+            7
+          ],
+          "assignment": 0.0
+        }
+      }
+    },
+    "tensor": {
+      "median": 338.5,
+      "mean_cosine": 0.22505525851700917,
+      "first": 0,
+      "within_relation_first": 0,
+      "assignment": 3.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "wood",
+            "sailors",
+            "water"
+          ],
+          "ranks": [
+            300,
+            215,
+            680
+          ],
+          "within": [
+            4,
+            6,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "wood",
+            "birds",
+            "sky"
+          ],
+          "ranks": [
+            16,
+            377,
+            2
+          ],
+          "within": [
+            3,
+            4,
+            2
+          ],
+          "assignment": 1.0
+        },
+        "beach": {
+          "nearest": [
+            "stone",
+            "gold",
+            "ground"
+          ],
+          "ranks": [
+            21,
+            456,
+            476
+          ],
+          "within": [
+            2,
+            5,
+            5
+          ],
+          "assignment": 1.0
+        },
+        "field": {
+          "nearest": [
+            "stone",
+            "people",
+            "ground"
+          ],
+          "ranks": [
+            2022,
+            451,
+            1015
+          ],
+          "within": [
+            6,
+            4,
+            6
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "stone",
+            "gold",
+            "clouds"
+          ],
+          "ranks": [
+            7,
+            88,
+            6
+          ],
+          "within": [
+            3,
+            3,
+            3
+          ],
+          "assignment": 1.0
+        },
+        "house": {
+          "nearest": [
+            "soil",
+            "wheat",
+            "road"
+          ],
+          "ranks": [
+            1174,
+            1038,
+            741
+          ],
+          "within": [
+            6,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "fish",
+            "land"
+          ],
+          "ranks": [
+            20,
+            164,
+            144
+          ],
+          "within": [
+            3,
+            3,
+            4
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "water",
+            "sailors",
+            "water"
+          ],
+          "ranks": [
+            722,
+            379,
+            102
+          ],
+          "within": [
+            5,
+            5,
+            5
+          ],
+          "assignment": 0.0
+        }
+      }
+    },
+    "combined": {
+      "median": 242.0,
+      "mean_cosine": 0.24945162005397528,
+      "first": 0,
+      "within_relation_first": 0,
+      "assignment": 3.0,
+      "rows": {
+        "ocean": {
+          "nearest": [
+            "wood",
+            "sailors",
+            "water"
+          ],
+          "ranks": [
+            185,
+            372,
+            536
+          ],
+          "within": [
+            4,
+            6,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "mountain": {
+          "nearest": [
+            "wood",
+            "birds",
+            "sky"
+          ],
+          "ranks": [
+            13,
+            233,
+            3
+          ],
+          "within": [
+            4,
+            4,
+            3
+          ],
+          "assignment": 1.0
+        },
+        "beach": {
+          "nearest": [
+            "stone",
+            "gold",
+            "clouds"
+          ],
+          "ranks": [
+            38,
+            990,
+            251
+          ],
+          "within": [
+            3,
+            8,
+            7
+          ],
+          "assignment": 1.0
+        },
+        "field": {
+          "nearest": [
+            "stone",
+            "people",
+            "ground"
+          ],
+          "ranks": [
+            1963,
+            218,
+            964
+          ],
+          "within": [
+            6,
+            5,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "tree": {
+          "nearest": [
+            "stone",
+            "gold",
+            "clouds"
+          ],
+          "ranks": [
+            6,
+            99,
+            6
+          ],
+          "within": [
+            3,
+            3,
+            3
+          ],
+          "assignment": 1.0
+        },
+        "house": {
+          "nearest": [
+            "water",
+            "wheat",
+            "road"
+          ],
+          "ranks": [
+            573,
+            1030,
+            718
+          ],
+          "within": [
+            6,
+            8,
+            8
+          ],
+          "assignment": 0.0
+        },
+        "ship": {
+          "nearest": [
+            "water",
+            "fish",
+            "land"
+          ],
+          "ranks": [
+            11,
+            503,
+            166
+          ],
+          "within": [
+            4,
+            7,
+            7
+          ],
+          "assignment": 0.0
+        },
+        "body": {
+          "nearest": [
+            "wood",
+            "sailors",
+            "water"
+          ],
+          "ranks": [
+            885,
+            671,
+            18
+          ],
+          "within": [
+            6,
+            8,
+            4
+          ],
+          "assignment": 0.0
+        }
+      }
+    }
+  },
+  "swaps": {
+    "subject": {
+      "is made of": {
+        "win": 11,
+        "tie": 0,
+        "loss": 15
+      },
+      "holds": {
+        "win": 23,
+        "tie": 0,
+        "loss": 5
+      },
+      "touches": {
+        "win": 23,
+        "tie": 0,
+        "loss": 5
+      }
+    },
+    "relation": {
+      "is made of": {
+        "win": 0,
+        "tie": 26,
+        "loss": 0
+      },
+      "holds": {
+        "win": 0,
+        "tie": 28,
+        "loss": 0
+      },
+      "touches": {
+        "win": 0,
+        "tie": 28,
+        "loss": 0
+      }
+    },
+    "additive": {
+      "is made of": {
+        "win": 10,
+        "tie": 0,
+        "loss": 16
+      },
+      "holds": {
+        "win": 21,
+        "tie": 0,
+        "loss": 7
+      },
+      "touches": {
+        "win": 20,
+        "tie": 0,
+        "loss": 8
+      }
+    },
+    "tensor": {
+      "is made of": {
+        "win": 12,
+        "tie": 0,
+        "loss": 14
+      },
+      "holds": {
+        "win": 23,
+        "tie": 0,
+        "loss": 5
+      },
+      "touches": {
+        "win": 19,
+        "tie": 0,
+        "loss": 9
+      }
+    },
+    "combined": {
+      "is made of": {
+        "win": 9,
+        "tie": 0,
+        "loss": 17
+      },
+      "holds": {
+        "win": 24,
+        "tie": 0,
+        "loss": 4
+      },
+      "touches": {
+        "win": 21,
+        "tie": 0,
+        "loss": 7
+      }
+    }
+  }
+}

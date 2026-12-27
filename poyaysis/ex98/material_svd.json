@@ -1,0 +1,846 @@
+{
+  "dirt": {
+    "pairs": [
+      "ocean",
+      "water",
+      "beach",
+      "sand",
+      "field",
+      "dirt",
+      "mountain",
+      "stone",
+      "tree",
+      "wood",
+      "window",
+      "glass",
+      "ring",
+      "gold",
+      "body",
+      "flesh"
+    ],
+    "singular_values": [
+      1.2531336514217617,
+      1.0945781584247039,
+      1.0822182382335912,
+      1.011305669176371,
+      0.9854252651442721,
+      0.9587187123727137,
+      0.8242478587178831,
+      0.684127312611469
+    ],
+    "fit": {
+      "mean_cosine": 1.0,
+      "median_rank": 1.0,
+      "material_first": 8,
+      "material_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nearest": [
+        "water",
+        "sand",
+        "dirt",
+        "stone",
+        "wood",
+        "glass",
+        "gold",
+        "flesh"
+      ]
+    },
+    "direct": {
+      "mean_cosine": 0.2060603142223088,
+      "median_rank": 329.5,
+      "material_first": 4,
+      "material_ranks": [
+        3,
+        1,
+        5,
+        4,
+        1,
+        1,
+        6,
+        1
+      ],
+      "ranks": [
+        370,
+        34,
+        289,
+        1376,
+        544,
+        23,
+        1460,
+        11
+      ],
+      "nearest": [
+        "ocean",
+        "beach",
+        "field",
+        "mountain",
+        "tree",
+        "window",
+        "ring",
+        "body"
+      ]
+    },
+    "centroid": {
+      "mean_cosine": 0.2997577080817361,
+      "median_rank": 120.5,
+      "material_first": 0,
+      "material_ranks": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "ranks": [
+        120,
+        31,
+        441,
+        26,
+        338,
+        40,
+        121,
+        379
+      ],
+      "nearest": [
+        "glass",
+        "glass",
+        "stone",
+        "drawn",
+        "sand",
+        "sand",
+        "glass",
+        "stone"
+      ]
+    },
+    "held": {
+      "1": {
+        "mean_cosine": 0.1651743973299653,
+        "median_rank": 214.5,
+        "material_first": 0,
+        "material_ranks": [
+          7,
+          5,
+          8,
+          6,
+          7,
+          5,
+          3,
+          8
+        ],
+        "ranks": [
+          252,
+          88,
+          870,
+          152,
+          177,
+          115,
+          1980,
+          425
+        ],
+        "nearest": [
+          "stone",
+          "stone",
+          "stone",
+          "wood",
+          "stone",
+          "stone",
+          "compact",
+          "stone"
+        ]
+      },
+      "2": {
+        "mean_cosine": 0.1481143526013983,
+        "median_rank": 278.0,
+        "material_first": 0,
+        "material_ranks": [
+          6,
+          4,
+          8,
+          6,
+          6,
+          6,
+          5,
+          5
+        ],
+        "ranks": [
+          299,
+          100,
+          909,
+          257,
+          159,
+          121,
+          2017,
+          416
+        ],
+        "nearest": [
+          "stone",
+          "stone",
+          "stone",
+          "wood",
+          "stone",
+          "wood",
+          "everywhere",
+          "wood"
+        ]
+      },
+      "3": {
+        "mean_cosine": 0.1318640972041175,
+        "median_rank": 513.0,
+        "material_first": 0,
+        "material_ranks": [
+          8,
+          6,
+          6,
+          6,
+          7,
+          5,
+          4,
+          6
+        ],
+        "ranks": [
+          204,
+          85,
+          1779,
+          19,
+          444,
+          582,
+          1049,
+          1680
+        ],
+        "nearest": [
+          "glass",
+          "stone",
+          "wood",
+          "dirt",
+          "flesh",
+          "stone",
+          "water",
+          "water"
+        ]
+      },
+      "4": {
+        "mean_cosine": 0.1129794189555906,
+        "median_rank": 600.5,
+        "material_first": 0,
+        "material_ranks": [
+          8,
+          6,
+          7,
+          6,
+          7,
+          6,
+          4,
+          6
+        ],
+        "ranks": [
+          183,
+          154,
+          1937,
+          37,
+          447,
+          754,
+          1145,
+          1665
+        ],
+        "nearest": [
+          "flesh",
+          "stone",
+          "wood",
+          "sand",
+          "flesh",
+          "stone",
+          "water",
+          "water"
+        ]
+      },
+      "5": {
+        "mean_cosine": 0.12634954881981458,
+        "median_rank": 487.5,
+        "material_first": 0,
+        "material_ranks": [
+          8,
+          6,
+          7,
+          6,
+          7,
+          7,
+          4,
+          7
+        ],
+        "ranks": [
+          184,
+          157,
+          1805,
+          41,
+          559,
+          416,
+          1157,
+          1644
+        ],
+        "nearest": [
+          "flesh",
+          "stone",
+          "wood",
+          "sand",
+          "dirt",
+          "sand",
+          "water",
+          "water"
+        ]
+      },
+      "6": {
+        "mean_cosine": 0.23538608356193985,
+        "median_rank": 80.0,
+        "material_first": 0,
+        "material_ranks": [
+          5,
+          4,
+          7,
+          4,
+          5,
+          5,
+          5,
+          3
+        ],
+        "ranks": [
+          38,
+          45,
+          1512,
+          12,
+          72,
+          88,
+          946,
+          307
+        ],
+        "nearest": [
+          "stone",
+          "glass",
+          "wood",
+          "wood",
+          "stone",
+          "stone",
+          "water",
+          "water"
+        ]
+      },
+      "7": {
+        "mean_cosine": 0.29339511792978673,
+        "median_rank": 39.0,
+        "material_first": 0,
+        "material_ranks": [
+          5,
+          2,
+          4,
+          3,
+          2,
+          4,
+          6,
+          3
+        ],
+        "ranks": [
+          37,
+          5,
+          435,
+          4,
+          25,
+          41,
+          892,
+          415
+        ],
+        "nearest": [
+          "wood",
+          "stone",
+          "wood",
+          "wood",
+          "stone",
+          "stone",
+          "water",
+          "water"
+        ]
+      }
+    },
+    "residual": {
+      "mean_cosine": 0.24534864550162835,
+      "median_rank": 198.0,
+      "material_first": 2,
+      "material_ranks": [
+        3,
+        1,
+        5,
+        4,
+        4,
+        2,
+        5,
+        1
+      ],
+      "ranks": [
+        206,
+        13,
+        190,
+        538,
+        558,
+        15,
+        1489,
+        14
+      ],
+      "nearest": [
+        "ocean",
+        "beach",
+        "field",
+        "mountain",
+        "tree",
+        "window",
+        "ring",
+        "body"
+      ]
+    },
+    "full_rank_check": {
+      "gain": 0.08733480370747793,
+      "upper_tail": 0.32909226190476193,
+      "transform_rank": 8
+    }
+  },
+  "soil": {
+    "pairs": [
+      "ocean",
+      "water",
+      "beach",
+      "sand",
+      "field",
+      "soil",
+      "mountain",
+      "stone",
+      "tree",
+      "wood",
+      "window",
+      "glass",
+      "ring",
+      "gold",
+      "body",
+      "flesh"
+    ],
+    "singular_values": [
+      1.2531336514217617,
+      1.0945781584247039,
+      1.0822182382335912,
+      1.011305669176371,
+      0.9854252651442721,
+      0.9587187123727137,
+      0.8242478587178831,
+      0.684127312611469
+    ],
+    "fit": {
+      "mean_cosine": 0.9999999999999999,
+      "median_rank": 1.0,
+      "material_first": 8,
+      "material_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nearest": [
+        "water",
+        "sand",
+        "soil",
+        "stone",
+        "wood",
+        "glass",
+        "gold",
+        "flesh"
+      ]
+    },
+    "direct": {
+      "mean_cosine": 0.1917893693835077,
+      "median_rank": 457.0,
+      "material_first": 4,
+      "material_ranks": [
+        4,
+        1,
+        6,
+        5,
+        1,
+        1,
+        6,
+        1
+      ],
+      "ranks": [
+        370,
+        34,
+        896,
+        1376,
+        544,
+        23,
+        1460,
+        11
+      ],
+      "nearest": [
+        "ocean",
+        "beach",
+        "field",
+        "mountain",
+        "tree",
+        "window",
+        "ring",
+        "body"
+      ]
+    },
+    "centroid": {
+      "mean_cosine": 0.29833239641177123,
+      "median_rank": 113.0,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "ranks": [
+        16,
+        118,
+        486,
+        50,
+        225,
+        108,
+        36,
+        610
+      ],
+      "nearest": [
+        "gold",
+        "water",
+        "stone",
+        "water",
+        "drawn",
+        "water",
+        "water",
+        "gold"
+      ]
+    },
+    "held": {
+      "1": {
+        "mean_cosine": 0.1331223536493774,
+        "median_rank": 305.0,
+        "material_first": 0,
+        "material_ranks": [
+          5,
+          7,
+          8,
+          6,
+          6,
+          7,
+          3,
+          8
+        ],
+        "ranks": [
+          54,
+          224,
+          1480,
+          356,
+          146,
+          254,
+          2018,
+          614
+        ],
+        "nearest": [
+          "stone",
+          "wood",
+          "stone",
+          "water",
+          "stone",
+          "wood",
+          "somewhere",
+          "stone"
+        ]
+      },
+      "2": {
+        "mean_cosine": 0.11789730020772915,
+        "median_rank": 472.5,
+        "material_first": 0,
+        "material_ranks": [
+          4,
+          7,
+          8,
+          6,
+          6,
+          7,
+          5,
+          6
+        ],
+        "ranks": [
+          34,
+          272,
+          1337,
+          615,
+          127,
+          330,
+          2021,
+          1022
+        ],
+        "nearest": [
+          "wood",
+          "stone",
+          "stone",
+          "wood",
+          "stone",
+          "wood",
+          "civilization",
+          "wood"
+        ]
+      },
+      "3": {
+        "mean_cosine": 0.13653487438029194,
+        "median_rank": 373.0,
+        "material_first": 0,
+        "material_ranks": [
+          6,
+          5,
+          7,
+          7,
+          7,
+          5,
+          4,
+          7
+        ],
+        "ranks": [
+          26,
+          47,
+          1838,
+          46,
+          188,
+          558,
+          1891,
+          1705
+        ],
+        "nearest": [
+          "gold",
+          "stone",
+          "wood",
+          "soil",
+          "flesh",
+          "stone",
+          "boats",
+          "water"
+        ]
+      },
+      "4": {
+        "mean_cosine": 0.13773807845313513,
+        "median_rank": 513.0,
+        "material_first": 0,
+        "material_ranks": [
+          6,
+          4,
+          7,
+          6,
+          7,
+          6,
+          4,
+          7
+        ],
+        "ranks": [
+          32,
+          39,
+          1516,
+          63,
+          189,
+          837,
+          1868,
+          1702
+        ],
+        "nearest": [
+          "flesh",
+          "stone",
+          "wood",
+          "water",
+          "flesh",
+          "stone",
+          "flesh",
+          "water"
+        ]
+      },
+      "5": {
+        "mean_cosine": 0.1411723945794714,
+        "median_rank": 499.5,
+        "material_first": 0,
+        "material_ranks": [
+          6,
+          4,
+          7,
+          7,
+          8,
+          7,
+          5,
+          7
+        ],
+        "ranks": [
+          35,
+          42,
+          1618,
+          82,
+          220,
+          779,
+          1794,
+          1702
+        ],
+        "nearest": [
+          "flesh",
+          "stone",
+          "wood",
+          "water",
+          "water",
+          "sand",
+          "flesh",
+          "water"
+        ]
+      },
+      "6": {
+        "mean_cosine": 0.21067141347651636,
+        "median_rank": 99.5,
+        "material_first": 0,
+        "material_ranks": [
+          5,
+          4,
+          7,
+          4,
+          4,
+          5,
+          5,
+          4
+        ],
+        "ranks": [
+          126,
+          33,
+          1951,
+          12,
+          40,
+          73,
+          705,
+          634
+        ],
+        "nearest": [
+          "stone",
+          "glass",
+          "wood",
+          "wood",
+          "water",
+          "stone",
+          "water",
+          "water"
+        ]
+      },
+      "7": {
+        "mean_cosine": 0.23737881670231778,
+        "median_rank": 91.5,
+        "material_first": 0,
+        "material_ranks": [
+          5,
+          3,
+          7,
+          3,
+          4,
+          4,
+          6,
+          4
+        ],
+        "ranks": [
+          126,
+          14,
+          1453,
+          4,
+          15,
+          57,
+          1083,
+          925
+        ],
+        "nearest": [
+          "stone",
+          "stone",
+          "wood",
+          "wood",
+          "stone",
+          "stone",
+          "water",
+          "water"
+        ]
+      }
+    },
+    "residual": {
+      "mean_cosine": 0.22527191442766234,
+      "median_rank": 366.5,
+      "material_first": 2,
+      "material_ranks": [
+        4,
+        1,
+        6,
+        4,
+        3,
+        2,
+        5,
+        1
+      ],
+      "ranks": [
+        306,
+        15,
+        720,
+        508,
+        427,
+        16,
+        1523,
+        16
+      ],
+      "nearest": [
+        "ocean",
+        "beach",
+        "field",
+        "mountain",
+        "tree",
+        "window",
+        "ring",
+        "body"
+      ]
+    },
+    "full_rank_check": {
+      "gain": 0.04558944731881012,
+      "upper_tail": 0.5009920634920635,
+      "transform_rank": 8
+    }
+  }
+}

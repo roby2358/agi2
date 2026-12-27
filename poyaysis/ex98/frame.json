@@ -1,0 +1,642 @@
+{
+  "counts": {
+    "is made of": 0,
+    "of made is": 0,
+    "is near the": 1,
+    "made of": 2
+  },
+  "dirt": {
+    "bare": {
+      "mean_cosine": 0.29339511792978673,
+      "median_rank": 39.0,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        2,
+        4,
+        3,
+        2,
+        4,
+        6,
+        3
+      ],
+      "ranks": [
+        37,
+        5,
+        435,
+        4,
+        25,
+        41,
+        892,
+        415
+      ],
+      "nearest": [
+        "wood",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "is made of pooled": {
+      "mean_cosine": 0.34594624201461077,
+      "median_rank": 48.0,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        40,
+        16,
+        258,
+        5,
+        56,
+        16,
+        494,
+        303
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "flesh",
+        "sand"
+      ]
+    },
+    "is made of slots": {
+      "mean_cosine": 0.355401664215514,
+      "median_rank": 47.0,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        10,
+        271,
+        4,
+        50,
+        19,
+        275,
+        295
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "of made is pooled": {
+      "mean_cosine": 0.3459462420146108,
+      "median_rank": 48.0,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        40,
+        16,
+        258,
+        5,
+        56,
+        16,
+        494,
+        303
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "flesh",
+        "sand"
+      ]
+    },
+    "of made is slots": {
+      "mean_cosine": 0.355401664215514,
+      "median_rank": 47.0,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        10,
+        271,
+        4,
+        50,
+        19,
+        275,
+        295
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "is near the pooled": {
+      "mean_cosine": 0.3556795209892104,
+      "median_rank": 45.5,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        37,
+        10,
+        279,
+        4,
+        54,
+        19,
+        311,
+        278
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "is near the slots": {
+      "mean_cosine": 0.35540166421551395,
+      "median_rank": 47.0,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        10,
+        271,
+        4,
+        50,
+        19,
+        275,
+        295
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "made of pooled": {
+      "mean_cosine": 0.34664019422134557,
+      "median_rank": 50.0,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        41,
+        14,
+        321,
+        4,
+        59,
+        18,
+        420,
+        294
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "flesh",
+        "water"
+      ]
+    },
+    "made of slots": {
+      "mean_cosine": 0.35542279934952004,
+      "median_rank": 47.0,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        5,
+        8,
+        3,
+        7,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        10,
+        272,
+        4,
+        50,
+        19,
+        279,
+        292
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    }
+  },
+  "soil": {
+    "bare": {
+      "mean_cosine": 0.23737881670231778,
+      "median_rank": 91.5,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        3,
+        7,
+        3,
+        4,
+        4,
+        6,
+        4
+      ],
+      "ranks": [
+        126,
+        14,
+        1453,
+        4,
+        15,
+        57,
+        1083,
+        925
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "is made of pooled": {
+      "mean_cosine": 0.31569401340516584,
+      "median_rank": 40.5,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        7,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        45,
+        36,
+        779,
+        5,
+        34,
+        32,
+        308,
+        603
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "is made of slots": {
+      "mean_cosine": 0.32519355603059047,
+      "median_rank": 45.5,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        6,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        36,
+        753,
+        5,
+        31,
+        47,
+        120,
+        621
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "of made is pooled": {
+      "mean_cosine": 0.3156940134051659,
+      "median_rank": 40.5,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        7,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        45,
+        36,
+        779,
+        5,
+        34,
+        32,
+        308,
+        603
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "of made is slots": {
+      "mean_cosine": 0.3251935560305904,
+      "median_rank": 45.5,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        6,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        36,
+        753,
+        5,
+        31,
+        47,
+        120,
+        621
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "is near the pooled": {
+      "mean_cosine": 0.32444972382145043,
+      "median_rank": 43.0,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        6,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        47,
+        36,
+        817,
+        5,
+        33,
+        39,
+        135,
+        581
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "is near the slots": {
+      "mean_cosine": 0.3251935560305904,
+      "median_rank": 45.5,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        6,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        36,
+        753,
+        5,
+        31,
+        47,
+        120,
+        621
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "made of pooled": {
+      "mean_cosine": 0.31827008265206214,
+      "median_rank": 41.0,
+      "material_first": 0,
+      "material_ranks": [
+        6,
+        6,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        45,
+        34,
+        794,
+        5,
+        35,
+        37,
+        230,
+        602
+      ],
+      "nearest": [
+        "stone",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    },
+    "made of slots": {
+      "mean_cosine": 0.3247611749418673,
+      "median_rank": 45.0,
+      "material_first": 0,
+      "material_ranks": [
+        5,
+        6,
+        8,
+        3,
+        5,
+        4,
+        7,
+        8
+      ],
+      "ranks": [
+        44,
+        35,
+        761,
+        5,
+        30,
+        46,
+        119,
+        626
+      ],
+      "nearest": [
+        "gold",
+        "stone",
+        "wood",
+        "wood",
+        "stone",
+        "stone",
+        "water",
+        "water"
+      ]
+    }
+  }
+}
