@@ -16,6 +16,9 @@
 /heads
 /addressing
 /values
+/factors
+/factors L0H1
+/factors ~春風吹過山，秋雨
 /heads balanced
 /exceptions
 /exceptions 雨

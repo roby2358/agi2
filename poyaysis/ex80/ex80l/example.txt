@@ -1,0 +1,4 @@
+/scores
+L0H1
+L1H1
+/exit

@@ -1,10 +1,11 @@
 """Explore independent first-layer substitutions from the saved ex86 review."""
 
 import json
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-HELP = "/window [length]  /recency  /heads  /addressing  /values  (append balanced for shuffled inputs)  /exceptions [character]"
+HELP = "/window [length]  /recency  /heads  /addressing  /values  (append balanced for shuffled inputs)  /exceptions [character]  /factors [HEAD or ~PROMPT]"
 
 
 def exceptions(character):
@@ -75,6 +76,8 @@ def recency():
 
 def show(line):
     command, _, option = line.partition(" ")
+    if command == "/factors":
+        return factor_report(option.strip())
     if command == "/window":
         return window(option)
     if command == "/recency":
@@ -119,3 +122,57 @@ def show(line):
         top = " ".join(f"{row[k]['top']:7.2%}" for k in ("all", "miss", "both"))
         gain, lo, hi = row["gain"]
         print(f"+ {name:14} {top} {gain*100:+6.2f} [{lo*100:+6.2f}, {hi*100:+6.2f}]")
+
+
+@lru_cache(maxsize=1)
+def factor_models():
+    from ex80l.measure import Daughter, calibration, replace, torch
+
+    torch.set_num_threads(2)
+    m = Daughter.load("../ex76")
+    _, bases = calibration(m)
+    return {
+        "exact": m,
+        **{f"rank {k}": replace(m, bases, k, range(4)) for k in (16, 24, 32)},
+    }
+
+
+def factor_prompt(prompt):
+    if len(prompt) > 128:
+        print("+ Use at most 128 characters including ~.")
+        return
+    from ex80l.measure import torch
+
+    models = factor_models()
+    m = models["exact"]
+    ids = torch.tensor([m.encode(prompt)])
+    if (ids == 1).any():
+        print("+ Unknown character in prompt.")
+        return
+    print("+ Four pooled value maps · next character · TV from checkpoint")
+    for name, model in models.items():
+        scores = model.forward(ids)[0, -1]
+        scores[1] = -torch.inf
+        p = scores.softmax(0)
+        if name == "exact":
+            reference = p
+        tv = (reference - p).abs().sum().item() / 2
+        choices = "  ".join(f"{m.vocab[i]!r} {p[i]:.2%}" for i in p.topk(3).indices)
+        print(f"+ {name:8} {choices}  TV {tv:.5f}")
+
+
+def factor_report(option):
+    from ex80l.repl import show
+
+    if option.startswith("~"):
+        return factor_prompt(option)
+    data = json.loads((ROOT / "ex80l/results.json").read_text())
+    if not option:
+        print(
+            "+ ex80l · 5,472 checkpoint predictions. Head rows replace only that head at pooled rank 24."
+        )
+        return show(data, "/scores")
+    if option.upper() in data["heads"]:
+        print("+ Split-key scores and direct writes before downstream processing.")
+        return show(data, option.upper())
+    print("+ /factors [L0H0 | L0H1 | L1H0 | L1H1 | ~PROMPT]")

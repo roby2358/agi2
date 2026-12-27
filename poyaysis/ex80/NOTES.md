@@ -1,5 +1,59 @@
 # ex80 · Which mistakes can we repair?
 
+## What a head makes of what it retrieves
+
+[Ex80l](ex80l/NOTES.md) replaced the value and output matrices in all
+four ordinary heads together. The rest of Daughter ran normally, so
+the second layer and pointer could respond to the changed writes.
+These are checkpoint comparisons on 5,472 shared prefixes from 96
+generated poems. The C simulator uses other approximations and has
+its own agreement measurements below.
+
+| Rank per head | Raw SVD agreement | Pooled SVD agreement | Pooled mean total variation |
+|---|---:|---:|---:|
+| 8 | 83.42% | 90.28% | .08396 |
+| 16 | 92.20% | 95.56% | .03666 |
+| 24 | 96.82% | 97.84% | .01728 |
+| 32 | 98.34% | 99.05% | .00834 |
+
+**The inputs a head actually retrieves tell us which directions to keep.**
+Let X contain the normalized states after attention has averaged them
+and M be the original value and output matrices multiplied together.
+Raw SVD factors M. Pooled SVD finds the leading right singular vectors R
+of XM on 64 separate calibration poems. Daughter can then compute a
+write in two steps, reading coordinates with MR and expanding them with
+Rᵀ. The rank-24 factors took 6,144 numbers per head. A shared input and
+output basis with 6,105 numbers reached 93.06% agreement. Its same-clause
+cue error was .0572 versus .0191 for the separate factors. That comparison
+favors separate coordinates over the particular shared fit we tried.
+
+Try these commands in `./repl.py`.
+
+```text
+/factors
+/factors L0H1
+/factors ~春風吹過山，秋雨
+```
+
+The first two read saved results. The head view shows the highest scoring
+previous and current key characters for a query, then changes perspective
+and shows what that character contributes as a value. For 雨 (rain), L0H1's
+direct write favors 音 and 聲 (sound). A previous key describes the character
+before the retrieved position. The direct write passes through the vocabulary
+matrix alone. Neither list predicts the final choice by itself.
+
+The prompt form loads ex76 and rebuilds the pooled factors once per session
+using the ex80 dependencies. It compares the top three characters and total
+variation (TV) across the entire next-character distribution. In this example
+all four paths favor 。. Rank 24 changes the third choice from 來 to 吹.
+Rank 32 restores 來 while leaving TV at .02007. Use `/values` for the
+separate first-layer simulator study.
+
+**For Whitman**, the Gram matrices of the writes can be accumulated one
+batch at a time. The open question is how to infer the desired writes from
+examples when we have no teacher like Daughter. Test a change of relationship
+with the vocabulary held fixed before attributing a semantic role to a factor.
+
 ## Current findings · What the simulator preserves
 
 ### Where the pointer looks and how much it copies
@@ -2061,7 +2115,7 @@ Use `just cc-boundaries` with the updated sibling simulator to rebuild
 the bridge and regenerate boundaries.json. The old ex85 lookup paths
 remain internal controls in the bridge. The adapter checks the public
 programs against the instrumented execution, then the tests compare
-the archived agreement, TV and geometry with ex85 and verify that restoring the first attention still gives the same endpoint. Run `just cc-test` to verify.
+the archived agreement, TV and geometry with ex85 and verify that restoring first attention reproduces all four internal stage errors. The refreshed discrete poem readout differs from ex85 in final TV (.08260 versus .08292). Run `just cc-test` to verify.
 
 * `/intertwiner` shows the new programs, projected errors, capture
   and agreement together. `/common` and `/compose` keep the old controls.

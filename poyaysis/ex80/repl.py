@@ -75,7 +75,7 @@ if __name__ == "__main__":
             break
         if text == "/quit":
             break
-        if text.partition(" ")[0] in ("/recency", "/window", "/heads", "/addressing", "/values", "/exceptions"):
+        if text.partition(" ")[0] in ("/recency", "/window", "/heads", "/addressing", "/values", "/factors", "/exceptions"):
             head_view.show(text)
             continue
         if semantic_view.report(text):

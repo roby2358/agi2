@@ -1,0 +1,11 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "build/deps:.:ex80e:ex80l"
+
+cc-run:
+    cd .. && uv run --locked python ex80l/measure.py
+
+test:
+    cd .. && uv run --locked python -m unittest discover -s ex80l/test
+
+repl:
+    ./repl.py
