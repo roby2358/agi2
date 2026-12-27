@@ -1,162 +1,218 @@
 # Building a whale that sings
 
-**Can Whitman carry a relationship into a new line of its own?**
+**Can Whitman change the image while preserving the experience?**
 
 > The mother heard the birds. The father saw the birds.\
 > The mother saw the birds. The father heard the birds.
 
-Both accounts give us the same words. Ask what the mother remembers
-years later. In the first poem she might wake to a song. In the second
-she might still see a shadow moving across the grass.
+Years later, what wakes the mother? In one poem it might be a song.
+In the other, a shadow crossing the bed. Both openings contain exactly
+the same words. A writer who can tell them apart has something to say
+about the mother.
 
-**Next, swap the witnesses and measure what changes.** Our working
-hypothesis is that Whitman can keep a topic alive while losing track
-of who experienced it. A poem about the birds could fit either account.
-A poem about the mother's memory gives us a way to tell them apart.
+## Where I'd start
 
-The [fuzzy solver paper](../docs/fuzzy_solver.md) asks what kind of
-factory we can infer from the finished poems. For now we need to
-explain one operation. How does a writer change the image and keep
-the experience?
+Run **1** first. If Whitman loses track of the witness, try **2**.
+If it remembers the witness but loses the distinction as it writes,
+go straight to **4**. Use **3** to test how it handles uncertainty.
+Once a relationship survives a whole line, **5** and **6** ask what
+Whitman can make of it. **7** asks how much of that machinery we can
+discover in the corpus.
 
-## What the current model can do
+## 1. Whitman remembers the topic more reliably than the witness
 
-[Whitman](ex97/NOTES.md) compiles three 64-dimensional heads from
-345 poems using counts, projections and a linear solve. The short head
-uses one or two BPE tokens. The middle head uses up to five and keeps
-two summaries, the opening and the developing poem. The pair head
-scores associations across gaps of 1–256 tokens using positive PMI.
-The same block runs twice. On the second pass the middle head uses its
-summaries to steer attention. They also influence vocabulary scores.
+[Literature and experimental leads](../literature/binding.md)
 
-The middle head already helped before we gave it memory. Its new role
-lets us ask two different questions. Does it help predict Whitman's
-next token? Can we recognize the opening in the words it writes later?
+**Prediction.** After a delay, both accounts will still favor birds
+over unrelated subjects. Swapping *heard* and *saw* will have little
+effect on which image Whitman favors for the mother.
 
-| Middle head | Held bits per token ↓ | Late prompt margin ↑ |
-|---|---:|---:|
-| Disabled | 7.6204 | .00076 |
-| Original | 7.5047 | .00282 |
-| Recent phrases alone | **7.4771** | .00363 |
-| Both summaries, attention adjustment alone | 7.5018 | −.00046 |
-| Both summaries, attention and vocabulary | 7.4867 | **.00549** |
+**Test.** Use the two openings above. Each fits in the middle head's
+16-token opening summary. Ask about each parent immediately, after a
+common intervening line, and after the events leave the 257-position
+window. Reverse the clause order too. Compare the current model,
+recent phrases alone and an unordered average of the opening tokens.
 
-The [matched draws](ex97/persistence_results.json) compare late lines
-with their own opening and seven other openings. The margin measures
-the difference in similarity after removing words from all eight
-openings. Adding the opening to recent phrases helped 10 draws, hurt
-4 and tied 10. For *i remember the sea*, two of three scores stayed
-the same. The gain in the average is worth investigating.
+Measure topic retention against unrelated openings. Separately, measure
+the odds of *sound* versus *sight*. Count a successful exchange only
+when both witnesses' preferences follow both assignments. Repeat with
+new people and sensory verbs.
 
-**We still have little evidence that one line develops the previous
-one.** In a [separate check](ex97/lexical_results.json), adjacent lines
-averaged .1028 cosine similarity. Shuffling them gave .1031. These
-measures capture word associations. A reader could recognize the topic
-and still find the passage incoherent.
+**What would change my mind.** If the native model follows the exchange
+after the delay and beats the unordered average, keep its representation.
+Intervene on the opening and recent states separately to locate the
+information before adding any memory.
 
-## 1. Can Whitman keep the experience attached to the right person?
+## 2. Keeping the participants separate preserves who did what
 
-**Hypothesis.** The opening summary retains enough information to favor
-related imagery. It may pool the two experiences so thoroughly that
-either person evokes the same memory.
+[Literature and experimental leads](../literature/addressable_memory.md)
 
-Run the two accounts above through the current 2,048-token BPE model.
-Keep both events inside the opening summary's first 16 tokens and on
-the same line. Both examples above use 12 tokens apiece. Exchange the
-actions, reverse clause order and ask about each person. Repeat after
-a common intervening line and after the original events have left the
-257-position window. Keep the recall cue identical across each swap.
+**Prediction.** A participant can serve as an address for an experience.
+Given the same memory budget, two addressable records will survive a
+witness exchange better than one pooled summary.
 
-Score three things separately.
+**Test.** Give both versions the same participant and action spans.
+Compare one 64-dimensional summary with two 32-dimensional records,
+including their keys in the budget. Reserve *sound*, *sight* and the
+candidate lines for evaluation. Switch the requested witness halfway
+through a passage. Compare with a literal name lookup, shuffled bindings
+and the [earlier compiled read](ex97/ex97u/NOTES.md).
 
-1. Does the stored state change when the actions trade places?
-2. Does the change move the odds of *sound* versus *sight* in the right
-   direction for **both** witnesses? Count a reversal only if the
-   preferred answer changes correctly under both assignments.
-3. Does the effect survive scoring complete alternatives such as
-   *sound of the wings* and *sight of the wings*? Report the first
-   word and the remaining phrase separately.
+Measure which record wins, what value it retrieves and how the value
+changes the next word's odds. Then replace the selected value with the
+correct one and repeat.
 
-Compare the full middle head with recent phrases alone, a pooled
-average of the opening tokens, and a supplied event record. Give the
-record only the participant and action. Reserve the answer words for
-scoring. Include a missing witness and two plausible memories, where a
-strong preference would itself need explaining.
+**Decision.** If supplying the correct value rescues the line, work on
+retrieval. If the value arrives and the line still fails, work on
+expression. If literal lookup transfers just as well, keep it as the
+simpler mechanism.
 
-The [earlier witness study](ex97/ex97y/NOTES.md) got 22 of 24 switches
-right with a small parser and external records. Keeping the first
-witness active gave zero. Those cases include reversed storage orders
-and used a different 4,096-unit model. **We have yet to establish this
-capability in the current Whitman.**
+## 3. A fuzzy solver can keep two readings alive until a clue settles them
 
-**Decision.** If only the supplied record works, study how to recover
-the binding. If the model reads the right record and the phrase still
-loses, trace where the later words overturn the choice. If the native
-model succeeds, take it straight to free writing.
+[Literature and experimental leads](../literature/fuzzy_reasoning.md)
 
-## 2. Can the writer turn a remembered event into a new image?
+**Prediction.** A later clue will resolve an ambiguous passage more
+reliably if Whitman retains competing interpretations and revises their
+weights as evidence arrives.
 
-**Hypothesis.** An active record can guide several choices in a row.
-A single association at the first word may be too weak to carry a phrase.
+**Test.** Start with *she remembered the birds*. Leave both hearing
+and seeing plausible. Continue with *even with her eyes closed*, with
+*through the glass of a silent room*, or with a neutral phrase of
+similar length. Add cases where the second clue undercuts the first.
+Have readers check which cues actually favor a reading.
 
-Use the strongest working representation from the first test. Compare
-one read at the start of the phrase, repeated reads of the same record,
-and a read that follows the current witness. Switch witnesses halfway
-through. Use the same sampling noise and publish every paired draw.
+Compare a weighted mixture, an immediate commitment to the leading
+reading and an equal mixture. Track both scores after every token.
+Measure recovery after a misleading clue and unwarranted confidence
+when the passage stays ambiguous.
 
-Hide the source assignment. Ask readers which account each continuation
-fits, allowing *either* and *neither*. Ask separately whether the line
-makes sense. Score the first phrase and a later line. Report direct
-echoes and copied passages separately so a repeated cue cannot win the
-test on its own.
+**Decision.** Keep competing readings if they improve recovery without
+forcing a choice on neutral passages. If an equal mixture performs as
+well, the scoring rule has yet to earn its place.
 
-[Ex97u](ex97/ex97u/NOTES.md) showed why this matters. A compiled head
-gave the matching event 95% of the attention in a two-record choice.
-After a long delay even exact retrieval failed to reverse the winning
-word. A correct read can still produce an unconvincing line.
+## 4. A relationship needs to guide a whole phrase
 
-**Decision.** Keep the mechanism if readers can recover the assignment
-from new, coherent lines more often than with the strongest simpler
-control. If only the forced choices improve, concentrate on expression.
+[Literature and experimental leads](../literature/expression.md)
 
-## 3. Which abstraction can we discover and reuse?
+**Prediction.** A correct preference on the first word often disappears
+because the rest of the phrase favors a different continuation.
+Consulting the active experience throughout the phrase should help.
 
-**Hypothesis.** The useful abstraction preserves the answer to a
-particular question across changes in wording. Here the question is
-which experience belongs to the person we are writing about.
+**Test.** Hold the retrieved event fixed. Compare a single vote at the
+first word, repeated votes through the phrase and votes that stop when
+a new clause begins. Give each method the same total steering budget.
+Start with *sound of the wings* versus *sight of the wings*. Record the
+contribution of each BPE token to the final log odds.
 
-Infer a map $F$ on construction examples and freeze it. Let $T_X$ swap
-the participants in a passage. Independently define $T_Y$ to exchange
-the owners of the stored experiences. Test $F T_X \approx T_Y F$ on
-unseen names, verb families and phrasing. Check what each path retrieves
-and what the writer actually produces. Include a clause such as
-*after the rain*, which [confused an earlier rule](ex97/ex97v/NOTES.md)
-into selecting *rain* for both people.
+Then remove the alternatives. Generate paired continuations with the
+same random draws. Ask readers which account each line fits, allowing
+*either* and *neither*. Ask separately whether the line makes sense.
 
-Uniform attention commuted perfectly in that experiment and retrieved
-at chance. In [ex97w](ex97/ex97w/NOTES.md), two partitions both commuted
-and lost .649 bits of event identity. One preserved the hearing/seeing
-distinction. The other lost .561 bits about it. **Specify what must
-survive before measuring how well the paths agree.**
+**Decision.** Require a gain on coherent, freely generated lines after
+excluding literal echoes and copied passages. If only the forced choices
+improve, inspect the first point where the writer loses the relationship.
 
-**Decision.** Replace the supplied rule only if the inferred map
-transfers to new wording and beats literal lookup, cosine similarity
-and shuffled bindings on the same task. Report abstentions and test
-the surviving map in the writer.
+## 5. Selective removal lets an image develop without losing its subject
 
-## What we can hold fixed
+[Literature and experimental leads](../literature/abstraction_removal.md)
 
-| Choice | Evidence for leaving it alone during the next test |
-|---|---|
-| Three heads, two passes | [Disabling any head](ex97/results.json) raises held loss. The middle head already changes its second read. We can test a specific failure before adding capacity. |
-| Rank 64 for phrase relationships | [Ex97aa](ex97/ex97aa/NOTES.md) found 29.1% peer recall at ten with pooled lengths 1–5, up from 21.5% with one token. The longest-match predictor got worse. Useful neighbors and useful next words can differ. |
-| Directed pairs over longer literal matches | Only [191 of 16,159 targets](ex97/NOTES.md#pair-results-before-the-persistent-middle-head) matched more than five tokens. Positive PMI narrowly won [validation](ex97/pair_results.json). In the current model its advantage over uniform history is only .0011 bits per token. |
-| Keep token identities | [Ex97x](ex97/ex97x/NOTES.md) found groups that predicted immediate successors better than shuffled groups. The advantage for new content combinations was uncertain. |
-| Delay irreversible removal | [Ex97z](ex97/ex97z/NOTES.md) got the best streaming result by retaining twelve directions and exporting eight. The current compiler keeps exact counts until export. The small experiment gives us a fallback if storage becomes limiting. |
+**Prediction.** Once a line has expressed part of an experience,
+reducing the influence of that detail will make room for a new image.
+The unexpressed parts should continue to constrain the poem.
 
-Keep the corpus split, lexical constraint and readout fixed while
-testing the middle head. We have reused the held poems many times.
-Reserve fresh examples for confirmation before drawing a general
-conclusion about language.
+**Test.** Start with *i remember the sea*. After a line about surf,
+compare three ways of continuing. Keep the opening unchanged, decay
+the entire opening, or reduce only the component aligned with the
+completed line. Keep the relationship between the speaker and the
+memory available. Include a simple repetition penalty as a control.
 
-[Earlier hypotheses and experiment history](https://github.com/roby2358/agi2/blob/2ffb3f60084f90b8bb92803feaa99332f9b33043/poyaysis/HYPOTHESES.md)
+Ask readers to distinguish a restatement, a related development and
+a change of subject. For example, salt on an old coat might carry the
+sea indoors. A list of marine nouns might barely move the poem.
+
+**Decision.** Favor selective removal only if it produces more related
+developments without increasing drift. If a repetition penalty does
+as well, use that before inferring a more elaborate operation.
+
+## 6. Two distinct themes can produce a connection that averaging loses
+
+[Literature and experimental leads](../literature/juxtaposition.md)
+
+**Prediction.** Keeping two themes distinct will help Whitman find
+an image that belongs to both. Averaging them may favor generic words
+or let one theme dominate.
+
+**Test.** Pair *the sea* with *the city*. Compare a single average,
+alternating themes and two simultaneous constraints on candidate
+phrases. Match the total state size and steering strength. Exchange
+one theme at a time, keeping the other fixed. Include unfamiliar
+pairings and pairings with no obvious connection.
+
+Hide the prompts and ask readers to recover both themes from later
+lines. Score a connection separately from mentioning both subjects.
+A tide moving through a railway station suggests a different operation
+from writing one line about waves and another about trains.
+
+**Decision.** Pursue the joint rule if readers recover both themes
+after their names are removed and changing either theme changes the
+connecting image. Otherwise check whether the model is simply taking
+turns.
+
+## 7. We can discover a reusable intertwiner from worked examples
+
+[Literature and experimental leads](../literature/discovery.md)
+
+**Prediction.** If several passages carry an experience forward by the
+same operation, we can infer a map that preserves that operation under
+new wording and new participants.
+
+**Test.** Choose the first operation above that works with supplied
+structure. Start with witness exchange if it succeeds. Collect passages
+where a later image can be linked to an earlier experience. First count
+how many independent examples and verb families the corpus supplies.
+Reserve entire families for evaluation.
+
+Infer a map $F$ on the construction examples and freeze it. Let $T_X$
+exchange the people in a passage. Define $T_Y$ independently to exchange
+the owners of the stored experiences. Test whether
+$F T_X \approx T_Y F$ on the reserved passages. Measure the defect,
+how much information about the witness survives, and whether the
+resulting line still fits. Compare literal lookup, cosine similarity,
+uniform attention and shuffled bindings.
+
+**Decision.** Keep a discovered map only if it transfers and preserves
+the distinction a reader needs. Uniform attention can commute perfectly
+while erasing the answer. If the corpus supplies too few examples,
+record that limit and test the proposed operation on controlled pairs
+before claiming discovery.
+
+## Ground rules
+
+Keep one Whitman core. Use the same BPE vocabulary, corpus split,
+lexical constraint and readout when isolating a change. Compile with
+counts, projections and direct solves. Record the hypothesis and a
+poem before each run. Save the failures alongside the successes.
+
+The existing held poems have informed many decisions. Reserve fresh
+cases for confirmation. Treat permutations of one example as related
+observations. Report how often the model abstains and how many cases
+remain after exclusions.
+
+## Why these seven
+
+- [Whitman's middle head](ex97/NOTES.md#does-the-middle-head-help)
+  improved held loss from 7.505 to 7.487 bits per token. Recent phrases
+  alone scored 7.477. Adding the opening helped 10 late-line comparisons,
+  hurt 4 and tied 10. [Adjacent lines](ex97/lexical_results.json) still
+  scored about the same as shuffled lines.
+- [The external event study](ex97/ex97y/NOTES.md) recovered 22 of 24
+  controlled switches with a parser and supplied structure. It used a
+  different vocabulary. That result gives the current model a target.
+- [The information-loss study](ex97/ex97w/NOTES.md) found two partitions
+  with the same intertwining defect and the same loss of event identity.
+  Only one preserved the hearing-versus-seeing distinction. That is why
+  each experiment names a distinction and a downstream test.
+
+The [fuzzy solver paper](../docs/fuzzy_solver.md) develops the larger
+question. [The previous research summary](https://github.com/roby2358/agi2/blob/9e19b74986f73f989b2f8a0c708e7a02014bec55/poyaysis/HYPOTHESES.md)
+collects the evidence behind this agenda.
