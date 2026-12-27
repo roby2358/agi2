@@ -1,0 +1,10 @@
+/scores
+/heads
+夜葉
+酒久
+知枝
+玉欲
+stop
+夜葉
+/themes
+/exit

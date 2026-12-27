@@ -1,0 +1,14 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "../build/deps:../../ex76:."
+run := "uv run --locked --with pypinyin==0.55.0 python"
+cc-draw:
+    {{run}} sample.py
+cc-report:
+    {{run}} report.py
+cc-run: cc-draw cc-report
+cc-check simulator:
+    {{run}} sample.py "{{simulator}}"
+test:
+    {{run}} -m unittest discover -s test
+repl:
+    ./repl.py

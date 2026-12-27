@@ -1,0 +1,11 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "../build/deps:../../ex76:../ex80m:../ex80n:."
+run := "uv run --locked --with pypinyin==0.55.0 python"
+cc-run:
+    {{run}} trace_sound.py
+cc-relay:
+    {{run}} relay.py
+test:
+    {{run}} -m unittest discover -s test
+repl:
+    ./repl.py

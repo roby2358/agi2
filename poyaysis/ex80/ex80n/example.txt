@@ -1,0 +1,7 @@
+/scores
+/disjoint
+草木
+賣換
+新清
+/delay
+/exit
