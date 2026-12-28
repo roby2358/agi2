@@ -1,20 +1,37 @@
 import unittest
 import numpy as np
-from recognize import measure, join, summary
-from heads import correspondence
+from recognize import measure, join, summary, operators, cosine
+from heads import scores
 
 
 class Recognition(unittest.TestCase):
+    def test_factorization(self):
+        rng = np.random.default_rng(107)
+        e = rng.normal(size=(9, 5))
+        w = rng.normal(size=(5, 8 * 3))
+        for t, h in zip(operators(w), scores(e, w), strict=True):
+            np.testing.assert_allclose(e @ t @ e.T, h, atol=1e-12)
+
+    def test_zero_mean(self):
+        z = np.array([[1.0, -1.0], [-1.0, 1.0]])
+        self.assertEqual(
+            cosine(z, np.array([[0, 1]]), np.array([[1, 1]]), np.mean)[0], 0
+        )
+
     def test_order(self):
-        h = np.random.default_rng(1).normal(size=(9, 9))
+        rng = np.random.default_rng(1)
+        e = rng.normal(size=(9, 5))
+        ts = rng.normal(size=(4, 5, 5))
         x = np.array([[1, 2, 3, 4, 5]])
         y = np.array([[[6, 7, 8], [8, 7, 6]]])
-        v = measure([h] * 4, x, y, list("abcdefghi"))
-        for pool in (np.max, np.mean):
-            np.testing.assert_allclose(
-                v[pool.__name__ + "1"], correspondence([h], x[0], y[0, 0], pool)[0]
-            )
-        np.testing.assert_allclose(v["join1"][0], h[5, [6, 8]])
+        v = measure(e, ts, x, y, list("abcdefghi"))
+        for i, t in enumerate(ts, 1):
+            for pool in (np.max, np.mean):
+                a = pool(e[x[0]] @ t, axis=0)
+                b = pool(e[y[0, 0]] @ t, axis=0)
+                expected = (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+                np.testing.assert_allclose(v[f"{pool.__name__}{i}"], expected)
+        np.testing.assert_allclose(v["join1"][0], e[5] @ ts[0] @ e[[6, 8]].T)
         self.assertEqual(summary(v["max1"])["rate"], [0.5])
 
     def test_equal_lags(self):

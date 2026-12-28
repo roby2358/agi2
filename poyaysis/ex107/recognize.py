@@ -5,21 +5,48 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.special import softmax
+
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT.parent / "ex106"
 sys.path.extend([str(SOURCE / "ex106b"), str(SOURCE)])
-from heads import BANDS, scores
+from heads import BANDS
 from semantic import STOP, incidence
 
 LABELS = ["real", "random", "matched", "shuffle", "later"]
 
 
+ARTIFACT = ROOT / "transforms.npz"
+
+
+def operators(weights):
+    blocks = np.split(weights, 2 * len(BANDS), axis=1)
+    return np.stack(
+        [q @ k.T / np.sqrt(q.shape[1]) for q, k in zip(blocks[::2], blocks[1::2])]
+    )
+
+
+def build():
+    path = SOURCE / "ex106b/heads.npz"
+    if not path.exists():
+        sys.exit("Run just cc-run in ../ex106/ex106b first.")
+    with np.load(path) as source:
+        np.testing.assert_array_equal(source["bands"], BANDS)
+        np.savez(
+            ARTIFACT,
+            terms=source["terms"],
+            bands=BANDS,
+            E=source["e256"],
+            T=operators(source["w256"]),
+        )
+
+
 def model():
-    m = np.load(SOURCE / "ex106b/heads.npz")
-    assert np.array_equal(m["bands"], BANDS)
-    return m["terms"].tolist(), scores(m["e256"], m["w256"])
+    if not ARTIFACT.exists():
+        build()
+    with np.load(ARTIFACT) as data:
+        np.testing.assert_array_equal(data["bands"], BANDS)
+        return data["terms"].tolist(), data["E"], data["T"]
 
 
 def cases(rows, terms):
@@ -60,15 +87,16 @@ def join(head, x, y, band):
     return np.mean(values, axis=0)
 
 
-def cosine(p, x, y, pool):
+def cosine(transformed, x, y, pool):
     def unit(rows):
-        v = pool(p[rows], axis=1)
-        return v / np.linalg.norm(v, axis=1, keepdims=True)
+        v = pool(transformed[rows], axis=1)
+        norm = np.linalg.norm(v, axis=1, keepdims=True)
+        return v / np.where(norm == 0, 1, norm)
 
     return (unit(x) * unit(y)).sum(1)
 
 
-def measure(heads, calls, answers, terms):
+def measure(embedding, transforms, calls, answers, terms):
     count = answers.shape[1]
     x = np.repeat(calls, count, axis=0)
     y = answers.reshape(len(x), -1)
@@ -78,15 +106,17 @@ def measure(heads, calls, answers, terms):
 
     out = {
         "overlap": np.array([len(content(a) & content(b)) for a, b in zip(x, y)]),
-        "fluency": heads[0][y[:, :-1], y[:, 1:]].mean(1),
     }
-    for i, (h, band) in enumerate(zip(heads, BANDS), 1):
+    for i, (t, band) in enumerate(zip(transforms, BANDS, strict=True), 1):
+        transformed = embedding @ t
+        h = transformed @ embedding.T
+        if i == 1:
+            out["fluency"] = h[y[:, :-1], y[:, 1:]].mean(1)
         out[f"join{i}"] = join(h, x, y, band)
-        p = softmax(h, axis=1)
         for pool in (np.max, np.mean):
             out[f"{pool.__name__}{i}"] = np.concatenate(
                 [
-                    cosine(p, x[j : j + 128], y[j : j + 128], pool)
+                    cosine(transformed, x[j : j + 128], y[j : j + 128], pool)
                     for j in range(0, len(x), 128)
                 ]
             )
@@ -109,10 +139,11 @@ def main():
     from run import load
 
     vocab, rows = load()
-    terms, h = model()
+    build()
+    terms, embedding, transforms = model()
     assert terms == ["<unk>", *vocab]
     x, y, n = cases(rows[90000:], terms)
-    values = measure(h, x, y, terms)
+    values = measure(embedding, transforms, x, y, terms)
     report = {k: summary(v) for k, v in values.items()}
     print(n, len(x))
     for key, s in report.items():
@@ -130,7 +161,13 @@ def main():
         for i in range(5)
     ]
     result = dict(
-        eligible=n, calls=len(x), controls=LABELS[1:], metrics=report, examples=examples
+        pooling="E @ T before vocabulary projection",
+        bands=BANDS,
+        eligible=n,
+        calls=len(x),
+        controls=LABELS[1:],
+        metrics=report,
+        examples=examples,
     )
     (ROOT / "results.json").write_text(json.dumps(result, indent=2) + "\n")
 

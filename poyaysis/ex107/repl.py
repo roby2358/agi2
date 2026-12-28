@@ -5,9 +5,11 @@ from recognize import measure, model
 
 
 def main():
-    terms, heads = model()
+    terms, embedding, transforms = model()
     ids = {t: i for i, t in enumerate(terms)}
     print("+ Enter call | answer | alternative or /help")
+    print("+ Mean/max compare transformed embeddings. Joins score ordered pairs.")
+    print("+ T1 1 · T2 1–5 · T3 6–16 · T4 1–64")
     while True:
         try:
             line = input("> " if sys.stdin.isatty() else "").lower().strip()
@@ -29,7 +31,9 @@ def main():
             continue
         if any(0 in p for p in parts):
             print("+ Unknown words mapped to <unk>.")
-        values = measure(heads, np.array(parts[:1]), np.array([parts[1:]]), terms)
+        values = measure(
+            embedding, transforms, np.array(parts[:1]), np.array([parts[1:]]), terms
+        )
         print("+ metric       answer   alternative")
         for name, rows in values.items():
             a, b = rows[0]
