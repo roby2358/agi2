@@ -1,4 +1,4 @@
-#!/usr/bin/env -S uv run --locked --project ../../../whitman python
+#!/usr/bin/env -S uv run --locked --project ../whitman_studies python
 """Run a compiled ex109 checkpoint with Whitman's text client."""
 
 from pathlib import Path
@@ -14,7 +14,7 @@ def main():
     checkpoint = ROOT / "build" / f"{trial}.npz"
     if not checkpoint.exists():
         raise SystemExit("Run just cc-run in ex109 first.")
-    sys.path.insert(0, str(ROOT.parents[2] / "whitman"))
+    sys.path.insert(0, str(ROOT.parent / "whitman_studies"))
     from repl import chat
 
     chat(checkpoint)

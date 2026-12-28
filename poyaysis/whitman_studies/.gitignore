@@ -1,0 +1,7 @@
+.idea/
+
+.venv/
+__pycache__/
+/weights.npz
+/.venv-container/
+/experiments/grounding/build/

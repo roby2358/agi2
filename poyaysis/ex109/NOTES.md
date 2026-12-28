@@ -157,15 +157,11 @@ matching the amount of evidence and the eligible source count.
 
 ## Replay
 
-Run from `agi2/poyaysis/ex109`. This experiment uses the sibling
-[Whitman repository](https://github.com/roby2358/whitman) for the
-language compiler, grounding corpus, analogy probes and text client.
-Both projects should share a parent directory. The corpus is
-`agi2/samples/whitman.txt`. Build the Whitman checkpoints once if absent.
+Run from `agi2/poyaysis/ex109`. The [research snapshot](../whitman_studies/) contains the language compiler, grounding generator, analogy probes and client. Build its checkpoints once if absent.
 
 ```sh
-just -f ../../../whitman/justfile build
-just -f ../../../whitman/justfile grounding
+just -f ../whitman_studies/justfile build
+just -f ../whitman_studies/justfile grounding
 just cc-test
 just cc-run
 ./repl.py < example.txt
@@ -180,3 +176,22 @@ After all eleven trial builds, `just cc-step held` scores them and
 for trial 10 or `./repl.py 8` for ex109h.
 
 [Poem](POEM.md) · [Reserved scores](held.json) · [Compiler](writer.py)
+
+## Transfer to the poetry project
+
+We rebuilt trial 10 using the 307 construction poems alone. For each
+reference prefix we used each model's own encoding and scored the
+same next word if both vocabularies knew it. The 38 reserve poems
+supplied 7,614 such positions. We selected the production build after
+seeing this comparison, so these are exploratory measurements.
+
+| Compiler and corpus | Bits per shared target | Top 1 |
+|---|---:|---:|
+| Mechanical bands, verse | 7.5227 | 13.96% |
+| Eligible writes, verse | 7.5059 | 14.07% |
+| Eligible writes, grounded | 7.6279 | 13.45% |
+
+Whitman now uses the verse-only writers. Across its full 7,652 known
+targets, loss fell from 7.5551 to 7.5342 bits. Top-32 access fell from
+57.70% to 57.40%. We chose the lower loss and higher top-choice accuracy.
+This comparison leaves open whether the change improves free verse.

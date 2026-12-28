@@ -1,0 +1,169 @@
+{
+  "verse": {
+    "types": 3072,
+    "active": 2931,
+    "events": 9369,
+    "unique_edges": 577,
+    "tasks": {
+      "verse": {
+        "n": 65240,
+        "types": 587,
+        "endpoint": 0.6834150827713059,
+        "outer": 0.6231606376456161,
+        "pair": 0.5219803801348866,
+        "raw": 0.4942979767014102,
+        "directed": 0.5752605763335377,
+        "word_forecast": 0.8182863274064991
+      }
+    },
+    "the sea": [
+      "her she",
+      "where it",
+      "to those",
+      "a single",
+      "me from",
+      "all their"
+    ],
+    "i hear": [
+      "was not",
+      "pleasd with",
+      "id bring",
+      "give me",
+      "down from",
+      "after me"
+    ],
+    "the night": [
+      "in blue",
+      "to do",
+      "in black",
+      "a time",
+      "and grass",
+      "o lands"
+    ],
+    "the ship": [
+      "to feel",
+      "you on",
+      "to us",
+      "which i",
+      "i believe",
+      "and lovers"
+    ]
+  },
+  "combined": {
+    "types": 3072,
+    "active": 3020,
+    "events": 35190,
+    "unique_edges": 432,
+    "tasks": {
+      "role": {
+        "n": 4718,
+        "types": 692,
+        "endpoint": 0.10724883425180161,
+        "outer": 0.09029249682068673,
+        "pair": 1.0,
+        "raw": 1.0
+      },
+      "description_scene": {
+        "n": 3192,
+        "types": 482,
+        "endpoint": 1.0,
+        "outer": 0.99968671679198,
+        "pair": 0.9514411027568922,
+        "raw": 0.9234022556390977
+      },
+      "action_scene": {
+        "n": 1375,
+        "types": 210,
+        "endpoint": 1.0,
+        "outer": 1.0,
+        "pair": 0.9992727272727273,
+        "raw": 0.9934545454545455
+      },
+      "verse": {
+        "n": 34141,
+        "types": 450,
+        "endpoint": 0.6631908848598459,
+        "outer": 0.626490143815354,
+        "pair": 0.5275182332093378,
+        "raw": 0.4940101344424592,
+        "directed": 0.6214668580299347,
+        "word_forecast": 0.8220321607451452
+      }
+    },
+    "stormy sea": [
+      "gray bay",
+      "wide lake",
+      "rough bay",
+      "dark ocean",
+      "cold stream",
+      "dark lake"
+    ],
+    "the sea": [
+      "gray stream",
+      "stormy ocean",
+      "deep lake",
+      "rough lake",
+      "stormy river",
+      "rough stream"
+    ],
+    "i hear": [
+      "in them",
+      "the love",
+      "of nature",
+      "a word",
+      "any thing",
+      "not one"
+    ],
+    "the night": [
+      "quiet morning",
+      "clear evening",
+      "of ships",
+      "with these",
+      "of comrades",
+      "of cities"
+    ],
+    "the ship": [
+      "heavy vessel",
+      "small boat",
+      "great boat",
+      "heavy boat",
+      "to her",
+      "old boat"
+    ],
+    "sea rose": [
+      "stream rolled",
+      "ocean rolled",
+      "bay moved",
+      "bay rolled",
+      "lake rolled",
+      "stream stirred"
+    ],
+    "bird flew": [
+      "eagle rose",
+      "swallow rose",
+      "swallow turned",
+      "child slept",
+      "ship turned",
+      "grove stood"
+    ]
+  },
+  "matched": {
+    "n": 30373,
+    "verse": {
+      "endpoint": 0.6950251868435782,
+      "outer": 0.6245020248246799,
+      "pair": 0.5177295624403253,
+      "raw": 0.49445230961709413,
+      "directed": 0.5750666710565304,
+      "word_forecast": 0.8152635564481612
+    },
+    "combined": {
+      "endpoint": 0.6669081091759128,
+      "outer": 0.6296710894544497,
+      "pair": 0.5291212590129392,
+      "raw": 0.49474862542389625,
+      "directed": 0.6192177262700425,
+      "word_forecast": 0.816415895696836
+    }
+  }
+}

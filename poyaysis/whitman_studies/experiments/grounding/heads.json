@@ -1,0 +1,812 @@
+{
+  "original": {
+    "n": 3873,
+    "tail": 2459,
+    "results": {
+      "0": {
+        "wins": 48,
+        "complete": 0,
+        "top32": 3,
+        "families": [
+          4,
+          4,
+          4,
+          3,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.893379139075833,
+        "access": 0.3013168086754454,
+        "tail_bits": 10.41890730767605,
+        "tail_access": 0.1313542090280602
+      },
+      "1": {
+        "wins": 49,
+        "complete": 0,
+        "top32": 3,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.903158023113608,
+        "access": 0.3026077975729409,
+        "tail_bits": 10.432998530228632,
+        "tail_access": 0.134607564050427
+      },
+      "2": {
+        "wins": 49,
+        "complete": 0,
+        "top32": 5,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.88517593262073,
+        "access": 0.3044151820294346,
+        "tail_bits": 10.415547233569043,
+        "tail_access": 0.13420089467263116
+      },
+      "3": {
+        "wins": 47,
+        "complete": 0,
+        "top32": 5,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.87510614825874,
+        "access": 0.308288148721921,
+        "tail_bits": 10.404892602320153,
+        "tail_access": 0.13745424969499798
+      },
+      "4": {
+        "wins": 48,
+        "complete": 0,
+        "top32": 5,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.881402639317741,
+        "access": 0.30544797314743094,
+        "tail_bits": 10.41366694733991,
+        "tail_access": 0.1337942252948353
+      },
+      "5": {
+        "wins": 47,
+        "complete": 0,
+        "top32": 2,
+        "families": [
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.914691939912856,
+        "access": 0.3064807642654273,
+        "tail_bits": 10.43772262169205,
+        "tail_access": 0.1415209434729565
+      },
+      "6": {
+        "wins": 49,
+        "complete": 0,
+        "top32": 5,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.874845145126805,
+        "access": 0.308288148721921,
+        "tail_bits": 10.404793244428397,
+        "tail_access": 0.13786091907279382
+      },
+      "7": {
+        "wins": 48,
+        "complete": 0,
+        "top32": 5,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.878364273565222,
+        "access": 0.3077717531629228,
+        "tail_bits": 10.42358428130252,
+        "tail_access": 0.13501423342822286
+      },
+      "8": {
+        "wins": 48,
+        "complete": 0,
+        "top32": 5,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 8.877190844858553,
+        "access": 0.3072553576039246,
+        "tail_bits": 10.423681044278617,
+        "tail_access": 0.13420089467263116
+      },
+      "9": {
+        "wins": 48,
+        "complete": 1,
+        "top32": 4,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          8,
+          4,
+          4,
+          4,
+          4,
+          4,
+          0,
+          4
+        ],
+        "bits": 9.449831934699954,
+        "access": 0.2664601084430674,
+        "tail_bits": 10.955328418301562,
+        "tail_access": 0.11834078893859293
+      },
+      "10": {
+        "wins": 50,
+        "complete": 0,
+        "top32": 5,
+        "families": [
+          2,
+          4,
+          4,
+          4,
+          6,
+          4,
+          4,
+          4,
+          4,
+          6,
+          4,
+          4
+        ],
+        "bits": 8.999643245657015,
+        "access": 0.300284017557449,
+        "tail_bits": 10.563011992649693,
+        "tail_access": 0.1305408702724685
+      }
+    },
+    "diagnostics": [
+      {
+        "probe": "fire heat ice cold summer winter warm cool",
+        "margins": [
+          -0.1826618934006084,
+          0.40511902262900634,
+          -0.01968719047837028,
+          -0.10194482437246039
+        ],
+        "partner_contrast": -0.12163201485083067,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "sun day moon night morning evening light darkness",
+        "margins": [
+          0.028398654921074684,
+          -0.01019162893410345,
+          0.04646672501248798,
+          0.061892322357650714
+        ],
+        "partner_contrast": 0.1083590473701387,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "father boy mother girl man woman son daughter",
+        "margins": [
+          0.04644102186990098,
+          -0.017141341915204826,
+          0.2713027579510603,
+          0.03874673792668598
+        ],
+        "partner_contrast": 0.3100494958777463,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "bird air fish water wings sea sky ocean",
+        "margins": [
+          -0.07986926231555527,
+          0.007292429031757128,
+          0.060525870030176065,
+          -0.05593999025869273
+        ],
+        "partner_contrast": 0.004585879771483337,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "eyes sight ears sound see hear light music",
+        "margins": [
+          0.027889500873664312,
+          0.3205175394417993,
+          0.03752744118737243,
+          0.3636584460582044
+        ],
+        "partner_contrast": 0.40118588724557686,
+        "signal_wins": 8,
+        "ties": 0
+      },
+      {
+        "probe": "young beginning old end youth age first last",
+        "margins": [
+          -0.20299462761274345,
+          0.23861470931537018,
+          -0.10997293387632369,
+          0.13365085980869068
+        ],
+        "partner_contrast": 0.02367792593236699,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "mountain high river low hill stream above below",
+        "margins": [
+          0.011543040075893646,
+          -0.21080932719269505,
+          -0.12684768129474341,
+          0.07624013560359097
+        ],
+        "partner_contrast": -0.050607545691152445,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "joy smile sorrow tears glad sad laugh cry",
+        "margins": [
+          0.17352438513525004,
+          -0.008438733063571846,
+          -0.08339557710405332,
+          -0.06725096091058563
+        ],
+        "partner_contrast": -0.15064653801463895,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "city streets country fields houses grass road earth",
+        "margins": [
+          0.5029808876910639,
+          0.24780603769174284,
+          0.11391499423150422,
+          0.12606772165646135
+        ],
+        "partner_contrast": 0.23998271588796558,
+        "signal_wins": 8,
+        "ties": 0
+      },
+      {
+        "probe": "war death peace life battle love grave birth",
+        "margins": [
+          0.1616465781695446,
+          -0.044641446075404635,
+          -0.09421492720218269,
+          0.27908556037184495
+        ],
+        "partner_contrast": 0.18487063316966226,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "north snow south sun winter summer cold heat",
+        "margins": [
+          0.025190401171767213,
+          0.10394587569377337,
+          -0.11159327290962412,
+          -0.12034055629847763
+        ],
+        "partner_contrast": -0.23193382920810174,
+        "signal_wins": 0,
+        "ties": 0
+      },
+      {
+        "probe": "body flesh soul spirit hands mind earth heaven",
+        "margins": [
+          0.009921380162747406,
+          -0.14415494462973294,
+          -0.025959352394413035,
+          0.08424215798446845
+        ],
+        "partner_contrast": 0.058282805590055414,
+        "signal_wins": 4,
+        "ties": 0
+      }
+    ]
+  },
+  "grounded": {
+    "n": 3873,
+    "tail": 2459,
+    "results": {
+      "0": {
+        "wins": 47,
+        "complete": 0,
+        "top32": 8,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.076919164767336,
+        "access": 0.2878905241414924,
+        "tail_bits": 10.649332459319165,
+        "tail_access": 0.11305408702724686
+      },
+      "1": {
+        "wins": 47,
+        "complete": 0,
+        "top32": 6,
+        "families": [
+          4,
+          3,
+          4,
+          4,
+          6,
+          4,
+          4,
+          3,
+          4,
+          3,
+          4,
+          4
+        ],
+        "bits": 9.090306682251267,
+        "access": 0.2871159308029951,
+        "tail_bits": 10.673589284877517,
+        "tail_access": 0.11508743391622611
+      },
+      "2": {
+        "wins": 48,
+        "complete": 0,
+        "top32": 9,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.062065379289166,
+        "access": 0.29202168861347794,
+        "tail_bits": 10.644617571515049,
+        "tail_access": 0.11630744204961366
+      },
+      "3": {
+        "wins": 49,
+        "complete": 0,
+        "top32": 9,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.048980240919391,
+        "access": 0.2925380841724761,
+        "tail_bits": 10.629908438311352,
+        "tail_access": 0.11712078080520537
+      },
+      "4": {
+        "wins": 49,
+        "complete": 0,
+        "top32": 9,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.058703576789762,
+        "access": 0.2909888974954815,
+        "tail_bits": 10.644139804452728,
+        "tail_access": 0.11468076453843025
+      },
+      "5": {
+        "wins": 47,
+        "complete": 0,
+        "top32": 9,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.101397029665062,
+        "access": 0.28969790859798605,
+        "tail_bits": 10.662693154951658,
+        "tail_access": 0.12078080520536803
+      },
+      "6": {
+        "wins": 50,
+        "complete": 0,
+        "top32": 9,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.048533346679168,
+        "access": 0.29202168861347794,
+        "tail_bits": 10.630265521060341,
+        "tail_access": 0.11712078080520537
+      },
+      "7": {
+        "wins": 51,
+        "complete": 0,
+        "top32": 9,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.057449795578385,
+        "access": 0.29202168861347794,
+        "tail_bits": 10.646078201866077,
+        "tail_access": 0.11630744204961366
+      },
+      "8": {
+        "wins": 49,
+        "complete": 0,
+        "top32": 8,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          5,
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.058308499053744,
+        "access": 0.2933126775109734,
+        "tail_bits": 10.650225163372477,
+        "tail_access": 0.11793411956079707
+      },
+      "9": {
+        "wins": 50,
+        "complete": 1,
+        "top32": 7,
+        "families": [
+          6,
+          4,
+          4,
+          0,
+          4,
+          4,
+          4,
+          4,
+          8,
+          4,
+          4,
+          4
+        ],
+        "bits": 9.61965740806223,
+        "access": 0.25432481280660985,
+        "tail_bits": 11.188077776271523,
+        "tail_access": 0.10126067507116714
+      },
+      "10": {
+        "wins": 56,
+        "complete": 0,
+        "top32": 9,
+        "families": [
+          5,
+          4,
+          4,
+          4,
+          5,
+          4,
+          6,
+          4,
+          6,
+          6,
+          4,
+          4
+        ],
+        "bits": 9.178442969631904,
+        "access": 0.286857733023496,
+        "tail_bits": 10.782578076199691,
+        "tail_access": 0.11549410329402196
+      }
+    },
+    "diagnostics": [
+      {
+        "probe": "fire heat ice cold summer winter warm cool",
+        "margins": [
+          0.08404214782716013,
+          0.43304529646071344,
+          0.11159133883145027,
+          0.1540346345784297
+        ],
+        "partner_contrast": 0.26562597340988,
+        "signal_wins": 8,
+        "ties": 0
+      },
+      {
+        "probe": "sun day moon night morning evening light darkness",
+        "margins": [
+          0.16989574693504494,
+          -0.15264000442732129,
+          -0.027913663387196752,
+          0.07907502758081315
+        ],
+        "partner_contrast": 0.0511613641936164,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "father boy mother girl man woman son daughter",
+        "margins": [
+          0.035501759869406645,
+          -0.01854917634544877,
+          0.001317138309683663,
+          0.1651145620853306
+        ],
+        "partner_contrast": 0.16643170039501426,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "bird air fish water wings sea sky ocean",
+        "margins": [
+          -0.07626200674172576,
+          -0.040150554564464105,
+          0.3120490047628479,
+          -0.15673781292037056
+        ],
+        "partner_contrast": 0.15531119184247735,
+        "signal_wins": 0,
+        "ties": 0
+      },
+      {
+        "probe": "eyes sight ears sound see hear light music",
+        "margins": [
+          -0.009253115680719333,
+          0.327323867426834,
+          0.02754804302249185,
+          0.3517667431509403
+        ],
+        "partner_contrast": 0.3793147861734322,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "young beginning old end youth age first last",
+        "margins": [
+          -0.1744091877262372,
+          0.28877474163157235,
+          -0.06393617661933615,
+          0.12966663183245808
+        ],
+        "partner_contrast": 0.06573045521312193,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "mountain high river low hill stream above below",
+        "margins": [
+          0.7632355559615399,
+          0.4454139877727587,
+          -0.11731542859837114,
+          0.1229462953759074
+        ],
+        "partner_contrast": 0.005630866777536256,
+        "signal_wins": 8,
+        "ties": 0
+      },
+      {
+        "probe": "joy smile sorrow tears glad sad laugh cry",
+        "margins": [
+          0.07444385755579706,
+          -0.09758594743178788,
+          -0.0006587573535100227,
+          0.018655791607894816
+        ],
+        "partner_contrast": 0.017997034254384793,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "city streets country fields houses grass road earth",
+        "margins": [
+          0.545317314130192,
+          0.11236851685354231,
+          0.10635896075341557,
+          0.1054537350053705
+        ],
+        "partner_contrast": 0.21181269575878608,
+        "signal_wins": 8,
+        "ties": 0
+      },
+      {
+        "probe": "war death peace life battle love grave birth",
+        "margins": [
+          0.2034208486481608,
+          -0.06805537901726824,
+          -0.046634699130319146,
+          0.2659099687931914
+        ],
+        "partner_contrast": 0.21927526966287225,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "north snow south sun winter summer cold heat",
+        "margins": [
+          -0.025925632269296117,
+          0.09338860250925685,
+          0.502471315780304,
+          0.07105161966273213
+        ],
+        "partner_contrast": 0.5735229354430361,
+        "signal_wins": 4,
+        "ties": 0
+      },
+      {
+        "probe": "body flesh soul spirit hands mind earth heaven",
+        "margins": [
+          -0.05182235737135907,
+          -0.1938818681998958,
+          -0.03806797832486905,
+          0.024321430592270394
+        ],
+        "partner_contrast": -0.013746547732598657,
+        "signal_wins": 8,
+        "ties": 0
+      }
+    ]
+  }
+}

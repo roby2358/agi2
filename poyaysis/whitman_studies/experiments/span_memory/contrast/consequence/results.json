@@ -1,0 +1,538 @@
+{
+  "balanced": {
+    "adjacent": {
+      "active_mass": 0.0,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            505,
+            519
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 90,
+          "top1": 0
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            507,
+            517
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 86,
+          "top1": 1
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            505,
+            519
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 78,
+          "top1": 2
+        }
+      }
+    },
+    "uniform": {
+      "active_mass": 0.20000000000000004,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            516,
+            508
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 780,
+          "top1": 15
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            513,
+            511
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 602,
+          "top1": 31
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            497,
+            527
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 442,
+          "top1": 28
+        }
+      }
+    },
+    "selective": {
+      "active_mass": 0.19460849859028892,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            507,
+            517
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 701,
+          "top1": 23
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            513,
+            511
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 535,
+          "top1": 25
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            514,
+            510
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 389,
+          "top1": 24
+        }
+      }
+    },
+    "frame": {
+      "active_mass": 0.03846153846153845,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            509,
+            515
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 135,
+          "top1": 1
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            513,
+            511
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 136,
+          "top1": 1
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            507,
+            517
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 103,
+          "top1": 2
+        }
+      }
+    },
+    "variation": {
+      "active_mass": 0.5,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            523,
+            501
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 1840,
+          "top1": 712
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            521,
+            503
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 1733,
+          "top1": 629
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            516,
+            508
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 1471,
+          "top1": 491
+        }
+      }
+    },
+    "distinction": {
+      "active_mass": 1.0,
+      "delays": {
+        "0": {
+          "correct": 2047,
+          "by_world": [
+            1023,
+            1024
+          ],
+          "reversal": 1023,
+          "complete": 255,
+          "top32": 2048,
+          "top1": 2001
+        },
+        "4": {
+          "correct": 2042,
+          "by_world": [
+            1019,
+            1023
+          ],
+          "reversal": 1018,
+          "complete": 251,
+          "top32": 2048,
+          "top1": 1963
+        },
+        "16": {
+          "correct": 2040,
+          "by_world": [
+            1017,
+            1023
+          ],
+          "reversal": 1016,
+          "complete": 248,
+          "top32": 2036,
+          "top1": 1848
+        }
+      }
+    },
+    "both": {
+      "active_mass": 0.5192307692307693,
+      "delays": {
+        "0": {
+          "correct": 2035,
+          "by_world": [
+            1019,
+            1016
+          ],
+          "reversal": 1011,
+          "complete": 244,
+          "top32": 2017,
+          "top1": 1116
+        },
+        "4": {
+          "correct": 1998,
+          "by_world": [
+            997,
+            1001
+          ],
+          "reversal": 974,
+          "complete": 226,
+          "top32": 1960,
+          "top1": 993
+        },
+        "16": {
+          "correct": 1971,
+          "by_world": [
+            984,
+            987
+          ],
+          "reversal": 947,
+          "complete": 206,
+          "top32": 1717,
+          "top1": 712
+        }
+      }
+    }
+  },
+  "shuffled": {
+    "adjacent": {
+      "active_mass": 0.0,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            505,
+            519
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 90,
+          "top1": 0
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            507,
+            517
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 86,
+          "top1": 1
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            505,
+            519
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 78,
+          "top1": 2
+        }
+      }
+    },
+    "uniform": {
+      "active_mass": 0.20000000000000004,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            516,
+            508
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 780,
+          "top1": 15
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            513,
+            511
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 602,
+          "top1": 31
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            497,
+            527
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 442,
+          "top1": 28
+        }
+      }
+    },
+    "selective": {
+      "active_mass": 0.19460849859028892,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            507,
+            517
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 701,
+          "top1": 23
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            513,
+            511
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 535,
+          "top1": 25
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            514,
+            510
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 389,
+          "top1": 24
+        }
+      }
+    },
+    "frame": {
+      "active_mass": 0.03846153846153845,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            509,
+            515
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 135,
+          "top1": 1
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            513,
+            511
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 136,
+          "top1": 1
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            507,
+            517
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 103,
+          "top1": 2
+        }
+      }
+    },
+    "variation": {
+      "active_mass": 0.5,
+      "delays": {
+        "0": {
+          "correct": 1024,
+          "by_world": [
+            523,
+            501
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 1840,
+          "top1": 712
+        },
+        "4": {
+          "correct": 1024,
+          "by_world": [
+            521,
+            503
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 1733,
+          "top1": 629
+        },
+        "16": {
+          "correct": 1024,
+          "by_world": [
+            516,
+            508
+          ],
+          "reversal": 0,
+          "complete": 0,
+          "top32": 1471,
+          "top1": 491
+        }
+      }
+    },
+    "distinction": {
+      "active_mass": 0.4517578125000001,
+      "delays": {
+        "0": {
+          "correct": 1021,
+          "by_world": [
+            532,
+            489
+          ],
+          "reversal": 238,
+          "complete": 20,
+          "top32": 1306,
+          "top1": 666
+        },
+        "4": {
+          "correct": 1018,
+          "by_world": [
+            527,
+            491
+          ],
+          "reversal": 221,
+          "complete": 16,
+          "top32": 1245,
+          "top1": 628
+        },
+        "16": {
+          "correct": 1018,
+          "by_world": [
+            519,
+            499
+          ],
+          "reversal": 216,
+          "complete": 15,
+          "top32": 1136,
+          "top1": 537
+        }
+      }
+    },
+    "both": {
+      "active_mass": 0.24510967548076923,
+      "delays": {
+        "0": {
+          "correct": 1009,
+          "by_world": [
+            523,
+            486
+          ],
+          "reversal": 198,
+          "complete": 12,
+          "top32": 996,
+          "top1": 255
+        },
+        "4": {
+          "correct": 1010,
+          "by_world": [
+            509,
+            501
+          ],
+          "reversal": 175,
+          "complete": 9,
+          "top32": 884,
+          "top1": 236
+        },
+        "16": {
+          "correct": 1017,
+          "by_world": [
+            517,
+            500
+          ],
+          "reversal": 167,
+          "complete": 10,
+          "top32": 720,
+          "top1": 174
+        }
+      }
+    }
+  }
+}

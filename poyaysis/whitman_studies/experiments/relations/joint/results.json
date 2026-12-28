@@ -1,0 +1,218 @@
+{
+  "verse": {
+    "description_scene": {
+      "n": 0
+    },
+    "noun_description": {
+      "n": 49,
+      "joint": 0.46938775510204084,
+      "endpoints": 0.8775510204081632,
+      "counts": 0.3469387755102041
+    },
+    "noun_action": {
+      "n": 0
+    },
+    "associations": {
+      "n": 0
+    },
+    "ranks": {},
+    "flight": [
+      "the chant",
+      "the male",
+      "ample and",
+      "joy the",
+      "all their"
+    ],
+    "darkness": [
+      "open air",
+      "midst of",
+      "middle and",
+      "sun the",
+      "fields and"
+    ],
+    "sea": [
+      "any time",
+      "stars and",
+      "city stands",
+      "shore to",
+      "or small"
+    ],
+    "ship": [
+      "the joy",
+      "tender and",
+      "star o",
+      "shores and",
+      "captain my"
+    ],
+    "music": [
+      "average man",
+      "the song",
+      "the shape",
+      "the mother",
+      "the cause"
+    ],
+    "winter": [
+      "voice o",
+      "group of",
+      "place where",
+      "long while",
+      "place the"
+    ],
+    "blocks": [
+      [
+        65139,
+        24803
+      ],
+      [
+        24999,
+        9369
+      ]
+    ]
+  },
+  "combined": {
+    "role": {
+      "n": 4718,
+      "joint": 1.0
+    },
+    "description_scene": {
+      "n": 3192,
+      "joint": 0.9953007518796992
+    },
+    "action_scene": {
+      "n": 1375,
+      "joint": 0.9992727272727273
+    },
+    "noun_description": {
+      "n": 9810,
+      "joint": 0.9951070336391438,
+      "endpoints": 1.0,
+      "counts": 0.9961264016309888
+    },
+    "noun_action": {
+      "n": 9084,
+      "joint": 1.0,
+      "endpoints": 1.0,
+      "counts": 1.0
+    },
+    "associations": {
+      "n": 65,
+      "joint": 0.8153846153846154,
+      "endpoints": 0.9384615384615385,
+      "counts": 0.7692307692307693
+    },
+    "ranks": {
+      "flight bird flew": {
+        "joint": 2362,
+        "endpoints": 260,
+        "counts": 650
+      },
+      "darkness night came": {
+        "joint": 1677,
+        "endpoints": 194,
+        "counts": 663
+      },
+      "sorrow child cried": {
+        "joint": 2759,
+        "endpoints": 2235,
+        "counts": 1605
+      },
+      "heat fire burned": {
+        "joint": 1171,
+        "endpoints": 593,
+        "counts": 869
+      },
+      "light sun shone": {
+        "joint": 31,
+        "endpoints": 9,
+        "counts": 481
+      },
+      "peace battle ended": {
+        "joint": 1344,
+        "endpoints": 57,
+        "counts": 1907
+      },
+      "joy girl laughed": {
+        "joint": 2064,
+        "endpoints": 2563,
+        "counts": 1043
+      },
+      "winter snow fell": {
+        "joint": 148,
+        "endpoints": 148,
+        "counts": 502
+      },
+      "war battle began": {
+        "joint": 4,
+        "endpoints": 3,
+        "counts": 503
+      },
+      "music voice rose": {
+        "joint": 6,
+        "endpoints": 10,
+        "counts": 465
+      },
+      "water whale swam": {
+        "joint": 1096,
+        "endpoints": 1313,
+        "counts": 759
+      },
+      "love mother smiled": {
+        "joint": 2145,
+        "endpoints": 855,
+        "counts": 1585
+      }
+    },
+    "flight": [
+      "the chant",
+      "the falling",
+      "the fruits",
+      "the idea",
+      "the poems"
+    ],
+    "darkness": [
+      "open air",
+      "midst of",
+      "cool night",
+      "edge of",
+      "great village"
+    ],
+    "sea": [
+      "ocean was",
+      "river was",
+      "lake was",
+      "stream was",
+      "bay was"
+    ],
+    "ship": [
+      "boat was",
+      "vessel was",
+      "boat and",
+      "vessel and",
+      "great boat"
+    ],
+    "music": [
+      "song was",
+      "voice was",
+      "voice and",
+      "song and",
+      "song faded"
+    ],
+    "winter": [
+      "sudden thunder",
+      "gray autumn",
+      "wild wind",
+      "sunny summer",
+      "long autumn"
+    ],
+    "blocks": [
+      [
+        107698,
+        56520
+      ],
+      [
+        56692,
+        35190
+      ]
+    ]
+  }
+}

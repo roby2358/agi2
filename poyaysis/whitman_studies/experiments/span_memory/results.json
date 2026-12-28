@@ -1,0 +1,1650 @@
+{
+  "verse": {
+    "literal0": {
+      "adjacent": {
+        "wins": 95,
+        "complete": 11,
+        "families": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7,
+          8
+        ]
+      },
+      "uniform": {
+        "wins": 88,
+        "complete": 10,
+        "families": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          4,
+          8,
+          8,
+          4,
+          8
+        ]
+      },
+      "selective": {
+        "wins": 78,
+        "complete": 5,
+        "families": [
+          8,
+          5,
+          8,
+          8,
+          8,
+          6,
+          8,
+          5,
+          7,
+          4,
+          4,
+          7
+        ]
+      }
+    },
+    "analogy0": {
+      "adjacent": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          3,
+          5,
+          4,
+          4,
+          4,
+          7,
+          4,
+          3,
+          2
+        ]
+      },
+      "uniform": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          3,
+          5,
+          4,
+          3,
+          4,
+          7,
+          5,
+          3,
+          3
+        ]
+      },
+      "selective": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          3,
+          4
+        ]
+      },
+      "out_baseline": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          3,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 51,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          6,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          3,
+          4,
+          4,
+          4,
+          6,
+          4,
+          4,
+          5,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    "literal1": {
+      "adjacent": {
+        "wins": 43,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          0,
+          4,
+          4,
+          3
+        ]
+      },
+      "uniform": {
+        "wins": 80,
+        "complete": 5,
+        "families": [
+          8,
+          7,
+          8,
+          7,
+          7,
+          8,
+          8,
+          4,
+          7,
+          4,
+          4,
+          8
+        ]
+      },
+      "selective": {
+        "wins": 64,
+        "complete": 2,
+        "families": [
+          8,
+          4,
+          8,
+          4,
+          4,
+          7,
+          5,
+          4,
+          5,
+          6,
+          4,
+          5
+        ]
+      }
+    },
+    "analogy1": {
+      "adjacent": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          5,
+          4,
+          3,
+          4,
+          4,
+          3
+        ]
+      },
+      "uniform": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          3,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          6,
+          3,
+          4,
+          3
+        ]
+      },
+      "selective": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          6,
+          4,
+          4,
+          3
+        ]
+      },
+      "out_baseline": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 46,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 45,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    "literal3": {
+      "adjacent": {
+        "wins": 45,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          1,
+          4,
+          4,
+          3
+        ]
+      },
+      "uniform": {
+        "wins": 64,
+        "complete": 0,
+        "families": [
+          6,
+          7,
+          6,
+          4,
+          5,
+          4,
+          6,
+          6,
+          6,
+          4,
+          5,
+          5
+        ]
+      },
+      "selective": {
+        "wins": 52,
+        "complete": 0,
+        "families": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6
+        ]
+      }
+    },
+    "analogy3": {
+      "adjacent": {
+        "wins": 45,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      "uniform": {
+        "wins": 50,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      "selective": {
+        "wins": 53,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          6,
+          5,
+          5,
+          4,
+          5,
+          3,
+          4,
+          5,
+          4,
+          4
+        ]
+      },
+      "out_baseline": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "literal5": {
+      "adjacent": {
+        "wins": 46,
+        "complete": 0,
+        "families": [
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          1,
+          4,
+          4,
+          5
+        ]
+      },
+      "uniform": {
+        "wins": 64,
+        "complete": 0,
+        "families": [
+          6,
+          6,
+          6,
+          5,
+          6,
+          4,
+          6,
+          6,
+          6,
+          4,
+          4,
+          5
+        ]
+      },
+      "selective": {
+        "wins": 60,
+        "complete": 1,
+        "families": [
+          7,
+          5,
+          5,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          4,
+          4,
+          8
+        ]
+      }
+    },
+    "analogy5": {
+      "adjacent": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          3,
+          4,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      "uniform": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4
+        ]
+      },
+      "selective": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          3,
+          4,
+          4,
+          4,
+          3,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_baseline": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          3,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4
+        ]
+      }
+    },
+    "verse": {
+      "n": 3873,
+      "metrics": {
+        "baseline": {
+          "bits": 8.893379139075833,
+          "top32": 0.3013168086754454,
+          "top1": 0.021172217918925897
+        },
+        "adjacent": {
+          "bits": 8.890451714352626,
+          "top32": 0.31216111541440744,
+          "top1": 0.021172217918925897
+        },
+        "uniform": {
+          "bits": 8.89360012118913,
+          "top32": 0.31216111541440744,
+          "top1": 0.021946811257423187
+        },
+        "selective": {
+          "bits": 8.905215100611544,
+          "top32": 0.3085463465014201,
+          "top1": 0.022721404595920477
+        }
+      }
+    },
+    "feelings": {
+      "n": 192,
+      "mean": [
+        0.055780037855847175,
+        0.05430392583910019,
+        0.05543643592602954,
+        0.09691101267302181,
+        0.7375685877060015
+      ],
+      "happy_field": [
+        0.028019649946303148,
+        0.03318244666629135,
+        0.031070249126834266,
+        0.04646588205263521,
+        0.861261772207936
+      ]
+    }
+  },
+  "combined": {
+    "literal0": {
+      "adjacent": {
+        "wins": 95,
+        "complete": 11,
+        "families": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7,
+          8
+        ]
+      },
+      "uniform": {
+        "wins": 85,
+        "complete": 8,
+        "families": [
+          8,
+          8,
+          6,
+          7,
+          8,
+          8,
+          8,
+          4,
+          8,
+          8,
+          4,
+          8
+        ]
+      },
+      "selective": {
+        "wins": 74,
+        "complete": 3,
+        "families": [
+          7,
+          6,
+          5,
+          5,
+          8,
+          6,
+          8,
+          6,
+          8,
+          4,
+          4,
+          7
+        ]
+      }
+    },
+    "analogy0": {
+      "adjacent": {
+        "wins": 55,
+        "complete": 1,
+        "families": [
+          7,
+          2,
+          6,
+          4,
+          5,
+          4,
+          4,
+          4,
+          8,
+          4,
+          5,
+          2
+        ]
+      },
+      "uniform": {
+        "wins": 51,
+        "complete": 0,
+        "families": [
+          6,
+          3,
+          5,
+          3,
+          4,
+          4,
+          4,
+          4,
+          6,
+          4,
+          5,
+          3
+        ]
+      },
+      "selective": {
+        "wins": 54,
+        "complete": 0,
+        "families": [
+          7,
+          4,
+          5,
+          4,
+          3,
+          4,
+          3,
+          3,
+          7,
+          5,
+          5,
+          4
+        ]
+      },
+      "out_baseline": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "literal1": {
+      "adjacent": {
+        "wins": 46,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          4,
+          4
+        ]
+      },
+      "uniform": {
+        "wins": 77,
+        "complete": 3,
+        "families": [
+          7,
+          8,
+          4,
+          4,
+          7,
+          6,
+          7,
+          8,
+          7,
+          6,
+          5,
+          8
+        ]
+      },
+      "selective": {
+        "wins": 62,
+        "complete": 0,
+        "families": [
+          5,
+          7,
+          5,
+          4,
+          7,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4
+        ]
+      }
+    },
+    "analogy1": {
+      "adjacent": {
+        "wins": 45,
+        "complete": 0,
+        "families": [
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          1
+        ]
+      },
+      "uniform": {
+        "wins": 51,
+        "complete": 0,
+        "families": [
+          6,
+          4,
+          5,
+          4,
+          4,
+          5,
+          4,
+          4,
+          5,
+          4,
+          4,
+          2
+        ]
+      },
+      "selective": {
+        "wins": 52,
+        "complete": 0,
+        "families": [
+          5,
+          4,
+          5,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          5,
+          5,
+          3
+        ]
+      },
+      "out_baseline": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          5,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 51,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          5,
+          6,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 50,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "literal3": {
+      "adjacent": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          2,
+          4,
+          4,
+          5
+        ]
+      },
+      "uniform": {
+        "wins": 60,
+        "complete": 0,
+        "families": [
+          5,
+          7,
+          4,
+          4,
+          5,
+          4,
+          6,
+          5,
+          6,
+          4,
+          4,
+          6
+        ]
+      },
+      "selective": {
+        "wins": 54,
+        "complete": 0,
+        "families": [
+          6,
+          6,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      }
+    },
+    "analogy3": {
+      "adjacent": {
+        "wins": 44,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          5,
+          2,
+          5,
+          4,
+          4,
+          4,
+          3,
+          4,
+          1
+        ]
+      },
+      "uniform": {
+        "wins": 50,
+        "complete": 0,
+        "families": [
+          5,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "selective": {
+        "wins": 50,
+        "complete": 0,
+        "families": [
+          5,
+          4,
+          4,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      "out_baseline": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "literal5": {
+      "adjacent": {
+        "wins": 44,
+        "complete": 0,
+        "families": [
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          3,
+          4
+        ]
+      },
+      "uniform": {
+        "wins": 60,
+        "complete": 0,
+        "families": [
+          5,
+          5,
+          4,
+          4,
+          6,
+          4,
+          6,
+          5,
+          7,
+          4,
+          4,
+          6
+        ]
+      },
+      "selective": {
+        "wins": 61,
+        "complete": 1,
+        "families": [
+          5,
+          5,
+          8,
+          4,
+          4,
+          4,
+          5,
+          7,
+          5,
+          4,
+          4,
+          6
+        ]
+      }
+    },
+    "analogy5": {
+      "adjacent": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          5,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "uniform": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      "selective": {
+        "wins": 49,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_baseline": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_adjacent": {
+        "wins": 46,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_uniform": {
+        "wins": 47,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "out_selective": {
+        "wins": 48,
+        "complete": 0,
+        "families": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "verse": {
+      "n": 3873,
+      "metrics": {
+        "baseline": {
+          "bits": 9.076919164767336,
+          "top32": 0.2878905241414924,
+          "top1": 0.016524657887942162
+        },
+        "adjacent": {
+          "bits": 9.067094331094868,
+          "top32": 0.29434546862896976,
+          "top1": 0.017557449005938548
+        },
+        "uniform": {
+          "bits": 9.07580406617886,
+          "top32": 0.2935708752904725,
+          "top1": 0.018073844564936742
+        },
+        "selective": {
+          "bits": 9.09819366606732,
+          "top32": 0.294861864187968,
+          "top1": 0.017815646785437646
+        }
+      }
+    },
+    "scene0": {
+      "adjacent": {
+        "role": {
+          "n": 4714,
+          "accuracy": 0.021637675010606705
+        },
+        "description_scene": {
+          "n": 3201,
+          "accuracy": 0.9987503905029679
+        },
+        "action_scene": {
+          "n": 1386,
+          "accuracy": 1.0
+        }
+      },
+      "uniform": {
+        "role": {
+          "n": 4714,
+          "accuracy": 0.021637675010606705
+        },
+        "description_scene": {
+          "n": 3201,
+          "accuracy": 0.9987503905029679
+        },
+        "action_scene": {
+          "n": 1386,
+          "accuracy": 1.0
+        }
+      },
+      "selective": {
+        "role": {
+          "n": 4714,
+          "accuracy": 0.021637675010606705
+        },
+        "description_scene": {
+          "n": 3201,
+          "accuracy": 0.9987503905029679
+        },
+        "action_scene": {
+          "n": 1386,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "scene3": {
+      "adjacent": {
+        "role": {
+          "n": 4714,
+          "accuracy": 0.02588035638523547
+        },
+        "description_scene": {
+          "n": 3201,
+          "accuracy": 1.0
+        },
+        "action_scene": {
+          "n": 1386,
+          "accuracy": 1.0
+        }
+      },
+      "uniform": {
+        "role": {
+          "n": 4714,
+          "accuracy": 0.0171828595672465
+        },
+        "description_scene": {
+          "n": 3201,
+          "accuracy": 0.9912527335207748
+        },
+        "action_scene": {
+          "n": 1386,
+          "accuracy": 1.0
+        }
+      },
+      "selective": {
+        "role": {
+          "n": 4714,
+          "accuracy": 0.0659736953754773
+        },
+        "description_scene": {
+          "n": 3201,
+          "accuracy": 0.999687597625742
+        },
+        "action_scene": {
+          "n": 1386,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "feelings": {
+      "n": 192,
+      "mean": [
+        0.0037138330301167595,
+        0.409591396991923,
+        0.030808144685585973,
+        0.34460301049232317,
+        0.2112836148000511
+      ],
+      "happy_field": [
+        0.004837010599733297,
+        0.4393756076112293,
+        0.11606204963345126,
+        0.0765723779721415,
+        0.36315295418344457
+      ]
+    }
+  }
+}

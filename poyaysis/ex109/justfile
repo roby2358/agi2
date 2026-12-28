@@ -1,6 +1,6 @@
 export OPENBLAS_NUM_THREADS := "1"
 export OMP_NUM_THREADS := "1"
-whitman := justfile_directory() / "../../../whitman"
+whitman := justfile_directory() / "../whitman_studies"
 export PYTHONPATH := justfile_directory() / ".." + ":" + whitman
 corpus := "../../samples/whitman.txt"
 

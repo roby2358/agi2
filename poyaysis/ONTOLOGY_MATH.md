@@ -624,7 +624,7 @@ separate measurements.
 Sources: [ex14](ex14/NOTES.md), [ex23](ex23/NOTES.md),
 [ex59](ex59/NOTES.md), [ex65](ex65/NOTES.md), [ex90](ex90/NOTES.md),
 [Relationships Before Representations](ex106/relationships-before-representations.md),
-[joint space](../../whitman/experiments/relations/joint/NOTES.md).
+[joint space](whitman_studies/experiments/relations/joint/NOTES.md).
 
 ## 8. Memory, reasoning and emission
 
@@ -724,7 +724,7 @@ Sources: [ex09](ex09/NOTES.md), [ex16](ex16/NOTES.md),
 [ex48](ex48/NOTES.md), [ex106q](ex106/ex106q/NOTES.md),
 [ex107](ex107/NOTES.md), [ex108](ex108/NOTES.md),
 [fuzzy solver](../docs/fuzzy_solver.md),
-[span memory](../../whitman/experiments/span_memory/NOTES.md).
+[span memory](whitman_studies/experiments/span_memory/NOTES.md).
 
 ## 9. Discrepancy and evidence
 
@@ -794,7 +794,7 @@ That is a witness to non-identifiability under D8.
 
 ### I2 · A distinction that reverses a decision
 
-**M.** The [balanced Whitman test](../../whitman/experiments/span_memory/contrast/consequence/NOTES.md)
+**M.** The [balanced Whitman test](whitman_studies/experiments/span_memory/contrast/consequence/NOTES.md)
 uses the same demonstrations and query in two worlds. In one, the
 first slot predicts the event. In the other, the second slot does.
 Each value of each slot occurs six times in 48 construction examples.
@@ -813,13 +813,13 @@ outcomes with four prior observations. Its total variation shift is
 0.30. Three observations of each outcome leave the shift at zero.
 The equally variable slots therefore get different write weights.
 The reader reversed correctly in 1,023 of 1,024 comparisons. This
-measures recovery before decoding. On [less controlled sentences](../../whitman/experiments/span_memory/contrast/NOTES.md)
+measures recovery before decoding. On [less controlled sentences](whitman_studies/experiments/span_memory/contrast/NOTES.md)
 shuffling outcomes improved literal recall. Strong retrieval alone
 does not identify the mechanism responsible.
 
 ### I3 · A relationship becomes an address
 
-**M.** In the [joint space](../../whitman/experiments/relations/joint/NOTES.md)
+**M.** In the [joint space](whitman_studies/experiments/relations/joint/NOTES.md)
 a vocabulary of 2,048 words and 3,072 pairs supplies addresses to
 one score matrix. The factors retained the distinction between
 descriptions and actions on the eligible synthetic comparisons.
