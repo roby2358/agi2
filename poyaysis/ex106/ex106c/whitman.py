@@ -50,16 +50,16 @@ def longest_run(answer, verse):
     return 0
 
 
-def inspect_width(e, w, terms, verse):
+def inspect_width(e, w, terms, verse, probes, prompts):
     heads = scores(e, w)
     ids = {word: i for i, word in enumerate(terms)}
     unit = e / np.linalg.norm(e, axis=1, keepdims=True).clip(1e-12)
     near = {
         word: terms[np.argsort(-(unit @ unit[ids[word]]))[1:9]].tolist()
-        for word in ("sea", "ocean", "america", "grass", "soul", "soldier", "the")
+        for word in probes
     }
     samples = {}
-    for line in (ROOT / "example.txt").read_text().splitlines():
+    for line in prompts:
         prompt = [ids[word] for word in line.split()]
         cases = {}
         for label, group in [("next", heads[:1]), ("all", heads)]:
@@ -97,7 +97,14 @@ def main():
         e, w = shared(m, width)
         model[f"e{width}"] = e
         model[f"w{width}"] = w
-        report["widths"][width] = inspect_width(e, w, np.array(terms), verse)
+        report["widths"][width] = inspect_width(
+            e,
+            w,
+            np.array(terms),
+            verse,
+            ("sea", "ocean", "america", "grass", "soul", "soldier", "the"),
+            (ROOT / "example.txt").read_text().splitlines(),
+        )
         print(
             width,
             report["widths"][width]["samples"]["i remember the sea"]["all"]["text"],

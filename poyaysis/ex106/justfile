@@ -9,3 +9,6 @@ cc-test:
 
 cc-chat:
     uv run --locked python repl.py
+
+notebook:
+    uv run --with marimo --with matplotlib marimo edit plots.py
