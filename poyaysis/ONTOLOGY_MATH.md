@@ -1,0 +1,849 @@
+# Poyaysis · A mathematical ontology of abstraction and meaning
+
+**Which distinctions must a representation preserve so that we can still
+do something with it?** This ontology specifies the objects in that
+question, the relations among them and the conclusions those relations
+license. It covers relational worlds, language streams and the machines
+that process them.
+
+A governor and a manager may correspond. Seven governors can share
+one role. The same role can disappear when we hide two actions. These
+claims concern three different maps. Likewise, a word can receive a
+large attention weight, change a prediction and still have no effect on
+the decision. We need separate names and tests for each claim.
+
+[Scope](#1-scope-and-notation) · [Types](#2-type-system) ·
+[Relations](#3-typed-relations) · [Abstraction](#4-structure-and-abstraction) ·
+[Removal](#5-removal-and-identifiability) · [Meaning](#6-meaning-relevance-and-coherence) ·
+[Compilation](#7-from-observations-to-operators) · [Execution](#8-memory-reasoning-and-emission) ·
+[Evidence](#9-discrepancy-and-evidence) · [Examples](#10-worked-instances) ·
+[Checks](#11-competency-questions)
+
+## 1. Scope and notation
+
+This is a typed mathematical specification. The identifiers name
+concepts independently of any particular program. A class gives a
+membership test. A relation gives a typed assertion between instances.
+An axiom restricts which assertions can hold together. An instance
+witnesses a claim within its declared scope.
+
+| Mark | Force |
+|---|---|
+| **D** | Definition adopted here. Operational definitions require a declared task. |
+| **L** | Consequence of definitions under the stated assumptions. |
+| **M** | Measurement on a named construction or test set. |
+| **P** | Proposed link or interpretation still requiring a test. |
+
+Standard sets, scalars, vectors, matrices, tensors and functions are
+primitive mathematical types. Links to Whitman assume sibling checkouts
+of agi2 and Whitman. The definitions also stand on their own.
+
+**D1 · Scope.** Every semantic claim has a scope consisting of a
+domain, admissible inputs, available evidence, selected operations,
+observables and a criterion of agreement. A comparison also records
+the alternatives and what stays fixed. Changing that scope creates a
+new claim. A missing observation licenses neither affirmation nor denial.
+
+**D2 · Conventions.** Maps compose right to left. State maps use column
+vectors in algebraic examples. Embedding matrices store rows in the
+compiler. A column map $F$ acts on a row as $xF^\top$. A named space
+includes its coordinate convention. Equal dimension alone never
+identifies two spaces. $\Delta(Y)$ denotes distributions on a finite
+set $Y$. All sums over conditionals assume positive support. A partial
+map can be extended by a distinguished undefined value $\bot$.
+
+| Symbol | Type in this document |
+|---|---|
+| $X,Y$ | State spaces, or explicitly named outcome sets |
+| $T_i,S_i$ | Corresponding actions on two spaces |
+| $F,R$ | Representation map and map between levels of abstraction |
+| $C,L$ | Compression and section in a factorization |
+| $E,e_u$ | Embedding table and a row for type $u$ |
+| $N,A,H$ | Counts, target distribution, centered score matrix |
+| $B_h$ | Bilinear score form for head $h$, called $T_h$ in ex107 |
+| $M_t$ | Mutable relation memory after occurrence $t$ |
+| $P,Q$ | Probability laws, except explicitly subscripted query factors |
+| $\mathcal P$ | Declared set of probes |
+
+## 2. Type system
+
+Each row introduces a class. The third column gives its immediate
+supertype or construction. Subtyping is transitive. Specializations
+may overlap unless their definitions conflict. A mathematical object
+can serve more than one role. A matrix, for example, may encode counts
+in one experiment and implement an action in another. Its role must
+be stated in every use.
+
+### Objects and evidence
+
+| ID | Class | Supertype or construction | Identity and membership |
+|---|---|---|---|
+| O01 | Entity | Element of a domain | Identified within a domain. Two entities can share every observed property. |
+| O02 | Type | Class of entities or occurrences | A membership condition, such as a word ID in a frozen vocabulary. |
+| O03 | Occurrence | Event in a stream | Stream ID and position. Equal types can have different occurrences. |
+| O04 | Stream | Ordered sequence of occurrences | Preserves order, multiplicity and boundaries. |
+| O05 | Span | Interval in a stream | Stream and half-open bounds $[i,j)$ with $i<j$. |
+| O06 | Expression | Type of span or structured assembly | An equivalence criterion identifies its realizations. An ordered word pair is one example. |
+| O07 | Corpus | Indexed family of streams | Includes multiplicities, segmentation, encoding and split membership. |
+| O08 | World | Relational structure | A carrier, relation signature and interpretation of each symbol. |
+| O09 | Fact | Ground relation instance | A world, predicate and ordered arguments. Truth is relative to the world. |
+| O10 | Observation | Evidence record | A source, scope, content and status such as asserted, denied or disputed. |
+| O11 | Context | Conditioning information | What is fixed or already known at a specified decision. |
+| O12 | Frame | Family of comparable contexts | An alignment, invariants and permitted variations. |
+| O13 | Slot | Address within a frame | A position or structural role with admissible fillers. |
+| O14 | Binding | Contextual relation instance | Associates a particular slot with a filler, scope and lifetime. |
+| O15 | Distinction | Pair of alternatives | Two different admissible possibilities under a common comparison. |
+| O16 | Grounding | Independent evaluation specification | Anchors, observations or task requirements that constrain interpretation. |
+| O17 | Signature | Family of typed symbols | Each symbol has an arity, argument domains and, for functions, a codomain. |
+| O18 | Claim | Proposition in a scope | A predicate with bound arguments and stated conditions of evaluation. |
+| O19 | Scope | Specification | The domain, evidence, operations, observables and agreement criterion of D1. |
+| O20 | Observable | Map | Reads a state or trajectory into a declared outcome space. |
+| O21 | Anchor | Constraint | A supplied match between representations, with its provenance. |
+| O22 | Vocabulary | Set of addressable types | Includes IDs and their interpretation under one codec. |
+| O23 | Slot value | Filler in a binding | An entity, type, occurrence or structured value admissible for that slot. |
+
+### Structure and maps
+
+| ID | Class | Supertype or construction | Identity and membership |
+|---|---|---|---|
+| S01 | Space | Carrier with declared structure | May be a set, vector space, ordered set or probability simplex. |
+| S02 | State | Element of a state space | Information supplied to an update. Sufficient state depends on the requested future behavior. |
+| S03 | Representation | Encoding with an interpretation | A domain, carrier space, encoding and available readouts. |
+| S04 | Relation | Subset of a typed product | A set of admissible tuples. A weighted relation also supplies a score law. |
+| S05 | Map | Functional relation | One output per input on its declared domain of definition. |
+| S06 | Action | Map on a space | A named update, possibly partial. A nondeterministic transition requires a relation or kernel instead. |
+| S07 | Kernel of a linear map | Subspace | All inputs sent to zero. |
+| S08 | Fiber | Inverse image | All inputs sent to a specified output. |
+| S09 | Equivalence | Binary relation | Reflexive, symmetric and transitive on its carrier. |
+| S10 | Partition | Family of classes | Nonempty, disjoint blocks covering the carrier. |
+| S11 | Quotient | Space of classes | One state for each block of a specified partition. |
+| S12 | Role | Quotient state | A class determined by the selected observations or actions. |
+| S13 | Correspondence | Relation across representations | Candidate alignment, possibly partial, many-to-many or weighted. |
+| S14 | Intertwiner | Map | Satisfies D4 for every selected action pair. |
+| S15 | Self-intertwiner | Intertwiner | Same source and target representation, with the same action family. |
+| S16 | Projection | Endomorphism | Idempotent. An orthogonal projection is additionally self-adjoint in the chosen inner product. |
+| S17 | Semantic abstraction | Intertwiner | Erases at least one admissible distinction and preserves the required ones under D5. |
+| S18 | Removal map | Quotient map | Factors a finer role map through a coarser one as in L3. |
+| S19 | Generator | Action relative to a family | A primitive allowed in compositions generating the specified operations. |
+| S20 | Analogy | Structured correspondence | A proposed transfer with named source, target, paired relations and scope of preservation. |
+| S21 | Stochastic kernel | Map $X\to\Delta(Y)$ | A conditional law for each input. Distinct from S07. |
+| S22 | Isomorphism | Invertible structure map | Both the map and its inverse preserve the declared structure. |
+| S23 | Grounded hypothesis | Claim with evidence | A proposed fact or map with support, objections and unresolved requirements. |
+| S24 | Symmetry | Self-intertwiner | An invertible map preserving the action family in both directions. |
+| S25 | Operational meaning | Equivalence class | All prefixes indistinguishable by the probes of D9. |
+| S26 | Consequential distinction | Distinction | Two supported alternatives with different consequence laws in a fixed context. |
+| S27 | Coherent construction | Stream with an interpretation path | At least one admissible path survives under D12. |
+| S28 | Generating set | Family of actions | Sufficient for construction under the specified composition language and budget, D6. |
+| S29 | Grammar category | Type | Atomic or recursively constructed argument and result types. |
+| S30 | Combinator | Partial operation | A rule over typed inputs, with side conditions and a result type. |
+
+### Computation and measurement
+
+| ID | Class | Supertype or construction | Identity and membership |
+|---|---|---|---|
+| C01 | Codec | Map with a vocabulary | Turns a stream into IDs with an explicit unknown and boundary policy. |
+| C02 | Embedding | Representation map | Associates each type or occurrence with coordinates. Injectivity is optional here. |
+| C03 | Evidence matrix | Weighted relation | Entries aggregate events under one observation rule. |
+| C04 | Score form | Real-valued function | Assigns compatibility to a typed pair, possibly directionally. |
+| C05 | Attention distribution | Probability vector | A query-specific distribution over eligible addresses. |
+| C06 | Attention head | Parameterized operator | Addressing rule, mask, normalization, payload and read or write rule. |
+| C07 | Write | State contribution | A vector or tensor to add, replace or accumulate according to an update rule. |
+| C08 | Trace | State component | Retained evidence from previous occurrences, possibly lossy. |
+| C09 | Relation memory | Trace | A state that stores associations and admits keyed reads. |
+| C10 | Route | Ordered dependency among operations | A later read consumes an earlier result. |
+| C11 | Gate | Allocation map | Assigns influence to channels given available evidence. |
+| C12 | Candidate | Proposed extension | A token, span, interpretation or update evaluated before commitment. |
+| C13 | Constraint | Predicate or membership function | Hard admissibility or graded satisfaction under a scope. |
+| C14 | Decoder | Readout | Maps state to scores, a distribution or a decision under a specified policy. |
+| C15 | Compiler | Map from evidence to operational parameters | Includes supplied priors, fitting rules, rank limits and architecture. |
+| C16 | Processor | Stateful transition system | State space, initial state, input updates and observable readouts. |
+| C17 | Probe | Continuation and observable | An experiment that queries a distinction under fixed conditions. |
+| C18 | Consequence | Observable outcome | A specified event, state property, distribution, answer or later trajectory. |
+| C19 | Intervention | Change to a specified variable | Records what is replaced, what is fixed and when the change expires. |
+| C20 | Discrepancy | Paired measurement | Difference between comparable quantities with both operands and their alignment retained. |
+| C21 | Remainder | Unresolved discrepancy | Residual evidence after a specified explanation or repair. |
+| C22 | Trajectory | Ordered states and decisions | Includes initial state, inputs and stochastic choices needed to replay it. |
+| C23 | Interpretation | State of a semantic hypothesis | A compatible assignment of roles, referents and constraints at one stage. |
+| C24 | Decision | Selected alternative | Determined by scores and a policy, including the draw if sampled. |
+| C25 | Evidence profile | Indexed measurements | Scores under several probes, transformations or lengths with provenance. |
+| C26 | Read | Evaluation of a state component | Query, addresses, payloads and a returned value or abstention. |
+| C27 | Predictive relevance | Real-valued functional | Distribution change for a specified feature, context and consequence, D10. |
+| C28 | Expression test | Probe | Tests recoverability of the distinction from the emitted output. |
+| C29 | Removal | Intervention | Withdraws named constraints, then recomputes the abstraction under fixed rules. |
+| C30 | Restoration | Intervention | Reinstates a specified component from a reference computation. |
+| C31 | Parameter set | Typed collection of tensors and rules | Frozen for one execution protocol. Different parameters can implement the same map. |
+| C32 | Derivation | Ordered inference steps | Each step names its premises, rule and conclusion. |
+
+## 3. Typed relations
+
+These signatures constrain any instance record. Multiplicity is per
+subject **within one scope**. A free choice among several objects is
+different from several simultaneous values. A statement with three or
+more arguments is recorded as a relation instance with named fields.
+
+| Predicate | Domain → range | Multiplicity | Constraint or inverse |
+|---|---|---|---|
+| realizes | Occurrence → Type | 1 per codec | The inverse lists occurrences in order. |
+| belongsTo | Occurrence → Stream | 1 | Positions are unique within the stream. |
+| covers | Span → Occurrence | 1 or more | Exactly the contiguous positions in the interval. |
+| instantiates | Span → Expression | 0 or more | Different analyses can overlap. |
+| interprets | World × symbol → Relation | 1 | Arity and argument types agree. |
+| supports | Observation → Claim | 0 or more | Shared provenance cannot be counted as independent witnesses. |
+| binds | Binding → Frame × Slot × Slot value | 1 tuple | The slot belongs to the frame. Binding alternatives have distinct interpretation IDs. |
+| encodes | Representation → domain × Space | 1 pair | Every encoded object lies in that space. |
+| actsOn | Action → Space | 1 | The output is in that space wherever defined. |
+| pairs | Analogy → source action × target action | 1 or more | Pairing direction is explicit. |
+| separates | Map × Distinction → truth value | 1 where defined | True exactly when the two images differ. |
+| requires | Grounding → Distinction | 0 or more | May also require exact outputs or prescribed matches. |
+| intertwines | Map × action pair → truth value | 1 on declared scope | D4 is the test. |
+| represents | Role → domain element | 1 or more | All and only the members of one block. |
+| refines | Partition → Partition | 0 or more | Partial order on partitions of a fixed set. |
+| addresses | Attention head × query → eligible occurrences or types | 0 or more | An empty eligible set requires an abstention policy. |
+| writesTo | Write → state component | 1 | The update law determines composition with other writes. |
+| readsFrom | Read → state component | 1 or more | Record causal dependencies before aggregating. |
+| predicts | State × context → distribution of a consequence | 1 per model and readout | Outcomes and normalization set are fixed. |
+| tests | Probe → Distinction | 0 or more | Alternatives and outcome must be observable under the protocol. |
+| revises | Intervention → State or operation | 1 or more | Preserve the previous value for replay. |
+| leaves | Intervention × comparison → Remainder | 0 or more | Zero measured discrepancy can coexist with untested consequences. |
+
+### Integrity and inference rules
+
+- An occurrence determines its type for a frozen codec. Type equality
+  never licenses substitution of occurrence addresses.
+- A binding must use a slot of its frame. Multiple possible bindings
+  belong to separate interpretations unless the slot explicitly permits
+  a collection of fillers.
+- An intertwiner maps the source carrier to the target carrier. Its
+  image is closed under the paired target actions. Composition requires
+  matching intermediate representations and aligned action indices.
+- Refinement is reflexive, antisymmetric and transitive. Membership in
+  a common fiber is symmetric and transitive. Similarity above a positive
+  cosine threshold generally fails transitivity.
+- The same map can be a projection, a self-intertwiner and an abstraction.
+  None of these three tests alone implies both others. An isomorphism
+  and an erasing abstraction are disjoint on the same domain.
+- Facts, observations and hypotheses have different identity conditions.
+  Two independent observations can support one claim. Replaying one
+  observation does not create a second independent source.
+
+## 4. Structure and abstraction
+
+### D3 · Relational action
+
+A world $W=(D,\Sigma,I)$ interprets each symbol in a signature on
+a domain. A binary relation has a directed graph. If each source has
+at most one successor we can represent it as a partial action $T_i$.
+On a basis, $T_i e_x=e_y$ for successor $y$ and $T_i e_x=0$ for a
+known undefined action. An unobserved edge is a missing constraint.
+A multivalued action needs a set, weighted adjacency or conditional
+law, with a declared aggregation rule.
+
+An **anchor** is a supplied constraint such as $F(e_x)=e_y$. A
+**relation dictionary** pairs the operation labels. A **symmetry**
+is an invertible self-intertwiner. If a symmetry fixes all anchors,
+composing with it can give a second solution. Existence, uniqueness
+and recovery of the intended solution are separate questions.
+
+### D4 · Intertwining and approximation
+
+For $F:X\to Y$, with $T_i:X\to X$ and $S_i:Y\to Y$, require
+
+$$
+\forall i,\ \forall x,\qquad F(T_i x)=S_i(Fx).
+$$
+
+For partial actions require agreement on definedness as well, or
+specify the weaker restricted domain. For stochastic transitions the
+corresponding equality is between the distribution of the mapped
+successor and the target law, $F_*T_i(x)=S_i(Fx)$.
+
+For linear actions the solution set of $FT_i=S_iF$ is a vector
+space before inhomogeneous anchors or rank constraints. There may be
+many maps. The zero map solves the homogeneous equations. The identity
+solves the self-equations. Neither fact identifies a useful analogy.
+
+An approximate claim names the tested pairs, distribution, discrepancy
+measure and tolerance. For example,
+
+$$
+\epsilon_i(F)^2=\mathbb E_{x\sim\mu}
+  \|F(T_i x)-S_i(Fx)\|^2.
+$$
+
+State the scale, error per action and grounding failures. Scaling a
+linear map toward zero can shrink an absolute residual without improving
+its decoded predictions. Agreement on sampled states leaves untested
+states open.
+
+### D5 · Semantic abstraction
+
+Under the [semantic intertwiner definition](papers/the-semantic-intertwiner-a-definition-of-abstraction/the-semantic-intertwiner-a-definition-of-abstraction.md),
+$F$ qualifies when all three conditions hold.
+
+1. **Erasure.** Two distinct admissible inputs share an image.
+2. **Preservation.** D4 holds for the selected action pairs.
+3. **Grounding.** Independently required distinctions survive. For a
+   required readout $o$, a stronger contract supplies $\bar o$ with
+   $o=\bar o\circ F$. A nontrivial grounding must exclude total collapse.
+
+A full-rank translation can therefore be an intertwiner without being
+an abstraction. Conversely, a low-rank representation may fail D4.
+For a self-intertwiner, commuting does not imply idempotence.
+
+### L1 · When a smaller state can update itself
+
+Define $x\sim_F x'$ iff $F(x)=F(x')$. An action descends to the
+image of $F$ precisely when
+
+$$
+x\sim_F x'\ \Longrightarrow\ T_i x\sim_F T_i x'.
+$$
+
+Necessity follows by applying the target action to the common image.
+For sufficiency define $S_i(Fx)=F(T_i x)$. Stability makes the choice
+of representative immaterial. The induced operation is unique on the
+image. For linear maps this is equivalent to
+$T_i(\ker F)\subseteq\ker F$. A pair that violates stability is a
+**counterexample** to the proposed abstraction.
+
+If a self-intertwining projection factors as $F=LC$ with $CL=I$,
+then $C$ compresses, $L$ chooses representatives and
+$S_i=CT_iL$ satisfies $CT_i=S_iC$. The section recovers a representative.
+It cannot recover which member of a nontrivial fiber was supplied.
+
+### L2 · Composition and selection
+
+If $F$ and $G$ intertwine successive aligned action families, $GF$
+intertwines the first with the last. A map intertwining every generator
+intertwines every fixed composition of those generators. For a
+state-dependent choice of generator, the choice must also survive
+projection, or the different choices must have equal projected effects.
+
+For linear residuals $D_i=FT_i-S_iF$,
+
+$$
+FT_jT_i-S_jS_iF=D_jT_i+S_jD_i.
+$$
+
+Products can amplify an early discrepancy. A small single-step error
+gives no unconditional guarantee for a long rollout.
+
+**D6 · Generating set.** Specify a composition language, target operations,
+error budget and cost. A generating set covers each target by an
+allowed expression within that budget. Minimal by inclusion means
+no proper subset suffices. Minimum cost compares all admissible sets.
+Count parameters, tables, routing and state as well as heads. A head
+can execute different operations at different addresses.
+
+### Related structure · Ordered abstractions
+
+For ordered spaces a monotone pair $\alpha:X\to Y$, $\gamma:Y\to X$
+forms a Galois connection when
+$\alpha(x)\le_Y y\iff x\le_X\gamma(y)$. Then
+$x\le_X\gamma\alpha(x)$ and $\alpha\gamma(y)\le_Y y$.
+These inequalities specify the direction of approximation. D4 uses
+actions and equality. Neither structure alone supplies the other.
+An adjunction needs an order and a second map. An intertwining claim
+needs compatible updates.
+
+Sources: [ex08](ex08/NOTES.md), [ex08a](ex08a/NOTES.md),
+[ex14](ex14/NOTES.md), [ex84](ex84/NOTES.md), [ex85](ex85/NOTES.md).
+
+## 5. Removal and identifiability
+
+### D7 · Evidence removal and role removal
+
+An evidence mask changes which constraints are visible. A role map
+changes which entities are distinguishable. In a finite deterministic
+world start with the declared initial partition. Split blocks whenever
+members disagree on definedness or on the destination block of a
+retained action. Stop at the coarsest stable refinement. Incoming
+incidence affects this procedure only if represented in the signature.
+
+### L3 · Removal intertwiner
+
+Fix the carrier and initial partition. Write $F_A$ for the onto role
+map using action set $A$. If $B\subseteq A$, the finer partition for
+$A$ is stable for $B$. Thus every old class falls inside one new class.
+There is a unique onto map $R$ satisfying
+
+$$
+F_B=RF_A,\qquad RS_i^A=S_i^B R\quad (i\in B).
+$$
+
+The second equality follows by composing both sides with $F_A$ and
+using surjectivity. In the linear encoding,
+$\ker F_A\subseteq\ker F_B$. Removing evidence can leave the partition
+unchanged. An actual merger witnesses additional erasure. For nested
+masks the removal maps compose by uniqueness. Independent fitted
+projections need not have nested kernels.
+
+### D8 · Necessity, sufficiency and identifiability
+
+Let $\mathcal H(D)$ be the hypotheses consistent with evidence $D$
+and the declared background assumptions. A question $q$ is identified
+when this set is nonempty and $\{q(h):h\in\mathcal H(D)\}$ is a
+singleton. Distinct outcomes witness ambiguity. An empty hypothesis
+set signals inconsistent requirements.
+
+For a fixed target claim and success test, a subset is **sufficient**
+if it passes alone with the background. An item is **necessary relative
+to a passing set** when deleting it makes that set fail. An item may
+belong to one minimal sufficient set and be absent from another.
+A role can be identified while its particular occupant remains open.
+
+**L4 · Lifting an answer.** If a role-level prediction yields class
+$y$, the possible concrete answers lie in $F^{-1}(y)$. Intersect that
+fiber with independent constraints. Selecting one member of a multiple
+fiber needs additional evidence or an explicit decision policy.
+
+Sources: [abstraction through removal](papers/abstraction-through-removal/abstraction-through-removal.md),
+[ex57](ex57/NOTES.md), [ex58](ex58/NOTES.md), [ex68](ex68/NOTES.md).
+
+## 6. Meaning, relevance and coherence
+
+### D9 · Operational meaning
+
+Let $s(p)$ be the state after prefix $p$. A probe $(w,o)$ supplies
+a future input sequence $w$ and an observable $o$. Define
+
+$$
+p\sim_{\mathcal P}q
+\iff
+\forall(w,o)\in\mathcal P,\quad
+o(T_w(s(p)))=o(T_w(s(q))).
+$$
+
+The operational meaning of $p$ under these probes is its equivalence
+class. An exact operational synonym can replace it in those tests.
+Using distribution-valued observables compares full laws. Other probes
+may split the class.
+
+**L5 · Closure.** If the probe family contains $(aw,o)$ for every
+allowed next input $a$ and every $(w,o)$ in the family, equivalent
+prefixes remain equivalent after appending $a$. Apply D9 to $aw$.
+By L1 the quotient supports the update. An arbitrary finite test set
+can miss the very continuation that breaks closure.
+
+### D10 · Predictive relevance
+
+Fix context $c$, a feature $X$ and a specified consequence $Y$.
+Write $P=P(Y\mid c)$ and $P_x=P(Y\mid c,X=x)$. Define
+
+$$
+d_{\rm TV}(P,Q)=\tfrac12\sum_y|P(y)-Q(y)|,\qquad
+r(x;c,Y)=d_{\rm TV}(P_x,P),\qquad
+R(X;c,Y)=\sum_x P(x\mid c)\,r(x;c,Y).
+$$
+
+For a particular substitution use $d_{\rm TV}(P_x,P_{x'})$.
+This last quantity is a pseudometric on supported values. Different
+values can induce exactly the same outcome law.
+
+**L6 · Consequential equivalence.** For fixed $c,Y$, equality of
+conditional laws induces the coarsest partition preserving that
+forecast. Any sufficient code must separate unequal laws, and the law
+itself is a sufficient code. Also $R=0$ iff the variables are independent
+in that context, since the sum is of nonnegative terms. These statements
+do not imply that manipulating $X$ causes a change in $Y$.
+
+Call a distinction **incidental** for a given question if its alternatives
+have identical outcome laws and **consequential** if they differ.
+Unsupported alternatives are unresolved. For several questions retain
+the distinctions needed by any of them. Two individually incidental
+features can be jointly consequential. Two independent fair bits each
+tell us nothing about their parity, yet together determine it.
+
+### D11 · Frame, variation and empirical distinction
+
+In a reference neighborhood of $N$ windows let $n_j$ match the current
+value at slot $j$, and $k_j(y)$ count those matches ending in $y$.
+With $P$ the neighborhood ending law, define the experimental scores
+
+$$
+m_j=n_j/N,\qquad v_j=1-m_j,\qquad
+Q_j(y)=\frac{k_j(y)+4P(y)}{n_j+4},\qquad
+s_j=v_j\,d_{\rm TV}(Q_j,P).
+$$
+
+The frame head favors $m_j$, variation favors $v_j$, and distinction
+favors $s_j$. Normalize over eligible slots with an explicit fallback.
+The constant four is a smoothing choice. A weight of one can result
+from a very small positive score if all other scores vanish. A slot
+with no matches estimates no shift under this smoother. It provides
+no positive evidence of irrelevance.
+
+### D12 · Coherence and expression
+
+Let $K(p)$ be interpretations compatible with the evidence so far.
+Let $L_{p,d}$ specify permitted changes under an extension $d$, including
+any licensed revision or expiration of a binding. Propagate possibilities
+
+$$
+J_0=K(p_0),\qquad
+J_{t+1}=\{v\in K(p_t d_t):\exists u\in J_t,\ (u,v)\in L_{p_t,d_t}\}.
+$$
+
+A finite construction is **coherent relative to the specified rules**
+if $J_{\rm final}$ is nonempty. A chain of locally plausible pairs
+may have no common global interpretation. Unrestricted compatibility
+accepts everything, so specify negative controls in advance.
+
+**Expression** asks whether an observer can recover the intended
+distinction from the answer. **Grounded accuracy** asks whether that
+interpretation agrees with external evidence. A vague answer may be
+compatible with both alternatives. A coherent answer can be false.
+
+**P1 · Transform-based recognition.** A library of operations supplies
+candidate probes of coherence. A high transformed cosine can reflect a
+shared topic or repetitions. Require counterfactual discrimination
+before treating it as evidence of preserved binding.
+
+Sources: [ex69](ex69/NOTES.md), [ex100](ex100/NOTES.md),
+[ex107](ex107/COHERENCE.md), [Whitman ontology](../../whitman/ONTOLOGY.md),
+[predictive relevance](../../whitman/RELEVANCE.md).
+
+## 7. From observations to operators
+
+### D13 · Evidence and association
+
+A relation specification fixes the two address sets, eligible occurrence
+pairs, direction, weights and stream boundaries. It determines a count
+matrix $N_{uv}$. A lag-$k$ observation starts at $t$ and ends at
+$t+k$. A band combines specified lags. Unordered co-occurrence can
+survive a permutation that destroys directed succession. A count of zero
+records absence from the sample.
+
+For positive counts, pointwise mutual information measures log lift
+
+$$
+\mathrm{PMI}(u,v)=\log\frac{N_{uv}N_{\cdot\cdot}}{N_{u\cdot}N_{\cdot v}}.
+$$
+
+Positive PMI takes the maximum with zero, assigning zero to unobserved
+entries by convention. Multiplying by $N_{uv}/(N_{uv}+\lambda)$ shrinks
+weakly supported evidence. Neither quantity estimates truth. An
+**evidence profile** retains the observation rule and support counts.
+
+### D14 · Joint vocabulary and span
+
+Let $V_1$ contain word types and $V_2$ retained ordered pairs. Use the
+tagged disjoint union $V_1\sqcup V_2$. At a boundary in $a\,b\mid c\,d$,
+four possible observations contribute to one matrix.
+
+$$
+N=\begin{bmatrix}N_{11}&N_{12}\\N_{21}&N_{22}\end{bmatrix}
+\qquad
+\begin{array}{c|cc}
+ & c & cd\\\hline
+ b & b\to c & b\to cd\\
+ ab & ab\to c & ab\to cd
+\end{array}
+$$
+
+An expression type $ab$, a particular occurrence of $ab$, the outer
+product $e_b^\top e_a$, and the distribution of neighbors of $ab$ are
+four distinct objects. For row embeddings the Frobenius inner product
+of two such outer products equals $(e_a e_c^\top)(e_b e_d^\top)$.
+It can favor similar participants. A separately measured neighbor
+profile may instead group expressions by their grammatical function.
+
+### D15 · Compiled score and shared coordinates
+
+For a strictly positive row distribution $A$, choose
+$H_{ij}=\log A_{ij}-\mathrm{mean}_k\log A_{ik}$. Row softmax recovers
+$A$ because it ignores row constants. A hard zero requires a mask or
+an approximation with finite logits.
+
+For the leading $d$ singular components $H_d=U_d\Sigma_d V_d^\top$,
+let
+
+$$
+Q_d=d^{1/4}U_d\Sigma_d^{1/2},\qquad
+K_d=d^{1/4}V_d\Sigma_d^{1/2}.
+$$
+
+Then $Q_d K_d^\top/\sqrt d=H_d$. The truncated SVD minimizes unweighted squared
+matrix error at the chosen rank. Distribution error after softmax and
+task accuracy require separate evaluation. In an incremental build
+record chunk order, sufficient statistics retained and each truncation.
+An evolving PMI estimate can change when its marginals change.
+
+For heads with a common vocabulary stack all query and key columns
+into $D$. For leading right singular vectors $U$ of $D$, take $E=DU$.
+Blocks of $U^\top$ give projections back toward each original factor.
+At width $w$ their reconstruction is limited by the retained subspace.
+
+**L7 · Representability.** A bilinear vocabulary head computes
+
+$$
+B_h=W_{Q,h}W_{K,h}^\top/\sqrt{d_h},\qquad
+H_h=E B_h E^\top.
+$$
+
+Both row and column spaces of $H_h$ lie in the column space of $E$,
+and its rank is at most $\min(d_h,\mathrm{rank}(E))$. A frozen
+embedding limits which score matrices a head can recover.
+The transformed query $xB_h$ is a linear functional on possible keys.
+Calling it an intertwiner requires a separate D4 test.
+
+### D16 · Execution, adaptation and compilation error
+
+A positional attention head forms weights
+$a_{ij}=\mathrm{softmax}_{j\in J_i}(s_{ij})$ and reads
+$z_i=\sum_{j\in J_i}a_{ij}v_j$. Address sets may instead be vocabulary
+types. A causal mask restricts positions. A positional bias modifies
+the scores. An empty address set calls for abstention. Hard selection
+and diffuse attention have different contracts.
+
+A value/output product writes a linear transformation after addressing.
+With fixed routing, splitting a rank-$r$ map into factors of rank at
+most $d$ takes $\lceil r/d\rceil$ such products and suffices by SVD.
+This count concerns the summed linear map under those assumptions.
+A **low-rank adapter** adds $\Delta W=UV^\top$ to a weight matrix.
+A **residual update** adds a write to the current state. A feed-forward
+layer can transform it pointwise, for example
+$x\mapsto x+W_2\sigma(W_1x+b_1)+b_2$ in column notation.
+A recurrent processor reuses an update over multiple passes.
+
+**Compilation fidelity** compares the implementation with a specified
+operation. **Task fidelity** compares its behavior with the grounded
+answer. Exact execution of a wrong analogy is possible. A register of
+recurring candidate maps can use normalized Frobenius similarity to
+cluster them. Recurrence, fidelity and predictive usefulness require
+separate measurements.
+
+Sources: [ex14](ex14/NOTES.md), [ex23](ex23/NOTES.md),
+[ex59](ex59/NOTES.md), [ex65](ex65/NOTES.md), [ex90](ex90/NOTES.md),
+[Relationships Before Representations](ex106/relationships-before-representations.md),
+[joint space](../../whitman/experiments/relations/joint/NOTES.md).
+
+## 8. Memory, reasoning and emission
+
+### D17 · Associative state
+
+A causal writer can form a relationship without assigning an ID to
+each possible pair. Let $k_j$ denote earlier key vectors and $v_t$ the
+current payload. With normalized weights on eligible earlier positions,
+
+$$
+\bar k_t=\sum_{j<t}a_{tj}k_j,\qquad
+M_t=\lambda M_{t-1}+v_t\bar k_t^\top,\qquad
+z(q)=M_t q.
+$$
+
+Here $0\le\lambda\le1$ controls decay. The write window restricts new
+links. Earlier links can outlive the window. Reads superpose when keys
+are correlated. State dimension, write span and the number of
+independently recoverable bindings are different quantities.
+A query made **before** writing $t$ uses $M_{t-1}$.
+
+### D18 · Retrieval, routing and selection
+
+| Operation | Input → output | Obligation |
+|---|---|---|
+| Copy | Weighted addresses → mass on observed IDs | Sum weights at repeated IDs. |
+| Induction read | Cue → successors of earlier matching cues | Each source pair must be complete before the query. |
+| Analogical read | Corresponding cue → projected partner | Test changed participants and exchanged bindings. |
+| Composition | First result → next query | The second read must depend on the first. |
+| Selection | Competing reads → influence on a decision | Change the request while holding the available facts fixed. |
+| Invention | Prefix → distribution on absent known types | Specify the window and separate new-word mass from its allocation. |
+| Commitment | Distribution and policy → emitted event | Advance state only for the selected extension. |
+
+A first read $r_1$ can query a successor table $P_p$ derived from
+the visible prefix. With zero rows for unsupported keys,
+
+$$
+r_2(j)=\sum_z r_1(z)P_p(j\mid z).
+$$
+
+This is a **subdistribution** of mass at most one. For read masses
+$m_i=\sum_j r_i(j)$ and nonnegative allocations with $\sum_i g_i\le1$,
+one conservative gate gives
+
+$$
+p(j)=\left(1-\sum_i g_i m_i\right)p_{\rm vocab}(j)+\sum_i g_i r_i(j).
+$$
+
+Unsupported mass returns to the forecast. A pairwise preference can
+reverse while another candidate still wins. Invention can keep
+$p(j)$ fixed on visible IDs and reallocate the remaining mass among
+unseen IDs. Such a rule cannot directly reverse two already visible
+answers.
+
+### D19 · Inference and search
+
+A **deduction** holds in every admissible model of consistent premises.
+An **abduction** proposes an explanation compatible with observations.
+An **inductive generalization** extends a pattern beyond observed cases.
+An induction head implements a particular retrieval operation. A
+successful read establishes no general law.
+
+A **transfer** applies a correspondence to a source relation to propose
+a target relation. A **gap** is a required role or relation lacking a
+resolved witness. A transfer into a gap remains a hypothesis until
+evidence or a sufficient derivation licenses a stronger claim.
+A **path** is a composable sequence of supported relations. Reachability
+does not imply a direct edge unless the relation admits that inference.
+
+A **grammar category** is an atomic type or a directed function type.
+A **combinator** is a partial typed operation. Forward application
+$(X/Y,Y)\mapsto X$ supplies a structural constraint. Several semantic
+operations can implement the same category reduction. A separate probe
+must distinguish them.
+
+For a **fuzzy solver**, let $\mu_i(y)\in[0,1]$ measure satisfaction
+and $w_i\ge0$ weight constraints. One combination for positive total
+weight is
+
+$$
+s(y)=\prod_{i:w_i>0}\mu_i(y)^{w_i/\sum_jw_j}.
+$$
+
+A hard mask restricts the candidate set. Normalization can turn
+nonnegative combined weights into a sampling law if total mass is
+positive. A membership value is not automatically a calibrated
+probability. Record conflicting evidence, coverage and alternative
+interpretations separately. A candidate removed at proposal time
+cannot be recovered by reranking.
+
+**Correspondence profile.** For call $X$ and response $Y$, ex107
+compares pooled rows of $XB_h$ and $YB_h$ by cosine. Compare against
+reordering and matched-topic controls. Mean and coordinate-wise maximum
+both erase token order. Directed cross-boundary scores can retain it.
+
+Sources: [ex09](ex09/NOTES.md), [ex16](ex16/NOTES.md),
+[ex48](ex48/NOTES.md), [ex106q](ex106/ex106q/NOTES.md),
+[ex107](ex107/NOTES.md), [ex108](ex108/NOTES.md),
+[fuzzy solver](../docs/fuzzy_solver.md),
+[span memory](../../whitman/experiments/span_memory/NOTES.md).
+
+## 9. Discrepancy and evidence
+
+### D20 · An error is indexed by what was compared
+
+| Observable | Measurement | Necessary qualification |
+|---|---|---|
+| Linear map | Matrix rank, singular spectrum, Frobenius error | Coordinates, normalization, support |
+| Commutation | Residual $FT_i-S_iF$ | Action pair and tested states |
+| Distribution | Total variation, cross-entropy or KL divergence | Common outcome space and treatment of zeros |
+| Forecast | $-\log_2 p(y)$ bits on the observed target | Split, eligibility and conditioning |
+| Ranking | Pair preference, top-$k$ access, top choice | Rival set, ties and size of vocabulary |
+| Binding | Correct reversal in both worlds | Same demonstrations, changed rule, fixed query |
+| Decision | Equality under a shared sampling draw | Temperature, policy and coupling |
+| Trajectory | First divergence and later mismatches | Horizon, restart state and subsequent updates |
+
+For a law $P$ and forecast $Q$, cross-entropy is
+$H(P,Q)=\mathbb E_P[-\log Q]$ and
+$D_{\rm KL}(P\Vert Q)=H(P,Q)-H(P,P)$. A zero forecast on a positive
+target gives infinite loss. Specify the log base. Attention and
+cross-entropy are both expectations, with different measures and
+payloads.
+
+### D21 · Projection and restoration
+
+Compare a reference write $w$ and approximate write $c$ in the same
+coordinates with a common incoming state. For an orthogonal projector
+$P$ onto the retained subspace decompose their difference.
+
+$$
+\delta=w-c=P\delta+(I-P)\delta,\qquad
+w-[c+(I-P)\delta]=P\delta.
+$$
+
+Restoring the discarded component leaves the retained discrepancy.
+Restoring the write alone can leave an inherited state discrepancy.
+Even restoring one complete decision leaves later operations free to
+diverge. Intervene separately on current write, prior state and future
+update rule. Retain negative results and the vectors needed to test
+other projections.
+
+A replay record identifies the original case, reference and alternative
+models, input prefix, state, random draw, intervention, duration, observed
+distribution, decision, continuation and unresolved remainder. This
+specifies the evidence needed to revisit an explanation. Individual
+experiments may store only part of that record.
+
+Sources: [ex80](ex80/NOTES.md), [ex84](ex84/NOTES.md),
+[ex99](ex99/NOTES.md), [restoration](ex99/ex99a/NOTES.md),
+[remainder](ex99/ex99b/NOTES.md).
+
+## 10. Worked instances
+
+### I1 · A governor, a role and a missing document
+
+**M.** In [ex08a](ex08a/NOTES.md) a commuting projection sends seven
+governors to their average. The selected actions carry the average
+to the appropriate prototype. In [ex58](ex58/NOTES.md), either
+managing a province or issuing a decree distinguishes the governor
+in the supplied world. Hiding both merges roles under the outgoing
+action test. The experiments use different fixtures.
+
+**L.** The fact that a document role survives does not identify a
+particular document. In [ex57](ex57/NOTES.md) all 120 assignments of
+five distinct documents to five physicians obeyed the equations.
+That is a witness to non-identifiability under D8.
+
+### I2 · A distinction that reverses a decision
+
+**M.** The [balanced Whitman test](../../whitman/experiments/span_memory/contrast/consequence/NOTES.md)
+uses the same demonstrations and query in two worlds. In one, the
+first slot predicts the event. In the other, the second slot does.
+Each value of each slot occurs six times in 48 construction examples.
+
+| Instance | Class | Value or relation |
+|---|---|---|
+| Visible record | O05 | Five positions followed by an event |
+| Alternative | O15 | Two possible values at a fixed slot |
+| Evidence | O10 | Six observations of one value, with its ending counts |
+| Consequence | C18 | Which of two events follows |
+| Distinction head | C06 | Writes using the normalized D11 scores |
+| Test | C17 | Require correct answers in both worlds after the switch |
+
+A balanced prior becomes 80/20 after smoothing six identical
+outcomes with four prior observations. Its total variation shift is
+0.30. Three observations of each outcome leave the shift at zero.
+The equally variable slots therefore get different write weights.
+The reader reversed correctly in 1,023 of 1,024 comparisons. This
+measures recovery before decoding. On [less controlled sentences](../../whitman/experiments/span_memory/contrast/NOTES.md)
+shuffling outcomes improved literal recall. Strong retrieval alone
+does not identify the mechanism responsible.
+
+### I3 · A relationship becomes an address
+
+**M.** In the [joint space](../../whitman/experiments/relations/joint/NOTES.md)
+a vocabulary of 2,048 words and 3,072 pairs supplies addresses to
+one score matrix. The factors retained the distinction between
+descriptions and actions on the eligible synthetic comparisons.
+Raw profiles also separated the roles in the parent study. Only
+three of twelve proposed word-to-phrase associations placed the target
+in the first 32. Structural grouping and semantic substitutability
+need different witnesses.
+
+## 11. Competency questions
+
+These questions are acceptance tests for an application of the ontology.
+
+| Question | Required inference or witness |
+|---|---|
+| Can two named entities inhabit one role? | Exhibit a common fiber and check the grounding constraints, D5. |
+| Can the role update without the original entity? | Check stability or find a violating pair, L1. |
+| Did removal erase a distinction or change coordinates? | Exhibit a newly merged pair and verify factorization, L3. |
+| Is the answer forced? | Enumerate possible outcomes or prove constancy over a nonempty admissible family, D8. |
+| Is a word relevant? | Name the context, alternatives, consequence and support, D10. |
+| Can two words be exchanged throughout a computation? | Check future probes and closure, D9 and L5. |
+| Did the processor preserve a binding? | Require the right reversal with identical surface cues, I2. |
+| Did it express the binding? | Recover the distinction from the emitted continuation, D12. |
+| Did it execute the intended operation? | Compare the compiled and specified maps separately from task accuracy, D16. |
+| Does recovery survive recursion? | Resume the intended updates under coupled draws, D21. |
+
+### Open claims [P]
+
+1. Can we discover the relevant spans and frames when alignment is unknown?
+2. Can a small generating set support both structural grouping and consequential transfer?
+3. Can a temporary relation memory be compressed into persistent operations while preserving the later probes that justified keeping it?
+
+A new proposed entity should supply its type, identity condition,
+typed relations, assumptions, distinguishing example and a test that
+could rule out its intended use. A new measurement should name the
+scope and record what remains unresolved.
