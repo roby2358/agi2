@@ -1,0 +1,4 @@
+/length 32
+i remember the sea
+/inspect the sea and the land and the
+/exit

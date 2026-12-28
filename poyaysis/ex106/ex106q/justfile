@@ -1,0 +1,14 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := "..:../../ex107:../ex106b:../../ex105:../../ex101:../../ex102:../../ex103:../../ex100:../../ex98:../../ex97"
+
+cc-run:
+    uv run --locked python evaluate.py
+
+cc-test:
+    uv run --locked python -m unittest discover -s test
+
+cc-chat:
+    uv run --locked python repl.py
+
+cc-score:
+    uv run --locked python evaluate.py --reuse

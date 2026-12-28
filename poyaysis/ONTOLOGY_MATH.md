@@ -17,7 +17,7 @@ the decision. We need separate names and tests for each claim.
 [Removal](#5-removal-and-identifiability) · [Meaning](#6-meaning-relevance-and-coherence) ·
 [Compilation](#7-from-observations-to-operators) · [Execution](#8-memory-reasoning-and-emission) ·
 [Evidence](#9-discrepancy-and-evidence) · [Examples](#10-worked-instances) ·
-[Checks](#11-competency-questions)
+[Checks](#11-competency-questions) · [SOTA](#12-sota)
 
 ## 1. Scope and notation
 
@@ -173,6 +173,10 @@ be stated in every use.
 | C30 | Restoration | Intervention | Reinstates a specified component from a reference computation. |
 | C31 | Parameter set | Typed collection of tensors and rules | Frozen for one execution protocol. Different parameters can implement the same map. |
 | C32 | Derivation | Ordered inference steps | Each step names its premises, rule and conclusion. |
+| C33 | Precompiler | Map from observation rules to a program | Fixes the features, head masks, gates, payloads and fallbacks that construct evidence. |
+| C34 | Reference neighborhood | Set of occurrence addresses | Identified by the construction split, query occurrence, matching rule and exclusions. Equal text at different addresses can supply distinct observations. |
+| C35 | Write gate | Gate (C11) | Assigns total evidence mass to one head at one occurrence before allocation among sources. |
+| C36 | Evidence writer | Attention head (C06) | Accumulates a read into an evidence matrix under a specified source and target convention. |
 
 ## 3. Typed relations
 
@@ -205,6 +209,10 @@ more arguments is recorded as a relation instance with named fields.
 | tests | Probe → Distinction | 0 or more | Alternatives and outcome must be observable under the protocol. |
 | revises | Intervention → State or operation | 1 or more | Preserve the previous value for replay. |
 | leaves | Intervention × comparison → Remainder | 0 or more | Zero measured discrepancy can coexist with untested consequences. |
+| specifies | Precompiler × observation plan → Evidence writer | 1 or more | Each output channel has a declared meaning and fallback. |
+| references | Evidence writer × occurrence → Reference neighborhood | 0 or 1 | A writer can use direct features without a neighborhood. |
+| admits | Write gate × occurrence → nonnegative mass | 1 | An empty source mask forces zero mass. |
+| accumulates | Evidence writer × occurrence → Write | 1 | Abstention contributes the zero matrix. |
 
 ### Integrity and inference rules
 
@@ -466,7 +474,7 @@ Q_j(y)=\frac{k_j(y)+4P(y)}{n_j+4},\qquad
 s_j=v_j\,d_{\rm TV}(Q_j,P).
 $$
 
-The frame head favors $m_j$, variation favors $v_j$, and distinction
+In the selective implementation the frame head favors $m_j$, variation favors $v_j$, and distinction
 favors $s_j$. Normalize over eligible slots with an explicit fallback.
 The constant four is a smoothing choice. A weight of one can result
 from a very small positive score if all other scores vanish. A slot
@@ -835,6 +843,8 @@ These questions are acceptance tests for an application of the ontology.
 | Did the processor preserve a binding? | Require the right reversal with identical surface cues, I2. |
 | Did it express the binding? | Recover the distinction from the emitted continuation, D12. |
 | Did it execute the intended operation? | Compare the compiled and specified maps separately from task accuracy, D16. |
+| Did the writer select useful windows? | Move the gate among comparable windows while preserving write mass and the allocation rule, D22. |
+| Did it select useful positions? | Fix the windows and mass, then shuffle or flatten the weights within them, D23. |
 | Does recovery survive recursion? | Resume the intended updates under coupled draws, D21. |
 
 ### Open claims [P]
@@ -847,3 +857,151 @@ A new proposed entity should supply its type, identity condition,
 typed relations, assumptions, distinguishing example and a test that
 could rule out its intended use. A new measurement should name the
 scope and record what remains unresolved.
+
+## 12. SOTA
+
+**Whitman uses attention twice.** During construction, one program
+decides which observations will shape the word space. During generation,
+another uses that space and the current prefix to choose a word. The
+first program can inspect the observed ending. The second has to
+supply it.
+
+This is the project's current synthesis. The working example is
+[ex109](ex109/NOTES.md), trial 10, selected on calibration among
+the grounded variants. It runs as a separate experimental checkpoint.
+We have yet to compare it with verse alone on matched targets.
+
+### D22 · From an observation rule to evidence
+
+The precompiler turns a plan into writers. For head $h$ at occurrence
+$t$, let $J_{ht}$ contain eligible earlier positions in the same stream.
+Let $g_{ht}$ be the write mass and $\alpha_{hts}$ the share assigned to
+position $s$. With word IDs $x$ and one-hot vectors $e$, the accumulated
+source-by-ending matrix is
+
+$$
+N^{(h)}=\sum_t g_{ht}
+\left(\sum_{s\in J_{ht}}\alpha_{hts}e_{x_s}\right)e_{x_t}^{\top}.
+$$
+
+**L8 · Conservation of evidence.** If shares sum to one on each
+nonempty mask and empty masks force abstention, then
+$\sum_{u,v}N^{(h)}_{uv}=\sum_t g_{ht}$. Each one-hot outer product
+has unit mass. Summing its entries leaves just its coefficient.
+
+For example, suppose two eligible positions carry *sea* and one
+carries *wind*, followed by *rises*. A uniform unit write adds $2/3$
+to (*sea*, *rises*) and $1/3$ to (*wind*, *rises*). A gate of zero
+omits the entire observation. Moving the shares changes the relation
+even when total mass stays fixed.
+
+### D23 · Two uses of predictive relevance
+
+D11 supplies a score $s_j$ for each known slot in a local window.
+The selective writer admits a supported window with positive score
+sum and assigns shares $s_j/\sum_i s_i$. The selected trial keeps
+the same gate and assigns equal shares to all known slots. A single
+slot can therefore qualify a window in which other words receive
+most of the credit. This distinction gives us two separate tests
+of what the compiler has discovered.
+
+### From corpus to emitted word
+
+1. **Encode the streams.** Keep the 2,048 most frequent normalized
+   whole words from 307 poems and 7,081 short grounding streams.
+   Together they supply 143,840 positions. Unknown words occupy a
+   position but cannot vote or be emitted. Respect stream boundaries.
+2. **Build the reference space.** Start with the four mechanical
+   lookbacks of 1, 1–5, 6–16 and 1–64 words. Their shared embedding
+   supplies an initial long-range association score. Separately index
+   five-word histories. A neighbor matches at least three aligned
+   known IDs. Count each address once and exclude the query itself.
+   Eight neighbors establish support. Other construction windows can
+   occur later in the corpus. This is an offline pass with calibration
+   and reserve excluded.
+3. **Write four evidence matrices.** The [precompiler](ex109/writer.py)
+   gives each head a fixed query that selects a log score from the
+   source features. Masked softmax distributes the vote. The
+   [selected plan](ex109/ex109j/plan.json) uses the following rules.
+
+   | Writer | Role in the shared representation |
+   |---|---|
+   | Frame | Weight stable slots by $m_j$. With insufficient support use the immediate predecessor if known. |
+   | Variation | Weight changing slots by $1-m_j$. Fall back to uniform known positions when unsupported or scores vanish. |
+   | Distinction | Use D23's gate and uniform allocation. Of 143,840 positions, 36,632 had support and 33,008 showed a shift. |
+   | Association | Look back up to 64 positions and weight sources by their initial compatibility with the observed ending. |
+
+4. **Compile the forecasts.** The [language compiler](ex109/study.py)
+   shrinks positive PMI, centers rows and factors each matrix at rank
+   64. A joint projection gives each word 256 coordinates. Fit four
+   directional forecasts in that space using observed lag counts.
+   At generation, add the log prior once and sum the four bilinear
+   scores from lags $k=1,\ldots,4$ with weights $1/k$. The writer
+   and forecast indices have different meanings. Every forecast
+   inherits information from all four writers through the embedding.
+5. **Retrieve from the prefix.** In the last 257 positions a soft
+   pointer can claim 10% of the distribution. Two successor lookups
+   keyed by recent words can claim 6% and 1%. Two dependent reads
+   can claim 1% each. Unused shares return to the forecast. These
+   routes let a particular earlier occurrence affect the answer.
+6. **Supply words outside the prefix window.** Preserve each visible
+   word's probability. Redistribute the remaining mass among absent
+   words using equal parts contextual forecast and smoothed immediate
+   succession. The contextual score combines a softened forecast with
+   long-range association from positions 5–64 back. Thus the long
+   block also has a direct path to the decoder. A supported two-word
+   suffix with $n$ observations can contribute a share
+   $\min(0.25,n/(n+32))$ of the absent-word proposal.
+7. **Commit and repeat.** For generation, halve the weights of words
+   seen in the last eight positions and sample from the top 32.
+   Append the chosen ID and recompute. Score predictive fidelity
+   before this sampling policy. Test coherence on the resulting
+   trajectory as a separate observable.
+
+The observation rules, indexing, statistics and factorization are
+supplied by the implementation. The construction heads execute the
+specified weighting operations. Discovering those rules automatically
+remains open.
+
+### What survived the comparison [M]
+
+The [reserved scores](ex109/held.json) cover 38 poems and 7,627 known
+targets. For the 3,886 targets absent from the window, conditional
+loss measures which absent word the model favors after renormalization.
+Both loss columns are in bits per target. Lower is better.
+
+| Grounded model | Overall | Absent only | Top choice correct | Exchange preferences correct |
+|---|---:|---:|---:|---:|
+| Mechanical bands | 7.6863 | 9.0931 | 12.72% | 47/96 |
+| Selective writes (8) | 7.6450 | 9.0754 | 13.29% | 48/96 |
+| Shuffled shares (9) | 7.6340 | 9.0644 | 13.22% | 48/96 |
+| Uniform eligible writes (10) | 7.6397 | 9.0732 | 13.43% | 50/96 |
+
+Trial 10 saved 0.0466 bits per known word. The [paired bootstrap](ex109/paired.json)
+gave a 95% interval of $[-0.0737,-0.0141]$ for the change in overall
+loss and $[-0.0570,+0.0152]$ for absent words. The latter leaves the
+invention gain uncertain. The reserve has been used in earlier work.
+
+Shuffling the shares gave the lowest reserved loss. We have little
+evidence that the distinction writer located the consequential word.
+All three variants retained the same windows. To isolate eligibility,
+move the gate among windows matched for frequency, source count and
+write mass, then rebuild the entire model.
+
+### What would complete the system [P]
+
+A good forecast can still lose the relation that motivated a line.
+The [samples](ex109/samples.md) include repeated phrases, and 50 of
+96 exchange decisions give little assurance of correct binding.
+I2 demonstrates a reversal inside a controlled processor. The next
+integration test should carry that reversal through the decoder.
+
+Give the processor two prefixes with the same cues and opposite
+bindings. Read the binding from temporary relation memory, use it
+as a graded constraint on candidates (D18), and test whether the
+continuations reveal which prefix produced them (D12). Ablate the
+read to measure its contribution. For a proposed intertwiner, also
+check whether updating before or after abstraction agrees on these
+probes. Record any surviving discrepancy under §9. This would connect
+the fuzzy solver and the abstraction test to the generator. Neither
+is part of trial 10.

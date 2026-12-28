@@ -1,0 +1,24 @@
+export OPENBLAS_NUM_THREADS := "1"
+export OMP_NUM_THREADS := "1"
+whitman := justfile_directory() / "../../../whitman"
+export PYTHONPATH := justfile_directory() / ".." + ":" + whitman
+corpus := "../../samples/whitman.txt"
+
+cc-step step:
+    uv run --locked --project "{{whitman}}" python -m ex109.study {{corpus}} "{{step}}"
+
+cc-report:
+    uv run --locked --project "{{whitman}}" python -m ex109.report {{corpus}}
+
+cc-run:
+    just cc-step prepare
+    just cc-step original
+    for i in 0 1 2 3 4 5 6 7 8 9 10; do just cc-step "$i" || exit 1; done
+    just cc-step held
+    just cc-report
+
+cc-test:
+    uv run --locked --project "{{whitman}}" python -m unittest discover -s test
+
+cc-chat:
+    ./repl.py
