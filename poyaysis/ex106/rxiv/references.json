@@ -1,0 +1,151 @@
+{
+  "references": [
+    {
+      "id": "eldan2023tinystories",
+      "text": "Eldan, R., & Li, Y. (2023). TinyStories: How Small Can Language Models Be and Still Speak Coherent English? arXiv:2305.07759.",
+      "csl": {
+        "id": "eldan2023tinystories",
+        "type": "article",
+        "title": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
+        "author": [
+          {"family": "Eldan", "given": "Ronen"},
+          {"family": "Li", "given": "Yuanzhi"}
+        ],
+        "issued": {"date-parts": [[2023]]},
+        "URL": "https://arxiv.org/abs/2305.07759"
+      },
+      "url": "https://arxiv.org/abs/2305.07759",
+      "checked": "index",
+      "note": "Verified via arXiv API (2305.07759v2). Source of TinyStories corpus shard samples/data00.json."
+    },
+    {
+      "id": "levy2014neural",
+      "text": "Levy, O., & Goldberg, Y. (2014). Neural word embedding as implicit matrix factorization. Advances in Neural Information Processing Systems (NeurIPS), 27, 2177-2185.",
+      "csl": {
+        "id": "levy2014neural",
+        "type": "paper-conference",
+        "title": "Neural Word Embedding as Implicit Matrix Factorization",
+        "container-title": "Advances in Neural Information Processing Systems",
+        "volume": "27",
+        "page": "2177-2185",
+        "author": [
+          {"family": "Levy", "given": "Omer"},
+          {"family": "Goldberg", "given": "Yoav"}
+        ],
+        "issued": {"date-parts": [[2014]]},
+        "URL": "https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html"
+      },
+      "url": "https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html",
+      "checked": "index",
+      "note": "Foundational result connecting word embeddings to low-rank PPMI matrix factorization."
+    },
+    {
+      "id": "lindner2023tracr",
+      "text": "Lindner, D., Kramár, J., Farquhar, S., Rahtz, M., McGrath, T., & Mikulik, V. (2023). Tracr: Compiled Transformers as a Laboratory for Interpretability. Advances in Neural Information Processing Systems (NeurIPS), 36. arXiv:2301.05062.",
+      "csl": {
+        "id": "lindner2023tracr",
+        "type": "paper-conference",
+        "title": "Tracr: Compiled Transformers as a Laboratory for Interpretability",
+        "container-title": "Advances in Neural Information Processing Systems",
+        "volume": "36",
+        "author": [
+          {"family": "Lindner", "given": "David"},
+          {"family": "Kramár", "given": "János"},
+          {"family": "Farquhar", "given": "Sebastian"},
+          {"family": "Rahtz", "given": "Matthew"},
+          {"family": "McGrath", "given": "Thomas"},
+          {"family": "Mikulik", "given": "Vladimir"}
+        ],
+        "issued": {"date-parts": [[2023]]},
+        "URL": "https://arxiv.org/abs/2301.05062"
+      },
+      "url": "https://arxiv.org/abs/2301.05062",
+      "checked": "index",
+      "note": "Verified via arXiv API (2301.05062v5)."
+    },
+    {
+      "id": "melville1851mobydick",
+      "text": "Melville, H. (1851). Moby-Dick; or, The Whale. Project Gutenberg EBook #2701.",
+      "csl": {
+        "id": "melville1851mobydick",
+        "type": "book",
+        "title": "Moby-Dick; or, The Whale",
+        "author": [
+          {"family": "Melville", "given": "Herman"}
+        ],
+        "issued": {"date-parts": [[1851]]},
+        "publisher": "Project Gutenberg",
+        "URL": "https://www.gutenberg.org/ebooks/2701"
+      },
+      "url": "https://www.gutenberg.org/ebooks/2701",
+      "checked": "index",
+      "note": "Project Gutenberg EBook #2701 used in ex106d (samples/moby_dick_pg2701.txt)."
+    },
+    {
+      "id": "vaswani2017attention",
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems (NeurIPS), 30. arXiv:1706.03762.",
+      "csl": {
+        "id": "vaswani2017attention",
+        "type": "paper-conference",
+        "title": "Attention Is All You Need",
+        "container-title": "Advances in Neural Information Processing Systems",
+        "volume": "30",
+        "author": [
+          {"family": "Vaswani", "given": "Ashish"},
+          {"family": "Shazeer", "given": "Noam"},
+          {"family": "Parmar", "given": "Niki"},
+          {"family": "Uszkoreit", "given": "Jakob"},
+          {"family": "Jones", "given": "Llion"},
+          {"family": "Gomez", "given": "Aidan N."},
+          {"family": "Kaiser", "given": "Łukasz"},
+          {"family": "Polosukhin", "given": "Illia"}
+        ],
+        "issued": {"date-parts": [[2017]]},
+        "URL": "https://arxiv.org/abs/1706.03762"
+      },
+      "url": "https://arxiv.org/abs/1706.03762",
+      "checked": "index",
+      "note": "Verified via arXiv API (1706.03762v7)."
+    },
+    {
+      "id": "weiss2021thinking",
+      "text": "Weiss, G., Goldberg, Y., & Yahav, E. (2021). Thinking Like Transformers. Proceedings of the 38th International Conference on Machine Learning (ICML), PMLR 139, 11080-11090. arXiv:2106.06981.",
+      "csl": {
+        "id": "weiss2021thinking",
+        "type": "paper-conference",
+        "title": "Thinking Like Transformers",
+        "container-title": "Proceedings of the 38th International Conference on Machine Learning",
+        "volume": "139",
+        "page": "11080-11090",
+        "author": [
+          {"family": "Weiss", "given": "Gail"},
+          {"family": "Goldberg", "given": "Yoav"},
+          {"family": "Yahav", "given": "Eran"}
+        ],
+        "issued": {"date-parts": [[2021]]},
+        "URL": "https://arxiv.org/abs/2106.06981"
+      },
+      "url": "https://arxiv.org/abs/2106.06981",
+      "checked": "index",
+      "note": "Verified via arXiv API (2106.06981v2)."
+    },
+    {
+      "id": "whitman1855leaves",
+      "text": "Whitman, W. (1855/1892). Leaves of Grass. Project Gutenberg EBook #1322.",
+      "csl": {
+        "id": "whitman1855leaves",
+        "type": "book",
+        "title": "Leaves of Grass",
+        "author": [
+          {"family": "Whitman", "given": "Walt"}
+        ],
+        "issued": {"date-parts": [[1855]]},
+        "publisher": "Project Gutenberg",
+        "URL": "https://www.gutenberg.org/ebooks/1322"
+      },
+      "url": "https://www.gutenberg.org/ebooks/1322",
+      "checked": "index",
+      "note": "Project Gutenberg edition used in ex106c (samples/whitman.txt)."
+    }
+  ]
+}

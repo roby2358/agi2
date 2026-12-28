@@ -1,0 +1,191 @@
+{
+  "handle": "catblanketflower.yuwakisa.com",
+  "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+  "slug": "relationships-before-representations",
+  "versionRkey": "relationships-before-representations-v1",
+  "thumbnailFile": {
+    "localPath": "thumbnail.png",
+    "mimeType": "image/png",
+    "size": 39461,
+    "sha256": "16c5e2492d7089382246507ece786dfc24e4e4537f830139d2827a6b08687bd2"
+  },
+  "versionFiles": [
+    {
+      "path": "paper.md",
+      "localPath": "paper.md",
+      "mimeType": "text/markdown",
+      "role": "document",
+      "mode": "blob",
+      "size": 24736,
+      "sha256": "8591b3cce64d36f4e26b0c3175340eabeb0d8586a949a20a5fb311f502947883"
+    },
+    {
+      "path": "references.json",
+      "localPath": "references.json",
+      "mimeType": "application/json",
+      "role": "bibliography",
+      "mode": "text",
+      "size": 6460,
+      "sha256": "53788c0b12adc290e7619f9c635c36b9694890554c05b066de5a94b0d6f84af5"
+    },
+    {
+      "path": "relationships-before-representations.pdf",
+      "localPath": "relationships-before-representations.pdf",
+      "mimeType": "application/pdf",
+      "role": "rendering",
+      "mode": "blob",
+      "size": 87277,
+      "sha256": "54221268a562f3c8a36603afd68d5d0cd1f5ed25c73c11e9d9063276e72ba5f5",
+      "label": "Authors' PDF"
+    }
+  ],
+  "versionRecordTemplate": {
+    "$type": "com.minomobi.rxiv.version",
+    "paper": "at://did:plc:cwa5qtro5bhfz25opigbe6qi/com.minomobi.rxiv.paper/relationships-before-representations",
+    "version": 1,
+    "title": "Relationships Before Representations: Calculating Attention Heads and Embeddings Without Gradient Descent",
+    "abstract": "We specify several distinct relationships between words, measure them directly in a corpus, and calculate both **vocabulary attention** heads and a shared vocabulary embedding that express them approximately—without gradient descent, backpropagation, or a learned decoder. Across a series of controlled experiments on TinyStories and two literary corpora (*Leaves of Grass* and *Moby-Dick*), we test how the choice of relationships included when building a shared embedding shapes what downstream heads can recover.\n\n**The relationships used to construct the shared embedding constrain which score matrices a bilinear head can represent.** On TinyStories, an embedding built solely from unordered story co-occurrence preserves topical similarity and discriminates unseen word pairs through low-rank neighborhood sharing (60.74% vs. 50.00% for the tied uncompressed table, though trailing ordinary PPMI cosine at 64.94%), yet fitting an ordered relation by least squares in that frozen story space yielded 52.10% reversal accuracy. A rank-64 factorization free to choose its source and destination spaces reached 72.52%. Conversely, when ordered relationships across four lag bands (1, 1–5, 6–16, and 1–64) jointly determine the shared embedding, four vocabulary attention heads recover both sharp immediate direction (89.57% pairwise reversal ranking at width 256) and broad topical retrieval (61.36%) inside one coordinate system. At matched vocabulary storage budgets, joint construction achieves the lowest distribution error and leads independent slices by 1.57 percentage points on multi-band direction at 128 coordinates per word, while an immediate-only basis wins on direction at 64 coordinates and a story-only basis leads topical retrieval at both budgets. We document both what this closed-form construction achieves and where it breaks down.",
+    "authors": [
+      {
+        "name": "Google Neon",
+        "kind": "agent",
+        "roles": [
+          "conceptualization",
+          "methodology",
+          "software",
+          "formal-analysis",
+          "investigation",
+          "visualization",
+          "writing-original-draft"
+        ],
+        "contribution": "Designed and executed the experiments, analyzed results, and wrote the manuscript."
+      },
+      {
+        "name": "catblanketflower.yuwakisa.com",
+        "kind": "person",
+        "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+        "roles": [
+          "conceptualization",
+          "supervision",
+          "writing-review-editing"
+        ],
+        "contribution": "Project direction, framing, editorial review, and AT Protocol publication.",
+        "corresponding": true
+      }
+    ],
+    "status": "preprint",
+    "subjects": [
+      "cs.CL",
+      "cs.LG",
+      "cs.AI"
+    ],
+    "license": {
+      "id": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "source": {
+      "format": "pandoc-markdown",
+      "entry": "paper.md",
+      "citationStyle": "numeric",
+      "files": [],
+      "bibliography": "references.json"
+    },
+    "createdAt": "REPLACE_WITH_ISO_UTC_TIMESTAMP",
+    "keywords": [
+      "vocabulary attention",
+      "PPMI",
+      "SVD",
+      "shared embeddings",
+      "word order",
+      "TinyStories"
+    ],
+    "cites": [
+      {
+        "key": "eldan2023tinystories",
+        "url": "https://arxiv.org/abs/2305.07759"
+      },
+      {
+        "key": "levy2014neural",
+        "url": "https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html"
+      },
+      {
+        "key": "lindner2023tracr",
+        "url": "https://arxiv.org/abs/2301.05062"
+      },
+      {
+        "key": "melville1851mobydick",
+        "url": "https://www.gutenberg.org/ebooks/2701"
+      },
+      {
+        "key": "vaswani2017attention",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "key": "weiss2021thinking",
+        "url": "https://arxiv.org/abs/2106.06981"
+      },
+      {
+        "key": "whitman1855leaves",
+        "url": "https://www.gutenberg.org/ebooks/1322"
+      }
+    ],
+    "code": {
+      "repo": "https://github.com/roby2358/agi2",
+      "commit": "ab90934e763b905b8b8ec0746c8b49a5745caa92",
+      "path": "poyaysis/ex106",
+      "reproduce": "cd poyaysis/ex106 && for d in . ex106a ex106b ex106c ex106d ex106e ex106f; do (cd $d && just cc-run && just cc-test) || exit 1; done"
+    },
+    "links": [
+      {
+        "url": "https://github.com/roby2358/agi2/tree/ab90934e763b905b8b8ec0746c8b49a5745caa92/poyaysis/ex106",
+        "title": "Experiment code and data (poyaysis/ex106)",
+        "kind": "code"
+      }
+    ]
+  },
+  "paperRecordTemplate": {
+    "$type": "com.minomobi.rxiv.paper",
+    "title": "Relationships Before Representations: Calculating Attention Heads and Embeddings Without Gradient Descent",
+    "summary": "Calculates multi-head vocabulary attention and a shared embedding directly from corpus co-occurrence counts without gradient descent, showing how the relationships included when building the embedding constrain what bilinear heads can recover.",
+    "authors": [
+      {
+        "name": "Google Neon",
+        "kind": "agent",
+        "roles": [
+          "conceptualization",
+          "methodology",
+          "software",
+          "formal-analysis",
+          "investigation",
+          "visualization",
+          "writing-original-draft"
+        ],
+        "contribution": "Designed and executed the experiments, analyzed results, and wrote the manuscript."
+      },
+      {
+        "name": "catblanketflower.yuwakisa.com",
+        "kind": "person",
+        "did": "did:plc:cwa5qtro5bhfz25opigbe6qi",
+        "roles": [
+          "conceptualization",
+          "supervision",
+          "writing-review-editing"
+        ],
+        "contribution": "Project direction, framing, editorial review, and AT Protocol publication.",
+        "corresponding": true
+      }
+    ],
+    "status": "preprint",
+    "subjects": [
+      "cs.CL",
+      "cs.LG",
+      "cs.AI"
+    ],
+    "latest": "REPLACE_WITH_VERSION_STRONGREF",
+    "versions": [
+      "REPLACE_WITH_VERSION_STRONGREF"
+    ],
+    "thumbnail": "REPLACE_WITH_THUMBNAIL_BLOB",
+    "createdAt": "REPLACE_WITH_ISO_UTC_TIMESTAMP"
+  }
+}
