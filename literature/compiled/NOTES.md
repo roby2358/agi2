@@ -32,6 +32,14 @@ The source is a specified n-gram probability model. Constructed attention retrie
 
 **Svete et al., Can Transformers Learn n-gram Language Models?** [3 October 2024 preprint](https://arxiv.org/abs/2410.03001); [EMNLP 2024](https://aclanthology.org/2024.emnlp-main.550/). This tests learning, not compilation: classic smoothing wins for arbitrary random next-symbol tables, whereas transformers benefit when conditional probabilities share representation parameters. Synthetic probability-model evaluation separates expressibility from successful estimation. Smoothed n-grams are an essential baseline for the local experiments.
 
+## 2024 · Calculated weights for subject–verb agreement
+
+**Javier Ferrando and Marta R. Costa-jussà.** [On the Similarity of Circuits across Languages: a Case Study on the Subject-verb Agreement Task](https://aclanthology.org/2024.findings-emnlp.591/). Findings of EMNLP 2024.
+
+In Gemma 2B, one attention head carries much of the signal about whether the subject is singular or plural. A small group of neurons in the final feed-forward layers reads that signal. The authors identified a direction for grammatical number in English and used it to flip the model’s predicted verb number in Spanish. That intervention gives causal evidence that the two languages share part of the circuit.
+
+**What we could calculate.** The paper analyzes a trained model. It leaves open how to construct the weights directly. A first test would give a head the job of retrieving the subject’s number across an intervening noun, as in “the dog near the trees runs.” Vary the number of each noun independently. Then reverse only the head’s number signal and measure whether the preference between “runs” and “run” reverses. This tests whether the decoder uses the information the head retrieves.
+
 ## 2023: explicit programs, grammar inference computations and recurrent distributions
 
 **Lindner et al., Tracr: Compiled Transformers as a Laboratory for Interpretability.** [Primary record](https://arxiv.org/abs/2301.05062): submitted 12 January 2023, revised 3 November 2023, v5; NeurIPS 2023.

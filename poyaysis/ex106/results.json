@@ -1,0 +1,185 @@
+{
+  "words": 1843,
+  "tv": 0.5372377097810439,
+  "top1": 0.12099837221920781,
+  "target": {
+    "cases": {
+      "all": {
+        "n": 10000,
+        "one": 0.581275,
+        "two": 0.6144,
+        "gain": 0.033125,
+        "se": 0.002931449886574901
+      },
+      "rare": {
+        "n": 26,
+        "one": 0.41346153846153844,
+        "two": 0.38461538461538464,
+        "gain": -0.028846153846153848,
+        "se": 0.0415289409426917
+      },
+      "unseen": {
+        "n": 1,
+        "one": 0.0,
+        "two": 0.0,
+        "gain": 0.0,
+        "se": 0.0
+      },
+      "targeted_unseen": {
+        "n": 3451,
+        "one": 0.5,
+        "two": 0.5,
+        "gain": 0.0,
+        "se": 0.0
+      }
+    },
+    "retention": {
+      "first": 0.578189959901711,
+      "last": 0.3900801826569119,
+      "distinct": 1200,
+      "by_position": [
+        0.633258582749065,
+        0.5747479131825168,
+        0.5578059115986508,
+        0.5469474320766111,
+        0.4802861890358674,
+        0.437002982869105,
+        0.4137725217100063,
+        0.43498274884358457,
+        0.438903214263935,
+        0.39290378736997916,
+        0.37543379375166325,
+        0.35307993524207
+      ]
+    },
+    "examples": {
+      "ocean": "sand nemo octopus swim wave swam swimming whale beach crab fin fish",
+      "ocean storm": "beach waves shore sail swim whale boat sailor sailed sea octopus nemo",
+      "birthday": "wrapped present wrap party paper celebrate cake balloons decorate friend's baking bake",
+      "bird": "branch bird's wing tweety seeds nest soar beak fly feathers flying tweetie",
+      "bird storm": "twig nest bird's blew sky tweety birdie fly wing soar tweetie wind",
+      "dog": "loyal barked wagged dog's spot spot's bone tail leash dogs licked collar",
+      "dog snow": "mittens snowman winter cocoa drank cold igloo snowy white coat hat icy"
+    }
+  },
+  "head": {
+    "cases": {
+      "all": {
+        "n": 10000,
+        "one": 0.58775,
+        "two": 0.6227,
+        "gain": 0.03495,
+        "se": 0.00337866094037268
+      },
+      "rare": {
+        "n": 26,
+        "one": 0.5,
+        "two": 0.5384615384615384,
+        "gain": 0.038461538461538464,
+        "se": 0.060343426196364326
+      },
+      "unseen": {
+        "n": 1,
+        "one": 0.0,
+        "two": 0.0,
+        "gain": 0.0,
+        "se": 0.0
+      },
+      "targeted_unseen": {
+        "n": 3451,
+        "one": 0.5834540712836859,
+        "two": 0.6073601854534918,
+        "gain": 0.023906114169805853,
+        "se": 0.00551157808670246
+      }
+    },
+    "retention": {
+      "first": 0.4824323193988212,
+      "last": 0.3388775460198794,
+      "distinct": 925,
+      "by_position": [
+        0.5279882838535322,
+        0.46760615266618305,
+        0.47717633259071324,
+        0.4569585084848556,
+        0.3994713429526767,
+        0.41789957008863376,
+        0.38599171659744763,
+        0.36603211751238707,
+        0.3633007678229413,
+        0.3448328314243481,
+        0.3245379915835788,
+        0.32283859324864894
+      ]
+    },
+    "examples": {
+      "ocean": "whale sea swam crab shell beach shells sand waves shore wave fish",
+      "ocean storm": "swimming sea shore boat ship waves sailed sail island beach whale fish",
+      "birthday": "wrapped cake party oven grandma bake sugar flour ingredients baking pan mixed",
+      "bird": "tweetie nest fly flew birds tweety flying feathers wings birdie tweet beak",
+      "bird storm": "wings fly nest flying tweetie tweety feathers flew soar birdie tweet sky",
+      "dog": "dog's wagged barked fetch doggy owner collar tail max's licked puppy leash",
+      "dog snow": "owner snowman cold boots snowy winter icy coat cocoa warm mittens melt"
+    }
+  },
+  "shuffled": {
+    "cases": {
+      "all": {
+        "n": 10000,
+        "one": 0.4904,
+        "two": 0.4862,
+        "gain": -0.0042,
+        "se": 0.0034624032116436125
+      },
+      "rare": {
+        "n": 26,
+        "one": 0.5192307692307693,
+        "two": 0.4230769230769231,
+        "gain": -0.09615384615384616,
+        "se": 0.05452342453840863
+      },
+      "unseen": {
+        "n": 1,
+        "one": 0.5,
+        "two": 0.0,
+        "gain": -0.5,
+        "se": 0.0
+      },
+      "targeted_unseen": {
+        "n": 3451,
+        "one": 0.4881193856853086,
+        "two": 0.4830483917705013,
+        "gain": -0.005070993914807302,
+        "se": 0.005946744062557778
+      }
+    },
+    "retention": {
+      "first": -0.003803909554183207,
+      "last": -0.011055620512726476,
+      "distinct": 903,
+      "by_position": [
+        0.0008965879060432069,
+        -0.006638405183984066,
+        -0.013329651258927438,
+        0.0038558303201354834,
+        0.008900232454770635,
+        -0.00857532622630855,
+        0.0013590456719915285,
+        -0.004311399550690778,
+        -0.03733522021151658,
+        -0.008661044773426541,
+        0.007943419071013052,
+        -0.006169636136975842
+      ]
+    },
+    "examples": {
+      "ocean": "fight protect picture daisy license fur knee dull glow whole money chased",
+      "ocean storm": "sunny chased protect runs ugly fur whole spoke knee picture license dull",
+      "birthday": "daddy zoom climbing note wore dogs forgave thanks watching frog smile exam",
+      "bird": "feathers won wagon promised create needs different slipped window reliable lay tim",
+      "bird storm": "hair amazing jerry pointing add learned cherries night wife rod present clothes",
+      "dog": "along library sour poured comes balloon butterfly danger pit crying spent chose",
+      "dog snow": "side library sour crying bicycle balloon goose children sheep ok pit poured"
+    }
+  }
+}

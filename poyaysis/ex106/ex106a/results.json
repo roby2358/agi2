@@ -1,0 +1,379 @@
+{
+  "test_edges": 539747,
+  "distinct_edges": 529142,
+  "counts": {
+    "shared_successor": 49363,
+    "shared_predecessor": 49382
+  },
+  "original": {
+    "shared_successor": 0.5392095294046148,
+    "shared_predecessor": 0.5356000162002349
+  },
+  "original_direction": 0.4997562091083301,
+  "neighbors": {
+    "original": {
+      "bird": [
+        "tweet",
+        "birdie",
+        "nest",
+        "tweety",
+        "bird's",
+        "tweetie",
+        "flew",
+        "twig"
+      ],
+      "dog": [
+        "max",
+        "fetch",
+        "wagged",
+        "barked",
+        "spot's",
+        "max's",
+        "bone",
+        "doggy"
+      ],
+      "ball": [
+        "bouncy",
+        "bounce",
+        "bounced",
+        "hoop",
+        "kicked",
+        "kick",
+        "rolling",
+        "balls"
+      ],
+      "eat": [
+        "ate",
+        "eating",
+        "tasty",
+        "yummy",
+        "hungry",
+        "bite",
+        "delicious",
+        "food"
+      ],
+      "water": [
+        "splash",
+        "splashed",
+        "splashing",
+        "pool",
+        "swim",
+        "swimming",
+        "fill",
+        "fish"
+      ],
+      "fell": [
+        "tripped",
+        "slipped",
+        "foot",
+        "balance",
+        "fall",
+        "bumped",
+        "knee",
+        "leg"
+      ],
+      "cake": [
+        "birthday",
+        "oven",
+        "bake",
+        "baking",
+        "sugar",
+        "ingredients",
+        "mixed",
+        "flour"
+      ],
+      "apple": [
+        "juicy",
+        "pear",
+        "apples",
+        "fruit",
+        "cherry",
+        "fruits",
+        "melon",
+        "sour"
+      ],
+      "storm": [
+        "shelter",
+        "wind",
+        "cloud",
+        "blowing",
+        "rain",
+        "blew",
+        "dark",
+        "gloomy"
+      ],
+      "ocean": [
+        "whale",
+        "octopus",
+        "crab",
+        "sea",
+        "nemo",
+        "jellyfish",
+        "fin",
+        "beach"
+      ]
+    },
+    "forward": {
+      "bird": [
+        "tweet",
+        "birdie",
+        "tweetie",
+        "tweety",
+        "nest",
+        "flew",
+        "bird's",
+        "raven"
+      ],
+      "dog": [
+        "barked",
+        "wagged",
+        "max",
+        "spot's",
+        "buddy",
+        "fetch",
+        "doggy",
+        "luna"
+      ],
+      "ball": [
+        "bounce",
+        "bounced",
+        "bouncy",
+        "hoop",
+        "kicked",
+        "kick",
+        "rolled",
+        "rolling"
+      ],
+      "eat": [
+        "ate",
+        "eating",
+        "tasty",
+        "yummy",
+        "bite",
+        "delicious",
+        "hungry",
+        "food"
+      ],
+      "water": [
+        "splash",
+        "pool",
+        "splashing",
+        "splashed",
+        "swimming",
+        "swim",
+        "lake",
+        "shore"
+      ],
+      "fell": [
+        "foot",
+        "fall",
+        "balance",
+        "slipped",
+        "leg",
+        "tripped",
+        "bumped",
+        "clumsy"
+      ],
+      "cake": [
+        "ingredients",
+        "oven",
+        "birthday",
+        "bake",
+        "sugar",
+        "cookies",
+        "bowl",
+        "baking"
+      ],
+      "apple": [
+        "apples",
+        "juicy",
+        "fruit",
+        "pear",
+        "melon",
+        "strawberries",
+        "sour",
+        "cherry"
+      ],
+      "storm": [
+        "shelter",
+        "wind",
+        "blowing",
+        "cloud",
+        "stayed",
+        "rain",
+        "gloomy",
+        "clouds"
+      ],
+      "ocean": [
+        "whale",
+        "octopus",
+        "sea",
+        "nemo",
+        "crab",
+        "fin",
+        "jellyfish",
+        "swam"
+      ]
+    },
+    "backward": {
+      "bird": [
+        "tweet",
+        "birdie",
+        "tweetie",
+        "tweety",
+        "nest",
+        "bird's",
+        "flew",
+        "raven"
+      ],
+      "dog": [
+        "barked",
+        "wagged",
+        "max",
+        "spot's",
+        "fetch",
+        "buddy",
+        "doggy",
+        "max's"
+      ],
+      "ball": [
+        "bouncy",
+        "bounce",
+        "bounced",
+        "hoop",
+        "kicked",
+        "kick",
+        "rolling",
+        "rolled"
+      ],
+      "eat": [
+        "ate",
+        "eating",
+        "tasty",
+        "yummy",
+        "bite",
+        "delicious",
+        "hungry",
+        "food"
+      ],
+      "water": [
+        "splash",
+        "pool",
+        "splashed",
+        "splashing",
+        "swimming",
+        "swim",
+        "lake",
+        "shore"
+      ],
+      "fell": [
+        "fall",
+        "foot",
+        "balance",
+        "slipped",
+        "leg",
+        "clumsy",
+        "tripped",
+        "bumped"
+      ],
+      "cake": [
+        "birthday",
+        "ingredients",
+        "oven",
+        "bake",
+        "sugar",
+        "cookies",
+        "pan",
+        "bowl"
+      ],
+      "apple": [
+        "apples",
+        "juicy",
+        "pear",
+        "fruit",
+        "melon",
+        "cherry",
+        "blueberries",
+        "strawberries"
+      ],
+      "storm": [
+        "shelter",
+        "wind",
+        "cloud",
+        "blowing",
+        "stayed",
+        "rain",
+        "clouds",
+        "gloomy"
+      ],
+      "ocean": [
+        "whale",
+        "octopus",
+        "sea",
+        "crab",
+        "nemo",
+        "jellyfish",
+        "fin",
+        "swam"
+      ]
+    }
+  },
+  "shuffled": {
+    "train_edges": 4862520,
+    "direction": 0.49306424362458473,
+    "full_direction": 0.506872446337656,
+    "direct_rank64": 0.49456289616019894,
+    "forward": {
+      "error": 1.2434497875801753e-14,
+      "shared_successor": 0.5330915868160363,
+      "shared_predecessor": 0.5335142359564213
+    },
+    "backward": {
+      "error": 2.1316282072803006e-14,
+      "shared_successor": 0.5324635860867452,
+      "shared_predecessor": 0.5336964885990847
+    }
+  },
+  "ordered": {
+    "train_edges": 4862520,
+    "direction": 0.5209981441654603,
+    "full_direction": 0.7344502987855812,
+    "direct_rank64": 0.7251588420499602,
+    "forward": {
+      "error": 1.0658141036401503e-14,
+      "shared_successor": 0.5402021757186557,
+      "shared_predecessor": 0.5371997893969462
+    },
+    "backward": {
+      "error": 1.0658141036401503e-14,
+      "shared_successor": 0.5397362396936977,
+      "shared_predecessor": 0.5391640678789843
+    }
+  },
+  "streams": {
+    "ocean storm": {
+      "original": "swimming sea shore boat ship waves sailed sail island beach whale fish",
+      "ordered": "beach sea waves sand nemo shore boat sailed sail sailor swam fish"
+    },
+    "storm ocean": {
+      "original": "swimming sea shore boat ship waves sailed sail island beach whale fish",
+      "ordered": "boat sea shore swam octopus fish swimming swim fin waves sand beach"
+    },
+    "bird nest": {
+      "original": "tree branch birdie bird's high fly flew feathers wings tweety tweetie beak",
+      "ordered": "tweet fly tweety flew sing birdie branch feathers beak bird's branches wings"
+    },
+    "nest bird": {
+      "original": "tree branch birdie bird's high fly flew feathers wings tweety tweetie beak",
+      "ordered": "tweetie fly tweety flew sing birdie branch feathers beak bird's birds wings"
+    },
+    "birthday cake": {
+      "original": "cookies oven bake sugar chocolate flour ingredients baking mix mixed bowl eggs",
+      "ordered": "bowl oven bake baking delicious flour ingredients sugar mix mixed cookies eggs"
+    },
+    "cake birthday": {
+      "original": "cookies oven bake sugar chocolate flour ingredients baking mix mixed bowl eggs",
+      "ordered": "gift party balloons celebrate decorate oven flour bake sugar baking dough ingredients"
+    }
+  }
+}

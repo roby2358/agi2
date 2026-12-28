@@ -1,0 +1,3092 @@
+{
+  "train": 345,
+  "test": 38,
+  "train_words": 112971,
+  "pairs": 2530,
+  "types": 597,
+  "spaces": {
+    "association": {
+      "bridge_ranks": [
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "probes": {
+        "army winter march drum spring": 0.13206084582918803,
+        "poet soldier line verse battle": 0.0252352624218439,
+        "finger bell ring gold sound": 0.8397027415932291,
+        "music wind air song breath": 0.16382527684737336,
+        "body love heart blood sweet": 0.1289687685799027,
+        "farm war field wheat dead": 0.5401019779271437,
+        "night stage star moon song": 0.6055198600244234,
+        "book tree leaves words green": 0.3408069704011975
+      },
+      "probe_wins": 8.0,
+      "materials": {
+        "dirt": {
+          "direct_pairs": 22.0,
+          "mapped_pairs": 25.0,
+          "direct": {
+            "mean_cosine": 0.2060603142223094,
+            "median_rank": 329.5,
+            "material_first": 4,
+            "material_ranks": [
+              3,
+              1,
+              5,
+              4,
+              1,
+              1,
+              6,
+              1
+            ],
+            "ranks": [
+              370,
+              34,
+              289,
+              1376,
+              544,
+              23,
+              1460,
+              11
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.29339511792979484,
+            "median_rank": 39.0,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              2,
+              4,
+              3,
+              2,
+              4,
+              6,
+              3
+            ],
+            "ranks": [
+              37,
+              5,
+              435,
+              4,
+              25,
+              41,
+              892,
+              415
+            ],
+            "nearest": [
+              "wood",
+              "stone",
+              "wood",
+              "wood",
+              "stone",
+              "stone",
+              "water",
+              "water"
+            ]
+          }
+        },
+        "soil": {
+          "direct_pairs": 19.0,
+          "mapped_pairs": 23.0,
+          "direct": {
+            "mean_cosine": 0.19178936938350927,
+            "median_rank": 457.0,
+            "material_first": 4,
+            "material_ranks": [
+              4,
+              1,
+              6,
+              5,
+              1,
+              1,
+              6,
+              1
+            ],
+            "ranks": [
+              370,
+              34,
+              896,
+              1376,
+              544,
+              23,
+              1460,
+              11
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.2373788167023218,
+            "median_rank": 91.5,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              3,
+              7,
+              3,
+              4,
+              4,
+              6,
+              4
+            ],
+            "ranks": [
+              126,
+              14,
+              1453,
+              4,
+              15,
+              57,
+              1083,
+              925
+            ],
+            "nearest": [
+              "stone",
+              "stone",
+              "wood",
+              "wood",
+              "stone",
+              "stone",
+              "water",
+              "water"
+            ]
+          }
+        }
+      },
+      "capture": [
+        0.22880289101447324
+      ],
+      "direct": {
+        "all": {
+          "n": 2530,
+          "wins": 1581.5,
+          "rate": 0.6250988142292491,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 1015.5,
+          "rate": 0.6132246376811594,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 162.5,
+          "rate": 0.5508474576271186,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1419.0,
+          "rate": 0.6348993288590604,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "directed": {
+        "all": {
+          "n": 2530,
+          "wins": 1466.5,
+          "rate": 0.5796442687747035,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 948.5,
+          "rate": 0.5727657004830918,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 156.5,
+          "rate": 0.5305084745762711,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1310.0,
+          "rate": 0.5861297539149888,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "within_repeats": [
+        {
+          "n": 1011,
+          "rate": 0.5979228486646885
+        },
+        {
+          "n": 1005,
+          "rate": 0.6034825870646766
+        },
+        {
+          "n": 1017,
+          "rate": 0.6111111111111112
+        },
+        {
+          "n": 995,
+          "rate": 0.6045226130653266
+        },
+        {
+          "n": 1025,
+          "rate": 0.6014634146341463
+        },
+        {
+          "n": 1000,
+          "rate": 0.6095
+        },
+        {
+          "n": 1033,
+          "rate": 0.5861568247821878
+        },
+        {
+          "n": 1010,
+          "rate": 0.6094059405940594
+        },
+        {
+          "n": 1018,
+          "rate": 0.5977406679764243
+        },
+        {
+          "n": 1005,
+          "rate": 0.5845771144278606
+        }
+      ]
+    },
+    "change": {
+      "bridge_ranks": [
+        4,
+        5,
+        8,
+        8,
+        1,
+        7,
+        5,
+        8
+      ],
+      "probes": {
+        "army winter march drum spring": -0.008053000877533745,
+        "poet soldier line verse battle": 0.08997724891633312,
+        "finger bell ring gold sound": 0.40712590441808366,
+        "music wind air song breath": -0.17039568904010116,
+        "body love heart blood sweet": -0.14556838798594252,
+        "farm war field wheat dead": 0.22054322154911968,
+        "night stage star moon song": 0.5537382641097313,
+        "book tree leaves words green": -0.3871800857889468
+      },
+      "probe_wins": 4.0,
+      "materials": {
+        "dirt": {
+          "direct_pairs": 11.0,
+          "mapped_pairs": 10.0,
+          "direct": {
+            "mean_cosine": 0.14582196388671423,
+            "median_rank": 607.5,
+            "material_first": 1,
+            "material_ranks": [
+              1,
+              6,
+              3,
+              6,
+              3,
+              5,
+              8,
+              4
+            ],
+            "ranks": [
+              81,
+              1528,
+              201,
+              809,
+              406,
+              1272,
+              1779,
+              300
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.07275396605447854,
+            "median_rank": 792.0,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              5,
+              4,
+              6,
+              5,
+              5,
+              7,
+              8
+            ],
+            "ranks": [
+              318,
+              831,
+              310,
+              1588,
+              538,
+              1410,
+              1938,
+              753
+            ],
+            "nearest": [
+              "flesh",
+              "nation",
+              "wood",
+              "flesh",
+              "court",
+              "ringing",
+              "flesh",
+              "street"
+            ]
+          }
+        },
+        "soil": {
+          "direct_pairs": 10.0,
+          "mapped_pairs": 11.0,
+          "direct": {
+            "mean_cosine": 0.10569413982489897,
+            "median_rank": 1040.5,
+            "material_first": 1,
+            "material_ranks": [
+              1,
+              6,
+              8,
+              5,
+              2,
+              6,
+              8,
+              3
+            ],
+            "ranks": [
+              81,
+              1528,
+              1294,
+              809,
+              406,
+              1272,
+              1779,
+              300
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.009791397684230835,
+            "median_rank": 1108.0,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              4,
+              7,
+              6,
+              6,
+              5,
+              6,
+              7
+            ],
+            "ranks": [
+              573,
+              835,
+              1325,
+              1437,
+              896,
+              1320,
+              1915,
+              780
+            ],
+            "nearest": [
+              "flesh",
+              "nation",
+              "wood",
+              "flesh",
+              "stone",
+              "ringing",
+              "flesh",
+              "street"
+            ]
+          }
+        }
+      },
+      "capture": [
+        0.7686940986476366
+      ],
+      "direct": {
+        "all": {
+          "n": 2530,
+          "wins": 1331.5,
+          "rate": 0.5262845849802371,
+          "gain": -0.09881422924901186,
+          "interval": [
+            -0.12361103657205037,
+            -0.07046491878094374
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 828.5,
+          "rate": 0.5003019323671497,
+          "gain": -0.11292270531400966,
+          "interval": [
+            -0.14727269780051117,
+            -0.07326207696298331
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 148.5,
+          "rate": 0.5033898305084745,
+          "gain": -0.04745762711864407,
+          "interval": [
+            -0.11309432491228952,
+            0.017806629906273966
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1183.0,
+          "rate": 0.5293064876957494,
+          "gain": -0.10559284116331097,
+          "interval": [
+            -0.1317448811854294,
+            -0.0768174607355894
+          ]
+        }
+      },
+      "directed": {
+        "all": {
+          "n": 2530,
+          "wins": 1257.5,
+          "rate": 0.49703557312252966,
+          "gain": -0.08260869565217391,
+          "interval": [
+            -0.11272445040912114,
+            -0.04831690236372442
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 834.5,
+          "rate": 0.5039251207729468,
+          "gain": -0.06884057971014493,
+          "interval": [
+            -0.10617951089262564,
+            -0.025906460818322936
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 144.5,
+          "rate": 0.48983050847457626,
+          "gain": -0.04067796610169491,
+          "interval": [
+            -0.11581812393887946,
+            0.037599152520476416
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1113.0,
+          "rate": 0.49798657718120803,
+          "gain": -0.08814317673378076,
+          "interval": [
+            -0.12243119768014445,
+            -0.04999865735767992
+          ]
+        }
+      },
+      "within_repeats": [
+        {
+          "n": 1011,
+          "rate": 0.5207715133531158
+        },
+        {
+          "n": 1005,
+          "rate": 0.5009950248756219
+        },
+        {
+          "n": 1017,
+          "rate": 0.5147492625368731
+        },
+        {
+          "n": 995,
+          "rate": 0.5130653266331658
+        },
+        {
+          "n": 1025,
+          "rate": 0.515609756097561
+        },
+        {
+          "n": 1000,
+          "rate": 0.5055
+        },
+        {
+          "n": 1033,
+          "rate": 0.5087124878993223
+        },
+        {
+          "n": 1010,
+          "rate": 0.5103960396039604
+        },
+        {
+          "n": 1018,
+          "rate": 0.5338899803536346
+        },
+        {
+          "n": 1005,
+          "rate": 0.5149253731343284
+        }
+      ]
+    },
+    "joint": {
+      "bridge_ranks": [
+        2,
+        2,
+        8,
+        3,
+        1,
+        1,
+        1,
+        2
+      ],
+      "probes": {
+        "army winter march drum spring": 0.34963848486292837,
+        "poet soldier line verse battle": 0.3827145700664991,
+        "finger bell ring gold sound": 0.5818314750260708,
+        "music wind air song breath": -0.0005923031825139091,
+        "body love heart blood sweet": 0.24536434915714944,
+        "farm war field wheat dead": 0.6666017279936818,
+        "night stage star moon song": 0.42765394541921153,
+        "book tree leaves words green": 0.24620011896343486
+      },
+      "probe_wins": 7.0,
+      "materials": {
+        "dirt": {
+          "direct_pairs": 16.0,
+          "mapped_pairs": 9.0,
+          "direct": {
+            "mean_cosine": 0.16129900136734726,
+            "median_rank": 494.5,
+            "material_first": 1,
+            "material_ranks": [
+              2,
+              3,
+              4,
+              6,
+              4,
+              5,
+              8,
+              1
+            ],
+            "ranks": [
+              130,
+              682,
+              307,
+              1031,
+              285,
+              1178,
+              1715,
+              20
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.10581482034241059,
+            "median_rank": 812.5,
+            "material_first": 0,
+            "material_ranks": [
+              4,
+              5,
+              7,
+              5,
+              5,
+              5,
+              7,
+              8
+            ],
+            "ranks": [
+              158,
+              439,
+              1286,
+              378,
+              197,
+              1419,
+              1710,
+              1186
+            ],
+            "nearest": [
+              "sand",
+              "gold",
+              "wood",
+              "wood",
+              "gun",
+              "written",
+              "sand",
+              "water"
+            ]
+          }
+        },
+        "soil": {
+          "direct_pairs": 14.0,
+          "mapped_pairs": 16.0,
+          "direct": {
+            "mean_cosine": 0.14486539132192633,
+            "median_rank": 800.5,
+            "material_first": 1,
+            "material_ranks": [
+              2,
+              4,
+              7,
+              6,
+              3,
+              6,
+              8,
+              1
+            ],
+            "ranks": [
+              130,
+              682,
+              919,
+              1031,
+              285,
+              1178,
+              1715,
+              20
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.13948179185570092,
+            "median_rank": 544.0,
+            "material_first": 0,
+            "material_ranks": [
+              4,
+              5,
+              5,
+              5,
+              5,
+              5,
+              7,
+              8
+            ],
+            "ranks": [
+              169,
+              474,
+              614,
+              310,
+              99,
+              1351,
+              1628,
+              1258
+            ],
+            "nearest": [
+              "sand",
+              "gold",
+              "wood",
+              "wood",
+              "stone",
+              "written",
+              "sand",
+              "water"
+            ]
+          }
+        }
+      },
+      "capture": [
+        0.15994644331976174,
+        0.7321243976931242
+      ],
+      "direct": {
+        "all": {
+          "n": 2530,
+          "wins": 1496.5,
+          "rate": 0.591501976284585,
+          "gain": -0.03359683794466403,
+          "interval": [
+            -0.05495157304524884,
+            -0.01352745238861786
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 952.5,
+          "rate": 0.5751811594202898,
+          "gain": -0.03804347826086957,
+          "interval": [
+            -0.0625924242918975,
+            -0.011521985644490036
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 167.5,
+          "rate": 0.5677966101694916,
+          "gain": 0.01694915254237288,
+          "interval": [
+            -0.040962668449386015,
+            0.07299715150436173
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1329.0,
+          "rate": 0.5946308724832214,
+          "gain": -0.040268456375838924,
+          "interval": [
+            -0.06127462714308243,
+            -0.020171568522185056
+          ]
+        }
+      },
+      "directed": {
+        "all": {
+          "n": 2530,
+          "wins": 1365.5,
+          "rate": 0.5397233201581028,
+          "gain": -0.03992094861660079,
+          "interval": [
+            -0.06496552579921155,
+            -0.01522300164782635
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 913.5,
+          "rate": 0.5516304347826086,
+          "gain": -0.021135265700483092,
+          "interval": [
+            -0.04946651507134808,
+            0.0074300018269789075
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 158.5,
+          "rate": 0.5372881355932203,
+          "gain": 0.006779661016949152,
+          "interval": [
+            -0.05625103476821192,
+            0.06622969267384105
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1207.0,
+          "rate": 0.5400447427293065,
+          "gain": -0.046085011185682326,
+          "interval": [
+            -0.07392620639916077,
+            -0.019420327679395284
+          ]
+        }
+      },
+      "within_repeats": [
+        {
+          "n": 1011,
+          "rate": 0.5890207715133531
+        },
+        {
+          "n": 1005,
+          "rate": 0.5776119402985075
+        },
+        {
+          "n": 1017,
+          "rate": 0.571779744346116
+        },
+        {
+          "n": 995,
+          "rate": 0.5964824120603015
+        },
+        {
+          "n": 1025,
+          "rate": 0.573170731707317
+        },
+        {
+          "n": 1000,
+          "rate": 0.5855
+        },
+        {
+          "n": 1033,
+          "rate": 0.5658276863504357
+        },
+        {
+          "n": 1010,
+          "rate": 0.5628712871287128
+        },
+        {
+          "n": 1018,
+          "rate": 0.5741650294695482
+        },
+        {
+          "n": 1005,
+          "rate": 0.5716417910447761
+        }
+      ]
+    },
+    "fixed": {
+      "bridge_ranks": [
+        3,
+        8,
+        6,
+        8,
+        1,
+        5,
+        4,
+        1
+      ],
+      "probes": {
+        "army winter march drum spring": 0.18744419285883457,
+        "poet soldier line verse battle": 0.2847438030560563,
+        "finger bell ring gold sound": 0.10943053657146927,
+        "music wind air song breath": 0.007752989150572098,
+        "body love heart blood sweet": -0.23937443568829858,
+        "farm war field wheat dead": 0.2224125510494468,
+        "night stage star moon song": 0.7176363500320617,
+        "book tree leaves words green": -0.34143750932792
+      },
+      "probe_wins": 6.0,
+      "materials": {
+        "dirt": {
+          "direct_pairs": 7.0,
+          "mapped_pairs": 13.0,
+          "direct": {
+            "mean_cosine": 0.02995583584685655,
+            "median_rank": 654.0,
+            "material_first": 0,
+            "material_ranks": [
+              4,
+              8,
+              6,
+              5,
+              2,
+              5,
+              8,
+              4
+            ],
+            "ranks": [
+              446,
+              1902,
+              438,
+              862,
+              278,
+              1367,
+              1857,
+              419
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.03475071017893316,
+            "median_rank": 974.0,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              5,
+              4,
+              6,
+              5,
+              6,
+              6,
+              8
+            ],
+            "ranks": [
+              443,
+              908,
+              160,
+              1040,
+              389,
+              1249,
+              1974,
+              1256
+            ],
+            "nearest": [
+              "flesh",
+              "gold",
+              "wood",
+              "girl",
+              "flesh",
+              "diseas'd",
+              "flesh",
+              "wood"
+            ]
+          }
+        },
+        "soil": {
+          "direct_pairs": 6.0,
+          "mapped_pairs": 8.0,
+          "direct": {
+            "mean_cosine": 0.0014790237643042964,
+            "median_rank": 1114.5,
+            "material_first": 0,
+            "material_ranks": [
+              4,
+              8,
+              8,
+              4,
+              2,
+              6,
+              8,
+              4
+            ],
+            "ranks": [
+              446,
+              1902,
+              1474,
+              862,
+              278,
+              1367,
+              1857,
+              419
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": -0.06206750295965731,
+            "median_rank": 1086.5,
+            "material_first": 0,
+            "material_ranks": [
+              6,
+              4,
+              8,
+              6,
+              4,
+              5,
+              6,
+              7
+            ],
+            "ranks": [
+              948,
+              945,
+              1875,
+              966,
+              677,
+              1207,
+              1959,
+              1231
+            ],
+            "nearest": [
+              "flesh",
+              "gold",
+              "wood",
+              "wood",
+              "trade",
+              "diseas'd",
+              "flesh",
+              "wood"
+            ]
+          }
+        }
+      },
+      "capture": [
+        0.7499389372572199
+      ],
+      "direct": {
+        "all": {
+          "n": 2530,
+          "wins": 1359.5,
+          "rate": 0.5373517786561265,
+          "gain": -0.08774703557312254,
+          "interval": [
+            -0.11136464762989152,
+            -0.061666509285891145
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 831.5,
+          "rate": 0.5021135265700483,
+          "gain": -0.1111111111111111,
+          "interval": [
+            -0.14057804080061584,
+            -0.07539788347679373
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 157.5,
+          "rate": 0.5338983050847458,
+          "gain": -0.01694915254237288,
+          "interval": [
+            -0.08270964989160016,
+            0.0482786429365962
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1202.0,
+          "rate": 0.537807606263982,
+          "gain": -0.0970917225950783,
+          "interval": [
+            -0.12096795588621245,
+            -0.06927649596864638
+          ]
+        }
+      },
+      "directed": {
+        "all": {
+          "n": 2530,
+          "wins": 1318.5,
+          "rate": 0.5211462450592885,
+          "gain": -0.05849802371541502,
+          "interval": [
+            -0.08715488851327685,
+            -0.025761712839417895
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 840.5,
+          "rate": 0.5075483091787439,
+          "gain": -0.06521739130434782,
+          "interval": [
+            -0.09981302758004965,
+            -0.02570620389028771
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 157.5,
+          "rate": 0.5338983050847458,
+          "gain": 0.003389830508474576,
+          "interval": [
+            -0.06718150319829425,
+            0.07837144262093552
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1161.0,
+          "rate": 0.5194630872483221,
+          "gain": -0.06666666666666667,
+          "interval": [
+            -0.09779297564966255,
+            -0.030285554448778028
+          ]
+        }
+      },
+      "within_repeats": [
+        {
+          "n": 1011,
+          "rate": 0.5148367952522255
+        },
+        {
+          "n": 1005,
+          "rate": 0.5019900497512437
+        },
+        {
+          "n": 1017,
+          "rate": 0.515732546705998
+        },
+        {
+          "n": 995,
+          "rate": 0.521105527638191
+        },
+        {
+          "n": 1025,
+          "rate": 0.5185365853658537
+        },
+        {
+          "n": 1000,
+          "rate": 0.5095
+        },
+        {
+          "n": 1033,
+          "rate": 0.5087124878993223
+        },
+        {
+          "n": 1010,
+          "rate": 0.5133663366336634
+        },
+        {
+          "n": 1018,
+          "rate": 0.518172888015717
+        },
+        {
+          "n": 1005,
+          "rate": 0.49900497512437814
+        }
+      ]
+    },
+    "joint_fixed": {
+      "bridge_ranks": [
+        1,
+        4,
+        8,
+        4,
+        1,
+        1,
+        1,
+        2
+      ],
+      "probes": {
+        "army winter march drum spring": 0.48910584543569335,
+        "poet soldier line verse battle": 0.4280406907219525,
+        "finger bell ring gold sound": 0.41842948213601533,
+        "music wind air song breath": 0.13596346550281416,
+        "body love heart blood sweet": 0.23476623010117992,
+        "farm war field wheat dead": 0.7383077114174139,
+        "night stage star moon song": 0.4298557718307891,
+        "book tree leaves words green": 0.3018750483817254
+      },
+      "probe_wins": 8.0,
+      "materials": {
+        "dirt": {
+          "direct_pairs": 16.0,
+          "mapped_pairs": 13.0,
+          "direct": {
+            "mean_cosine": 0.12726224404522257,
+            "median_rank": 683.5,
+            "material_first": 1,
+            "material_ranks": [
+              2,
+              4,
+              5,
+              7,
+              2,
+              7,
+              7,
+              1
+            ],
+            "ranks": [
+              245,
+              895,
+              472,
+              977,
+              249,
+              1248,
+              1719,
+              23
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.11935192252869173,
+            "median_rank": 661.0,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              5,
+              6,
+              5,
+              4,
+              5,
+              6,
+              7
+            ],
+            "ranks": [
+              236,
+              360,
+              962,
+              308,
+              78,
+              1273,
+              1374,
+              1280
+            ],
+            "nearest": [
+              "sand",
+              "gold",
+              "wood",
+              "wood",
+              "stone",
+              "diseas'd",
+              "sand",
+              "wood"
+            ]
+          }
+        },
+        "soil": {
+          "direct_pairs": 13.0,
+          "mapped_pairs": 16.0,
+          "direct": {
+            "mean_cosine": 0.11738156507289502,
+            "median_rank": 909.5,
+            "material_first": 1,
+            "material_ranks": [
+              2,
+              5,
+              7,
+              7,
+              2,
+              8,
+              8,
+              1
+            ],
+            "ranks": [
+              245,
+              895,
+              924,
+              977,
+              249,
+              1248,
+              1719,
+              23
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.14717430028860232,
+            "median_rank": 475.5,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              5,
+              5,
+              5,
+              3,
+              5,
+              6,
+              7
+            ],
+            "ranks": [
+              172,
+              369,
+              582,
+              283,
+              92,
+              1087,
+              1434,
+              1184
+            ],
+            "nearest": [
+              "sand",
+              "gold",
+              "wood",
+              "wood",
+              "stone",
+              "god's",
+              "sand",
+              "wood"
+            ]
+          }
+        }
+      },
+      "capture": [
+        0.15854122092043152,
+        0.7152423607223118
+      ],
+      "direct": {
+        "all": {
+          "n": 2530,
+          "wins": 1537.5,
+          "rate": 0.607707509881423,
+          "gain": -0.017391304347826087,
+          "interval": [
+            -0.03443475108561543,
+            -0.0011943858956119796
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 981.5,
+          "rate": 0.5926932367149759,
+          "gain": -0.020531400966183576,
+          "interval": [
+            -0.04245683256152926,
+            0.0016712327900384647
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 167.5,
+          "rate": 0.5677966101694916,
+          "gain": 0.01694915254237288,
+          "interval": [
+            -0.04716234510048943,
+            0.0814366690612791
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1370.0,
+          "rate": 0.6129753914988815,
+          "gain": -0.02192393736017897,
+          "interval": [
+            -0.03844711011654319,
+            -0.0051914346372229315
+          ]
+        }
+      },
+      "directed": {
+        "all": {
+          "n": 2530,
+          "wins": 1388.5,
+          "rate": 0.5488142292490119,
+          "gain": -0.0308300395256917,
+          "interval": [
+            -0.05156631355363361,
+            -0.011355759660341145
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 904.5,
+          "rate": 0.5461956521739131,
+          "gain": -0.026570048309178744,
+          "interval": [
+            -0.05209329583527711,
+            -0.004846428864801856
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 153.5,
+          "rate": 0.5203389830508475,
+          "gain": -0.010169491525423728,
+          "interval": [
+            -0.07169498095527016,
+            0.049646491343993654
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1235.0,
+          "rate": 0.5525727069351231,
+          "gain": -0.03355704697986577,
+          "interval": [
+            -0.055784601359005925,
+            -0.012663861474493715
+          ]
+        }
+      },
+      "within_repeats": [
+        {
+          "n": 1011,
+          "rate": 0.5850642927794263
+        },
+        {
+          "n": 1005,
+          "rate": 0.5835820895522388
+        },
+        {
+          "n": 1017,
+          "rate": 0.5786627335299902
+        },
+        {
+          "n": 995,
+          "rate": 0.5904522613065326
+        },
+        {
+          "n": 1025,
+          "rate": 0.5829268292682926
+        },
+        {
+          "n": 1000,
+          "rate": 0.5795
+        },
+        {
+          "n": 1033,
+          "rate": 0.5629235237173281
+        },
+        {
+          "n": 1010,
+          "rate": 0.5688118811881188
+        },
+        {
+          "n": 1018,
+          "rate": 0.581041257367387
+        },
+        {
+          "n": 1005,
+          "rate": 0.5686567164179105
+        }
+      ]
+    },
+    "successor": {
+      "bridge_ranks": [
+        2,
+        5,
+        8,
+        8,
+        1,
+        5,
+        4,
+        4
+      ],
+      "probes": {
+        "army winter march drum spring": -0.010309726583448423,
+        "poet soldier line verse battle": 0.29040912600251856,
+        "finger bell ring gold sound": 0.1864769405977619,
+        "music wind air song breath": 0.01955453724425423,
+        "body love heart blood sweet": -0.08498837464115708,
+        "farm war field wheat dead": -0.03774381906389359,
+        "night stage star moon song": 0.5671487765290519,
+        "book tree leaves words green": -0.1898203206973202
+      },
+      "probe_wins": 4.0,
+      "materials": {
+        "dirt": {
+          "direct_pairs": 9.0,
+          "mapped_pairs": 14.0,
+          "direct": {
+            "mean_cosine": 0.2569769257947506,
+            "median_rank": 693.5,
+            "material_first": 0,
+            "material_ranks": [
+              2,
+              8,
+              5,
+              7,
+              3,
+              7,
+              8,
+              5
+            ],
+            "ranks": [
+              201,
+              1561,
+              273,
+              943,
+              161,
+              1188,
+              1842,
+              444
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.2790214663338364,
+            "median_rank": 776.0,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              7,
+              4,
+              8,
+              4,
+              7,
+              7,
+              8
+            ],
+            "ranks": [
+              190,
+              545,
+              236,
+              1007,
+              77,
+              1272,
+              1886,
+              1301
+            ],
+            "nearest": [
+              "girl",
+              "gold",
+              "girl",
+              "girl",
+              "court",
+              "stone",
+              "flesh",
+              "court"
+            ]
+          }
+        },
+        "soil": {
+          "direct_pairs": 7.0,
+          "mapped_pairs": 9.0,
+          "direct": {
+            "mean_cosine": 0.21695344037570427,
+            "median_rank": 1065.5,
+            "material_first": 0,
+            "material_ranks": [
+              2,
+              8,
+              8,
+              6,
+              2,
+              7,
+              8,
+              4
+            ],
+            "ranks": [
+              201,
+              1561,
+              1696,
+              943,
+              161,
+              1188,
+              1842,
+              444
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.21597988686359992,
+            "median_rank": 934.5,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              6,
+              7,
+              7,
+              5,
+              6,
+              6,
+              7
+            ],
+            "ranks": [
+              265,
+              559,
+              1089,
+              995,
+              147,
+              874,
+              1907,
+              1363
+            ],
+            "nearest": [
+              "glass",
+              "gold",
+              "girl",
+              "girl",
+              "stone",
+              "stone",
+              "flesh",
+              "wood"
+            ]
+          }
+        }
+      },
+      "capture": [
+        0.8157715983510142
+      ],
+      "direct": {
+        "all": {
+          "n": 2530,
+          "wins": 1353.5,
+          "rate": 0.5349802371541502,
+          "gain": -0.09011857707509881,
+          "interval": [
+            -0.11437376777792145,
+            -0.0625554526871408
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 847.5,
+          "rate": 0.5117753623188406,
+          "gain": -0.10144927536231885,
+          "interval": [
+            -0.1323246233977462,
+            -0.06500579115570698
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 158.5,
+          "rate": 0.5372881355932203,
+          "gain": -0.013559322033898305,
+          "interval": [
+            -0.08305864141322163,
+            0.06329468165501605
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1195.0,
+          "rate": 0.5346756152125279,
+          "gain": -0.10022371364653244,
+          "interval": [
+            -0.12505034775590268,
+            -0.07039236067773341
+          ]
+        }
+      },
+      "directed": {
+        "all": {
+          "n": 2530,
+          "wins": 1295.5,
+          "rate": 0.5120553359683795,
+          "gain": -0.06758893280632411,
+          "interval": [
+            -0.092214204446461,
+            -0.03839111535918028
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 861.5,
+          "rate": 0.5202294685990339,
+          "gain": -0.05253623188405797,
+          "interval": [
+            -0.08420655482053474,
+            -0.015806004123471447
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 161.5,
+          "rate": 0.5474576271186441,
+          "gain": 0.01694915254237288,
+          "interval": [
+            -0.055177468269122766,
+            0.08940768014233466
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1134.0,
+          "rate": 0.5073825503355704,
+          "gain": -0.07874720357941835,
+          "interval": [
+            -0.10633740480530736,
+            -0.04781209462182604
+          ]
+        }
+      },
+      "within_repeats": [
+        {
+          "n": 1011,
+          "rate": 0.5197823936696341
+        },
+        {
+          "n": 1005,
+          "rate": 0.5199004975124378
+        },
+        {
+          "n": 1017,
+          "rate": 0.5088495575221239
+        },
+        {
+          "n": 995,
+          "rate": 0.5120603015075377
+        },
+        {
+          "n": 1025,
+          "rate": 0.5107317073170732
+        },
+        {
+          "n": 1000,
+          "rate": 0.5035
+        },
+        {
+          "n": 1033,
+          "rate": 0.5087124878993223
+        },
+        {
+          "n": 1010,
+          "rate": 0.5153465346534654
+        },
+        {
+          "n": 1018,
+          "rate": 0.5093320235756386
+        },
+        {
+          "n": 1005,
+          "rate": 0.49203980099502487
+        }
+      ]
+    },
+    "joint_successor": {
+      "bridge_ranks": [
+        2,
+        2,
+        8,
+        4,
+        1,
+        1,
+        1,
+        2
+      ],
+      "probes": {
+        "army winter march drum spring": 0.3908294544203197,
+        "poet soldier line verse battle": 0.3442133263446889,
+        "finger bell ring gold sound": 0.526048696525525,
+        "music wind air song breath": 0.13785094845064944,
+        "body love heart blood sweet": 0.17586460477336185,
+        "farm war field wheat dead": 0.5902326002327692,
+        "night stage star moon song": 0.42487446919994964,
+        "book tree leaves words green": 0.18631356665224838
+      },
+      "probe_wins": 8.0,
+      "materials": {
+        "dirt": {
+          "direct_pairs": 18.0,
+          "mapped_pairs": 18.0,
+          "direct": {
+            "mean_cosine": 0.22312400395631699,
+            "median_rank": 366.0,
+            "material_first": 2,
+            "material_ranks": [
+              2,
+              2,
+              5,
+              7,
+              1,
+              5,
+              8,
+              1
+            ],
+            "ranks": [
+              206,
+              372,
+              360,
+              879,
+              133,
+              846,
+              1840,
+              19
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.24725295699092267,
+            "median_rank": 439.5,
+            "material_first": 0,
+            "material_ranks": [
+              5,
+              5,
+              3,
+              5,
+              2,
+              6,
+              7,
+              8
+            ],
+            "ranks": [
+              315,
+              396,
+              483,
+              269,
+              29,
+              1061,
+              1462,
+              1241
+            ],
+            "nearest": [
+              "sand",
+              "gold",
+              "wood",
+              "wood",
+              "stone",
+              "stone",
+              "sand",
+              "water"
+            ]
+          }
+        },
+        "soil": {
+          "direct_pairs": 17.0,
+          "mapped_pairs": 17.0,
+          "direct": {
+            "mean_cosine": 0.2073751150604351,
+            "median_rank": 609.0,
+            "material_first": 2,
+            "material_ranks": [
+              2,
+              3,
+              6,
+              7,
+              1,
+              5,
+              8,
+              1
+            ],
+            "ranks": [
+              206,
+              372,
+              1116,
+              879,
+              133,
+              846,
+              1840,
+              19
+            ],
+            "nearest": [
+              "ocean",
+              "beach",
+              "field",
+              "mountain",
+              "tree",
+              "window",
+              "ring",
+              "body"
+            ]
+          },
+          "held": {
+            "mean_cosine": 0.24720651491072645,
+            "median_rank": 465.5,
+            "material_first": 0,
+            "material_ranks": [
+              6,
+              5,
+              3,
+              4,
+              2,
+              6,
+              7,
+              8
+            ],
+            "ranks": [
+              436,
+              411,
+              495,
+              237,
+              27,
+              713,
+              1454,
+              1318
+            ],
+            "nearest": [
+              "sand",
+              "gold",
+              "wood",
+              "wood",
+              "stone",
+              "stone",
+              "sand",
+              "water"
+            ]
+          }
+        }
+      },
+      "capture": [
+        0.17189217970872792,
+        0.7799435783609813
+      ],
+      "direct": {
+        "all": {
+          "n": 2530,
+          "wins": 1534.5,
+          "rate": 0.6065217391304348,
+          "gain": -0.01857707509881423,
+          "interval": [
+            -0.03485514085944848,
+            -0.0013673344092931046
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 983.5,
+          "rate": 0.5939009661835749,
+          "gain": -0.01932367149758454,
+          "interval": [
+            -0.04035895009667997,
+            0.003487241133283264
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 166.5,
+          "rate": 0.5644067796610169,
+          "gain": 0.013559322033898305,
+          "interval": [
+            -0.042199311177707206,
+            0.07011378642214514
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1368.0,
+          "rate": 0.6120805369127517,
+          "gain": -0.022818791946308724,
+          "interval": [
+            -0.039216306775874905,
+            -0.006089782656111717
+          ]
+        }
+      },
+      "directed": {
+        "all": {
+          "n": 2530,
+          "wins": 1405.5,
+          "rate": 0.5555335968379447,
+          "gain": -0.024110671936758893,
+          "interval": [
+            -0.044522183928104,
+            -0.0033625811420398295
+          ]
+        },
+        "no_copy": {
+          "n": 1656,
+          "wins": 917.5,
+          "rate": 0.5540458937198067,
+          "gain": -0.018719806763285024,
+          "interval": [
+            -0.04591152879319939,
+            0.006456639749793849
+          ]
+        },
+        "same_poem": {
+          "n": 295,
+          "wins": 157.5,
+          "rate": 0.5338983050847458,
+          "gain": 0.003389830508474576,
+          "interval": [
+            -0.05498365195342475,
+            0.061488889465759825
+          ]
+        },
+        "cross_poem": {
+          "n": 2235,
+          "wins": 1248.0,
+          "rate": 0.5583892617449664,
+          "gain": -0.02774049217002237,
+          "interval": [
+            -0.05002412117796733,
+            -0.005881778492647062
+          ]
+        }
+      },
+      "within_repeats": [
+        {
+          "n": 1011,
+          "rate": 0.5939663699307616
+        },
+        {
+          "n": 1005,
+          "rate": 0.5955223880597015
+        },
+        {
+          "n": 1017,
+          "rate": 0.588495575221239
+        },
+        {
+          "n": 995,
+          "rate": 0.5944723618090453
+        },
+        {
+          "n": 1025,
+          "rate": 0.5829268292682926
+        },
+        {
+          "n": 1000,
+          "rate": 0.5915
+        },
+        {
+          "n": 1033,
+          "rate": 0.5687318489835431
+        },
+        {
+          "n": 1010,
+          "rate": 0.5816831683168316
+        },
+        {
+          "n": 1018,
+          "rate": 0.5888998035363457
+        },
+        {
+          "n": 1005,
+          "rate": 0.5726368159203981
+        }
+      ]
+    }
+  },
+  "occurrences": {
+    "previous": {
+      "nonzero": 2886,
+      "scale_check": {
+        "0.25": {
+          "own": 0.6243083003952569,
+          "swapped": 0.6243083003952569,
+          "donor": 0.6258893280632412
+        },
+        "1": {
+          "own": 0.6266798418972332,
+          "swapped": 0.6215415019762845,
+          "donor": 0.6266798418972332
+        },
+        "4": {
+          "own": 0.6428853754940711,
+          "swapped": 0.6053359683794466,
+          "donor": 0.6282608695652174
+        },
+        "16": {
+          "own": 0.6551383399209486,
+          "swapped": 0.5456521739130434,
+          "donor": 0.5994071146245059
+        },
+        "64": {
+          "own": 0.6373517786561265,
+          "swapped": 0.4883399209486166,
+          "donor": 0.5448616600790513
+        }
+      },
+      "all": {
+        "plain": {
+          "n": 2530,
+          "wins": 1581.5,
+          "rate": 0.6250988142292491,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 2530,
+          "wins": 1585.5,
+          "rate": 0.6266798418972332,
+          "gain": 0.0015810276679841897,
+          "interval": [
+            -0.0028051678802588995,
+            0.005775895263765884
+          ]
+        },
+        "swapped": {
+          "n": 2530,
+          "wins": 1572.5,
+          "rate": 0.6215415019762845,
+          "gain": -0.0035573122529644267,
+          "interval": [
+            -0.007654257448390233,
+            0.00037548225902439965
+          ]
+        },
+        "donor": {
+          "n": 2530,
+          "wins": 1585.5,
+          "rate": 0.6266798418972332,
+          "gain": 0.0015810276679841897,
+          "interval": [
+            -0.002234824761379863,
+            0.005835460167326608
+          ]
+        },
+        "update_only": {
+          "n": 2530,
+          "wins": 1462.5,
+          "rate": 0.5780632411067194,
+          "gain": -0.04703557312252964,
+          "interval": [
+            -0.0689239002077759,
+            -0.02349073963284676
+          ]
+        },
+        "own_vs_donor": {
+          "n": 2530,
+          "wins": 1585.5,
+          "rate": 0.6266798418972332,
+          "gain": 0.0,
+          "interval": [
+            -0.005493179351757682,
+            0.00498689050992717
+          ]
+        },
+        "own_vs_swap": {
+          "n": 2530,
+          "wins": 1585.5,
+          "rate": 0.6266798418972332,
+          "gain": 0.005138339920948616,
+          "interval": [
+            -0.0009627213760612382,
+            0.010961371041838818
+          ]
+        },
+        "improved": 17,
+        "worsened": 13
+      },
+      "active": {
+        "plain": {
+          "n": 1819,
+          "wins": 1150.0,
+          "rate": 0.6322155030236394,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 1819,
+          "wins": 1154.0,
+          "rate": 0.634414513468939,
+          "gain": 0.0021990104452996153,
+          "interval": [
+            -0.0037789361274195247,
+            0.00815167981717183
+          ]
+        },
+        "swapped": {
+          "n": 1819,
+          "wins": 1141.0,
+          "rate": 0.6272677295217153,
+          "gain": -0.004947773501924134,
+          "interval": [
+            -0.010698252970869702,
+            0.0006414987730920348
+          ]
+        },
+        "donor": {
+          "n": 1819,
+          "wins": 1147.0,
+          "rate": 0.6305662451896646,
+          "gain": -0.0016492578339747114,
+          "interval": [
+            -0.006499419889316423,
+            0.0027610201057451265
+          ]
+        },
+        "update_only": {
+          "n": 1819,
+          "wins": 1107.0,
+          "rate": 0.6085761407366685,
+          "gain": -0.023639362286970864,
+          "interval": [
+            -0.0502782230956198,
+            0.005592761626380498
+          ]
+        },
+        "own_vs_donor": {
+          "n": 1819,
+          "wins": 1154.0,
+          "rate": 0.634414513468939,
+          "gain": 0.0038482682792743265,
+          "interval": [
+            -0.002779804849787919,
+            0.010925002732816031
+          ]
+        },
+        "own_vs_swap": {
+          "n": 1819,
+          "wins": 1154.0,
+          "rate": 0.634414513468939,
+          "gain": 0.007146783947223749,
+          "interval": [
+            -0.0013493691369838561,
+            0.015733430294731215
+          ]
+        },
+        "improved": 17,
+        "worsened": 13
+      },
+      "no_copy": {
+        "plain": {
+          "n": 1656,
+          "wins": 1015.5,
+          "rate": 0.6132246376811594,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 1656,
+          "wins": 1016.5,
+          "rate": 0.6138285024154589,
+          "gain": 0.0006038647342995169,
+          "interval": [
+            -0.005218347119755571,
+            0.006444422496467414
+          ]
+        },
+        "swapped": {
+          "n": 1656,
+          "wins": 1008.5,
+          "rate": 0.6089975845410628,
+          "gain": -0.004227053140096618,
+          "interval": [
+            -0.008778507402579737,
+            -0.0005021291138153507
+          ]
+        },
+        "donor": {
+          "n": 1656,
+          "wins": 1014.5,
+          "rate": 0.6126207729468599,
+          "gain": -0.0006038647342995169,
+          "interval": [
+            -0.006041052880364136,
+            0.0047717151334667725
+          ]
+        },
+        "update_only": {
+          "n": 1656,
+          "wins": 967.0,
+          "rate": 0.5839371980676329,
+          "gain": -0.029287439613526572,
+          "interval": [
+            -0.059199575883787076,
+            0.0006994809627407933
+          ]
+        },
+        "own_vs_donor": {
+          "n": 1656,
+          "wins": 1016.5,
+          "rate": 0.6138285024154589,
+          "gain": 0.0012077294685990338,
+          "interval": [
+            -0.005852505188612931,
+            0.008386715624718512
+          ]
+        },
+        "own_vs_swap": {
+          "n": 1656,
+          "wins": 1016.5,
+          "rate": 0.6138285024154589,
+          "gain": 0.004830917874396135,
+          "interval": [
+            -0.0024841679260517576,
+            0.012457828719723178
+          ]
+        },
+        "improved": 12,
+        "worsened": 11
+      },
+      "same_poem": {
+        "plain": {
+          "n": 295,
+          "wins": 162.5,
+          "rate": 0.5508474576271186,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 295,
+          "wins": 162.5,
+          "rate": 0.5508474576271186,
+          "gain": 0.0,
+          "interval": [
+            -0.010101010101010102,
+            0.009901809717395576
+          ]
+        },
+        "swapped": {
+          "n": 295,
+          "wins": 163.5,
+          "rate": 0.5542372881355933,
+          "gain": 0.003389830508474576,
+          "interval": [
+            0.0,
+            0.01123701106699332
+          ]
+        },
+        "donor": {
+          "n": 295,
+          "wins": 163.5,
+          "rate": 0.5542372881355933,
+          "gain": 0.003389830508474576,
+          "interval": [
+            -0.007194893904371088,
+            0.015444015444015444
+          ]
+        },
+        "update_only": {
+          "n": 295,
+          "wins": 160.5,
+          "rate": 0.5440677966101695,
+          "gain": -0.006779661016949152,
+          "interval": [
+            -0.066789746599545,
+            0.058423964351799376
+          ]
+        },
+        "own_vs_donor": {
+          "n": 295,
+          "wins": 162.5,
+          "rate": 0.5508474576271186,
+          "gain": -0.003389830508474576,
+          "interval": [
+            -0.01976480644958906,
+            0.010990021008403357
+          ]
+        },
+        "own_vs_swap": {
+          "n": 295,
+          "wins": 162.5,
+          "rate": 0.5508474576271186,
+          "gain": -0.003389830508474576,
+          "interval": [
+            -0.01510688455552504,
+            0.0071174377224199285
+          ]
+        },
+        "improved": 1,
+        "worsened": 1
+      },
+      "different_poems": {
+        "plain": {
+          "n": 2235,
+          "wins": 1419.0,
+          "rate": 0.6348993288590604,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 2235,
+          "wins": 1423.0,
+          "rate": 0.6366890380313199,
+          "gain": 0.0017897091722595079,
+          "interval": [
+            -0.0029941991954060866,
+            0.006462114782303852
+          ]
+        },
+        "swapped": {
+          "n": 2235,
+          "wins": 1409.0,
+          "rate": 0.6304250559284116,
+          "gain": -0.0044742729306487695,
+          "interval": [
+            -0.00897495214103109,
+            -0.0004425910884872932
+          ]
+        },
+        "donor": {
+          "n": 2235,
+          "wins": 1422.0,
+          "rate": 0.636241610738255,
+          "gain": 0.0013422818791946308,
+          "interval": [
+            -0.0028949858936810143,
+            0.005889417891017296
+          ]
+        },
+        "update_only": {
+          "n": 2235,
+          "wins": 1302.0,
+          "rate": 0.5825503355704698,
+          "gain": -0.052348993288590606,
+          "interval": [
+            -0.07909848223204848,
+            -0.02742327943835764
+          ]
+        },
+        "own_vs_donor": {
+          "n": 2235,
+          "wins": 1423.0,
+          "rate": 0.6366890380313199,
+          "gain": 0.00044742729306487697,
+          "interval": [
+            -0.00540238822801848,
+            0.005908492261571262
+          ]
+        },
+        "own_vs_swap": {
+          "n": 2235,
+          "wins": 1423.0,
+          "rate": 0.6366890380313199,
+          "gain": 0.006263982102908278,
+          "interval": [
+            -0.000366626381495612,
+            0.013085119930054321
+          ]
+        },
+        "improved": 16,
+        "worsened": 12
+      },
+      "probe_effects": {
+        "army winter march drum spring": 0.0,
+        "poet soldier line verse battle": 0.0,
+        "finger bell ring gold sound": 0.0,
+        "music wind air song breath": 0.0,
+        "body love heart blood sweet": 0.0,
+        "farm war field wheat dead": 0.0,
+        "night stage star moon song": 0.0,
+        "book tree leaves words green": 0.0
+      },
+      "within_no_copy_plain_own_swapped_own16_swapped16": [
+        [
+          0.5979228486646885,
+          0.6117705242334323,
+          0.5890207715133531,
+          0.6404549950544016,
+          0.4910979228486647
+        ],
+        [
+          0.6034825870646766,
+          0.6074626865671642,
+          0.5975124378109453,
+          0.6343283582089553,
+          0.5119402985074627
+        ],
+        [
+          0.6111111111111112,
+          0.612094395280236,
+          0.6032448377581121,
+          0.6533923303834809,
+          0.5019665683382497
+        ],
+        [
+          0.6045226130653266,
+          0.6085427135678392,
+          0.5994974874371859,
+          0.6326633165829145,
+          0.4909547738693467
+        ],
+        [
+          0.6014634146341463,
+          0.6073170731707317,
+          0.6014634146341463,
+          0.6317073170731707,
+          0.5078048780487805
+        ],
+        [
+          0.6095,
+          0.6175,
+          0.6075,
+          0.6475,
+          0.4975
+        ],
+        [
+          0.5861568247821878,
+          0.5939012584704744,
+          0.579380445304937,
+          0.638431752178122,
+          0.4903194578896418
+        ],
+        [
+          0.6094059405940594,
+          0.6173267326732673,
+          0.6034653465346534,
+          0.6450495049504951,
+          0.5064356435643564
+        ],
+        [
+          0.5977406679764243,
+          0.6085461689587426,
+          0.5957760314341847,
+          0.6340864440078585,
+          0.49852652259332025
+        ],
+        [
+          0.5845771144278606,
+          0.5885572139303482,
+          0.5726368159203981,
+          0.6194029850746269,
+          0.4980099502487562
+        ]
+      ]
+    },
+    "seven": {
+      "nonzero": 4794,
+      "scale_check": {
+        "0.25": {
+          "own": 0.6247035573122529,
+          "swapped": 0.6247035573122529,
+          "donor": 0.6249011857707509
+        },
+        "1": {
+          "own": 0.6262845849802372,
+          "swapped": 0.6258893280632412,
+          "donor": 0.6249011857707509
+        },
+        "4": {
+          "own": 0.6266798418972332,
+          "swapped": 0.6243083003952569,
+          "donor": 0.6252964426877471
+        },
+        "16": {
+          "own": 0.6468379446640317,
+          "swapped": 0.6033596837944664,
+          "donor": 0.6217391304347826
+        },
+        "64": {
+          "own": 0.642094861660079,
+          "swapped": 0.5306324110671937,
+          "donor": 0.5687747035573123
+        }
+      },
+      "all": {
+        "plain": {
+          "n": 2530,
+          "wins": 1581.5,
+          "rate": 0.6250988142292491,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 2530,
+          "wins": 1584.5,
+          "rate": 0.6262845849802372,
+          "gain": 0.0011857707509881424,
+          "interval": [
+            -0.0020204274891774893,
+            0.004331042161215511
+          ]
+        },
+        "swapped": {
+          "n": 2530,
+          "wins": 1583.5,
+          "rate": 0.6258893280632412,
+          "gain": 0.0007905138339920949,
+          "interval": [
+            -0.0008711276666610901,
+            0.002955351793352414
+          ]
+        },
+        "donor": {
+          "n": 2530,
+          "wins": 1581.0,
+          "rate": 0.6249011857707509,
+          "gain": -0.0001976284584980237,
+          "interval": [
+            -0.0038721943323933687,
+            0.003843740212965859
+          ]
+        },
+        "update_only": {
+          "n": 2530,
+          "wins": 1499.5,
+          "rate": 0.5926877470355731,
+          "gain": -0.03241106719367589,
+          "interval": [
+            -0.05894457302237256,
+            -0.006393572314892556
+          ]
+        },
+        "own_vs_donor": {
+          "n": 2530,
+          "wins": 1584.5,
+          "rate": 0.6262845849802372,
+          "gain": 0.001383399209486166,
+          "interval": [
+            -0.003719250387396694,
+            0.0062276966760907975
+          ]
+        },
+        "own_vs_swap": {
+          "n": 2530,
+          "wins": 1584.5,
+          "rate": 0.6262845849802372,
+          "gain": 0.0003952569169960474,
+          "interval": [
+            -0.003496844419231315,
+            0.004415904799189387
+          ]
+        },
+        "improved": 10,
+        "worsened": 7
+      },
+      "active": {
+        "plain": {
+          "n": 2471,
+          "wins": 1552.0,
+          "rate": 0.6280857952246054,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 2471,
+          "wins": 1555.0,
+          "rate": 0.6292998785916633,
+          "gain": 0.0012140833670578712,
+          "interval": [
+            -0.0019431519923645908,
+            0.004433767618818728
+          ]
+        },
+        "swapped": {
+          "n": 2471,
+          "wins": 1554.0,
+          "rate": 0.6288951841359773,
+          "gain": 0.0008093889113719142,
+          "interval": [
+            -0.0008224277672273467,
+            0.002985202139664768
+          ]
+        },
+        "donor": {
+          "n": 2471,
+          "wins": 1551.0,
+          "rate": 0.6276811007689195,
+          "gain": -0.0004046944556859571,
+          "interval": [
+            -0.004183985209206675,
+            0.003540011364100116
+          ]
+        },
+        "update_only": {
+          "n": 2471,
+          "wins": 1470.0,
+          "rate": 0.5949008498583569,
+          "gain": -0.03318494536624848,
+          "interval": [
+            -0.06077777548720486,
+            -0.007947379929010708
+          ]
+        },
+        "own_vs_donor": {
+          "n": 2471,
+          "wins": 1555.0,
+          "rate": 0.6292998785916633,
+          "gain": 0.0016187778227438284,
+          "interval": [
+            -0.0032939707014179678,
+            0.006768538553899685
+          ]
+        },
+        "own_vs_swap": {
+          "n": 2471,
+          "wins": 1555.0,
+          "rate": 0.6292998785916633,
+          "gain": 0.0004046944556859571,
+          "interval": [
+            -0.0037148271231543482,
+            0.0042596366038180145
+          ]
+        },
+        "improved": 10,
+        "worsened": 7
+      },
+      "no_copy": {
+        "plain": {
+          "n": 1656,
+          "wins": 1015.5,
+          "rate": 0.6132246376811594,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 1656,
+          "wins": 1020.5,
+          "rate": 0.616243961352657,
+          "gain": 0.0030193236714975845,
+          "interval": [
+            -0.0013660109813955967,
+            0.007702139945312782
+          ]
+        },
+        "swapped": {
+          "n": 1656,
+          "wins": 1016.5,
+          "rate": 0.6138285024154589,
+          "gain": 0.0006038647342995169,
+          "interval": [
+            -0.0014277900324908975,
+            0.002799689497085795
+          ]
+        },
+        "donor": {
+          "n": 1656,
+          "wins": 1015.0,
+          "rate": 0.6129227053140096,
+          "gain": -0.00030193236714975844,
+          "interval": [
+            -0.005865533896843194,
+            0.005204849069523102
+          ]
+        },
+        "update_only": {
+          "n": 1656,
+          "wins": 971.0,
+          "rate": 0.586352657004831,
+          "gain": -0.026871980676328504,
+          "interval": [
+            -0.0591044798215976,
+            0.0032632873640244912
+          ]
+        },
+        "own_vs_donor": {
+          "n": 1656,
+          "wins": 1020.5,
+          "rate": 0.616243961352657,
+          "gain": 0.003321256038647343,
+          "interval": [
+            -0.0030211687858968826,
+            0.009896643109540621
+          ]
+        },
+        "own_vs_swap": {
+          "n": 1656,
+          "wins": 1020.5,
+          "rate": 0.616243961352657,
+          "gain": 0.0024154589371980675,
+          "interval": [
+            -0.0025170302543382496,
+            0.007807925112612611
+          ]
+        },
+        "improved": 10,
+        "worsened": 5
+      },
+      "same_poem": {
+        "plain": {
+          "n": 295,
+          "wins": 162.5,
+          "rate": 0.5508474576271186,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 295,
+          "wins": 164.5,
+          "rate": 0.5576271186440678,
+          "gain": 0.006779661016949152,
+          "interval": [
+            0.0,
+            0.01645009149529451
+          ]
+        },
+        "swapped": {
+          "n": 295,
+          "wins": 163.5,
+          "rate": 0.5542372881355933,
+          "gain": 0.003389830508474576,
+          "interval": [
+            0.0,
+            0.011235955056179775
+          ]
+        },
+        "donor": {
+          "n": 295,
+          "wins": 161.0,
+          "rate": 0.5457627118644067,
+          "gain": -0.005084745762711864,
+          "interval": [
+            -0.013608293927327028,
+            0.0
+          ]
+        },
+        "update_only": {
+          "n": 295,
+          "wins": 155.0,
+          "rate": 0.5254237288135594,
+          "gain": -0.025423728813559324,
+          "interval": [
+            -0.09737329502180987,
+            0.04386351000741288
+          ]
+        },
+        "own_vs_donor": {
+          "n": 295,
+          "wins": 164.5,
+          "rate": 0.5576271186440678,
+          "gain": 0.011864406779661017,
+          "interval": [
+            0.0017120375547479264,
+            0.023334532374100714
+          ]
+        },
+        "own_vs_swap": {
+          "n": 295,
+          "wins": 164.5,
+          "rate": 0.5576271186440678,
+          "gain": 0.003389830508474576,
+          "interval": [
+            -0.007722755978569932,
+            0.014546249668698644
+          ]
+        },
+        "improved": 2,
+        "worsened": 0
+      },
+      "different_poems": {
+        "plain": {
+          "n": 2235,
+          "wins": 1419.0,
+          "rate": 0.6348993288590604,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "own": {
+          "n": 2235,
+          "wins": 1420.0,
+          "rate": 0.6353467561521253,
+          "gain": 0.00044742729306487697,
+          "interval": [
+            -0.0027252001897025376,
+            0.0038580705111287052
+          ]
+        },
+        "swapped": {
+          "n": 2235,
+          "wins": 1420.0,
+          "rate": 0.6353467561521253,
+          "gain": 0.00044742729306487697,
+          "interval": [
+            -0.0011841677186635656,
+            0.0025644329896907197
+          ]
+        },
+        "donor": {
+          "n": 2235,
+          "wins": 1420.0,
+          "rate": 0.6353467561521253,
+          "gain": 0.00044742729306487697,
+          "interval": [
+            -0.0037850830408551832,
+            0.004991221933136879
+          ]
+        },
+        "update_only": {
+          "n": 2235,
+          "wins": 1344.5,
+          "rate": 0.6015659955257271,
+          "gain": -0.03333333333333333,
+          "interval": [
+            -0.06124425251382898,
+            -0.005771698808915146
+          ]
+        },
+        "own_vs_donor": {
+          "n": 2235,
+          "wins": 1420.0,
+          "rate": 0.6353467561521253,
+          "gain": 0.0,
+          "interval": [
+            -0.0052979869641839004,
+            0.005357562695924763
+          ]
+        },
+        "own_vs_swap": {
+          "n": 2235,
+          "wins": 1420.0,
+          "rate": 0.6353467561521253,
+          "gain": 0.0,
+          "interval": [
+            -0.0040928626044770215,
+            0.004095279235256838
+          ]
+        },
+        "improved": 8,
+        "worsened": 7
+      },
+      "probe_effects": {
+        "army winter march drum spring": 0.0,
+        "poet soldier line verse battle": 0.0,
+        "finger bell ring gold sound": 0.0,
+        "music wind air song breath": 0.0,
+        "body love heart blood sweet": 0.0,
+        "farm war field wheat dead": 0.0,
+        "night stage star moon song": 0.0,
+        "book tree leaves words green": 0.0
+      },
+      "within_no_copy_plain_own_swapped_own16_swapped16": [
+        [
+          0.5979228486646885,
+          0.602868447082097,
+          0.5929772502472799,
+          0.6137487636003957,
+          0.5731948565776459
+        ],
+        [
+          0.6034825870646766,
+          0.6034825870646766,
+          0.6014925373134329,
+          0.6074626865671642,
+          0.5796019900497512
+        ],
+        [
+          0.6111111111111112,
+          0.612094395280236,
+          0.6081612586037365,
+          0.6248770894788593,
+          0.5825958702064897
+        ],
+        [
+          0.6045226130653266,
+          0.6085427135678392,
+          0.6015075376884422,
+          0.6195979899497488,
+          0.571356783919598
+        ],
+        [
+          0.6014634146341463,
+          0.604390243902439,
+          0.6004878048780488,
+          0.6151219512195122,
+          0.5819512195121951
+        ],
+        [
+          0.6095,
+          0.6095,
+          0.6095,
+          0.6305,
+          0.5875
+        ],
+        [
+          0.5861568247821878,
+          0.5890609874152952,
+          0.579380445304937,
+          0.6045498547918683,
+          0.5600193610842207
+        ],
+        [
+          0.6094059405940594,
+          0.6113861386138614,
+          0.6054455445544554,
+          0.6143564356435643,
+          0.5886138613861386
+        ],
+        [
+          0.5977406679764243,
+          0.6026522593320236,
+          0.5957760314341847,
+          0.6065815324165029,
+          0.5722003929273084
+        ],
+        [
+          0.5845771144278606,
+          0.5845771144278606,
+          0.5796019900497512,
+          0.6024875621890547,
+          0.5676616915422885
+        ]
+      ]
+    }
+  }
+}

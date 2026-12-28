@@ -1,0 +1,759 @@
+{
+  "bands": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      1,
+      64
+    ]
+  ],
+  "control_bands": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      9,
+      64
+    ]
+  ],
+  "pairs": [
+    93276,
+    92427,
+    91292,
+    91389
+  ],
+  "events": [
+    [
+      13701173
+    ],
+    [
+      13701173,
+      13611175,
+      13521177,
+      13431179,
+      13341181
+    ],
+    [
+      13251183,
+      13161186,
+      13071189,
+      12981192,
+      12891195,
+      12801198,
+      12711201,
+      12621204,
+      12531207,
+      12441211,
+      12351215
+    ],
+    [
+      13701173,
+      13611175,
+      13521177,
+      13431179,
+      13341181,
+      13251183,
+      13161186,
+      13071189,
+      12981192,
+      12891195,
+      12801198,
+      12711201,
+      12621204,
+      12531207,
+      12441211,
+      12351215,
+      12261219,
+      12171223,
+      12081227,
+      11991231,
+      11901235,
+      11811239,
+      11721243,
+      11631247,
+      11541251,
+      11451255,
+      11361260,
+      11271265,
+      11181270,
+      11091276,
+      11001284,
+      10911292,
+      10821300,
+      10731308,
+      10641316,
+      10551324,
+      10461332,
+      10371340,
+      10281348,
+      10191356,
+      10101364,
+      10011372,
+      9921380,
+      9831389,
+      9741398,
+      9651408,
+      9561419,
+      9471431,
+      9381446,
+      9291462,
+      9201478,
+      9111499,
+      9021524,
+      8931554,
+      8841592,
+      8751636,
+      8661683,
+      8571740,
+      8481807,
+      8391885,
+      8301972,
+      8212072,
+      8122191,
+      8032321
+    ]
+  ],
+  "widths": {
+    "64": {
+      "embedding": [
+        0.5977,
+        0.5630252100840336
+      ],
+      "heads": [
+        {
+          "direction": [
+            0.8139499978558257,
+            0.5805338266956626,
+            0.49435876089909303,
+            0.49723708542603595
+          ],
+          "semantic": [
+            0.5287,
+            0.5146334395827297
+          ],
+          "tv": 0.8513413973759022,
+          "top1": 0.03904343582235237
+        },
+        {
+          "direction": [
+            0.8142394613834213,
+            0.6039144405855432,
+            0.5079744117775927,
+            0.5075884406219567
+          ],
+          "semantic": [
+            0.596,
+            0.579252390611417
+          ],
+          "tv": 0.8976146424526468,
+          "top1": 0.0854075158613958
+        },
+        {
+          "direction": [
+            0.5858956215961233,
+            0.5499691648544257,
+            0.5439688034000789,
+            0.5296698727417961
+          ],
+          "semantic": [
+            0.6026,
+            0.5975079687047232
+          ],
+          "tv": 0.752057489271772,
+          "top1": 0.15470961444607126
+        },
+        {
+          "direction": [
+            0.5906664093657532,
+            0.5563634003051057,
+            0.5447465276256408,
+            0.5417282167438094
+          ],
+          "semantic": [
+            0.6146,
+            0.6096783541002608
+          ],
+          "tv": 0.7554279344353176,
+          "top1": 0.15031722791605662
+        }
+      ],
+      "controls": {
+        "disjoint": {
+          "first": 0.15407391933833464,
+          "last": 0.17456166803878764,
+          "examples": {
+            "the ocean": "lucy was scared friendly who liked fly jump swam in sea pond",
+            "the ocean storm": "had fish sea swimming wave swim water fin nemo swam in crab",
+            "birthday cake": "tim wanted very bake on her room lily had sad baking cookies",
+            "the little girl": "asked bob wanted fly sing around in her hand and put his",
+            "a bird in the": "hat and felt happy strong liked birdie sing lived song nest sang",
+            "once upon a time": "large cat liked near build forest named who rabbit lived walking in",
+            "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "help candy when tim ate yummy apple apples tasty fruit taste delicious"
+          }
+        },
+        "inference_only": {
+          "first": 0.2595904678847515,
+          "last": 0.22137816311723613,
+          "examples": {
+            "the ocean": "shell sea fin swim beach fish crab swam whale nemo waves swimming",
+            "the ocean storm": "was scared suddenly tim looked scary whale sea swam fish lived swim",
+            "birthday cake": "kitchen cookies bake ingredients pan oven flour mix sugar mixed stir bowl",
+            "the little girl": "smiled i'm you're welcome yes you will have our we are good",
+            "a bird in the": "hair and saw blue butterfly fly flying high birdie flew higher sky",
+            "once upon a time": "old man was brave elderly named benny loved explore in its house",
+            "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "things or get our vegetables from my doll suddenly lily smiled i"
+          }
+        }
+      },
+      "single": {
+        "first": 0.02026325207026142,
+        "last": 0.0074922604846623265,
+        "examples": {
+          "the ocean": "together timmy felt worried mia was scary monster got scared they were",
+          "the ocean storm": "ran around suddenly billy decided take my doll he felt angry and",
+          "birthday cake": "tom came around until together they went fast as he were scared",
+          "the little girl": "decided find your clothes timmy felt nervous she got scared suddenly he",
+          "a bird in the": "nest he came off around suddenly lily was scary dog wanted get",
+          "once upon a time": "famous cat was shy rabbit who liked eat their toys lily felt",
+          "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "candy suddenly timmy's finger sue felt nervous timmy went around through as"
+        }
+      },
+      "combined": {
+        "first": 0.3573323669865971,
+        "last": 0.2623100153466097,
+        "examples": {
+          "the ocean": "wave sea fish nemo sailed swam swimming fin crab swim pond water",
+          "the ocean storm": "octopus sea fish crab shells swam nemo swim swimming fin sand whale",
+          "birthday cake": "smelled oven cookies delicious sweet yummy ate eat sugar tasted fruit taste",
+          "the little girl": "mouse lived cat looked bossy bird flew high nest tweety sky fly",
+          "a bird in the": "pond duck frog swimming swan fish ducky swim water swam ducks splash",
+          "once upon a time": "years lived forest bunny explore benny met rabbit carrots hop around hopped",
+          "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "candy yummy sandwich lunch bread eating tasty cheese sandwiches ate fruits delicious"
+        }
+      },
+      "neighbors": {
+        "ocean": [
+          "sea",
+          "jellyfish",
+          "whale",
+          "octopus",
+          "nemo",
+          "shore",
+          "fin",
+          "swam"
+        ],
+        "bird": [
+          "birdie",
+          "raven",
+          "bird's",
+          "tweety",
+          "tweet",
+          "tweetie",
+          "wing",
+          "nest"
+        ],
+        "the": [
+          "big",
+          "a",
+          "his",
+          "its",
+          "my",
+          "small",
+          "your",
+          "their"
+        ],
+        "cake": [
+          "oven",
+          "cookies",
+          "baking",
+          "pie",
+          "bake",
+          "dough",
+          "ingredients",
+          "pan"
+        ],
+        "fish": [
+          "fin",
+          "swam",
+          "swim",
+          "swimming",
+          "whale",
+          "dolly",
+          "octopus",
+          "sea"
+        ]
+      }
+    },
+    "128": {
+      "embedding": [
+        0.5958,
+        0.5580991017096494
+      ],
+      "heads": [
+        {
+          "direction": [
+            0.8746301299369613,
+            0.6013177967477036,
+            0.4971958112430443,
+            0.5024455897318058
+          ],
+          "semantic": [
+            0.5264,
+            0.539553752535497
+          ],
+          "tv": 0.8114632942904099,
+          "top1": 0.1259150805270864
+        },
+        {
+          "direction": [
+            0.8236202238517947,
+            0.6346630313652937,
+            0.5136266047408317,
+            0.5132018076573767
+          ],
+          "semantic": [
+            0.5858,
+            0.5711388003477254
+          ],
+          "tv": 0.883937423930324,
+          "top1": 0.08687164470473402
+        },
+        {
+          "direction": [
+            0.5663300313049444,
+            0.5590033215402426,
+            0.5579349778731981,
+            0.5435993390889494
+          ],
+          "semantic": [
+            0.5951,
+            0.5891046073601854
+          ],
+          "tv": 0.7366000293093601,
+          "top1": 0.17130307467057102
+        },
+        {
+          "direction": [
+            0.5516317166259274,
+            0.5463879602280719,
+            0.5454585286772116,
+            0.5508321570429702
+          ],
+          "semantic": [
+            0.6129,
+            0.6009852216748769
+          ],
+          "tv": 0.7326123404062349,
+          "top1": 0.19521717911176184
+        }
+      ],
+      "controls": {
+        "disjoint": {
+          "first": 0.09327115681604199,
+          "last": 0.107917354661039,
+          "examples": {
+            "the ocean": "again suddenly learned storm is very nice place nemo was angry because",
+            "the ocean storm": "water and swam through in sea house fin found fish boat swim",
+            "birthday cake": "they ate cookies candy mixed yummy fruit oven baking delicious snack bake",
+            "the little girl": "stopped playing in her head and took out stick on timmy's leg",
+            "a bird in the": "yard and ran away mia saw so big box near open tree",
+            "once upon a time": "box in their garden after saw lily's big gave him that being",
+            "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "fruits fruit from its teeth tim liked sad draw didn't hear them"
+          }
+        },
+        "inference_only": {
+          "first": 0.20170312096174836,
+          "last": 0.17105950010298557,
+          "examples": {
+            "the ocean": "one fin nemo loved bubbles swam into sea swimming fish beach swim",
+            "the ocean storm": "stopped playing in sand nemo swam sea crab swim around octopus fish",
+            "birthday cake": "dough bake cookies sugar stirred oven flour mixed ingredients mix some yummy",
+            "the little girl": "had a big hole white bird who lived very scared again he",
+            "a bird in the": "sky and put his mouth he picked out its wings high into",
+            "once upon a time": "village named timmy wanted max loved hop play with his paw one",
+            "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "pasta with his head carrots every ate fruit apples yummy vegetables dinner"
+          }
+        }
+      },
+      "single": {
+        "first": 0.024058774861636,
+        "last": -0.007617424093439613,
+        "examples": {
+          "the ocean": "until he took out in their favorite toy car is very lazy",
+          "the ocean storm": "began playing in their tower with them how we will make me",
+          "birthday cake": "and put the jar they took them how we will make me",
+          "the little girl": "liked to make them as he got out of leaves from being",
+          "a bird in the": "frog who was very nice thing on his eyes and climbed out",
+          "once upon a time": "polite cat who are naughty anymore he put them about that is",
+          "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "spaghetti together from them why we can take my toy with his"
+        }
+      },
+      "combined": {
+        "first": 0.26409981309666725,
+        "last": 0.20308079158688622,
+        "examples": {
+          "the ocean": "waves sea fish swimming shell swam nemo fin crab swim sand whale",
+          "the ocean storm": "sailed sea boat waves shells swam crab shore whale fish sand fin",
+          "birthday cake": "dough oven bake flour stir mixed ingredients mix cookies sugar pan baking",
+          "the little girl": "walking around him why woods every explore forest where one hop through",
+          "a bird in the": "house near forest nest pond every birdie met squirrel who feathers tweety",
+          "once upon a time": "cute cat named kitty mittens loved play one day max who liked",
+          "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "pasta together when lily agreed ate some fruits from yummy carrots vegetables"
+        }
+      },
+      "neighbors": {
+        "ocean": [
+          "sea",
+          "jellyfish",
+          "octopus",
+          "whale",
+          "nemo",
+          "fin",
+          "shore",
+          "crab"
+        ],
+        "bird": [
+          "birdie",
+          "raven",
+          "tweety",
+          "tweet",
+          "bird's",
+          "tweetie",
+          "nest",
+          "feathers"
+        ],
+        "the": [
+          "big",
+          "this",
+          "a",
+          "it",
+          "large",
+          "small",
+          "nearby",
+          "huge"
+        ],
+        "cake": [
+          "cookies",
+          "pie",
+          "oven",
+          "baking",
+          "bake",
+          "ingredients",
+          "dough",
+          "pan"
+        ],
+        "fish": [
+          "swim",
+          "swam",
+          "swimming",
+          "fin",
+          "whale",
+          "octopus",
+          "sea",
+          "dolly"
+        ]
+      }
+    },
+    "256": {
+      "embedding": [
+        0.5959,
+        0.5618661257606491
+      ],
+      "heads": [
+        {
+          "direction": [
+            0.8957395257086496,
+            0.5917102145476971,
+            0.5011392016825132,
+            0.5116370679184584
+          ],
+          "semantic": [
+            0.5188,
+            0.5227470298464213
+          ],
+          "tv": 0.741426882096698,
+          "top1": 0.1913128355295266
+        },
+        {
+          "direction": [
+            0.8192997126806467,
+            0.6442489748666516,
+            0.515368268851597,
+            0.5137270349823283
+          ],
+          "semantic": [
+            0.5834,
+            0.5688206317009562
+          ],
+          "tv": 0.8686803685246653,
+          "top1": 0.0961444607125427
+        },
+        {
+          "direction": [
+            0.5413289592178052,
+            0.5591547924307833,
+            0.5612759058844149,
+            0.5488516123384652
+          ],
+          "semantic": [
+            0.5922,
+            0.5931614024920313
+          ],
+          "tv": 0.7262643962965363,
+          "top1": 0.17179111761835042
+        },
+        {
+          "direction": [
+            0.5552339294137828,
+            0.5515379705064537,
+            0.5539806335713973,
+            0.5632953637746337
+          ],
+          "semantic": [
+            0.6136,
+            0.5893943784410316
+          ],
+          "tv": 0.720690072551361,
+          "top1": 0.22449975597852612
+        }
+      ],
+      "controls": {
+        "disjoint": {
+          "first": 0.10638479498126563,
+          "last": 0.07104260374352228,
+          "examples": {
+            "the ocean": "again from felt miserable sick he wanted back go away without being",
+            "the ocean storm": "met sea fish was flying around swam towards him fin saw nemo",
+            "birthday cake": "timmy felt sad anymore realized that helping me get more money from",
+            "the little girl": "standing in his eyes car started working move fast and threw it",
+            "a bird in the": "river one day lily's tummy told her mom gave him out of",
+            "once upon a time": "lion who lived near helpful house with her toys one liked max",
+            "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "fruits cake with me hose is yummy cookies every ate candy fruit"
+          }
+        },
+        "inference_only": {
+          "first": 0.16194889051891978,
+          "last": 0.132887891706363,
+          "examples": {
+            "the ocean": "he swam around nemo whale sea swim fin lived fish waves swimming",
+            "the ocean storm": "fin lived in water from sea nemo fish swimming swam by swim",
+            "birthday cake": "sugar mixed flour cookies poured bake ingredients mix eggs oven kitchen dough",
+            "the little girl": "agreed and ate apples apple from her mom told him eat food",
+            "a bird in the": "tunnel forest one place bobo lived by eating cake for himself from",
+            "once upon a time": "sunny place named timmy said i want loved draw play anymore she",
+            "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "pasta together every vegetables spaghetti dinner timmy's mom gave them ate some"
+          }
+        }
+      },
+      "single": {
+        "first": 0.027917211505299216,
+        "last": -0.008382672397513986,
+        "examples": {
+          "the ocean": "in their hands one some food for me ben says thank you",
+          "the ocean storm": "cloud came out of their hands and pulled them from behind him",
+          "birthday cake": "please ben says i have some candy from under his eyes and",
+          "the little girl": "was going on their journey until it is my toy truck coming",
+          "a bird in the": "fox who is nice clothes one of money for me mia says",
+          "once upon a time": "by taking things in the forest one place where we are so",
+          "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "honey from under it is amazing things especially apple on your toy"
+        }
+      },
+      "combined": {
+        "first": 0.21334195936098088,
+        "last": 0.17321690286805244,
+        "examples": {
+          "the ocean": "wave sea fish nemo sand swam crab swim swimming fin shell whale",
+          "the ocean storm": "wave coming out fish came into water swam around sea boat swim",
+          "birthday cake": "dough oven bake flour party mixed ingredients mix baking sugar pan cookies",
+          "the little girl": "standing in their feet pond one splash water splashed around them swim",
+          "a bird in the": "dragon who lived tweety replied i need my doll is good place",
+          "once upon a time": "young cat named bobo explore loved liked lived near forest in his",
+          "once upon a time in a small place there lived a kind lady named jane jane loved to cook for all her friends one day she cooked a big meal for everyone to share a black cat named tom saw the food and came to the place tom was very hungry but he did not ask jane if he could eat": "dinner lily's mom explained cheese spaghetti soup with him about that is"
+        }
+      },
+      "neighbors": {
+        "ocean": [
+          "sea",
+          "octopus",
+          "whale",
+          "jellyfish",
+          "nemo",
+          "fin",
+          "crab",
+          "shore"
+        ],
+        "bird": [
+          "birdie",
+          "raven",
+          "tweety",
+          "tweet",
+          "tweetie",
+          "bird's",
+          "nest",
+          "birds"
+        ],
+        "the": [
+          "this",
+          "big",
+          "a",
+          "nearby",
+          "some",
+          "ancient",
+          "green",
+          "it"
+        ],
+        "cake": [
+          "cookies",
+          "pie",
+          "baking",
+          "oven",
+          "bake",
+          "ingredients",
+          "dough",
+          "sugar"
+        ],
+        "fish": [
+          "swim",
+          "swam",
+          "fin",
+          "whale",
+          "swimming",
+          "octopus",
+          "sea",
+          "dolly"
+        ]
+      }
+    }
+  },
+  "trials": [
+    10000,
+    3451
+  ],
+  "full": [
+    {
+      "direction": [
+        0.9155409751704618,
+        0.5912666212253995,
+        0.5063203785654822,
+        0.5143835691385178
+      ],
+      "semantic": [
+        0.5129,
+        0.5
+      ]
+    },
+    {
+      "direction": [
+        0.8624083365495947,
+        0.6642106743700433,
+        0.5180519651229023,
+        0.5241549858298045
+      ],
+      "semantic": [
+        0.56385,
+        0.5
+      ]
+    },
+    {
+      "direction": [
+        0.49296710836656804,
+        0.5343135663821178,
+        0.5548678964202778,
+        0.52151790696911
+      ],
+      "semantic": [
+        0.5844,
+        0.5
+      ]
+    },
+    {
+      "direction": [
+        0.7126484840687851,
+        0.6057320912720309,
+        0.5464772378740744,
+        0.5471665080042456
+      ],
+      "semantic": [
+        0.5897,
+        0.5
+      ]
+    }
+  ],
+  "independent": [
+    {
+      "direction": [
+        0.8949997855825722,
+        0.585802849816612,
+        0.5064846865004601,
+        0.5132018076573767
+      ],
+      "semantic": [
+        0.5209,
+        0.5198493190379601
+      ],
+      "tv": 0.7350055461438137,
+      "top1": 0.19570522205954125
+    },
+    {
+      "direction": [
+        0.8058342982117587,
+        0.6422365758923259,
+        0.5147110371116855,
+        0.5120419306481087
+      ],
+      "semantic": [
+        0.5861,
+        0.5673717762967256
+      ],
+      "tv": 0.8613270732972329,
+      "top1": 0.09224011713030747
+    },
+    {
+      "direction": [
+        0.5259873922552425,
+        0.5516245253010484,
+        0.5628423081978706,
+        0.5501646806508442
+      ],
+      "semantic": [
+        0.5885,
+        0.5911330049261084
+      ],
+      "tv": 0.7193089831830795,
+      "top1": 0.15617374328940947
+    },
+    {
+      "direction": [
+        0.5724087653844504,
+        0.556211929414565,
+        0.5548131271086185,
+        0.5699482432240204
+      ],
+      "semantic": [
+        0.612,
+        0.5931614024920313
+      ],
+      "tv": 0.7135538585883964,
+      "top1": 0.27037579306979015
+    }
+  ]
+}
