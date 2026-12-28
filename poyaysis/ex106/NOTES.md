@@ -1,5 +1,7 @@
 # Relationships Before Representations: Calculating Attention Heads and Embeddings Without Gradient Descent
 
+[Follow-up studies of the attention heads](HEADS.md)
+
 ## What we want to show
 
 We can specify several relationships between words, measure them in a

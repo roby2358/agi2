@@ -1,0 +1,1234 @@
+{
+  "baseline": {
+    "all": {
+      "n": 4000,
+      "bits": {
+        "mean": 9.499020913788646,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "mrr": {
+        "mean": 0.1691881196169187,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.08375,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.56125,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "content": {
+      "n": 1444,
+      "bits": {
+        "mean": 9.298204929033103,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "mrr": {
+        "mean": 0.13704228668333185,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.0664819944598338,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.5166204986149584,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "repeated": {
+      "n": 1300,
+      "bits": {
+        "mean": 9.716234971970966,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "mrr": {
+        "mean": 0.17007583052512792,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.08307692307692308,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.5446153846153846,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "new_content": {
+      "n": 1063,
+      "bits": {
+        "mean": 9.238653175998436,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "mrr": {
+        "mean": 0.13799923441462286,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.06679209783631232,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.5324553151458138,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "examples": [
+      {
+        "call": "mom said it might rain soon lily didn't want to go inside <unk> she wanted to resist going in and keep playing but then",
+        "actual": "she",
+        "top": [
+          "lily's",
+          "timmy's",
+          "she",
+          "on",
+          "something",
+          "he",
+          "they",
+          "tim's",
+          "lily",
+          "timmy"
+        ]
+      },
+      {
+        "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+        "actual": "is",
+        "top": [
+          "with",
+          "near",
+          "he",
+          "when",
+          "where",
+          "and",
+          "one",
+          "suddenly",
+          "they",
+          "again"
+        ]
+      },
+      {
+        "call": "smiles and says wow that was fast they go on the slide again and again they have a lot of fun they see a",
+        "actual": "yellow",
+        "top": [
+          "trip",
+          "beautiful",
+          "great",
+          "game",
+          "wonderful",
+          "special",
+          "picnic",
+          "surprise",
+          "gift",
+          "funny"
+        ]
+      },
+      {
+        "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+        "actual": "an",
+        "top": [
+          "water",
+          "money",
+          "paper",
+          "rocks",
+          "candy",
+          "sugar",
+          "leaves",
+          "milk",
+          "honey",
+          "cheese"
+        ]
+      },
+      {
+        "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+        "actual": "not",
+        "top": [
+          "what",
+          "opened",
+          "where",
+          "open",
+          "curious",
+          "inside",
+          "not",
+          "key",
+          "door",
+          "something"
+        ]
+      }
+    ]
+  },
+  "both": {
+    "all": {
+      "n": 4000,
+      "bits": {
+        "mean": 10.177265590370101,
+        "change": 0.6782446765814548,
+        "se": 0.013125906180275673
+      },
+      "mrr": {
+        "mean": 0.13551581227943996,
+        "change": -0.03367230733747876,
+        "se": 0.0039027166733487197
+      },
+      "top1": {
+        "mean": 0.075,
+        "change": -0.00875,
+        "se": 0.004435456875500381
+      },
+      "top32": {
+        "mean": 0.4125,
+        "change": -0.14875,
+        "se": 0.006858762281199685
+      }
+    },
+    "content": {
+      "n": 1444,
+      "bits": {
+        "mean": 10.057665492698403,
+        "change": 0.7594605636653015,
+        "se": 0.02284365010129833
+      },
+      "mrr": {
+        "mean": 0.12586412705423614,
+        "change": -0.011178159629095694,
+        "se": 0.007160261510816897
+      },
+      "top1": {
+        "mean": 0.06371191135734072,
+        "change": -0.002770083102493075,
+        "se": 0.007651444465046697
+      },
+      "top32": {
+        "mean": 0.4182825484764543,
+        "change": -0.09833795013850416,
+        "se": 0.011999687311364497
+      }
+    },
+    "repeated": {
+      "n": 1300,
+      "bits": {
+        "mean": 10.226714662075544,
+        "change": 0.510479690104577,
+        "se": 0.020087454824234716
+      },
+      "mrr": {
+        "mean": 0.14668643372949966,
+        "change": -0.02338939679562825,
+        "se": 0.006440371273050081
+      },
+      "top1": {
+        "mean": 0.09,
+        "change": 0.006923076923076923,
+        "se": 0.007731262764912788
+      },
+      "top32": {
+        "mean": 0.41,
+        "change": -0.1346153846153846,
+        "se": 0.011656294174067142
+      }
+    },
+    "new_content": {
+      "n": 1063,
+      "bits": {
+        "mean": 10.016545926686383,
+        "change": 0.7778927506879465,
+        "se": 0.026864336296651435
+      },
+      "mrr": {
+        "mean": 0.13564985489882375,
+        "change": -0.0023493795157991226,
+        "se": 0.00876436560234172
+      },
+      "top1": {
+        "mean": 0.06773283160865474,
+        "change": 0.0009407337723424271,
+        "se": 0.009364544187307552
+      },
+      "top32": {
+        "mean": 0.44402634054562556,
+        "change": -0.08842897460018814,
+        "se": 0.013628798260183058
+      }
+    },
+    "examples": [
+      {
+        "call": "mom said it might rain soon lily didn't want to go inside <unk> she wanted to resist going in and keep playing but then",
+        "actual": "she",
+        "top": [
+          "timmy's",
+          "lily's",
+          "lucy's",
+          "amy's",
+          "max's",
+          "benny's",
+          "tim's",
+          "spot's",
+          "mia's",
+          "sue's"
+        ]
+      },
+      {
+        "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+        "actual": "is",
+        "top": [
+          "safely",
+          "when",
+          "near",
+          "he",
+          "where",
+          "nearby",
+          "as",
+          "there",
+          "suddenly",
+          "once"
+        ]
+      },
+      {
+        "call": "smiles and says wow that was fast they go on the slide again and again they have a lot of fun they see a",
+        "actual": "yellow",
+        "top": [
+          "lot",
+          "jolly",
+          "time",
+          "meeting",
+          "group",
+          "great",
+          "safari",
+          "wonderful",
+          "wild",
+          "prize"
+        ]
+      },
+      {
+        "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+        "actual": "an",
+        "top": [
+          "wood",
+          "paper",
+          "glue",
+          "tape",
+          "coal",
+          "gum",
+          "bananas",
+          "lumber",
+          "butter",
+          "scissors"
+        ]
+      },
+      {
+        "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+        "actual": "not",
+        "top": [
+          "not",
+          "this",
+          "what",
+          "something",
+          "see",
+          "where",
+          "anything",
+          "a",
+          "there",
+          "many"
+        ]
+      }
+    ]
+  },
+  "query": {
+    "all": {
+      "n": 4000,
+      "bits": {
+        "mean": 9.88385501306974,
+        "change": 0.38483409928109413,
+        "se": 0.012738396717390481
+      },
+      "mrr": {
+        "mean": 0.1961531735967983,
+        "change": 0.026965053979879573,
+        "se": 0.002405287771718857
+      },
+      "top1": {
+        "mean": 0.10275,
+        "change": 0.019,
+        "se": 0.003207385513226873
+      },
+      "top32": {
+        "mean": 0.59475,
+        "change": 0.0335,
+        "se": 0.00431266591238157
+      }
+    },
+    "content": {
+      "n": 1444,
+      "bits": {
+        "mean": 10.066402850100856,
+        "change": 0.768197921067752,
+        "se": 0.020974093091214764
+      },
+      "mrr": {
+        "mean": 0.1743927555976985,
+        "change": 0.03735046891436668,
+        "se": 0.004680592608755772
+      },
+      "top1": {
+        "mean": 0.0907202216066482,
+        "change": 0.024238227146814405,
+        "se": 0.005884457190580463
+      },
+      "top32": {
+        "mean": 0.5761772853185596,
+        "change": 0.05955678670360111,
+        "se": 0.008621409363670413
+      }
+    },
+    "repeated": {
+      "n": 1300,
+      "bits": {
+        "mean": 9.885689157043688,
+        "change": 0.16945418507272023,
+        "se": 0.020463539094627874
+      },
+      "mrr": {
+        "mean": 0.21220111121913454,
+        "change": 0.04212528069400664,
+        "se": 0.004702131475407173
+      },
+      "top1": {
+        "mean": 0.11615384615384615,
+        "change": 0.03307692307692308,
+        "se": 0.006325945220927284
+      },
+      "top32": {
+        "mean": 0.5976923076923077,
+        "change": 0.05307692307692308,
+        "se": 0.00782263609808109
+      }
+    },
+    "new_content": {
+      "n": 1063,
+      "bits": {
+        "mean": 10.046109469175825,
+        "change": 0.8074562931773877,
+        "se": 0.02443595787257089
+      },
+      "mrr": {
+        "mean": 0.1678007755138097,
+        "change": 0.02980154109918684,
+        "se": 0.0050998600793559
+      },
+      "top1": {
+        "mean": 0.08372530573847602,
+        "change": 0.016933207902163686,
+        "se": 0.006499926664991102
+      },
+      "top32": {
+        "mean": 0.58137347130762,
+        "change": 0.04891815616180621,
+        "se": 0.009756340782130283
+      }
+    },
+    "examples": [
+      {
+        "call": "mom said it might rain soon lily didn't want to go inside <unk> she wanted to resist going in and keep playing but then",
+        "actual": "she",
+        "top": [
+          "lily's",
+          "timmy's",
+          "she",
+          "on",
+          "something",
+          "he",
+          "they",
+          "tim's",
+          "lily",
+          "timmy"
+        ]
+      },
+      {
+        "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+        "actual": "is",
+        "top": [
+          "he",
+          "with",
+          "when",
+          "near",
+          "where",
+          "and",
+          "suddenly",
+          "one",
+          "they",
+          "as"
+        ]
+      },
+      {
+        "call": "smiles and says wow that was fast they go on the slide again and again they have a lot of fun they see a",
+        "actual": "yellow",
+        "top": [
+          "their",
+          "picnic",
+          "fun",
+          "wonderful",
+          "great",
+          "trip",
+          "game",
+          "time",
+          "party",
+          "beautiful"
+        ]
+      },
+      {
+        "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+        "actual": "an",
+        "top": [
+          "paper",
+          "money",
+          "water",
+          "rocks",
+          "coins",
+          "candy",
+          "sticks",
+          "leaves",
+          "animals",
+          "glue"
+        ]
+      },
+      {
+        "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+        "actual": "not",
+        "top": [
+          "what",
+          "something",
+          "where",
+          "this",
+          "anything",
+          "how",
+          "not",
+          "why",
+          "it",
+          "a"
+        ]
+      }
+    ]
+  },
+  "key": {
+    "all": {
+      "n": 4000,
+      "bits": {
+        "mean": 9.99248069013953,
+        "change": 0.4934597763508824,
+        "se": 0.011177143388836398
+      },
+      "mrr": {
+        "mean": 0.10259880468521476,
+        "change": -0.06658931493170393,
+        "se": 0.004011188179535073
+      },
+      "top1": {
+        "mean": 0.05275,
+        "change": -0.031,
+        "se": 0.0045431167690798335
+      },
+      "top32": {
+        "mean": 0.333,
+        "change": -0.22825,
+        "se": 0.007343464168326681
+      }
+    },
+    "content": {
+      "n": 1444,
+      "bits": {
+        "mean": 9.570784512292278,
+        "change": 0.2725795832591736,
+        "se": 0.018417506586975125
+      },
+      "mrr": {
+        "mean": 0.10372548162324052,
+        "change": -0.033316805060091326,
+        "se": 0.007026136358609296
+      },
+      "top1": {
+        "mean": 0.054016620498614956,
+        "change": -0.012465373961218837,
+        "se": 0.007454041419845856
+      },
+      "top32": {
+        "mean": 0.3337950138504155,
+        "change": -0.18282548476454294,
+        "se": 0.012579551307272905
+      }
+    },
+    "repeated": {
+      "n": 1300,
+      "bits": {
+        "mean": 10.2356424147275,
+        "change": 0.5194074427565324,
+        "se": 0.016532594388427597
+      },
+      "mrr": {
+        "mean": 0.09636416994886655,
+        "change": -0.07371166057626136,
+        "se": 0.00649583614349396
+      },
+      "top1": {
+        "mean": 0.04923076923076923,
+        "change": -0.033846153846153845,
+        "se": 0.007714895479805746
+      },
+      "top32": {
+        "mean": 0.3030769230769231,
+        "change": -0.24153846153846154,
+        "se": 0.012695021521518786
+      }
+    },
+    "new_content": {
+      "n": 1063,
+      "bits": {
+        "mean": 9.456924130197104,
+        "change": 0.21827095419866527,
+        "se": 0.021113665075686454
+      },
+      "mrr": {
+        "mean": 0.11390552317979105,
+        "change": -0.024093711234831804,
+        "se": 0.008596638428310887
+      },
+      "top1": {
+        "mean": 0.05738476011288805,
+        "change": -0.00940733772342427,
+        "se": 0.009120478220621446
+      },
+      "top32": {
+        "mean": 0.367826904985889,
+        "change": -0.16462841015992474,
+        "se": 0.014525560424104678
+      }
+    },
+    "examples": [
+      {
+        "call": "mom said it might rain soon lily didn't want to go inside <unk> she wanted to resist going in and keep playing but then",
+        "actual": "she",
+        "top": [
+          "timmy's",
+          "lily's",
+          "lucy's",
+          "max's",
+          "amy's",
+          "tim's",
+          "benny's",
+          "spot's",
+          "mia's",
+          "jimmy"
+        ]
+      },
+      {
+        "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+        "actual": "is",
+        "top": [
+          "safely",
+          "near",
+          "when",
+          "follow",
+          "road",
+          "listen",
+          "be",
+          "driver",
+          "careful",
+          "trust"
+        ]
+      },
+      {
+        "call": "smiles and says wow that was fast they go on the slide again and again they have a lot of fun they see a",
+        "actual": "yellow",
+        "top": [
+          "lot",
+          "huge",
+          "group",
+          "jolly",
+          "reward",
+          "meeting",
+          "modern",
+          "mysterious",
+          "magical",
+          "wild"
+        ]
+      },
+      {
+        "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+        "actual": "an",
+        "top": [
+          "wood",
+          "coal",
+          "glue",
+          "butter",
+          "tape",
+          "paper",
+          "gum",
+          "bananas",
+          "oil",
+          "lumber"
+        ]
+      },
+      {
+        "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+        "actual": "not",
+        "top": [
+          "curious",
+          "there",
+          "not",
+          "see",
+          "locked",
+          "what",
+          "fit",
+          "full",
+          "inside",
+          "lucky"
+        ]
+      }
+    ]
+  },
+  "half": {
+    "all": {
+      "n": 4000,
+      "bits": {
+        "mean": 9.808968656068402,
+        "change": 0.3099477422797538,
+        "se": 0.007348227332316723
+      },
+      "mrr": {
+        "mean": 0.17017110422241769,
+        "change": 0.0009829846054989519,
+        "se": 0.0026050771640614917
+      },
+      "top1": {
+        "mean": 0.0935,
+        "change": 0.00975,
+        "se": 0.003470121728585728
+      },
+      "top32": {
+        "mean": 0.5055,
+        "change": -0.05575,
+        "se": 0.004839043134713194
+      }
+    },
+    "content": {
+      "n": 1444,
+      "bits": {
+        "mean": 9.642993515882626,
+        "change": 0.3447885868495233,
+        "se": 0.013008436830553225
+      },
+      "mrr": {
+        "mean": 0.14593377521319476,
+        "change": 0.00889148852986292,
+        "se": 0.004764562614979415
+      },
+      "top1": {
+        "mean": 0.07202216066481995,
+        "change": 0.00554016620498615,
+        "se": 0.0061165582530382945
+      },
+      "top32": {
+        "mean": 0.4806094182825485,
+        "change": -0.036011080332409975,
+        "se": 0.008929022206224647
+      }
+    },
+    "repeated": {
+      "n": 1300,
+      "bits": {
+        "mean": 9.94899311823138,
+        "change": 0.23275814626041225,
+        "se": 0.01113803520333713
+      },
+      "mrr": {
+        "mean": 0.17813924072760232,
+        "change": 0.008063410202474397,
+        "se": 0.004641850868091717
+      },
+      "top1": {
+        "mean": 0.10615384615384615,
+        "change": 0.023076923076923078,
+        "se": 0.006313295227937577
+      },
+      "top32": {
+        "mean": 0.48923076923076925,
+        "change": -0.055384615384615386,
+        "se": 0.007923223239827772
+      }
+    },
+    "new_content": {
+      "n": 1063,
+      "bits": {
+        "mean": 9.582392323213359,
+        "change": 0.3437391472149226,
+        "se": 0.0152898221263221
+      },
+      "mrr": {
+        "mean": 0.1526087180546351,
+        "change": 0.01460948364001226,
+        "se": 0.0055115047101551694
+      },
+      "top1": {
+        "mean": 0.07243650047036689,
+        "change": 0.005644402634054563,
+        "se": 0.007288264633933581
+      },
+      "top32": {
+        "mean": 0.5070555032925682,
+        "change": -0.02539981185324553,
+        "se": 0.010237397215972303
+      }
+    },
+    "examples": [
+      {
+        "call": "mom said it might rain soon lily didn't want to go inside <unk> she wanted to resist going in and keep playing but then",
+        "actual": "she",
+        "top": [
+          "lily's",
+          "timmy's",
+          "tim's",
+          "she",
+          "something",
+          "timmy",
+          "max's",
+          "they",
+          "he",
+          "lily"
+        ]
+      },
+      {
+        "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+        "actual": "is",
+        "top": [
+          "near",
+          "when",
+          "he",
+          "with",
+          "where",
+          "suddenly",
+          "safely",
+          "as",
+          "they",
+          "and"
+        ]
+      },
+      {
+        "call": "smiles and says wow that was fast they go on the slide again and again they have a lot of fun they see a",
+        "actual": "yellow",
+        "top": [
+          "great",
+          "wonderful",
+          "time",
+          "lot",
+          "trip",
+          "group",
+          "picnic",
+          "magical",
+          "game",
+          "jolly"
+        ]
+      },
+      {
+        "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+        "actual": "an",
+        "top": [
+          "paper",
+          "money",
+          "wood",
+          "glue",
+          "water",
+          "bananas",
+          "sugar",
+          "butter",
+          "cheese",
+          "tape"
+        ]
+      },
+      {
+        "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+        "actual": "not",
+        "top": [
+          "what",
+          "not",
+          "something",
+          "where",
+          "this",
+          "anything",
+          "curious",
+          "many",
+          "open",
+          "see"
+        ]
+      }
+    ]
+  },
+  "base_gain_3": {
+    "all": {
+      "n": 4000,
+      "bits": {
+        "mean": 8.387361588320434,
+        "change": -1.1116593254682126,
+        "se": 0.03670258883707147
+      },
+      "mrr": {
+        "mean": 0.1691881196169187,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.08375,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.56125,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "content": {
+      "n": 1444,
+      "bits": {
+        "mean": 8.329988843921567,
+        "change": -0.9682160851115357,
+        "se": 0.05713445156812608
+      },
+      "mrr": {
+        "mean": 0.13704228668333185,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.0664819944598338,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.5166204986149584,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "repeated": {
+      "n": 1300,
+      "bits": {
+        "mean": 8.772729658579209,
+        "change": -0.9435053133917585,
+        "se": 0.06682327332632745
+      },
+      "mrr": {
+        "mean": 0.17007583052512792,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.08307692307692308,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.5446153846153846,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "new_content": {
+      "n": 1063,
+      "bits": {
+        "mean": 8.18530535492606,
+        "change": -1.053347821072378,
+        "se": 0.06577944834179338
+      },
+      "mrr": {
+        "mean": 0.13799923441462286,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top1": {
+        "mean": 0.06679209783631232,
+        "change": 0.0,
+        "se": 0.0
+      },
+      "top32": {
+        "mean": 0.5324553151458138,
+        "change": 0.0,
+        "se": 0.0
+      }
+    },
+    "examples": [
+      {
+        "call": "mom said it might rain soon lily didn't want to go inside <unk> she wanted to resist going in and keep playing but then",
+        "actual": "she",
+        "top": [
+          "lily's",
+          "timmy's",
+          "she",
+          "on",
+          "something",
+          "he",
+          "they",
+          "tim's",
+          "lily",
+          "timmy"
+        ]
+      },
+      {
+        "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+        "actual": "is",
+        "top": [
+          "with",
+          "near",
+          "he",
+          "when",
+          "where",
+          "and",
+          "one",
+          "suddenly",
+          "they",
+          "again"
+        ]
+      },
+      {
+        "call": "smiles and says wow that was fast they go on the slide again and again they have a lot of fun they see a",
+        "actual": "yellow",
+        "top": [
+          "trip",
+          "beautiful",
+          "great",
+          "game",
+          "wonderful",
+          "special",
+          "picnic",
+          "surprise",
+          "gift",
+          "funny"
+        ]
+      },
+      {
+        "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+        "actual": "an",
+        "top": [
+          "water",
+          "money",
+          "paper",
+          "rocks",
+          "candy",
+          "sugar",
+          "leaves",
+          "milk",
+          "honey",
+          "cheese"
+        ]
+      },
+      {
+        "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+        "actual": "not",
+        "top": [
+          "what",
+          "opened",
+          "where",
+          "open",
+          "curious",
+          "inside",
+          "not",
+          "key",
+          "door",
+          "something"
+        ]
+      }
+    ]
+  },
+  "query_gain_4": {
+    "all": {
+      "n": 4000,
+      "bits": {
+        "mean": 7.988941798381949,
+        "change": -1.5100791154066988,
+        "se": 0.03795416817468525
+      },
+      "mrr": {
+        "mean": 0.1961531735967983,
+        "change": 0.026965053979879573,
+        "se": 0.002405287771718857
+      },
+      "top1": {
+        "mean": 0.10275,
+        "change": 0.019,
+        "se": 0.003207385513226873
+      },
+      "top32": {
+        "mean": 0.59475,
+        "change": 0.0335,
+        "se": 0.00431266591238157
+      }
+    },
+    "content": {
+      "n": 1444,
+      "bits": {
+        "mean": 8.286139695549235,
+        "change": -1.0120652334838696,
+        "se": 0.042287651547161145
+      },
+      "mrr": {
+        "mean": 0.1743927555976985,
+        "change": 0.03735046891436668,
+        "se": 0.004680592608755772
+      },
+      "top1": {
+        "mean": 0.0907202216066482,
+        "change": 0.024238227146814405,
+        "se": 0.005884457190580463
+      },
+      "top32": {
+        "mean": 0.5761772853185596,
+        "change": 0.05955678670360111,
+        "se": 0.008621409363670413
+      }
+    },
+    "repeated": {
+      "n": 1300,
+      "bits": {
+        "mean": 8.066654443388465,
+        "change": -1.6495805285825016,
+        "se": 0.0754988614381549
+      },
+      "mrr": {
+        "mean": 0.21220111121913454,
+        "change": 0.04212528069400664,
+        "se": 0.004702131475407173
+      },
+      "top1": {
+        "mean": 0.11615384615384615,
+        "change": 0.03307692307692308,
+        "se": 0.006325945220927284
+      },
+      "top32": {
+        "mean": 0.5976923076923077,
+        "change": 0.05307692307692308,
+        "se": 0.00782263609808109
+      }
+    },
+    "new_content": {
+      "n": 1063,
+      "bits": {
+        "mean": 8.180924429808002,
+        "change": -1.0577287461904346,
+        "se": 0.04731927352730185
+      },
+      "mrr": {
+        "mean": 0.1678007755138097,
+        "change": 0.02980154109918684,
+        "se": 0.0050998600793559
+      },
+      "top1": {
+        "mean": 0.08372530573847602,
+        "change": 0.016933207902163686,
+        "se": 0.006499926664991102
+      },
+      "top32": {
+        "mean": 0.58137347130762,
+        "change": 0.04891815616180621,
+        "se": 0.009756340782130283
+      }
+    },
+    "examples": [
+      {
+        "call": "mom said it might rain soon lily didn't want to go inside <unk> she wanted to resist going in and keep playing but then",
+        "actual": "she",
+        "top": [
+          "lily's",
+          "timmy's",
+          "she",
+          "on",
+          "something",
+          "he",
+          "they",
+          "tim's",
+          "lily",
+          "timmy"
+        ]
+      },
+      {
+        "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+        "actual": "is",
+        "top": [
+          "he",
+          "with",
+          "when",
+          "near",
+          "where",
+          "and",
+          "suddenly",
+          "one",
+          "they",
+          "as"
+        ]
+      },
+      {
+        "call": "smiles and says wow that was fast they go on the slide again and again they have a lot of fun they see a",
+        "actual": "yellow",
+        "top": [
+          "their",
+          "picnic",
+          "fun",
+          "wonderful",
+          "great",
+          "trip",
+          "game",
+          "time",
+          "party",
+          "beautiful"
+        ]
+      },
+      {
+        "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+        "actual": "an",
+        "top": [
+          "paper",
+          "money",
+          "water",
+          "rocks",
+          "coins",
+          "candy",
+          "sticks",
+          "leaves",
+          "animals",
+          "glue"
+        ]
+      },
+      {
+        "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+        "actual": "not",
+        "top": [
+          "what",
+          "something",
+          "where",
+          "this",
+          "anything",
+          "how",
+          "not",
+          "why",
+          "it",
+          "a"
+        ]
+      }
+    ]
+  }
+}

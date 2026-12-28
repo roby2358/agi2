@@ -1,0 +1,507 @@
+{
+  "labels": [
+    "real",
+    "random",
+    "matched",
+    "shuffle",
+    "later",
+    "copy",
+    "samefirst"
+  ],
+  "train": 89685,
+  "primary": "saved_bits",
+  "metrics": {
+    "saved_bits": {
+      "random": {
+        "n": 6612,
+        "rate": 0.9252117362371446,
+        "ties": 93,
+        "se": 0.0031517058015866316
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.9213551119177253,
+        "ties": 96,
+        "se": 0.003226434073295196
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.9237749546279492,
+        "ties": 254,
+        "se": 0.0030326673981453285
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.9156836055656382,
+        "ties": 143,
+        "se": 0.0032953133599697947
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.917952208106473,
+        "ties": 127,
+        "se": 0.0032656639222551705
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.690003310162198,
+        "ties": 1286,
+        "se": 0.005157048389912113
+      }
+    },
+    "one_word": {
+      "random": {
+        "n": 6612,
+        "rate": 0.8920901391409558,
+        "ties": 161,
+        "se": 0.0036930369310535856
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.8978372655777375,
+        "ties": 183,
+        "se": 0.0035813565862948637
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.8573049001814882,
+        "ties": 721,
+        "se": 0.0037919296879435705
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.8874016938898972,
+        "ties": 255,
+        "se": 0.003695093433576887
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.8877041742286751,
+        "ties": 245,
+        "se": 0.0036980319832432985
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.5,
+        "ties": 6042,
+        "se": 0.0
+      }
+    },
+    "second": {
+      "random": {
+        "n": 6612,
+        "rate": 0.705384150030248,
+        "ties": 110,
+        "se": 0.005549892581081907
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.6992589231699939,
+        "ties": 111,
+        "se": 0.0055830495838082635
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.7413793103448276,
+        "ties": 270,
+        "se": 0.005239677679733002
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.7024349667271628,
+        "ties": 165,
+        "se": 0.005537932593267419
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.698049001814882,
+        "ties": 141,
+        "se": 0.0055741899504705835
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.690003310162198,
+        "ties": 1286,
+        "se": 0.005157048389912113
+      }
+    },
+    "with_call": {
+      "random": {
+        "n": 6612,
+        "rate": 0.6790683605565638,
+        "ties": 0,
+        "se": 0.005741119582488525
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.6401996370235935,
+        "ties": 0,
+        "se": 0.005902310981397124
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 1.0,
+        "ties": 0,
+        "se": 0.0
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.7279189352692075,
+        "ties": 0,
+        "se": 0.005472984840006957
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.6733212341197822,
+        "ties": 0,
+        "se": 0.00576773350797305
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.5120820920225091,
+        "ties": 0,
+        "se": 0.006430619496258016
+      }
+    },
+    "alone": {
+      "random": {
+        "n": 6612,
+        "rate": 0.4789776164549304,
+        "ties": 0,
+        "se": 0.0061435497210117745
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.4284633998790079,
+        "ties": 0,
+        "se": 0.006085726992338438
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.9998487598306111,
+        "ties": 0,
+        "se": 0.0001512287321621129
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.5335753176043557,
+        "ties": 0,
+        "se": 0.006135107905248213
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.45039322444041135,
+        "ties": 0,
+        "se": 0.006118649007035104
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.4778219132737504,
+        "ties": 0,
+        "se": 0.006426166774135067
+      }
+    }
+  },
+  "examples": [
+    {
+      "index": 0,
+      "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+      "answers": [
+        "is dangerous but spot did not listen he just wanted the big",
+        "bottom of the stairs something different happened lily saw a puppy the",
+        "of a plan the plant began to dance and sing the bird",
+        "big but is listen he just wanted not spot dangerous the did",
+        "the big car coming the car hit spot and he was very",
+        "the road <unk> said spot you need to be careful the road",
+        "is too modest timmy didn't understand what billy meant by modest but"
+      ],
+      "scores": {
+        "saved_bits": [
+          5.701875156753525,
+          -10.380093038921673,
+          -10.380093038921673,
+          -10.380093038921673,
+          -1.3303474497898256,
+          6.53466620054278,
+          1.1511566702910234
+        ],
+        "one_word": [
+          1.7580396239480804,
+          -5.318316841334983,
+          -5.318316841334983,
+          -5.318316841334983,
+          1.4918316375876137,
+          1.4918316375876137,
+          1.7580396239480804
+        ],
+        "second": [
+          4.06529165929226,
+          0.0,
+          0.0,
+          0.0,
+          -2.925999418556223,
+          4.939014231776383,
+          -0.4854268271702417
+        ],
+        "with_call": [
+          -47.97539591058491,
+          -102.65419633532026,
+          -66.51273896920384,
+          -161.1229755432311,
+          -70.19334765406735,
+          -56.22699945798695,
+          -112.35348146450926
+        ],
+        "alone": [
+          -53.67727106733843,
+          -92.2741032963986,
+          -56.13264593028216,
+          -150.74288250430942,
+          -68.86300020427753,
+          -62.76166565852973,
+          -113.50463813480029
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+      "answers": [
+        "an even bigger fish the next day fin showed the big fish",
+        "angry and chased the dove he did not see the bald man",
+        "scared she felt sad anna had an idea she went to her",
+        "the day big the bigger fish fish showed next fin even an",
+        "more intelligent than me said the big fish now fin could swim",
+        "he had an idea he went home and <unk> a picture of",
+        "an idea let's share my bike she said the boy smiled and"
+      ],
+      "scores": {
+        "saved_bits": [
+          0.4382079905112066,
+          -7.570180139990919,
+          -16.203338443104997,
+          3.939284111523694,
+          -16.203338443104997,
+          -3.61873504778613,
+          2.7070593987426337
+        ],
+        "one_word": [
+          0.6019851218836395,
+          -1.7898700409475437,
+          -10.686062749895415,
+          2.146411267385306,
+          -10.686062749895415,
+          -6.238098992377592,
+          0.6019851218836395
+        ],
+        "second": [
+          -2.1699250014423126,
+          -0.2630344058337938,
+          0.0,
+          2.359513501801874,
+          0.0,
+          -0.4854268271702417,
+          0.09892640678911441
+        ],
+        "with_call": [
+          -76.1269959600907,
+          -80.09839109411723,
+          -83.32692792207642,
+          -156.8170875129479,
+          -132.57952420520053,
+          -46.129728911337104,
+          -57.95830111210805
+        ],
+        "alone": [
+          -76.5652039506019,
+          -72.52821095412631,
+          -67.12358947897143,
+          -160.7563716244716,
+          -116.37618576209553,
+          -42.51099386355097,
+          -60.66536051085069
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+      "answers": [
+        "not know what was behind the door tim said let's open the",
+        "mom came home she saw what had happened to sally lily was",
+        "and held tom tight he did not want the monster to find",
+        "was not the what said door let's the know tim behind open",
+        "mouse was not scary the mouse was nice the friends were happy",
+        "they saw a small door the door was very little they did",
+        "not want to share they started to <unk> the bird was sad"
+      ],
+      "scores": {
+        "saved_bits": [
+          8.966638872488824,
+          -10.225094877962402,
+          -6.081379511605599,
+          -12.154194551977382,
+          -15.767165692645667,
+          -1.6794101780105222,
+          8.88633206259358
+        ],
+        "one_word": [
+          7.3770328944074395,
+          -3.3565809540669393,
+          -3.139990805514887,
+          -5.607608722969282,
+          -9.483614269471362,
+          -2.549754567382387,
+          7.3770328944074395
+        ],
+        "second": [
+          1.3506076475824331,
+          -0.5849625007211563,
+          -2.070389327891398,
+          -0.2630344058337938,
+          0.0,
+          -1.3219280948873622,
+          1.270300837687189
+        ],
+        "with_call": [
+          -39.10155756554727,
+          -84.39219841849255,
+          -97.7722509698229,
+          -186.27939668356746,
+          -88.6939757773456,
+          -68.03602076180795,
+          -29.984450837036405
+        ],
+        "alone": [
+          -48.06819643803609,
+          -74.16710354053015,
+          -91.6908714582173,
+          -174.12520213159007,
+          -72.92681008469994,
+          -66.35661058379742,
+          -38.87078289962999
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "call": "this is my <unk> go away tom did not listen he tried to grab the <unk> the big boy pushed him away tom fell",
+      "answers": [
+        "on the ground he was clumsy lily ran to tom and helped",
+        "having so much fun then something unexpected happened a little bird flew",
+        "first tom was not happy but he let bob go bob kept",
+        "ground clumsy to helped lily and on he was the ran tom",
+        "said no i am not okay i wanted the <unk> it was",
+        "to grab the <unk> the big boy pushed him away tom fell",
+        "on top of another the tower got bigger and bigger suddenly the"
+      ],
+      "scores": {
+        "saved_bits": [
+          4.18001119942196,
+          -8.057287797377613,
+          -8.057287797377613,
+          -8.057287797377613,
+          -8.057287797377613,
+          -3.4964972876809823,
+          3.900613083076379
+        ],
+        "one_word": [
+          3.971410371241196,
+          -7.678776174123884,
+          -7.678776174123884,
+          -7.678776174123884,
+          -7.678776174123884,
+          0.035819671651782625,
+          3.971410371241196
+        ],
+        "second": [
+          0.5871124514344939,
+          0.0,
+          0.0,
+          3.203426503814917e-16,
+          0.0,
+          -3.1538053360790355,
+          0.3077143350889128
+        ],
+        "with_call": [
+          -66.26369040005558,
+          -39.39703746824207,
+          -103.55375259076219,
+          -166.08445524578667,
+          -77.20675796148268,
+          -73.0720297833504,
+          -44.952450027181165
+        ],
+        "alone": [
+          -70.44370159947754,
+          -31.339749670864457,
+          -95.49646479338458,
+          -158.02716744840905,
+          -69.14947016410507,
+          -69.57553249566942,
+          -48.853063110257544
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "call": "as they <unk> they saw a bird with a creative nest made of <unk> and leaves look timmy that bird made a creative nest",
+      "answers": [
+        "sally pointed out wow that's so cool timmy said <unk> after <unk>",
+        "replied i'm sorry we don't have <unk> and cheese but we have",
+        "she asked her mom for help her mom said let's look for",
+        "sally <unk> wow that's <unk> so after cool out said pointed timmy",
+        "<unk> he said worried sally helped him find it and they continued",
+        "of <unk> and leaves look timmy that bird made a creative nest",
+        "sally started to race max ran as fast as he could on"
+      ],
+      "scores": {
+        "saved_bits": [
+          1.3320488243984017,
+          1.5556244932313272,
+          0.7742953639656343,
+          1.3320488243984017,
+          -2.220182465805025,
+          -0.010231982895752889,
+          1.3320488243984017
+        ],
+        "one_word": [
+          1.4695523481483366,
+          2.1405869939524833,
+          1.1553521321500047,
+          1.4695523481483366,
+          -1.0185486046353747,
+          -1.0620550503423516,
+          1.4695523481483366
+        ],
+        "second": [
+          -0.13750352374993496,
+          -0.5849625007211561,
+          -0.38105676818437034,
+          -0.13750352374993496,
+          -1.2016338611696504,
+          1.0518230674465987,
+          -0.13750352374993496
+        ],
+        "with_call": [
+          -71.2557846220834,
+          -61.29681680576608,
+          -36.9281472262857,
+          -154.83537501693624,
+          -102.81652688150797,
+          -108.90963253971229,
+          -57.79978488260012
+        ],
+        "alone": [
+          -72.5878334464818,
+          -62.852441298997405,
+          -37.70244259025134,
+          -156.16742384133465,
+          -100.59634441570294,
+          -108.89940055681654,
+          -59.13183370699852
+        ]
+      }
+    }
+  ]
+}

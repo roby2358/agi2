@@ -12,3 +12,9 @@ cc-chat:
 
 notebook:
     uv run --with marimo --with matplotlib marimo edit plots.py
+
+cc-head study:
+    uv run --locked python head_trials.py {{study}}
+
+cc-combine:
+    uv run --locked python -m ex106p.combine

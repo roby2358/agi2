@@ -1,5 +1,7 @@
 # ex107 · Can the heads recognize a continuation?
 
+[Ten follow-up studies of coherence](COHERENCE.md)
+
 ## Hypothesis
 
 The broad head's pooled cosine should favor the real continuation over a random passage. Matching the topic and number of repeated content words should weaken that advantage. Max and mean pooling both erase order, so neither can distinguish a permutation. I expect the immediate head's directed scores across the join to recover order sensitivity. The harder question is whether longer distances can recognize which event comes next.

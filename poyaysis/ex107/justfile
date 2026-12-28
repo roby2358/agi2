@@ -9,3 +9,12 @@ cc-test:
 
 cc-chat:
     uv run --locked python repl.py
+
+cc-bank:
+    uv run --locked python bank.py
+
+cc-study study:
+    uv run --locked python studies.py {{study}}
+
+cc-suite:
+    uv run --locked python suite.py

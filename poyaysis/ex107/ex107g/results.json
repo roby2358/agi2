@@ -1,0 +1,424 @@
+{
+  "labels": [
+    "real",
+    "random",
+    "matched",
+    "shuffle",
+    "later",
+    "copy",
+    "samefirst"
+  ],
+  "train": 89685,
+  "primary": "central",
+  "metrics": {
+    "central": {
+      "random": {
+        "n": 6612,
+        "rate": 0.8095886267392619,
+        "ties": 2,
+        "se": 0.00482731537199469
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.4807924984875983,
+        "ties": 8,
+        "se": 0.0061407245842056216
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.5,
+        "ties": 6612,
+        "se": 0.0
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.5500604960677556,
+        "ties": 10,
+        "se": 0.006113414958484708
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.9882032667876588,
+        "ties": 156,
+        "se": 0.0009332860986195517
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.7389109566368752,
+        "ties": 5,
+        "se": 0.0056476402793707295
+      }
+    },
+    "projected": {
+      "random": {
+        "n": 6612,
+        "rate": 0.9724742891712038,
+        "ties": 0,
+        "se": 0.002012064567096844
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.7024349667271628,
+        "ties": 1,
+        "se": 0.005621967142369549
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.5,
+        "ties": 6612,
+        "se": 0.0
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.654643073200242,
+        "ties": 7,
+        "se": 0.005844072513864021
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.013309134906231096,
+        "ties": 156,
+        "se": 0.0010459523015880086
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.9472029129427342,
+        "ties": 0,
+        "se": 0.002876975298442321
+      }
+    },
+    "novel": {
+      "random": {
+        "n": 6612,
+        "rate": 0.7543103448275862,
+        "ties": 1,
+        "se": 0.005293680649626013
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.6668179068360557,
+        "ties": 2,
+        "se": 0.005795676125134192
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.5,
+        "ties": 6612,
+        "se": 0.0
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.5816696914700544,
+        "ties": 12,
+        "se": 0.006060747392150146
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.9882032667876588,
+        "ties": 156,
+        "se": 0.0009332860986195517
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.7279046673286991,
+        "ties": 0,
+        "se": 0.005725421146416999
+      }
+    },
+    "raw": {
+      "random": {
+        "n": 6612,
+        "rate": 0.9726255293405929,
+        "ties": 0,
+        "se": 0.002006685325981188
+      },
+      "matched": {
+        "n": 6612,
+        "rate": 0.6560042347247429,
+        "ties": 1,
+        "se": 0.005841536044689232
+      },
+      "shuffle": {
+        "n": 6612,
+        "rate": 0.5,
+        "ties": 6612,
+        "se": 0.0
+      },
+      "later": {
+        "n": 6612,
+        "rate": 0.6454174228675136,
+        "ties": 7,
+        "se": 0.00587978355320224
+      },
+      "copy": {
+        "n": 6612,
+        "rate": 0.013309134906231096,
+        "ties": 156,
+        "se": 0.0010459523015880086
+      },
+      "samefirst": {
+        "n": 6042,
+        "rate": 0.94240317775571,
+        "ties": 0,
+        "se": 0.002997279697687844
+      }
+    }
+  },
+  "examples": [
+    {
+      "index": 0,
+      "call": "very much spot's friend a little bird named <unk> saw him near the road <unk> said spot you need to be careful the road",
+      "answers": [
+        "is dangerous but spot did not listen he just wanted the big",
+        "bottom of the stairs something different happened lily saw a puppy the",
+        "of a plan the plant began to dance and sing the bird",
+        "big but is listen he just wanted not spot dangerous the did",
+        "the big car coming the car hit spot and he was very",
+        "the road <unk> said spot you need to be careful the road",
+        "is too modest timmy didn't understand what billy meant by modest but"
+      ],
+      "scores": {
+        "central": [
+          0.43300000000000005,
+          0.22049999999999992,
+          0.36850000000000005,
+          0.43300000000000005,
+          0.813,
+          0.015000000000000013,
+          0.403
+        ],
+        "projected": [
+          0.635132038769,
+          0.200359590042,
+          0.2745490686,
+          0.635132038769,
+          0.519728882503,
+          1.0,
+          0.29088865638
+        ],
+        "novel": [
+          0.452698058153,
+          0.200359590042,
+          0.129458882321,
+          0.452698058153,
+          0.399661103128,
+          0.0,
+          0.29088865638
+        ],
+        "raw": [
+          0.547042907284,
+          0.094545911333,
+          0.213848212884,
+          0.547042907284,
+          0.374477050767,
+          1.0,
+          0.075137426753
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "call": "said the big fish you cannot swim here fin was sad but he had an idea he went home and <unk> a picture of",
+      "answers": [
+        "an even bigger fish the next day fin showed the big fish",
+        "angry and chased the dove he did not see the bald man",
+        "scared she felt sad anna had an idea she went to her",
+        "the day big the bigger fish fish showed next fin even an",
+        "more intelligent than me said the big fish now fin could swim",
+        "he had an idea he went home and <unk> a picture of",
+        "an idea let's share my bike she said the boy smiled and"
+      ],
+      "scores": {
+        "central": [
+          0.2889999999999999,
+          0.22399999999999998,
+          0.687,
+          0.2889999999999999,
+          0.15200000000000002,
+          0.015000000000000013,
+          0.3374999999999999
+        ],
+        "projected": [
+          0.69392246491,
+          0.201517171556,
+          0.553996277599,
+          0.69392246491,
+          0.770281993344,
+          1.0,
+          0.259620156751
+        ],
+        "novel": [
+          0.234806162274,
+          0.201517171556,
+          0.256660462665,
+          0.234806162274,
+          0.081127973377,
+          0.0,
+          0.074525195939
+        ],
+        "raw": [
+          0.644954550917,
+          0.143630409218,
+          0.480729301511,
+          0.644954550917,
+          0.765484102503,
+          1.0,
+          0.233434448051
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "call": "it tom said let's look at the box so they looked inside they saw a small door the door was very little they did",
+      "answers": [
+        "not know what was behind the door tim said let's open the",
+        "mom came home she saw what had happened to sally lily was",
+        "and held tom tight he did not want the monster to find",
+        "was not the what said door let's the know tim behind open",
+        "mouse was not scary the mouse was nice the friends were happy",
+        "they saw a small door the door was very little they did",
+        "not want to share they started to <unk> the bird was sad"
+      ],
+      "scores": {
+        "central": [
+          0.7325,
+          0.10549999999999993,
+          0.4005000000000001,
+          0.7325,
+          0.13149999999999995,
+          0.015000000000000013,
+          0.0625
+        ],
+        "projected": [
+          0.541559290124,
+          0.129567572771,
+          0.290072337342,
+          0.541559290124,
+          0.14566393529,
+          1.0,
+          0.096345124785
+        ],
+        "novel": [
+          0.388745720166,
+          0.129567572771,
+          0.112590421677,
+          0.388745720166,
+          0.14566393529,
+          0.0,
+          0.096345124785
+        ],
+        "raw": [
+          0.520169372041,
+          0.114035310307,
+          0.227192803588,
+          0.520169372041,
+          0.053464522219,
+          1.0,
+          0.014943094404
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "call": "this is my <unk> go away tom did not listen he tried to grab the <unk> the big boy pushed him away tom fell",
+      "answers": [
+        "on the ground he was clumsy lily ran to tom and helped",
+        "having so much fun then something unexpected happened a little bird flew",
+        "first tom was not happy but he let bob go bob kept",
+        "ground clumsy to helped lily and on he was the ran tom",
+        "said no i am not okay i wanted the <unk> it was",
+        "to grab the <unk> the big boy pushed him away tom fell",
+        "on top of another the tower got bigger and bigger suddenly the"
+      ],
+      "scores": {
+        "central": [
+          0.49750000000000005,
+          0.1439999999999999,
+          0.43300000000000005,
+          0.49750000000000005,
+          0.7865,
+          0.015000000000000013,
+          0.040000000000000036
+        ],
+        "projected": [
+          0.323515038994,
+          0.155189258729,
+          0.301065528092,
+          0.323515038994,
+          0.412721456872,
+          1.0,
+          0.078753218014
+        ],
+        "novel": [
+          0.188218046792,
+          0.155189258729,
+          0.126331910115,
+          0.188218046792,
+          0.412721456872,
+          0.0,
+          0.078753218014
+        ],
+        "raw": [
+          0.261906531946,
+          0.056697268277,
+          0.298033526306,
+          0.261906531946,
+          0.050874845284,
+          1.0,
+          0.041224377442
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "call": "as they <unk> they saw a bird with a creative nest made of <unk> and leaves look timmy that bird made a creative nest",
+      "answers": [
+        "sally pointed out wow that's so cool timmy said <unk> after <unk>",
+        "replied i'm sorry we don't have <unk> and cheese but we have",
+        "she asked her mom for help her mom said let's look for",
+        "sally <unk> wow that's <unk> so after cool out said pointed timmy",
+        "<unk> he said worried sally helped him find it and they continued",
+        "of <unk> and leaves look timmy that bird made a creative nest",
+        "sally started to race max ran as fast as he could on"
+      ],
+      "scores": {
+        "central": [
+          0.9255,
+          0.014999999999999902,
+          0.5175000000000001,
+          0.9255,
+          0.09800000000000009,
+          0.015000000000000013,
+          0.010499999999999954
+        ],
+        "projected": [
+          0.487325057036,
+          0.055355193413,
+          0.331128686634,
+          0.487325057036,
+          0.124186263045,
+          1.0,
+          0.04407054097
+        ],
+        "novel": [
+          0.359156321295,
+          0.055355193413,
+          0.108171582178,
+          0.359156321295,
+          0.124186263045,
+          0.0,
+          0.04407054097
+        ],
+        "raw": [
+          0.421851590977,
+          0.032557584023,
+          0.279154432221,
+          0.421851590977,
+          0.09690577391,
+          1.0,
+          0.086715374536
+        ]
+      }
+    }
+  ]
+}
