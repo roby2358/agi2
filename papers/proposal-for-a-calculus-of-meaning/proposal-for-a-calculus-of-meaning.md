@@ -13,6 +13,7 @@ Most vector-based language models and embedding systems treat meaning as somethi
 Consider a simple story about an archive with a locked door. The rule is that a visitor can enter if and only if they have both a key and permission. Mara starts with neither. Now read two sentences:
 
 > **u:** The caretaker gave Mara a key.
+>
 > **v:** The director gave Mara permission.
 
 If you only ask *"Can Mara enter?"*, the answer is *no* at the start, still *no* after the first sentence, and *yes* after the second. Someone who only watches the entry answer would think the first sentence did nothing and the director's sentence did all the work. Reverse the order of the two sentences, and the caretaker's sentence appears to do all the work.
@@ -23,7 +24,7 @@ We call this a *calculus of meaning* in the discrete sense of finite differences
 
 ### 1.1 Readers, probes, and linear embedding spaces
 
-Notice that this framework sidesteps the question of whether a human or a model truly "understands" a text. A calculus of meaning is about the structure and consequences constructed by the text itself as tokens arrive; the **reader** and its **probes** (a fixed list of questions) are simply the measuring instrument we use to observe those changes. Throughout the paper, we use three kinds of readers: an abstract rule-follower to lay out the math (Sections 2–3), a controlled linear-algebra system to test compression cleanly (Sections 4–5), and a word-level poetry generator to see what happens in a real text model (Section 6).
+Notice that this framework sidesteps the question of whether a human or a model truly "understands" a text. A calculus of meaning is about the structure and consequences constructed by the text itself as tokens arrive; the **reader** and its **probes** (a fixed list of questions, in the spirit of diagnostic probes in representation learning [15, 16]) are simply the measuring instrument we use to observe those changes. Throughout the paper, we use three kinds of readers: an abstract rule-follower to lay out the math (Sections 2–3), a controlled linear-algebra system to test compression cleanly (Sections 4–5), and a word-level poetry generator to see what happens in a real text model (Section 6).
 
 In the experiments, everything happens using **linear algebra in semantic embedding spaces**. Passages and internal memories are vectors of numbers. Compressing a passage means projecting a high-dimensional vector down to a smaller number of coordinates. Updating a memory or answering a question is a linear map. Throughout the paper, we keep two vectors distinct: the **probe vector** $M(X)$ records the answers to our questions, while the **summary vector** $F(X)$ is the smaller compressed memory from which a reader tries to predict those answers (and how later sentences will change them). Working in this clean linear setting lets us see exactly what different compression objectives keep and what they throw away, without mixing compression up with tokenization or parsing bugs.
 
@@ -252,3 +253,5 @@ Finally, a note on formalization: the propositions in this paper are elementary 
 12. Rudolf E. Kálmán. "On the General Theory of Control Systems." *Proceedings of the First International Congress of the International Federation of Automatic Control (IFAC)*, Moscow, 1960, pp. 481–492.
 13. Anil Nerode. "Linear Automaton Transformations." *Proceedings of the American Mathematical Society*, 9(4), 1958, pp. 541–544.
 14. Alan J. Izenman. "Reduced-Rank Regression for the Multivariate Linear Model." *Journal of Multivariate Analysis*, 5(2), 1975, pp. 248–264.
+15. Guillaume Alain and Yoshua Bengio. [Understanding Intermediate Layers Using Linear Classifier Probes](https://arxiv.org/abs/1610.01644). *arXiv:1610.01644*, 2016.
+16. Yonatan Belinkov. [Probing Classifiers: Promises, Shortcomings, and Advances](https://aclanthology.org/2022.cl-1.7/). *Computational Linguistics*, 48(1), 2022, pp. 207–219.
