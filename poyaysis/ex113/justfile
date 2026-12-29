@@ -1,0 +1,23 @@
+export OPENBLAS_NUM_THREADS := "1"
+run:
+    uv run --locked python study.py
+    uv run --locked python innovation.py
+
+interaction:
+    uv run --locked python -m ex113a.measure
+
+survey:
+    uv run --no-project --with nltk==3.10.4 --with numpy python -m ex113a.survey
+    uv run --no-project --with nltk==3.10.4 --with numpy python -m ex113a.contrast
+    uv run --no-project --with nltk==3.10.4 --with numpy python -m ex113a.scope
+
+cc-atlas:
+    uv run --locked python -m unittest discover -s ex113b/test
+    uv run --locked python -m ex113b.atlas
+    uv run --locked python -m ex113b.motion
+    uv run --locked python -m ex113b.paths
+    uv run --locked python -m ex113b.transfer
+
+cc-bridge:
+    uv run --locked python -m unittest discover -s ex113c/test
+    uv run --locked python -m ex113c.run

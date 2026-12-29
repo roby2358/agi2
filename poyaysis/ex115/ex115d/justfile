@@ -1,0 +1,5 @@
+run:
+	uv run python heads.py
+
+repl:
+	uv run python repl.py

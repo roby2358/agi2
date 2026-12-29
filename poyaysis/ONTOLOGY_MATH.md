@@ -17,7 +17,7 @@ the decision. We need separate names and tests for each claim.
 [Removal](#5-removal-and-identifiability) · [Meaning](#6-meaning-relevance-and-coherence) ·
 [Compilation](#7-from-observations-to-operators) · [Execution](#8-memory-reasoning-and-emission) ·
 [Evidence](#9-discrepancy-and-evidence) · [Examples](#10-worked-instances) ·
-[Checks](#11-competency-questions) · [SOTA](#12-sota)
+[Checks](#11-competency-questions) · [SOTA](#12-sota) · [Empirical](#13-empirical-findings)
 
 ## 1. Scope and notation
 
@@ -1082,3 +1082,95 @@ check whether updating before or after abstraction agrees on these
 probes. Record any surviving discrepancy under §9. This would connect
 the fuzzy solver and the abstraction test to the generator. Neither
 is part of trial 10.
+
+## 13. Empirical findings [M]
+
+Recent examinations test the calculus of meaning and forward-projection
+machinery directly on real writing rather than synthetic worlds.
+
+### Cross-corpus examination: LittleStories, Whitman, and Moby-Dick
+
+[Ex116](ex116/NOTES.md) applies the definitions and propositions of
+*Proposal for a Calculus of Meaning* across three distinct genres using
+a unified 64-D PPMI-SVD content-word embedding pipeline (70/30 document
+split): **LittleStories** (1,471 plot-driven children's stories),
+**Whitman** (244 poems from *Leaves of Grass*), and **Moby-Dick**
+(134 chapters).
+
+| Measurement | LittleStories | Whitman | Moby-Dick |
+|---|---:|---:|---:|
+| Path straightness ($\|M(X_n)-M(X_0)\| / \sum \|D_{w_i} M\|$) | **0.332** | 0.270 | **0.058** |
+| Context-dependence residual ratio of $D_w M(X)$ | 0.429 | 0.419 | 0.350 |
+| Order asymmetry $\|M(Xuv)-M(Xvu)\| / (\|D_u\|+\|D_v\|)$ | 0.300 | **0.601** | 0.539 |
+| Bilinear interaction $\|I_{u,v}\| / (\|D_u\|+\|D_v\|)$ | 0.023 | 0.021 | 0.028 |
+| Rollout drift at 64 steps (Ridge $-$ EMA rel. err.) | **+0.0187** | **+0.0268** | **+0.0152** |
+| 8-D Far-probe $R^2$ (Consequence RRR vs. Similarity SVD) | 0.136 vs **0.140** | 0.027 vs **0.030** | 0.071 vs **0.074** |
+| Forward momentum (16-word turning angle vs. $120^\circ$ null) | **+6.6°** | **+6.0°** | **+5.4°** |
+| U-arch return (opening-to-end minus opening-to-mid cosine) | +0.015 | **+0.040** | -0.004 |
+
+Four empirical lessons stand out:
+
+1. **Proposition 1 (rollout drift) is universal.** In every corpus, an
+   approximate ridge update of a 16-word sliding window drifts worse by
+   64 steps than a matched-rate EMA intertwiner—even when ridge wins
+   1-step and 4-step accuracy (as in LittleStories).
+2. **Order matters strongly (30%–60%), but topic-space $I_{u,v}$ is
+   tiny (2–3%).** In bag-of-words embedding space, topical continuation
+   is almost purely first-order additive. The sharp nonlinear second
+   differences of the archive (`key AND permission -> entry`) live in
+   discrete entity-state binding that word-vector averaging washes out.
+3. **SVD and RRR tie on topical continuation.** Unlike the symmetric
+   archive (196/196 vs. 0/196), natural writing strongly aligns topic
+   variance with topical consequence: what comes next is mostly the same
+   topic as what was just read. Consequence compression only separates
+   from similarity compression when probes target low-variance,
+   non-topical state (bindings, commitments, who holds what).
+4. **Forward momentum is universal; U-arch tracks self-containment.**
+   All three genres turn $5.4^\circ$–$6.6^\circ$ more forward than their
+   within-document shuffled null ($120^\circ$). Returning to the opening
+   is strong in poems (`+0.040`), mild in fables (`+0.015`), and absent
+   in open-ended novel chapters (`-0.004`).
+
+### Forward projection and calculated attention heads on Whitman
+
+The [ex115 series](ex115/NOTES.md) examines Whitman's forward
+trajectories in detail:
+
+- **Long-horizon forward advantage ([ex115](ex115/NOTES.md)):** On
+  contiguous content words, forward advantage $\mathcal{F}(k)$ is
+  statistically positive at $k=64$ (`+4.01 pp`) and $k=128$ (`+6.22 pp`).
+- **Open directional sweep ([ex115c](ex115/ex115c/NOTES.md)):** The
+  leading skew-symmetric plane of $J$ generalizes out-of-sample
+  (63.3% positive poems at $h=16$, 75.0% at $h=64$, vs. 49–50% shuffled)
+  and collapses when poem means are subtracted—showing a shared open
+  directional sweep rather than a closed cycle around each poem's
+  centroid.
+- **Four calculated attention heads ([ex115d](ex115/ex115d/NOTES.md)):**
+  On 2,857 held-out Whitman content words, adding a Burst head
+  ($H_{1..12}$) and a Chiral head ($-J_{16}$) to local fluency improves
+  loss from `10.2021` to `9.9750 bits` (`+0.2271` bits, Top-10
+  `11.83% → 13.09%`, Top-50 `29.72%`).
+
+### What this means for SOTA [P]
+
+1. **Keep exact intertwiners for carried state.** Because Proposition 1's
+   rollout-drift reversal holds across all three genres, SOTA's carried
+   state $S_t$ should use exact intertwiners (multi-timescale EMA banks)
+   rather than fitted approximate window-drop updates.
+2. **Split topical memory from binding memory.** Since topic-space RRR
+   barely separates from SVD and bilinear $I_{u,v}$ is only ~2–3% in
+   embedding space, SOTA should not expect dense topic embeddings to
+   carry entity bindings. Use low-rank topical/geometric heads for
+   fluency and directional momentum, and keep explicit discrete or
+   relational memory for binding-sensitive second differences.
+3. **Wire Burst and Chiral forward-projection heads into the decoder.**
+   Forward momentum (`+5.4°` to `+6.6°`) is not a Whitman quirk—it is a
+   general property of writing. Adding the Burst ($H_{1..12}$) and
+   Chiral ($-J_{16}$) heads from [ex115d](ex115/ex115d/NOTES.md) gives
+   SOTA a calculated forward-projection route alongside its existing
+   retrieval and forecast paths.
+4. **Gate the opening-arch head by document form.** A fixed or slow
+   opening reminder helps self-contained forms (poems, short stories)
+   but does not match open-ended chapters or long streams; SOTA should
+   treat arch return as a configurable or gated head rather than a
+   universal prior.

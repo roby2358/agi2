@@ -1,0 +1,6 @@
+export OPENBLAS_NUM_THREADS := "1"
+run:
+    uv run --locked python study.py
+
+check:
+    uv run --locked python verify.py

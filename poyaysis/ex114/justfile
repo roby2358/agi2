@@ -1,0 +1,12 @@
+export OPENBLAS_NUM_THREADS := "1"
+export PYTHONPATH := justfile_directory() / "../ex113"
+
+run:
+    uv run --locked python explore.py
+    for letter in a b c d e f g h i j; do uv run --locked python explore.py "$letter" || exit 1; done
+
+check:
+    uv run --locked python -m unittest test_protocol
+
+chat:
+    uv run --locked python repl.py

@@ -1,0 +1,88 @@
+{
+  "16": {
+    "n_gen_poems": 66,
+    "n_test_poems": 49,
+    "top_sv_J": 0.005013012198205206,
+    "random_plane_energy": 0.07631843752246036,
+    "random_plane_motion": 0.028594960256119507,
+    "real_raw": {
+      "n_poems": 49,
+      "mean_energy": 0.5284195412563737,
+      "mean_motion": 0.09627152687934465,
+      "mean_dir": 0.17473435432273327,
+      "frac_positive": 0.6326530612244898,
+      "pos_poems": 31,
+      "neg_poems": 18
+    },
+    "real_centered": {
+      "n_poems": 49,
+      "mean_energy": 0.019313288495817427,
+      "mean_motion": 0.007101309257586256,
+      "mean_dir": -0.1551166098142505,
+      "frac_positive": 0.3673469387755102,
+      "pos_poems": 18,
+      "neg_poems": 31
+    },
+    "shuf_blocks_raw": {
+      "n_poems": 49,
+      "mean_energy": 0.5284195412563737,
+      "mean_motion": 0.10026779359934981,
+      "mean_dir": 0.024250979771530484,
+      "frac_positive": 0.4897959183673469,
+      "pos_poems": 24,
+      "neg_poems": 25
+    },
+    "shuf_blocks_centered": {
+      "n_poems": 49,
+      "mean_energy": 0.019313288495817427,
+      "mean_motion": 0.007481233178675102,
+      "mean_dir": -0.1132483872514406,
+      "frac_positive": 0.40816326530612246,
+      "pos_poems": 20,
+      "neg_poems": 29
+    }
+  },
+  "64": {
+    "n_gen_poems": 14,
+    "n_test_poems": 16,
+    "top_sv_J": 0.014014857813207316,
+    "random_plane_energy": 0.0726266223624813,
+    "random_plane_motion": 0.018851078679406816,
+    "real_raw": {
+      "n_poems": 16,
+      "mean_energy": 0.7686153061968064,
+      "mean_motion": 0.06614191482214199,
+      "mean_dir": 0.29909085952675196,
+      "frac_positive": 0.75,
+      "pos_poems": 12,
+      "neg_poems": 4
+    },
+    "real_centered": {
+      "n_poems": 16,
+      "mean_energy": 0.00590507069455984,
+      "mean_motion": 0.002317638992997843,
+      "mean_dir": -0.015078431230462652,
+      "frac_positive": 0.5,
+      "pos_poems": 8,
+      "neg_poems": 8
+    },
+    "shuf_blocks_raw": {
+      "n_poems": 16,
+      "mean_energy": 0.7686153061968064,
+      "mean_motion": 0.07288323368236727,
+      "mean_dir": -0.08148971901279797,
+      "frac_positive": 0.5,
+      "pos_poems": 8,
+      "neg_poems": 8
+    },
+    "shuf_blocks_centered": {
+      "n_poems": 16,
+      "mean_energy": 0.00590507069455984,
+      "mean_motion": 0.0023248064751112845,
+      "mean_dir": 0.1870877992082698,
+      "frac_positive": 0.625,
+      "pos_poems": 10,
+      "neg_poems": 6
+    }
+  }
+}

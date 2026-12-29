@@ -1,0 +1,406 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="740" viewBox="0 0 850 740">
+<rect width="100%" height="100%" fill="#faf8f2"/>
+<g font-family="sans-serif" fill="#213549">
+<text x="30" y="40" font-size="24">Whitman · four successive directions</text>
+<text x="30" y="68">Mean cosine by closest earlier direction to D · rows and columns A B C D</text>
+<text x="30" y="180">1 token</text>
+<text x="145" y="120">D nearest A · 28.1%</text>
+<rect x="145" y="130" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="166" y="147" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="189" y="130" width="43" height="25" fill="#13797b" opacity="0.117"/>
+<text x="210" y="147" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="233" y="130" width="43" height="25" fill="#13797b" opacity="0.096"/>
+<text x="254" y="147" text-anchor="middle" font-size="12" fill="#142738">0.10</text>
+<rect x="277" y="130" width="43" height="25" fill="#13797b" opacity="0.325"/>
+<text x="298" y="147" text-anchor="middle" font-size="12" fill="#142738">0.32</text>
+<rect x="145" y="156" width="43" height="25" fill="#13797b" opacity="0.117"/>
+<text x="166" y="173" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="189" y="156" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="210" y="173" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="233" y="156" width="43" height="25" fill="#13797b" opacity="0.133"/>
+<text x="254" y="173" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="277" y="156" width="43" height="25" fill="#c7551a" opacity="0.002"/>
+<text x="298" y="173" text-anchor="middle" font-size="12" fill="#142738">-0.00</text>
+<rect x="145" y="182" width="43" height="25" fill="#13797b" opacity="0.096"/>
+<text x="166" y="199" text-anchor="middle" font-size="12" fill="#142738">0.10</text>
+<rect x="189" y="182" width="43" height="25" fill="#13797b" opacity="0.133"/>
+<text x="210" y="199" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="233" y="182" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="254" y="199" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="277" y="182" width="43" height="25" fill="#13797b" opacity="0.013"/>
+<text x="298" y="199" text-anchor="middle" font-size="12" fill="#142738">0.01</text>
+<rect x="145" y="208" width="43" height="25" fill="#13797b" opacity="0.325"/>
+<text x="166" y="225" text-anchor="middle" font-size="12" fill="#142738">0.32</text>
+<rect x="189" y="208" width="43" height="25" fill="#c7551a" opacity="0.002"/>
+<text x="210" y="225" text-anchor="middle" font-size="12" fill="#142738">-0.00</text>
+<rect x="233" y="208" width="43" height="25" fill="#13797b" opacity="0.013"/>
+<text x="254" y="225" text-anchor="middle" font-size="12" fill="#142738">0.01</text>
+<rect x="277" y="208" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="298" y="225" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="375" y="120">D nearest B · 32.6%</text>
+<rect x="375" y="130" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="396" y="147" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="419" y="130" width="43" height="25" fill="#13797b" opacity="0.118"/>
+<text x="440" y="147" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="463" y="130" width="43" height="25" fill="#13797b" opacity="0.136"/>
+<text x="484" y="147" text-anchor="middle" font-size="12" fill="#142738">0.14</text>
+<rect x="507" y="130" width="43" height="25" fill="#13797b" opacity="0.001"/>
+<text x="528" y="147" text-anchor="middle" font-size="12" fill="#142738">0.00</text>
+<rect x="375" y="156" width="43" height="25" fill="#13797b" opacity="0.118"/>
+<text x="396" y="173" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="419" y="156" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="440" y="173" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="463" y="156" width="43" height="25" fill="#13797b" opacity="0.120"/>
+<text x="484" y="173" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="507" y="156" width="43" height="25" fill="#13797b" opacity="0.326"/>
+<text x="528" y="173" text-anchor="middle" font-size="12" fill="#142738">0.33</text>
+<rect x="375" y="182" width="43" height="25" fill="#13797b" opacity="0.136"/>
+<text x="396" y="199" text-anchor="middle" font-size="12" fill="#142738">0.14</text>
+<rect x="419" y="182" width="43" height="25" fill="#13797b" opacity="0.120"/>
+<text x="440" y="199" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="463" y="182" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="484" y="199" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="507" y="182" width="43" height="25" fill="#13797b" opacity="0.022"/>
+<text x="528" y="199" text-anchor="middle" font-size="12" fill="#142738">0.02</text>
+<rect x="375" y="208" width="43" height="25" fill="#13797b" opacity="0.001"/>
+<text x="396" y="225" text-anchor="middle" font-size="12" fill="#142738">0.00</text>
+<rect x="419" y="208" width="43" height="25" fill="#13797b" opacity="0.326"/>
+<text x="440" y="225" text-anchor="middle" font-size="12" fill="#142738">0.33</text>
+<rect x="463" y="208" width="43" height="25" fill="#13797b" opacity="0.022"/>
+<text x="484" y="225" text-anchor="middle" font-size="12" fill="#142738">0.02</text>
+<rect x="507" y="208" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="528" y="225" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="605" y="120">D nearest C · 37.9%</text>
+<rect x="605" y="130" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="626" y="147" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="649" y="130" width="43" height="25" fill="#13797b" opacity="0.134"/>
+<text x="670" y="147" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="693" y="130" width="43" height="25" fill="#13797b" opacity="0.076"/>
+<text x="714" y="147" text-anchor="middle" font-size="12" fill="#142738">0.08</text>
+<rect x="737" y="130" width="43" height="25" fill="#c7551a" opacity="0.015"/>
+<text x="758" y="147" text-anchor="middle" font-size="12" fill="#142738">-0.02</text>
+<rect x="605" y="156" width="43" height="25" fill="#13797b" opacity="0.134"/>
+<text x="626" y="173" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="649" y="156" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="670" y="173" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="693" y="156" width="43" height="25" fill="#13797b" opacity="0.120"/>
+<text x="714" y="173" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="737" y="156" width="43" height="25" fill="#13797b" opacity="0.004"/>
+<text x="758" y="173" text-anchor="middle" font-size="12" fill="#142738">0.00</text>
+<rect x="605" y="182" width="43" height="25" fill="#13797b" opacity="0.076"/>
+<text x="626" y="199" text-anchor="middle" font-size="12" fill="#142738">0.08</text>
+<rect x="649" y="182" width="43" height="25" fill="#13797b" opacity="0.120"/>
+<text x="670" y="199" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="693" y="182" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="714" y="199" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="737" y="182" width="43" height="25" fill="#13797b" opacity="0.291"/>
+<text x="758" y="199" text-anchor="middle" font-size="12" fill="#142738">0.29</text>
+<rect x="605" y="208" width="43" height="25" fill="#c7551a" opacity="0.015"/>
+<text x="626" y="225" text-anchor="middle" font-size="12" fill="#142738">-0.02</text>
+<rect x="649" y="208" width="43" height="25" fill="#13797b" opacity="0.004"/>
+<text x="670" y="225" text-anchor="middle" font-size="12" fill="#142738">0.00</text>
+<rect x="693" y="208" width="43" height="25" fill="#13797b" opacity="0.291"/>
+<text x="714" y="225" text-anchor="middle" font-size="12" fill="#142738">0.29</text>
+<rect x="737" y="208" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="758" y="225" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="30" y="325">4 tokens</text>
+<text x="145" y="265">D nearest A · 26.8%</text>
+<rect x="145" y="275" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="166" y="292" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="189" y="275" width="43" height="25" fill="#13797b" opacity="0.200"/>
+<text x="210" y="292" text-anchor="middle" font-size="12" fill="#142738">0.20</text>
+<rect x="233" y="275" width="43" height="25" fill="#13797b" opacity="0.168"/>
+<text x="254" y="292" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="277" y="275" width="43" height="25" fill="#13797b" opacity="0.353"/>
+<text x="298" y="292" text-anchor="middle" font-size="12" fill="#142738">0.35</text>
+<rect x="145" y="301" width="43" height="25" fill="#13797b" opacity="0.200"/>
+<text x="166" y="318" text-anchor="middle" font-size="12" fill="#142738">0.20</text>
+<rect x="189" y="301" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="210" y="318" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="233" y="301" width="43" height="25" fill="#13797b" opacity="0.210"/>
+<text x="254" y="318" text-anchor="middle" font-size="12" fill="#142738">0.21</text>
+<rect x="277" y="301" width="43" height="25" fill="#13797b" opacity="0.053"/>
+<text x="298" y="318" text-anchor="middle" font-size="12" fill="#142738">0.05</text>
+<rect x="145" y="327" width="43" height="25" fill="#13797b" opacity="0.168"/>
+<text x="166" y="344" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="189" y="327" width="43" height="25" fill="#13797b" opacity="0.210"/>
+<text x="210" y="344" text-anchor="middle" font-size="12" fill="#142738">0.21</text>
+<rect x="233" y="327" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="254" y="344" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="277" y="327" width="43" height="25" fill="#13797b" opacity="0.065"/>
+<text x="298" y="344" text-anchor="middle" font-size="12" fill="#142738">0.06</text>
+<rect x="145" y="353" width="43" height="25" fill="#13797b" opacity="0.353"/>
+<text x="166" y="370" text-anchor="middle" font-size="12" fill="#142738">0.35</text>
+<rect x="189" y="353" width="43" height="25" fill="#13797b" opacity="0.053"/>
+<text x="210" y="370" text-anchor="middle" font-size="12" fill="#142738">0.05</text>
+<rect x="233" y="353" width="43" height="25" fill="#13797b" opacity="0.065"/>
+<text x="254" y="370" text-anchor="middle" font-size="12" fill="#142738">0.06</text>
+<rect x="277" y="353" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="298" y="370" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="375" y="265">D nearest B · 30.9%</text>
+<rect x="375" y="275" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="396" y="292" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="419" y="275" width="43" height="25" fill="#13797b" opacity="0.195"/>
+<text x="440" y="292" text-anchor="middle" font-size="12" fill="#142738">0.19</text>
+<rect x="463" y="275" width="43" height="25" fill="#13797b" opacity="0.167"/>
+<text x="484" y="292" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="507" y="275" width="43" height="25" fill="#13797b" opacity="0.053"/>
+<text x="528" y="292" text-anchor="middle" font-size="12" fill="#142738">0.05</text>
+<rect x="375" y="301" width="43" height="25" fill="#13797b" opacity="0.195"/>
+<text x="396" y="318" text-anchor="middle" font-size="12" fill="#142738">0.19</text>
+<rect x="419" y="301" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="440" y="318" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="463" y="301" width="43" height="25" fill="#13797b" opacity="0.212"/>
+<text x="484" y="318" text-anchor="middle" font-size="12" fill="#142738">0.21</text>
+<rect x="507" y="301" width="43" height="25" fill="#13797b" opacity="0.374"/>
+<text x="528" y="318" text-anchor="middle" font-size="12" fill="#142738">0.37</text>
+<rect x="375" y="327" width="43" height="25" fill="#13797b" opacity="0.167"/>
+<text x="396" y="344" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="419" y="327" width="43" height="25" fill="#13797b" opacity="0.212"/>
+<text x="440" y="344" text-anchor="middle" font-size="12" fill="#142738">0.21</text>
+<rect x="463" y="327" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="484" y="344" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="507" y="327" width="43" height="25" fill="#13797b" opacity="0.093"/>
+<text x="528" y="344" text-anchor="middle" font-size="12" fill="#142738">0.09</text>
+<rect x="375" y="353" width="43" height="25" fill="#13797b" opacity="0.053"/>
+<text x="396" y="370" text-anchor="middle" font-size="12" fill="#142738">0.05</text>
+<rect x="419" y="353" width="43" height="25" fill="#13797b" opacity="0.374"/>
+<text x="440" y="370" text-anchor="middle" font-size="12" fill="#142738">0.37</text>
+<rect x="463" y="353" width="43" height="25" fill="#13797b" opacity="0.093"/>
+<text x="484" y="370" text-anchor="middle" font-size="12" fill="#142738">0.09</text>
+<rect x="507" y="353" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="528" y="370" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="605" y="265">D nearest C · 41.8%</text>
+<rect x="605" y="275" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="626" y="292" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="649" y="275" width="43" height="25" fill="#13797b" opacity="0.203"/>
+<text x="670" y="292" text-anchor="middle" font-size="12" fill="#142738">0.20</text>
+<rect x="693" y="275" width="43" height="25" fill="#13797b" opacity="0.126"/>
+<text x="714" y="292" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="737" y="275" width="43" height="25" fill="#13797b" opacity="0.021"/>
+<text x="758" y="292" text-anchor="middle" font-size="12" fill="#142738">0.02</text>
+<rect x="605" y="301" width="43" height="25" fill="#13797b" opacity="0.203"/>
+<text x="626" y="318" text-anchor="middle" font-size="12" fill="#142738">0.20</text>
+<rect x="649" y="301" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="670" y="318" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="693" y="301" width="43" height="25" fill="#13797b" opacity="0.183"/>
+<text x="714" y="318" text-anchor="middle" font-size="12" fill="#142738">0.18</text>
+<rect x="737" y="301" width="43" height="25" fill="#13797b" opacity="0.052"/>
+<text x="758" y="318" text-anchor="middle" font-size="12" fill="#142738">0.05</text>
+<rect x="605" y="327" width="43" height="25" fill="#13797b" opacity="0.126"/>
+<text x="626" y="344" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="649" y="327" width="43" height="25" fill="#13797b" opacity="0.183"/>
+<text x="670" y="344" text-anchor="middle" font-size="12" fill="#142738">0.18</text>
+<rect x="693" y="327" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="714" y="344" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="737" y="327" width="43" height="25" fill="#13797b" opacity="0.366"/>
+<text x="758" y="344" text-anchor="middle" font-size="12" fill="#142738">0.37</text>
+<rect x="605" y="353" width="43" height="25" fill="#13797b" opacity="0.021"/>
+<text x="626" y="370" text-anchor="middle" font-size="12" fill="#142738">0.02</text>
+<rect x="649" y="353" width="43" height="25" fill="#13797b" opacity="0.052"/>
+<text x="670" y="370" text-anchor="middle" font-size="12" fill="#142738">0.05</text>
+<rect x="693" y="353" width="43" height="25" fill="#13797b" opacity="0.366"/>
+<text x="714" y="370" text-anchor="middle" font-size="12" fill="#142738">0.37</text>
+<rect x="737" y="353" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="758" y="370" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="30" y="470">16 tokens</text>
+<text x="145" y="410">D nearest A · 24.3%</text>
+<rect x="145" y="420" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="166" y="437" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="189" y="420" width="43" height="25" fill="#13797b" opacity="0.316"/>
+<text x="210" y="437" text-anchor="middle" font-size="12" fill="#142738">0.32</text>
+<rect x="233" y="420" width="43" height="25" fill="#13797b" opacity="0.214"/>
+<text x="254" y="437" text-anchor="middle" font-size="12" fill="#142738">0.21</text>
+<rect x="277" y="420" width="43" height="25" fill="#13797b" opacity="0.362"/>
+<text x="298" y="437" text-anchor="middle" font-size="12" fill="#142738">0.36</text>
+<rect x="145" y="446" width="43" height="25" fill="#13797b" opacity="0.316"/>
+<text x="166" y="463" text-anchor="middle" font-size="12" fill="#142738">0.32</text>
+<rect x="189" y="446" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="210" y="463" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="233" y="446" width="43" height="25" fill="#13797b" opacity="0.289"/>
+<text x="254" y="463" text-anchor="middle" font-size="12" fill="#142738">0.29</text>
+<rect x="277" y="446" width="43" height="25" fill="#13797b" opacity="0.123"/>
+<text x="298" y="463" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="145" y="472" width="43" height="25" fill="#13797b" opacity="0.214"/>
+<text x="166" y="489" text-anchor="middle" font-size="12" fill="#142738">0.21</text>
+<rect x="189" y="472" width="43" height="25" fill="#13797b" opacity="0.289"/>
+<text x="210" y="489" text-anchor="middle" font-size="12" fill="#142738">0.29</text>
+<rect x="233" y="472" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="254" y="489" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="277" y="472" width="43" height="25" fill="#13797b" opacity="0.128"/>
+<text x="298" y="489" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="145" y="498" width="43" height="25" fill="#13797b" opacity="0.362"/>
+<text x="166" y="515" text-anchor="middle" font-size="12" fill="#142738">0.36</text>
+<rect x="189" y="498" width="43" height="25" fill="#13797b" opacity="0.123"/>
+<text x="210" y="515" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="233" y="498" width="43" height="25" fill="#13797b" opacity="0.128"/>
+<text x="254" y="515" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="277" y="498" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="298" y="515" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="375" y="410">D nearest B · 24.7%</text>
+<rect x="375" y="420" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="396" y="437" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="419" y="420" width="43" height="25" fill="#13797b" opacity="0.274"/>
+<text x="440" y="437" text-anchor="middle" font-size="12" fill="#142738">0.27</text>
+<rect x="463" y="420" width="43" height="25" fill="#13797b" opacity="0.182"/>
+<text x="484" y="437" text-anchor="middle" font-size="12" fill="#142738">0.18</text>
+<rect x="507" y="420" width="43" height="25" fill="#13797b" opacity="0.107"/>
+<text x="528" y="437" text-anchor="middle" font-size="12" fill="#142738">0.11</text>
+<rect x="375" y="446" width="43" height="25" fill="#13797b" opacity="0.274"/>
+<text x="396" y="463" text-anchor="middle" font-size="12" fill="#142738">0.27</text>
+<rect x="419" y="446" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="440" y="463" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="463" y="446" width="43" height="25" fill="#13797b" opacity="0.301"/>
+<text x="484" y="463" text-anchor="middle" font-size="12" fill="#142738">0.30</text>
+<rect x="507" y="446" width="43" height="25" fill="#13797b" opacity="0.377"/>
+<text x="528" y="463" text-anchor="middle" font-size="12" fill="#142738">0.38</text>
+<rect x="375" y="472" width="43" height="25" fill="#13797b" opacity="0.182"/>
+<text x="396" y="489" text-anchor="middle" font-size="12" fill="#142738">0.18</text>
+<rect x="419" y="472" width="43" height="25" fill="#13797b" opacity="0.301"/>
+<text x="440" y="489" text-anchor="middle" font-size="12" fill="#142738">0.30</text>
+<rect x="463" y="472" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="484" y="489" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="507" y="472" width="43" height="25" fill="#13797b" opacity="0.167"/>
+<text x="528" y="489" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="375" y="498" width="43" height="25" fill="#13797b" opacity="0.107"/>
+<text x="396" y="515" text-anchor="middle" font-size="12" fill="#142738">0.11</text>
+<rect x="419" y="498" width="43" height="25" fill="#13797b" opacity="0.377"/>
+<text x="440" y="515" text-anchor="middle" font-size="12" fill="#142738">0.38</text>
+<rect x="463" y="498" width="43" height="25" fill="#13797b" opacity="0.167"/>
+<text x="484" y="515" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="507" y="498" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="528" y="515" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="605" y="410">D nearest C · 51.0%</text>
+<rect x="605" y="420" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="626" y="437" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="649" y="420" width="43" height="25" fill="#13797b" opacity="0.275"/>
+<text x="670" y="437" text-anchor="middle" font-size="12" fill="#142738">0.28</text>
+<rect x="693" y="420" width="43" height="25" fill="#13797b" opacity="0.170"/>
+<text x="714" y="437" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="737" y="420" width="43" height="25" fill="#13797b" opacity="0.072"/>
+<text x="758" y="437" text-anchor="middle" font-size="12" fill="#142738">0.07</text>
+<rect x="605" y="446" width="43" height="25" fill="#13797b" opacity="0.275"/>
+<text x="626" y="463" text-anchor="middle" font-size="12" fill="#142738">0.28</text>
+<rect x="649" y="446" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="670" y="463" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="693" y="446" width="43" height="25" fill="#13797b" opacity="0.274"/>
+<text x="714" y="463" text-anchor="middle" font-size="12" fill="#142738">0.27</text>
+<rect x="737" y="446" width="43" height="25" fill="#13797b" opacity="0.120"/>
+<text x="758" y="463" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="605" y="472" width="43" height="25" fill="#13797b" opacity="0.170"/>
+<text x="626" y="489" text-anchor="middle" font-size="12" fill="#142738">0.17</text>
+<rect x="649" y="472" width="43" height="25" fill="#13797b" opacity="0.274"/>
+<text x="670" y="489" text-anchor="middle" font-size="12" fill="#142738">0.27</text>
+<rect x="693" y="472" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="714" y="489" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="737" y="472" width="43" height="25" fill="#13797b" opacity="0.416"/>
+<text x="758" y="489" text-anchor="middle" font-size="12" fill="#142738">0.42</text>
+<rect x="605" y="498" width="43" height="25" fill="#13797b" opacity="0.072"/>
+<text x="626" y="515" text-anchor="middle" font-size="12" fill="#142738">0.07</text>
+<rect x="649" y="498" width="43" height="25" fill="#13797b" opacity="0.120"/>
+<text x="670" y="515" text-anchor="middle" font-size="12" fill="#142738">0.12</text>
+<rect x="693" y="498" width="43" height="25" fill="#13797b" opacity="0.416"/>
+<text x="714" y="515" text-anchor="middle" font-size="12" fill="#142738">0.42</text>
+<rect x="737" y="498" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="758" y="515" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="30" y="615">64 tokens</text>
+<text x="145" y="555">D nearest A · 23.4%</text>
+<rect x="145" y="565" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="166" y="582" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="189" y="565" width="43" height="25" fill="#13797b" opacity="0.308"/>
+<text x="210" y="582" text-anchor="middle" font-size="12" fill="#142738">0.31</text>
+<rect x="233" y="565" width="43" height="25" fill="#13797b" opacity="0.220"/>
+<text x="254" y="582" text-anchor="middle" font-size="12" fill="#142738">0.22</text>
+<rect x="277" y="565" width="43" height="25" fill="#13797b" opacity="0.412"/>
+<text x="298" y="582" text-anchor="middle" font-size="12" fill="#142738">0.41</text>
+<rect x="145" y="591" width="43" height="25" fill="#13797b" opacity="0.308"/>
+<text x="166" y="608" text-anchor="middle" font-size="12" fill="#142738">0.31</text>
+<rect x="189" y="591" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="210" y="608" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="233" y="591" width="43" height="25" fill="#13797b" opacity="0.324"/>
+<text x="254" y="608" text-anchor="middle" font-size="12" fill="#142738">0.32</text>
+<rect x="277" y="591" width="43" height="25" fill="#13797b" opacity="0.134"/>
+<text x="298" y="608" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="145" y="617" width="43" height="25" fill="#13797b" opacity="0.220"/>
+<text x="166" y="634" text-anchor="middle" font-size="12" fill="#142738">0.22</text>
+<rect x="189" y="617" width="43" height="25" fill="#13797b" opacity="0.324"/>
+<text x="210" y="634" text-anchor="middle" font-size="12" fill="#142738">0.32</text>
+<rect x="233" y="617" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="254" y="634" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="277" y="617" width="43" height="25" fill="#13797b" opacity="0.154"/>
+<text x="298" y="634" text-anchor="middle" font-size="12" fill="#142738">0.15</text>
+<rect x="145" y="643" width="43" height="25" fill="#13797b" opacity="0.412"/>
+<text x="166" y="660" text-anchor="middle" font-size="12" fill="#142738">0.41</text>
+<rect x="189" y="643" width="43" height="25" fill="#13797b" opacity="0.134"/>
+<text x="210" y="660" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="233" y="643" width="43" height="25" fill="#13797b" opacity="0.154"/>
+<text x="254" y="660" text-anchor="middle" font-size="12" fill="#142738">0.15</text>
+<rect x="277" y="643" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="298" y="660" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="375" y="555">D nearest B · 26.8%</text>
+<rect x="375" y="565" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="396" y="582" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="419" y="565" width="43" height="25" fill="#13797b" opacity="0.332"/>
+<text x="440" y="582" text-anchor="middle" font-size="12" fill="#142738">0.33</text>
+<rect x="463" y="565" width="43" height="25" fill="#13797b" opacity="0.238"/>
+<text x="484" y="582" text-anchor="middle" font-size="12" fill="#142738">0.24</text>
+<rect x="507" y="565" width="43" height="25" fill="#13797b" opacity="0.159"/>
+<text x="528" y="582" text-anchor="middle" font-size="12" fill="#142738">0.16</text>
+<rect x="375" y="591" width="43" height="25" fill="#13797b" opacity="0.332"/>
+<text x="396" y="608" text-anchor="middle" font-size="12" fill="#142738">0.33</text>
+<rect x="419" y="591" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="440" y="608" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="463" y="591" width="43" height="25" fill="#13797b" opacity="0.378"/>
+<text x="484" y="608" text-anchor="middle" font-size="12" fill="#142738">0.38</text>
+<rect x="507" y="591" width="43" height="25" fill="#13797b" opacity="0.432"/>
+<text x="528" y="608" text-anchor="middle" font-size="12" fill="#142738">0.43</text>
+<rect x="375" y="617" width="43" height="25" fill="#13797b" opacity="0.238"/>
+<text x="396" y="634" text-anchor="middle" font-size="12" fill="#142738">0.24</text>
+<rect x="419" y="617" width="43" height="25" fill="#13797b" opacity="0.378"/>
+<text x="440" y="634" text-anchor="middle" font-size="12" fill="#142738">0.38</text>
+<rect x="463" y="617" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="484" y="634" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="507" y="617" width="43" height="25" fill="#13797b" opacity="0.244"/>
+<text x="528" y="634" text-anchor="middle" font-size="12" fill="#142738">0.24</text>
+<rect x="375" y="643" width="43" height="25" fill="#13797b" opacity="0.159"/>
+<text x="396" y="660" text-anchor="middle" font-size="12" fill="#142738">0.16</text>
+<rect x="419" y="643" width="43" height="25" fill="#13797b" opacity="0.432"/>
+<text x="440" y="660" text-anchor="middle" font-size="12" fill="#142738">0.43</text>
+<rect x="463" y="643" width="43" height="25" fill="#13797b" opacity="0.244"/>
+<text x="484" y="660" text-anchor="middle" font-size="12" fill="#142738">0.24</text>
+<rect x="507" y="643" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="528" y="660" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="605" y="555">D nearest C · 49.8%</text>
+<rect x="605" y="565" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="626" y="582" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="649" y="565" width="43" height="25" fill="#13797b" opacity="0.325"/>
+<text x="670" y="582" text-anchor="middle" font-size="12" fill="#142738">0.33</text>
+<rect x="693" y="565" width="43" height="25" fill="#13797b" opacity="0.198"/>
+<text x="714" y="582" text-anchor="middle" font-size="12" fill="#142738">0.20</text>
+<rect x="737" y="565" width="43" height="25" fill="#13797b" opacity="0.082"/>
+<text x="758" y="582" text-anchor="middle" font-size="12" fill="#142738">0.08</text>
+<rect x="605" y="591" width="43" height="25" fill="#13797b" opacity="0.325"/>
+<text x="626" y="608" text-anchor="middle" font-size="12" fill="#142738">0.33</text>
+<rect x="649" y="591" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="670" y="608" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="693" y="591" width="43" height="25" fill="#13797b" opacity="0.295"/>
+<text x="714" y="608" text-anchor="middle" font-size="12" fill="#142738">0.30</text>
+<rect x="737" y="591" width="43" height="25" fill="#13797b" opacity="0.134"/>
+<text x="758" y="608" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="605" y="617" width="43" height="25" fill="#13797b" opacity="0.198"/>
+<text x="626" y="634" text-anchor="middle" font-size="12" fill="#142738">0.20</text>
+<rect x="649" y="617" width="43" height="25" fill="#13797b" opacity="0.295"/>
+<text x="670" y="634" text-anchor="middle" font-size="12" fill="#142738">0.30</text>
+<rect x="693" y="617" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="714" y="634" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<rect x="737" y="617" width="43" height="25" fill="#13797b" opacity="0.451"/>
+<text x="758" y="634" text-anchor="middle" font-size="12" fill="#142738">0.45</text>
+<rect x="605" y="643" width="43" height="25" fill="#13797b" opacity="0.082"/>
+<text x="626" y="660" text-anchor="middle" font-size="12" fill="#142738">0.08</text>
+<rect x="649" y="643" width="43" height="25" fill="#13797b" opacity="0.134"/>
+<text x="670" y="660" text-anchor="middle" font-size="12" fill="#142738">0.13</text>
+<rect x="693" y="643" width="43" height="25" fill="#13797b" opacity="0.451"/>
+<text x="714" y="660" text-anchor="middle" font-size="12" fill="#142738">0.45</text>
+<rect x="737" y="643" width="43" height="25" fill="#13797b" opacity="1.000"/>
+<text x="758" y="660" text-anchor="middle" font-size="12" fill="white">1.00</text>
+<text x="30" y="720">Teal positive · orange negative · saturation follows magnitude · ties excluded from means</text></g></svg>

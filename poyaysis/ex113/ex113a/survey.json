@@ -1,0 +1,2104 @@
+{
+  "held": {
+    "coverage": {
+      "tokens": 41569,
+      "retained": 18422
+    },
+    "by_upper_bound": {
+      "1": {
+        "synonym": {
+          "pairs": 6300,
+          "hits": 4,
+          "expected": 1.08,
+          "group_change": [
+            0.000104,
+            -0.000162,
+            0.000466
+          ]
+        },
+        "siblings": {
+          "pairs": 6300,
+          "hits": 42,
+          "expected": 12.02,
+          "group_change": [
+            0.003458,
+            0.000948,
+            0.006484
+          ]
+        },
+        "kind": {
+          "pairs": 6300,
+          "hits": 11,
+          "expected": 3.5,
+          "group_change": [
+            0.001766,
+            -0.000159,
+            0.005193
+          ]
+        },
+        "part": {
+          "pairs": 6300,
+          "hits": 11,
+          "expected": 6.07,
+          "group_change": [
+            0.000965,
+            -0.000211,
+            0.002441
+          ]
+        },
+        "opposite": {
+          "pairs": 6300,
+          "hits": 6,
+          "expected": 2.48,
+          "group_change": [
+            0.000282,
+            -0.000146,
+            0.000927
+          ]
+        },
+        "domain": {
+          "pairs": 6300,
+          "hits": 685,
+          "expected": 463.35,
+          "group_change": [
+            0.047994,
+            0.032092,
+            0.06526
+          ]
+        },
+        "specific": {
+          "pairs": 6300,
+          "hits": 69,
+          "expected": 23.06,
+          "group_change": [
+            0.006556,
+            0.002782,
+            0.01108
+          ]
+        }
+      },
+      "4": {
+        "synonym": {
+          "pairs": 23761,
+          "hits": 10,
+          "expected": 4.07,
+          "group_change": [
+            0.000725,
+            -6.4e-05,
+            0.001908
+          ]
+        },
+        "siblings": {
+          "pairs": 23761,
+          "hits": 112,
+          "expected": 44.05,
+          "group_change": [
+            0.002136,
+            0.000967,
+            0.003458
+          ]
+        },
+        "kind": {
+          "pairs": 23761,
+          "hits": 40,
+          "expected": 12.55,
+          "group_change": [
+            0.000459,
+            6.3e-05,
+            0.000942
+          ]
+        },
+        "part": {
+          "pairs": 23761,
+          "hits": 58,
+          "expected": 21.42,
+          "group_change": [
+            0.000986,
+            0.000299,
+            0.001792
+          ]
+        },
+        "opposite": {
+          "pairs": 23761,
+          "hits": 53,
+          "expected": 9.73,
+          "group_change": [
+            0.000848,
+            0.000337,
+            0.001439
+          ]
+        },
+        "domain": {
+          "pairs": 23761,
+          "hits": 2312,
+          "expected": 1707.49,
+          "group_change": [
+            0.02164,
+            0.015077,
+            0.02835
+          ]
+        },
+        "specific": {
+          "pairs": 23761,
+          "hits": 241,
+          "expected": 83.86,
+          "group_change": [
+            0.004522,
+            0.002805,
+            0.006372
+          ]
+        }
+      },
+      "8": {
+        "synonym": {
+          "pairs": 29519,
+          "hits": 11,
+          "expected": 4.9,
+          "group_change": [
+            7.9e-05,
+            -0.000409,
+            0.000548
+          ]
+        },
+        "siblings": {
+          "pairs": 29519,
+          "hits": 72,
+          "expected": 54.23,
+          "group_change": [
+            0.000504,
+            -0.00028,
+            0.001298
+          ]
+        },
+        "kind": {
+          "pairs": 29519,
+          "hits": 16,
+          "expected": 15.37,
+          "group_change": [
+            7.3e-05,
+            -0.000262,
+            0.000502
+          ]
+        },
+        "part": {
+          "pairs": 29519,
+          "hits": 36,
+          "expected": 26.25,
+          "group_change": [
+            0.000127,
+            -0.000384,
+            0.000792
+          ]
+        },
+        "opposite": {
+          "pairs": 29519,
+          "hits": 18,
+          "expected": 12.07,
+          "group_change": [
+            0.000313,
+            -1.9e-05,
+            0.00077
+          ]
+        },
+        "domain": {
+          "pairs": 29519,
+          "hits": 2309,
+          "expected": 2122.34,
+          "group_change": [
+            0.003004,
+            -0.002098,
+            0.007993
+          ]
+        },
+        "specific": {
+          "pairs": 29519,
+          "hits": 135,
+          "expected": 103.05,
+          "group_change": [
+            0.000822,
+            -0.000383,
+            0.002029
+          ]
+        }
+      },
+      "16": {
+        "synonym": {
+          "pairs": 52746,
+          "hits": 3,
+          "expected": 8.67,
+          "group_change": [
+            -0.000288,
+            -0.000695,
+            -4.2e-05
+          ]
+        },
+        "siblings": {
+          "pairs": 52746,
+          "hits": 86,
+          "expected": 95.24,
+          "group_change": [
+            -0.000209,
+            -0.000786,
+            0.000373
+          ]
+        },
+        "kind": {
+          "pairs": 52746,
+          "hits": 18,
+          "expected": 26.77,
+          "group_change": [
+            -0.000129,
+            -0.000346,
+            0.000151
+          ]
+        },
+        "part": {
+          "pairs": 52746,
+          "hits": 41,
+          "expected": 46.35,
+          "group_change": [
+            -9e-06,
+            -0.00034,
+            0.000394
+          ]
+        },
+        "opposite": {
+          "pairs": 52746,
+          "hits": 21,
+          "expected": 21.79,
+          "group_change": [
+            -3.5e-05,
+            -0.000143,
+            8.4e-05
+          ]
+        },
+        "domain": {
+          "pairs": 52746,
+          "hits": 3710,
+          "expected": 3762.58,
+          "group_change": [
+            -0.004761,
+            -0.008058,
+            -0.001589
+          ]
+        },
+        "specific": {
+          "pairs": 52746,
+          "hits": 153,
+          "expected": 181.25,
+          "group_change": [
+            -0.000624,
+            -0.001452,
+            0.000203
+          ]
+        }
+      },
+      "32": {
+        "synonym": {
+          "pairs": 80689,
+          "hits": 8,
+          "expected": 12.78,
+          "group_change": [
+            -0.000229,
+            -0.00063,
+            1.7e-05
+          ]
+        },
+        "siblings": {
+          "pairs": 80689,
+          "hits": 87,
+          "expected": 143.3,
+          "group_change": [
+            -0.000674,
+            -0.00108,
+            -0.000305
+          ]
+        },
+        "kind": {
+          "pairs": 80689,
+          "hits": 27,
+          "expected": 40.16,
+          "group_change": [
+            -4.3e-05,
+            -0.000221,
+            0.00016
+          ]
+        },
+        "part": {
+          "pairs": 80689,
+          "hits": 40,
+          "expected": 65.52,
+          "group_change": [
+            -0.000248,
+            -0.000457,
+            -5.2e-05
+          ]
+        },
+        "opposite": {
+          "pairs": 80689,
+          "hits": 6,
+          "expected": 33.42,
+          "group_change": [
+            -0.000167,
+            -0.000269,
+            -8e-05
+          ]
+        },
+        "domain": {
+          "pairs": 80689,
+          "hits": 5260,
+          "expected": 5644.73,
+          "group_change": [
+            -0.006462,
+            -0.011075,
+            -0.002401
+          ]
+        },
+        "specific": {
+          "pairs": 80689,
+          "hits": 159,
+          "expected": 268.44,
+          "group_change": [
+            -0.001277,
+            -0.001936,
+            -0.000662
+          ]
+        }
+      }
+    },
+    "examples": {
+      "synonym": [
+        [
+          [
+            "cows",
+            "oxen"
+          ],
+          1
+        ],
+        [
+          [
+            "frenchman",
+            "frenchwoman"
+          ],
+          1
+        ],
+        [
+          [
+            "nipple",
+            "teat"
+          ],
+          1
+        ],
+        [
+          [
+            "tears",
+            "weeping"
+          ],
+          1
+        ],
+        [
+          [
+            "shop",
+            "store"
+          ],
+          1
+        ],
+        [
+          [
+            "applause",
+            "clapping"
+          ],
+          1
+        ],
+        [
+          [
+            "oath",
+            "swearing"
+          ],
+          1
+        ],
+        [
+          [
+            "origin",
+            "source"
+          ],
+          1
+        ],
+        [
+          [
+            "ecstatic",
+            "rapt"
+          ],
+          1
+        ],
+        [
+          [
+            "universe",
+            "world"
+          ],
+          1
+        ],
+        [
+          [
+            "growing",
+            "growth"
+          ],
+          1
+        ],
+        [
+          [
+            "walk",
+            "walking"
+          ],
+          1
+        ]
+      ],
+      "siblings": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          20
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          8
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          4
+        ],
+        [
+          [
+            "head",
+            "neck"
+          ],
+          3
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          3
+        ],
+        [
+          [
+            "dane",
+            "norwegian"
+          ],
+          2
+        ],
+        [
+          [
+            "dane",
+            "swede"
+          ],
+          2
+        ],
+        [
+          [
+            "hip",
+            "joint"
+          ],
+          2
+        ],
+        [
+          [
+            "child",
+            "youth"
+          ],
+          2
+        ],
+        [
+          [
+            "green",
+            "yellow"
+          ],
+          2
+        ],
+        [
+          [
+            "apple",
+            "grape"
+          ],
+          2
+        ],
+        [
+          [
+            "summer",
+            "winter"
+          ],
+          2
+        ]
+      ],
+      "kind": [
+        [
+          [
+            "building",
+            "house"
+          ],
+          5
+        ],
+        [
+          [
+            "finger",
+            "thumb"
+          ],
+          3
+        ],
+        [
+          [
+            "wife",
+            "woman"
+          ],
+          2
+        ],
+        [
+          [
+            "finger",
+            "forefinger"
+          ],
+          2
+        ],
+        [
+          [
+            "gust",
+            "wind"
+          ],
+          2
+        ],
+        [
+          [
+            "brewer",
+            "maker"
+          ],
+          2
+        ],
+        [
+          [
+            "boat",
+            "ferry"
+          ],
+          2
+        ],
+        [
+          [
+            "bar",
+            "room"
+          ],
+          2
+        ],
+        [
+          [
+            "actor",
+            "actress"
+          ],
+          2
+        ],
+        [
+          [
+            "sound",
+            "voice"
+          ],
+          2
+        ],
+        [
+          [
+            "cloth",
+            "linen"
+          ],
+          1
+        ],
+        [
+          [
+            "pirate",
+            "thief"
+          ],
+          1
+        ]
+      ],
+      "part": [
+        [
+          [
+            "day",
+            "night"
+          ],
+          14
+        ],
+        [
+          [
+            "knee",
+            "leg"
+          ],
+          4
+        ],
+        [
+          [
+            "arm",
+            "wrist"
+          ],
+          3
+        ],
+        [
+          [
+            "arm",
+            "hand"
+          ],
+          3
+        ],
+        [
+          [
+            "nose",
+            "nostril"
+          ],
+          2
+        ],
+        [
+          [
+            "ankle",
+            "leg"
+          ],
+          2
+        ],
+        [
+          [
+            "earth",
+            "sky"
+          ],
+          2
+        ],
+        [
+          [
+            "minute",
+            "second"
+          ],
+          2
+        ],
+        [
+          [
+            "america",
+            "south"
+          ],
+          2
+        ],
+        [
+          [
+            "gulf",
+            "sea"
+          ],
+          1
+        ],
+        [
+          [
+            "herd",
+            "oxen"
+          ],
+          1
+        ],
+        [
+          [
+            "cows",
+            "herd"
+          ],
+          1
+        ]
+      ],
+      "opposite": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          20
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          8
+        ],
+        [
+          [
+            "daughter",
+            "son"
+          ],
+          6
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          4
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          3
+        ],
+        [
+          [
+            "future",
+            "past"
+          ],
+          3
+        ],
+        [
+          [
+            "joy",
+            "sorrow"
+          ],
+          3
+        ],
+        [
+          [
+            "sleeping",
+            "waking"
+          ],
+          2
+        ],
+        [
+          [
+            "inferior",
+            "superior"
+          ],
+          1
+        ],
+        [
+          [
+            "ascend",
+            "descend"
+          ],
+          1
+        ],
+        [
+          [
+            "inward",
+            "outward"
+          ],
+          1
+        ],
+        [
+          [
+            "brother",
+            "sister"
+          ],
+          1
+        ]
+      ],
+      "domain": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          20
+        ],
+        [
+          [
+            "day",
+            "night"
+          ],
+          14
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          8
+        ],
+        [
+          [
+            "daughter",
+            "son"
+          ],
+          6
+        ],
+        [
+          [
+            "building",
+            "house"
+          ],
+          5
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          4
+        ],
+        [
+          [
+            "knee",
+            "leg"
+          ],
+          4
+        ],
+        [
+          [
+            "head",
+            "neck"
+          ],
+          3
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          3
+        ],
+        [
+          [
+            "arm",
+            "wrist"
+          ],
+          3
+        ],
+        [
+          [
+            "finger",
+            "thumb"
+          ],
+          3
+        ],
+        [
+          [
+            "future",
+            "past"
+          ],
+          3
+        ]
+      ],
+      "specific": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          20
+        ],
+        [
+          [
+            "day",
+            "night"
+          ],
+          14
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          8
+        ],
+        [
+          [
+            "daughter",
+            "son"
+          ],
+          6
+        ],
+        [
+          [
+            "building",
+            "house"
+          ],
+          5
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          4
+        ],
+        [
+          [
+            "knee",
+            "leg"
+          ],
+          4
+        ],
+        [
+          [
+            "head",
+            "neck"
+          ],
+          3
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          3
+        ],
+        [
+          [
+            "arm",
+            "wrist"
+          ],
+          3
+        ],
+        [
+          [
+            "finger",
+            "thumb"
+          ],
+          3
+        ],
+        [
+          [
+            "future",
+            "past"
+          ],
+          3
+        ]
+      ]
+    },
+    "assignment": {
+      "synonym": {
+        "n": 518,
+        "groups": 88,
+        "win": 6,
+        "loss": 4,
+        "group_accuracy": [
+          0.50511,
+          0.492918,
+          0.520849
+        ]
+      },
+      "siblings": {
+        "n": 518,
+        "groups": 88,
+        "win": 57,
+        "loss": 31,
+        "group_accuracy": [
+          0.538552,
+          0.513352,
+          0.565329
+        ]
+      },
+      "kind": {
+        "n": 518,
+        "groups": 88,
+        "win": 16,
+        "loss": 12,
+        "group_accuracy": [
+          0.499767,
+          0.492625,
+          0.506494
+        ]
+      },
+      "part": {
+        "n": 518,
+        "groups": 88,
+        "win": 14,
+        "loss": 20,
+        "group_accuracy": [
+          0.488071,
+          0.465416,
+          0.510313
+        ]
+      },
+      "opposite": {
+        "n": 518,
+        "groups": 88,
+        "win": 9,
+        "loss": 5,
+        "group_accuracy": [
+          0.501221,
+          0.497314,
+          0.506309
+        ]
+      },
+      "domain": {
+        "n": 518,
+        "groups": 88,
+        "win": 269,
+        "loss": 231,
+        "group_accuracy": [
+          0.490534,
+          0.415224,
+          0.566979
+        ]
+      },
+      "specific": {
+        "n": 518,
+        "groups": 88,
+        "win": 90,
+        "loss": 57,
+        "group_accuracy": [
+          0.537908,
+          0.501576,
+          0.574835
+        ]
+      }
+    }
+  },
+  "whole": {
+    "coverage": {
+      "tokens": 122278,
+      "retained": 54535
+    },
+    "by_upper_bound": {
+      "1": {
+        "synonym": {
+          "pairs": 18574,
+          "hits": 7,
+          "expected": 3.07,
+          "group_change": [
+            2.9e-05,
+            -0.000227,
+            0.000344
+          ]
+        },
+        "siblings": {
+          "pairs": 18574,
+          "hits": 92,
+          "expected": 29.29,
+          "group_change": [
+            0.002728,
+            0.001296,
+            0.004391
+          ]
+        },
+        "kind": {
+          "pairs": 18574,
+          "hits": 26,
+          "expected": 9.17,
+          "group_change": [
+            0.001,
+            3.7e-05,
+            0.002307
+          ]
+        },
+        "part": {
+          "pairs": 18574,
+          "hits": 21,
+          "expected": 12.11,
+          "group_change": [
+            0.000772,
+            4.8e-05,
+            0.001681
+          ]
+        },
+        "opposite": {
+          "pairs": 18574,
+          "hits": 18,
+          "expected": 6.77,
+          "group_change": [
+            0.00078,
+            9.3e-05,
+            0.001665
+          ]
+        },
+        "domain": {
+          "pairs": 18574,
+          "hits": 1846,
+          "expected": 1259.43,
+          "group_change": [
+            0.037504,
+            0.028425,
+            0.047205
+          ]
+        },
+        "specific": {
+          "pairs": 18574,
+          "hits": 152,
+          "expected": 54.82,
+          "group_change": [
+            0.004872,
+            0.002882,
+            0.007033
+          ]
+        }
+      },
+      "4": {
+        "synonym": {
+          "pairs": 70269,
+          "hits": 27,
+          "expected": 11.61,
+          "group_change": [
+            0.00018,
+            -0.000161,
+            0.00062
+          ]
+        },
+        "siblings": {
+          "pairs": 70269,
+          "hits": 293,
+          "expected": 109.07,
+          "group_change": [
+            0.001755,
+            0.001134,
+            0.002435
+          ]
+        },
+        "kind": {
+          "pairs": 70269,
+          "hits": 90,
+          "expected": 33.77,
+          "group_change": [
+            0.00051,
+            0.000168,
+            0.000939
+          ]
+        },
+        "part": {
+          "pairs": 70269,
+          "hits": 106,
+          "expected": 44.9,
+          "group_change": [
+            0.000717,
+            0.000167,
+            0.001402
+          ]
+        },
+        "opposite": {
+          "pairs": 70269,
+          "hits": 126,
+          "expected": 25.82,
+          "group_change": [
+            0.000824,
+            0.000443,
+            0.001263
+          ]
+        },
+        "domain": {
+          "pairs": 70269,
+          "hits": 6355,
+          "expected": 4693.8,
+          "group_change": [
+            0.01978,
+            0.016093,
+            0.023662
+          ]
+        },
+        "specific": {
+          "pairs": 70269,
+          "hits": 558,
+          "expected": 204.21,
+          "group_change": [
+            0.00347,
+            0.00243,
+            0.00458
+          ]
+        }
+      },
+      "8": {
+        "synonym": {
+          "pairs": 87565,
+          "hits": 21,
+          "expected": 14.13,
+          "group_change": [
+            2.6e-05,
+            -0.000228,
+            0.000321
+          ]
+        },
+        "siblings": {
+          "pairs": 87565,
+          "hits": 179,
+          "expected": 136.38,
+          "group_change": [
+            0.000291,
+            -8.5e-05,
+            0.000705
+          ]
+        },
+        "kind": {
+          "pairs": 87565,
+          "hits": 53,
+          "expected": 42.19,
+          "group_change": [
+            0.000139,
+            -0.000123,
+            0.000451
+          ]
+        },
+        "part": {
+          "pairs": 87565,
+          "hits": 83,
+          "expected": 55.28,
+          "group_change": [
+            0.000274,
+            -4.2e-05,
+            0.00064
+          ]
+        },
+        "opposite": {
+          "pairs": 87565,
+          "hits": 50,
+          "expected": 33.05,
+          "group_change": [
+            0.000267,
+            4.8e-05,
+            0.000525
+          ]
+        },
+        "domain": {
+          "pairs": 87565,
+          "hits": 6431,
+          "expected": 5849.77,
+          "group_change": [
+            0.004067,
+            0.001083,
+            0.007064
+          ]
+        },
+        "specific": {
+          "pairs": 87565,
+          "hits": 343,
+          "expected": 254.22,
+          "group_change": [
+            0.000826,
+            0.000177,
+            0.001555
+          ]
+        }
+      },
+      "16": {
+        "synonym": {
+          "pairs": 156152,
+          "hits": 23,
+          "expected": 25.42,
+          "group_change": [
+            1.3e-05,
+            -0.000226,
+            0.000293
+          ]
+        },
+        "siblings": {
+          "pairs": 156152,
+          "hits": 222,
+          "expected": 239.85,
+          "group_change": [
+            -5.5e-05,
+            -0.000315,
+            0.0002
+          ]
+        },
+        "kind": {
+          "pairs": 156152,
+          "hits": 71,
+          "expected": 74.41,
+          "group_change": [
+            -0.000126,
+            -0.000273,
+            1.8e-05
+          ]
+        },
+        "part": {
+          "pairs": 156152,
+          "hits": 85,
+          "expected": 97.95,
+          "group_change": [
+            -0.000113,
+            -0.000297,
+            9.3e-05
+          ]
+        },
+        "opposite": {
+          "pairs": 156152,
+          "hits": 49,
+          "expected": 57.85,
+          "group_change": [
+            -6.6e-05,
+            -0.000163,
+            3.6e-05
+          ]
+        },
+        "domain": {
+          "pairs": 156152,
+          "hits": 10209,
+          "expected": 10375.29,
+          "group_change": [
+            -0.003548,
+            -0.005679,
+            -0.001393
+          ]
+        },
+        "specific": {
+          "pairs": 156152,
+          "hits": 407,
+          "expected": 448.24,
+          "group_change": [
+            -0.000344,
+            -0.000781,
+            0.000119
+          ]
+        }
+      },
+      "32": {
+        "synonym": {
+          "pairs": 239062,
+          "hits": 29,
+          "expected": 37.3,
+          "group_change": [
+            -0.000179,
+            -0.000363,
+            -2.3e-05
+          ]
+        },
+        "siblings": {
+          "pairs": 239062,
+          "hits": 238,
+          "expected": 361.69,
+          "group_change": [
+            -0.000483,
+            -0.000696,
+            -0.000264
+          ]
+        },
+        "kind": {
+          "pairs": 239062,
+          "hits": 75,
+          "expected": 112.9,
+          "group_change": [
+            -0.000175,
+            -0.000311,
+            -4.5e-05
+          ]
+        },
+        "part": {
+          "pairs": 239062,
+          "hits": 107,
+          "expected": 142.18,
+          "group_change": [
+            -4.8e-05,
+            -0.000196,
+            0.000108
+          ]
+        },
+        "opposite": {
+          "pairs": 239062,
+          "hits": 37,
+          "expected": 90.51,
+          "group_change": [
+            -0.000205,
+            -0.000304,
+            -0.000123
+          ]
+        },
+        "domain": {
+          "pairs": 239062,
+          "hits": 14517,
+          "expected": 15700.61,
+          "group_change": [
+            -0.005908,
+            -0.008339,
+            -0.003574
+          ]
+        },
+        "specific": {
+          "pairs": 239062,
+          "hits": 446,
+          "expected": 670.5,
+          "group_change": [
+            -0.000995,
+            -0.001347,
+            -0.000642
+          ]
+        }
+      }
+    },
+    "examples": {
+      "synonym": [
+        [
+          [
+            "minstrel",
+            "troubadour"
+          ],
+          2
+        ],
+        [
+          [
+            "bivouac",
+            "camp"
+          ],
+          2
+        ],
+        [
+          [
+            "droop",
+            "sag"
+          ],
+          1
+        ],
+        [
+          [
+            "domain",
+            "sphere"
+          ],
+          1
+        ],
+        [
+          [
+            "interlace",
+            "twine"
+          ],
+          1
+        ],
+        [
+          [
+            "huge",
+            "vast"
+          ],
+          1
+        ],
+        [
+          [
+            "aught",
+            "nothing"
+          ],
+          1
+        ],
+        [
+          [
+            "ooze",
+            "slime"
+          ],
+          1
+        ],
+        [
+          [
+            "sting",
+            "stinging"
+          ],
+          1
+        ],
+        [
+          [
+            "contempt",
+            "scorn"
+          ],
+          1
+        ],
+        [
+          [
+            "battle",
+            "fight"
+          ],
+          1
+        ],
+        [
+          [
+            "forest",
+            "woods"
+          ],
+          1
+        ]
+      ],
+      "siblings": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          50
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          15
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          13
+        ],
+        [
+          [
+            "ten",
+            "thousand"
+          ],
+          8
+        ],
+        [
+          [
+            "cedar",
+            "pine"
+          ],
+          7
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          6
+        ],
+        [
+          [
+            "joy",
+            "love"
+          ],
+          5
+        ],
+        [
+          [
+            "summer",
+            "winter"
+          ],
+          5
+        ],
+        [
+          [
+            "red",
+            "yellow"
+          ],
+          5
+        ],
+        [
+          [
+            "head",
+            "neck"
+          ],
+          4
+        ],
+        [
+          [
+            "drinking",
+            "eating"
+          ],
+          4
+        ],
+        [
+          [
+            "rain",
+            "snow"
+          ],
+          4
+        ]
+      ],
+      "kind": [
+        [
+          [
+            "sound",
+            "voice"
+          ],
+          7
+        ],
+        [
+          [
+            "actor",
+            "actress"
+          ],
+          5
+        ],
+        [
+          [
+            "building",
+            "house"
+          ],
+          5
+        ],
+        [
+          [
+            "boat",
+            "ferry"
+          ],
+          4
+        ],
+        [
+          [
+            "royal",
+            "sail"
+          ],
+          3
+        ],
+        [
+          [
+            "musician",
+            "singer"
+          ],
+          3
+        ],
+        [
+          [
+            "dear",
+            "lover"
+          ],
+          3
+        ],
+        [
+          [
+            "bush",
+            "lilac"
+          ],
+          3
+        ],
+        [
+          [
+            "forge",
+            "furnace"
+          ],
+          3
+        ],
+        [
+          [
+            "bar",
+            "room"
+          ],
+          3
+        ],
+        [
+          [
+            "finger",
+            "thumb"
+          ],
+          3
+        ],
+        [
+          [
+            "artillery",
+            "cannon"
+          ],
+          2
+        ]
+      ],
+      "part": [
+        [
+          [
+            "day",
+            "night"
+          ],
+          41
+        ],
+        [
+          [
+            "earth",
+            "sky"
+          ],
+          4
+        ],
+        [
+          [
+            "knee",
+            "leg"
+          ],
+          4
+        ],
+        [
+          [
+            "tree",
+            "woods"
+          ],
+          3
+        ],
+        [
+          [
+            "face",
+            "head"
+          ],
+          3
+        ],
+        [
+          [
+            "arm",
+            "wrist"
+          ],
+          3
+        ],
+        [
+          [
+            "arm",
+            "hand"
+          ],
+          3
+        ],
+        [
+          [
+            "day",
+            "hour"
+          ],
+          2
+        ],
+        [
+          [
+            "hand",
+            "palm"
+          ],
+          2
+        ],
+        [
+          [
+            "brow",
+            "face"
+          ],
+          2
+        ],
+        [
+          [
+            "battle",
+            "war"
+          ],
+          2
+        ],
+        [
+          [
+            "bay",
+            "sea"
+          ],
+          2
+        ]
+      ],
+      "opposite": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          50
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          15
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          13
+        ],
+        [
+          [
+            "daughter",
+            "son"
+          ],
+          11
+        ],
+        [
+          [
+            "brother",
+            "sister"
+          ],
+          9
+        ],
+        [
+          [
+            "future",
+            "past"
+          ],
+          6
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          6
+        ],
+        [
+          [
+            "joy",
+            "sorrow"
+          ],
+          5
+        ],
+        [
+          [
+            "centrifugal",
+            "centripetal"
+          ],
+          3
+        ],
+        [
+          [
+            "sunrise",
+            "sunset"
+          ],
+          2
+        ],
+        [
+          [
+            "inward",
+            "outward"
+          ],
+          2
+        ],
+        [
+          [
+            "sleeping",
+            "waking"
+          ],
+          2
+        ]
+      ],
+      "domain": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          50
+        ],
+        [
+          [
+            "day",
+            "night"
+          ],
+          41
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          15
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          13
+        ],
+        [
+          [
+            "daughter",
+            "son"
+          ],
+          11
+        ],
+        [
+          [
+            "brother",
+            "sister"
+          ],
+          9
+        ],
+        [
+          [
+            "ten",
+            "thousand"
+          ],
+          8
+        ],
+        [
+          [
+            "sound",
+            "voice"
+          ],
+          7
+        ],
+        [
+          [
+            "cedar",
+            "pine"
+          ],
+          7
+        ],
+        [
+          [
+            "future",
+            "past"
+          ],
+          6
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          6
+        ],
+        [
+          [
+            "joy",
+            "love"
+          ],
+          5
+        ]
+      ],
+      "specific": [
+        [
+          [
+            "man",
+            "woman"
+          ],
+          50
+        ],
+        [
+          [
+            "day",
+            "night"
+          ],
+          41
+        ],
+        [
+          [
+            "female",
+            "male"
+          ],
+          15
+        ],
+        [
+          [
+            "husband",
+            "wife"
+          ],
+          13
+        ],
+        [
+          [
+            "daughter",
+            "son"
+          ],
+          11
+        ],
+        [
+          [
+            "brother",
+            "sister"
+          ],
+          9
+        ],
+        [
+          [
+            "ten",
+            "thousand"
+          ],
+          8
+        ],
+        [
+          [
+            "sound",
+            "voice"
+          ],
+          7
+        ],
+        [
+          [
+            "cedar",
+            "pine"
+          ],
+          7
+        ],
+        [
+          [
+            "future",
+            "past"
+          ],
+          6
+        ],
+        [
+          [
+            "father",
+            "mother"
+          ],
+          6
+        ],
+        [
+          [
+            "joy",
+            "love"
+          ],
+          5
+        ]
+      ]
+    },
+    "assignment": {
+      "synonym": {
+        "n": 1518,
+        "groups": 262,
+        "win": 22,
+        "loss": 11,
+        "group_accuracy": [
+          0.502921,
+          0.495677,
+          0.510608
+        ]
+      },
+      "siblings": {
+        "n": 1518,
+        "groups": 262,
+        "win": 154,
+        "loss": 104,
+        "group_accuracy": [
+          0.521448,
+          0.505292,
+          0.537836
+        ]
+      },
+      "kind": {
+        "n": 1518,
+        "groups": 262,
+        "win": 53,
+        "loss": 45,
+        "group_accuracy": [
+          0.499147,
+          0.491458,
+          0.506763
+        ]
+      },
+      "part": {
+        "n": 1518,
+        "groups": 262,
+        "win": 60,
+        "loss": 45,
+        "group_accuracy": [
+          0.508642,
+          0.494926,
+          0.522847
+        ]
+      },
+      "opposite": {
+        "n": 1518,
+        "groups": 262,
+        "win": 16,
+        "loss": 12,
+        "group_accuracy": [
+          0.500367,
+          0.496879,
+          0.503941
+        ]
+      },
+      "domain": {
+        "n": 1518,
+        "groups": 262,
+        "win": 768,
+        "loss": 671,
+        "group_accuracy": [
+          0.521213,
+          0.4764,
+          0.564169
+        ]
+      },
+      "specific": {
+        "n": 1518,
+        "groups": 262,
+        "win": 257,
+        "loss": 176,
+        "group_accuracy": [
+          0.535603,
+          0.514213,
+          0.556961
+        ]
+      }
+    }
+  }
+}

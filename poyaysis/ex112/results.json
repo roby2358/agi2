@@ -1,0 +1,837 @@
+{
+  "0": {
+    "actions": 11,
+    "cells": 180,
+    "backups": 16104,
+    "summary": {
+      "adjoint": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      },
+      "estimated": {
+        "n": 108,
+        "success": 92,
+        "optimal": 72,
+        "abstain": 4,
+        "breach": 12,
+        "realized_candidate": 96,
+        "predicted": 0.9352,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          44,
+          16,
+          0
+        ],
+        "false_possible": 8
+      },
+      "risk": {
+        "n": 108,
+        "success": 94,
+        "optimal": 64,
+        "abstain": 12,
+        "breach": 2,
+        "realized_candidate": 100,
+        "predicted": 0.9321,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          28,
+          44,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "license": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 98,
+        "predicted": 0.9074,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "both": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 94,
+        "predicted": 0.8889,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "greedy": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "distance": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "bfs": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      }
+    }
+  },
+  "4": {
+    "actions": 15,
+    "cells": 204,
+    "backups": 54240,
+    "summary": {
+      "adjoint": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      },
+      "estimated": {
+        "n": 108,
+        "success": 92,
+        "optimal": 72,
+        "abstain": 4,
+        "breach": 12,
+        "realized_candidate": 96,
+        "predicted": 0.9352,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          44,
+          16,
+          0
+        ],
+        "false_possible": 8
+      },
+      "risk": {
+        "n": 108,
+        "success": 94,
+        "optimal": 64,
+        "abstain": 12,
+        "breach": 2,
+        "realized_candidate": 100,
+        "predicted": 0.9321,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          28,
+          44,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "license": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 98,
+        "predicted": 0.9074,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "both": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 94,
+        "predicted": 0.8889,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "greedy": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "distance": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "bfs": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      }
+    }
+  },
+  "8": {
+    "actions": 19,
+    "cells": 228,
+    "backups": 137560,
+    "summary": {
+      "adjoint": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      },
+      "estimated": {
+        "n": 108,
+        "success": 92,
+        "optimal": 72,
+        "abstain": 4,
+        "breach": 12,
+        "realized_candidate": 96,
+        "predicted": 0.9352,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          44,
+          16,
+          0
+        ],
+        "false_possible": 8
+      },
+      "risk": {
+        "n": 108,
+        "success": 94,
+        "optimal": 64,
+        "abstain": 12,
+        "breach": 2,
+        "realized_candidate": 100,
+        "predicted": 0.9321,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          28,
+          44,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "license": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 98,
+        "predicted": 0.9074,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "both": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 94,
+        "predicted": 0.8889,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "greedy": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "distance": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "bfs": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      }
+    }
+  },
+  "front4": {
+    "actions": 15,
+    "cells": 204,
+    "backups": 54240,
+    "summary": {
+      "adjoint": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      },
+      "estimated": {
+        "n": 108,
+        "success": 4,
+        "optimal": 4,
+        "abstain": 4,
+        "breach": 100,
+        "realized_candidate": 4,
+        "predicted": 0.9352,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 8
+      },
+      "risk": {
+        "n": 108,
+        "success": 94,
+        "optimal": 64,
+        "abstain": 12,
+        "breach": 2,
+        "realized_candidate": 100,
+        "predicted": 0.9321,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          28,
+          44,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "license": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 98,
+        "predicted": 0.9074,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "both": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 94,
+        "predicted": 0.8889,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "greedy": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "distance": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "bfs": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      }
+    }
+  },
+  "front8": {
+    "actions": 19,
+    "cells": 228,
+    "backups": 137560,
+    "summary": {
+      "adjoint": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      },
+      "estimated": {
+        "n": 108,
+        "success": 4,
+        "optimal": 4,
+        "abstain": 4,
+        "breach": 100,
+        "realized_candidate": 4,
+        "predicted": 0.9352,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 8
+      },
+      "risk": {
+        "n": 108,
+        "success": 94,
+        "optimal": 64,
+        "abstain": 12,
+        "breach": 2,
+        "realized_candidate": 100,
+        "predicted": 0.9321,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          28,
+          44,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "license": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 98,
+        "predicted": 0.9074,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "both": {
+        "n": 108,
+        "success": 88,
+        "optimal": 60,
+        "abstain": 20,
+        "breach": 0,
+        "realized_candidate": 94,
+        "predicted": 0.8889,
+        "revision": [
+          6,
+          12
+        ],
+        "depth": [
+          26,
+          40,
+          18,
+          4
+        ],
+        "false_possible": 0
+      },
+      "greedy": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "distance": {
+        "n": 108,
+        "success": 32,
+        "optimal": 32,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 32,
+        "predicted": 0.2963,
+        "revision": [
+          0,
+          12
+        ],
+        "depth": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "false_possible": 52
+      },
+      "bfs": {
+        "n": 108,
+        "success": 108,
+        "optimal": 108,
+        "abstain": 0,
+        "breach": 0,
+        "realized_candidate": 108,
+        "predicted": 1.0,
+        "revision": [
+          12,
+          12
+        ],
+        "depth": [
+          32,
+          48,
+          24,
+          4
+        ],
+        "false_possible": 0
+      }
+    }
+  }
+}

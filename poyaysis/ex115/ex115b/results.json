@@ -1,0 +1,71 @@
+{
+  "n_prompts": 34,
+  "metrics": {
+    "real_whitman": {
+      "n_eval": 34,
+      "arch_from_start": [
+        1.0,
+        0.59,
+        0.546,
+        0.542,
+        0.487
+      ],
+      "return_lift": -0.05834640744080444,
+      "mean_closure": 0.28170703429425725,
+      "mean_eff_dim": 3.151421931238167,
+      "mean_turn_deg": 116.25909253307616,
+      "mean_diversity": 0.42330590855636874
+    },
+    "fluency": {
+      "n_eval": 34,
+      "arch_from_start": [
+        1.0,
+        0.678,
+        0.681,
+        0.671,
+        0.672
+      ],
+      "return_lift": -0.00907028181600511,
+      "mean_closure": 0.24860699913704543,
+      "mean_eff_dim": 3.4554915657216965,
+      "mean_turn_deg": 120.03288965305073,
+      "mean_diversity": 0.9287021984491803
+    },
+    "fixed_topic": {
+      "n_eval": 34,
+      "arch_from_start": [
+        1.0,
+        0.764,
+        0.763,
+        0.766,
+        0.735
+      ],
+      "return_lift": -0.028033923372842495,
+      "mean_closure": 0.2610921933349687,
+      "mean_eff_dim": 3.250923966713164,
+      "mean_turn_deg": 120.36316991843302,
+      "mean_diversity": 0.8208992132152102
+    },
+    "chiral_arch": {
+      "n_eval": 34,
+      "arch_from_start": [
+        1.0,
+        0.752,
+        0.755,
+        0.756,
+        0.754
+      ],
+      "return_lift": -0.001423655821787384,
+      "mean_closure": 0.2503743660206229,
+      "mean_eff_dim": 3.314731928300076,
+      "mean_turn_deg": 120.42238922301571,
+      "mean_diversity": 0.8291427676521624
+    }
+  },
+  "sample_prompt": "i sing the body electric the armies of those i love engirth me and i engirth them they will not let me off till",
+  "samples": {
+    "fluency": "we hear that people the by love is a chant of the sky the stars shall here new country themselves and how often i believe the the mighty the setting in your great arms as the dead with them when the heroes the well those see the red sleep death many times year mountain the and its deeds apples these",
+    "fixed_topic": "then saw am go the now also now for their now you when the future give up return indifferent hand for what should be limitless the the sound and arming of those as those who for me now here then for know for but still from my room name though know electric fire flashing and all these understand prairie chant",
+    "chiral_arch": "then saw am heard the now also love for these me for then to last forth us forever closed has life old closed ever plays the the red the huge by day to waters be the our chant for give me many a word ancient voice that amid around smoke behold battle grass rises the that was current laughing his"
+  }
+}
