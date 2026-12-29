@@ -868,8 +868,11 @@ supply it.
 
 This is the project's current synthesis. The working example is
 [ex109](ex109/NOTES.md), trial 10, selected on calibration among
-the grounded variants. It runs as a separate experimental checkpoint.
-We have yet to compare it with verse alone on matched targets.
+the grounded variants. [Production Whitman](https://github.com/roby2358/whitman/tree/98515a8)
+pools verse and grounding for all counts. On 7,614 shared targets,
+verse alone predicted better (7.506 versus 7.628 bits). The combined
+corpus keeps explicit examples of word relations available. Whether
+these improve sustained expression remains open.
 
 ### D22 · From an observation rule to evidence
 
@@ -987,6 +990,80 @@ evidence that the distinction writer located the consequential word.
 All three variants retained the same windows. To isolate eligibility,
 move the gate among windows matched for frequency, source count and
 write mass, then rebuild the entire model.
+
+### D24 · Carry a representation across decisions
+
+The [ex110 series](ex110/NOTES.md) adds an experimental readout to
+Whitman. A passage can influence the next decision through two routes.
+The emitted word enters the visible prefix. A vector $S_t$ can also
+pass directly to the next step. Production Whitman still uses the
+prefix alone.
+
+For an incoming word $y$, let $v(y)$ be its embedding weighted by
+negative log prior. Initialize $S$ with the mean over the first 16
+positions. A gate (C11) controls how much the new word changes this
+trace (C08).
+
+$$
+S_{t+1}=(1-g_t)S_t+g_t v(y),\qquad 0\le g_t\le 1.
+$$
+
+A fixed reminder sets $g_t=0$. A half-life of $h$ words sets
+$g_t=1-2^{-1/h}$. For any realized sequence of gates, the coefficient
+remaining on the initial state after $n$ updates is
+$\prod_{t=0}^{n-1}(1-g_t)$. This lets us compare different schedules
+at equal retention. The coefficient alone cannot tell us whether the
+decoder still expresses the original distinction.
+
+[Ex110h](ex110/ex110h/NOTES.md) fits a matrix from pooled calls to
+word counts in subsequent passages. Standardize the vocabulary scores
+from the carried vector times that matrix. Tilt the forecast by the
+exponential of 0.2 times those scores. Normalize separately among
+visible and absent words, preserving each group's probability mass.
+This keeps the amount of retrieval fixed before sampling.
+
+**A test for the intertwiner.** Let $F$ average the most recent 16
+vectors, and $U_y$ advance that window. Test $F(U_y X)$ against
+$V_y(F(X))$, with $V_y$ the proposed update. Two windows with the
+same words in different orders have the same mean. When their first
+vectors differ, advancing them produces different means. By L1 a
+deterministic update on this mean alone cannot be exact. Saving the
+departing vector permits an exact one-step correction. Repeated exact
+updates also require knowing which vector departs next.
+
+### Evidence for persistence [M]
+
+[Ex110k](ex110/ex110k/NOTES.md) and [ex110l](ex110/ex110l/NOTES.md)
+compare two tasks. Prediction scores 2,948 words with the real history
+available. Prompt recovery matches the final 64 of 320 generated words
+to paired openings from the same poem, excluding every word present
+in either opening. Chance is 52 correct assignments out of 104.
+
+| Readout | Bits per word ↓ | Late matches |
+|---|---:|---:|
+| Production | 7.6034 | 46 |
+| Rolling 16 | 7.5653 | 51 |
+| Rolling 256 | 7.6207 | 57 |
+| Fixed opening | 7.6210 | 73 |
+| Half-life 8 | 7.5652 | 46 |
+| Half-life 64 | 7.5969 | 62 |
+| Half-life 256 | 7.6151 | 70 |
+| Fitted departure | 7.5664 | 59 |
+
+Retaining an opening helped prompt recovery. A short memory tracked
+local changes better. On real text the fitted departure estimate had
+the smallest one-step relative error (0.171), yet the fast average
+had less recursive error (0.312 versus 0.389). Evaluate both. These
+measurements establish a persistent statistical association with the
+opening. A claim about preserving who did what still needs a binding
+reversal and an expression test.
+
+[Ex110m](ex110/ex110m/NOTES.md) held the initial state's coefficient
+fixed every twelve words and assigned faster updates by similarity
+to the last eight words. The assignment changed as intended. None
+of the similarity rules surpassed the constant half-life of 64 on
+late recovery (47–54 matches versus 62, with 63 for random timing).
+This leaves D10's question open. Does the word change what follows?
 
 ### What would complete the system [P]
 

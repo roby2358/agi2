@@ -1,0 +1,66 @@
+{
+  "forward": [
+    {
+      "n": 281,
+      "wins": 172,
+      "ties": 0,
+      "accuracy": 0.6121,
+      "macro": 0.7138,
+      "poems": 29
+    },
+    {
+      "n": 572,
+      "wins": 378,
+      "ties": 0,
+      "accuracy": 0.6608
+    }
+  ],
+  "reverse": [
+    {
+      "n": 281,
+      "wins": 165,
+      "ties": 0,
+      "accuracy": 0.5872,
+      "macro": 0.5763,
+      "poems": 29
+    },
+    {
+      "n": 572,
+      "wins": 383,
+      "ties": 0,
+      "accuracy": 0.6696
+    }
+  ],
+  "symmetric": [
+    {
+      "n": 281,
+      "wins": 166,
+      "ties": 0,
+      "accuracy": 0.5907,
+      "macro": 0.6358,
+      "poems": 29
+    },
+    {
+      "n": 572,
+      "wins": 374,
+      "ties": 0,
+      "accuracy": 0.6538
+    }
+  ],
+  "skew": [
+    {
+      "n": 281,
+      "wins": 143,
+      "ties": 0,
+      "accuracy": 0.5089,
+      "macro": 0.5836,
+      "poems": 29
+    },
+    {
+      "n": 572,
+      "wins": 291,
+      "ties": 0,
+      "accuracy": 0.5087
+    }
+  ]
+}

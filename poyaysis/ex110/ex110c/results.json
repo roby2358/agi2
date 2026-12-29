@@ -1,0 +1,50 @@
+{
+  "shuffle=False_8": {
+    "across": 0.7712,
+    "across_novel": 0.6672,
+    "within": 0.6661,
+    "within_novel": 0.6241
+  },
+  "shuffle=False_32": {
+    "across": 0.8076,
+    "across_novel": 0.688,
+    "within": 0.7255,
+    "within_novel": 0.6031
+  },
+  "shuffle=False_64": {
+    "across": 0.8111,
+    "across_novel": 0.6118,
+    "within": 0.743,
+    "within_novel": 0.6031
+  },
+  "shuffle=False_128": {
+    "across": 0.7972,
+    "across_novel": 0.5667,
+    "within": 0.708,
+    "within_novel": 0.5769
+  },
+  "shuffle=True_8": {
+    "across": 0.6742,
+    "across_novel": 0.5806,
+    "within": 0.6276,
+    "within_novel": 0.5455
+  },
+  "shuffle=True_32": {
+    "across": 0.7868,
+    "across_novel": 0.6031,
+    "within": 0.7273,
+    "within_novel": 0.5769
+  },
+  "shuffle=True_64": {
+    "across": 0.773,
+    "across_novel": 0.5633,
+    "within": 0.7203,
+    "within_novel": 0.5699
+  },
+  "shuffle=True_128": {
+    "across": 0.773,
+    "across_novel": 0.5061,
+    "within": 0.7448,
+    "within_novel": 0.535
+  }
+}

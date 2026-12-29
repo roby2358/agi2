@@ -1,0 +1,42 @@
+{
+  "fixed": {
+    "n": 8699,
+    "relative_step_rmse": 0.25103603709932737,
+    "relative_recursive_rmse": 1.1387051284524559,
+    "recent_cosine": 0.3703938812243882,
+    "opening_cosine": 1.0,
+    "mean_norm": 24.810754326251146
+  },
+  "fast": {
+    "n": 8699,
+    "relative_step_rmse": 0.18110475132914317,
+    "relative_recursive_rmse": 0.3123610241336627,
+    "recent_cosine": 0.950159555784656,
+    "opening_cosine": 0.415378434519421,
+    "mean_norm": 22.521237700504773
+  },
+  "medium": {
+    "n": 8699,
+    "relative_step_rmse": 0.22902575335073053,
+    "relative_recursive_rmse": 0.7166030016154787,
+    "recent_cosine": 0.7103004578531019,
+    "opening_cosine": 0.6773889935176246,
+    "mean_norm": 18.05220107212837
+  },
+  "slow": {
+    "n": 8699,
+    "relative_step_rmse": 0.24531709304526736,
+    "relative_recursive_rmse": 0.8879166650486523,
+    "recent_cosine": 0.5513875581962084,
+    "opening_cosine": 0.8660979435032004,
+    "mean_norm": 19.347305437595956
+  },
+  "fitted": {
+    "n": 8699,
+    "relative_step_rmse": 0.17127815436020258,
+    "relative_recursive_rmse": 0.389212913047583,
+    "recent_cosine": 0.9186593289752659,
+    "opening_cosine": 0.4363733341736955,
+    "mean_norm": 22.121497332424173
+  }
+}

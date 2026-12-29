@@ -1,0 +1,26 @@
+{
+  "across": {
+    "n": 577,
+    "wins": 438,
+    "ties": 0,
+    "accuracy": 0.7591
+  },
+  "across_novel": {
+    "n": 577,
+    "wins": 383,
+    "ties": 0,
+    "accuracy": 0.6638
+  },
+  "within": {
+    "n": 572,
+    "wins": 402,
+    "ties": 0,
+    "accuracy": 0.7028
+  },
+  "within_novel": {
+    "n": 572,
+    "wins": 362,
+    "ties": 0,
+    "accuracy": 0.6329
+  }
+}

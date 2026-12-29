@@ -1,0 +1,122 @@
+{
+  "base": {
+    "n": 15532,
+    "bits": 7.50347,
+    "top1": 0.14222,
+    "top32": 0.5864,
+    "absent_delta": 0.0,
+    "delta_interval": [
+      0.0,
+      0.0
+    ],
+    "poems_improved": 0
+  },
+  "0_0.05": {
+    "n": 15532,
+    "bits": 7.48137,
+    "top1": 0.14332,
+    "top32": 0.58859,
+    "absent_delta": -0.01185,
+    "delta_interval": [
+      -0.02513,
+      -0.01756
+    ],
+    "poems_improved": 35
+  },
+  "0_0.1": {
+    "n": 15532,
+    "bits": 7.46419,
+    "top1": 0.14351,
+    "top32": 0.58981,
+    "absent_delta": -0.01851,
+    "delta_interval": [
+      -0.04483,
+      -0.03069
+    ],
+    "poems_improved": 33
+  },
+  "0_0.2": {
+    "n": 15532,
+    "bits": 7.44735,
+    "top1": 0.14705,
+    "top32": 0.59207,
+    "absent_delta": -0.01538,
+    "delta_interval": [
+      -0.0645,
+      -0.04197
+    ],
+    "poems_improved": 29
+  },
+  "4_0.05": {
+    "n": 15532,
+    "bits": 7.48128,
+    "top1": 0.14364,
+    "top32": 0.58859,
+    "absent_delta": -0.01085,
+    "delta_interval": [
+      -0.02548,
+      -0.01745
+    ],
+    "poems_improved": 34
+  },
+  "4_0.1": {
+    "n": 15532,
+    "bits": 7.46382,
+    "top1": 0.14454,
+    "top32": 0.59091,
+    "absent_delta": -0.0167,
+    "delta_interval": [
+      -0.04569,
+      -0.03075
+    ],
+    "poems_improved": 33
+  },
+  "4_0.2": {
+    "n": 15532,
+    "bits": 7.44561,
+    "top1": 0.14705,
+    "top32": 0.59303,
+    "absent_delta": -0.01289,
+    "delta_interval": [
+      -0.06739,
+      -0.04297
+    ],
+    "poems_improved": 29
+  },
+  "10_0.05": {
+    "n": 15532,
+    "bits": 7.48599,
+    "top1": 0.14377,
+    "top32": 0.58808,
+    "absent_delta": -0.00848,
+    "delta_interval": [
+      -0.02072,
+      -0.01308
+    ],
+    "poems_improved": 30
+  },
+  "10_0.1": {
+    "n": 15532,
+    "bits": 7.4731,
+    "top1": 0.1446,
+    "top32": 0.58943,
+    "absent_delta": -0.01209,
+    "delta_interval": [
+      -0.03635,
+      -0.02208
+    ],
+    "poems_improved": 28
+  },
+  "10_0.2": {
+    "n": 15532,
+    "bits": 7.46349,
+    "top1": 0.14666,
+    "top32": 0.59046,
+    "absent_delta": -0.00424,
+    "delta_interval": [
+      -0.04906,
+      -0.02636
+    ],
+    "poems_improved": 25
+  }
+}

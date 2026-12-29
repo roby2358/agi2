@@ -1,0 +1,42 @@
+{
+  "0": {
+    "n": 321,
+    "wins": 170,
+    "ties": 0,
+    "accuracy": 0.5296,
+    "macro": 0.5353,
+    "poems": 30
+  },
+  "4": {
+    "n": 281,
+    "wins": 146,
+    "ties": 0,
+    "accuracy": 0.5196,
+    "macro": 0.5601,
+    "poems": 29
+  },
+  "16": {
+    "n": 199,
+    "wins": 104,
+    "ties": 0,
+    "accuracy": 0.5226,
+    "macro": 0.553,
+    "poems": 24
+  },
+  "32": {
+    "n": 141,
+    "wins": 54,
+    "ties": 0,
+    "accuracy": 0.383,
+    "macro": 0.4146,
+    "poems": 23
+  },
+  "64": {
+    "n": 86,
+    "wins": 41,
+    "ties": 0,
+    "accuracy": 0.4767,
+    "macro": 0.4051,
+    "poems": 16
+  }
+}

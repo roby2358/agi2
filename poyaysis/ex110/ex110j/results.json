@@ -1,0 +1,83 @@
+{
+  "base": {
+    "n": 7627,
+    "bits": 7.63975,
+    "top1": 0.13426,
+    "top32": 0.56956,
+    "absent_delta": 0.0,
+    "delta_interval": [
+      0.0,
+      0.0
+    ],
+    "poems_improved": 0,
+    "free": {
+      "first": {
+        "n": 104,
+        "wins": 70,
+        "ties": 0,
+        "accuracy": 0.6731
+      },
+      "last": {
+        "n": 104,
+        "wins": 62,
+        "ties": 0,
+        "accuracy": 0.5962
+      },
+      "repeated_bigrams": 0.08266129032258066
+    }
+  },
+  "rolling": {
+    "n": 7627,
+    "bits": 7.60626,
+    "top1": 0.13754,
+    "top32": 0.57283,
+    "absent_delta": -0.00486,
+    "delta_interval": [
+      -0.04254,
+      -0.02386
+    ],
+    "poems_improved": 33,
+    "free": {
+      "first": {
+        "n": 104,
+        "wins": 72,
+        "ties": 0,
+        "accuracy": 0.6923
+      },
+      "last": {
+        "n": 104,
+        "wins": 61,
+        "ties": 0,
+        "accuracy": 0.5865
+      },
+      "repeated_bigrams": 0.08467741935483869
+    }
+  },
+  "shuffled": {
+    "n": 7627,
+    "bits": 7.65899,
+    "top1": 0.13465,
+    "top32": 0.56824,
+    "absent_delta": 0.03657,
+    "delta_interval": [
+      0.01219,
+      0.02501
+    ],
+    "poems_improved": 9,
+    "free": {
+      "first": {
+        "n": 104,
+        "wins": 69,
+        "ties": 0,
+        "accuracy": 0.6635
+      },
+      "last": {
+        "n": 104,
+        "wins": 56,
+        "ties": 0,
+        "accuracy": 0.5385
+      },
+      "repeated_bigrams": 0.09227667493796525
+    }
+  }
+}

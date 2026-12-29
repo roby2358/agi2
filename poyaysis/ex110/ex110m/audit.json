@@ -1,0 +1,38 @@
+{
+  "break": {
+    "n": 8532,
+    "fast_cosine": 0.021204746977871006,
+    "slow_cosine": 0.16113604133756776,
+    "fast_unknown": 0.5067979371776841
+  },
+  "reinforce": {
+    "n": 8532,
+    "fast_cosine": 0.2946431596265255,
+    "slow_cosine": 0.06998990378801627,
+    "fast_unknown": 0.057665260196905765
+  },
+  "random": {
+    "n": 8532,
+    "fast_cosine": 0.13137344492197534,
+    "slow_cosine": 0.12441314202286634,
+    "fast_unknown": 0.18659165494608532
+  },
+  "delayed": {
+    "n": 8532,
+    "fast_cosine": 0.13152500746538856,
+    "slow_cosine": 0.12436262117506192,
+    "fast_unknown": 0.15986872948898265
+  },
+  "known_break": {
+    "n": 8532,
+    "fast_cosine": 0.041623589573366065,
+    "slow_cosine": 0.15432976047240274,
+    "fast_unknown": 0.05110173464603844
+  },
+  "known_reinforce": {
+    "n": 8532,
+    "fast_cosine": 0.29454926527375974,
+    "slow_cosine": 0.07002120190560485,
+    "fast_unknown": 0.07454289732770746
+  }
+}
