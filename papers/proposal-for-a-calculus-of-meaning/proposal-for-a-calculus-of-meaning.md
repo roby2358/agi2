@@ -2,13 +2,13 @@
 
 ## Abstract
 
-In modern language systems, meaning is usually treated as a matter of similarity: two passages have similar meaning if their vector representations are close together. This paper proposes a different view: meaning is not just what a sentence says on its own, but how it changes the effect of the sentences that follow. Suppose Mara gets a key to a locked room, yet she still cannot enter because she also needs permission. Knowing she has the key does not let her in on its own, but it changes what happens when permission arrives. We measure this kind of interaction using finite differences on sequences of text. Finite differences tell us which earlier facts actually affect future outcomes. In addition, any fact that never affects a future outcome is safe to forget. That gives us a rule for compression when a system must boil a passage down to a small vector of numbers. We state two basic requirements for any summary: it must be possible to update the summary as new text arrives, and it must preserve enough distinctions to answer future questions. We test this in a controlled story benchmark that compresses 64 facts into 8 numbers. When the reader compresses stories to preserve story similarity (using singular value decomposition, or SVD), it loses track of who holds the key. When it compresses stories to preserve downstream consequences (using reduced-rank regression), it keeps track of the key. We next restrict the reader to seeing only *group* entry counts rather than individual grants. With an overlapping group design, the reader still answers a brand-new question about who can lend the key across all 9,408 test cases. With a disjoint-pair design, it fails completely. Both compressed systems fail when we add a new rule that depends on an unprobed fact (whether the borrower holds a map), showing the limit of any fixed set of probes. Finally, an experiment on a word-level poetry generator shows why carrying a running average of word embeddings is not enough to track events, and how an approximate update rule can look accurate on a single step while drifting badly over many steps.
+In modern language models and embedding systems, meaning is usually treated as static similarity: two passages mean similar things if their vector representations are close together. This paper proposes a different view—a discrete *calculus* of meaning. Just as ordinary calculus studies how functions change using derivatives, we study how the meaning conveyed by a passage changes as new text is appended, using finite differences on sequences of text. First differences measure what a sentence changes immediately; second differences measure how one sentence alters the effect of a later sentence. Together, they tell a language model what it must keep in a small internal state—and what it can safely forget. We state three requirements for any such state: it must support deterministic updates as new text arrives, it must preserve enough distinctions to answer future questions, and—ultimately—it must support *forward projection*, using the state to choose where to go next. This paper addresses the first two requirements and leaves forward projection open. Across controlled experiments in linear embedding spaces, we show that building a state to preserve downstream consequences—rather than surface similarity—retains the facts needed to answer even brand-new questions, up to the exact limit of what the questions used during training can distinguish. A companion test on a word-level poetry generator shows why simpler lexical topic memory is not enough to track events, and how an approximate update rule that violates update sufficiency can look accurate on one step while drifting worse over repeated steps.
 
 ---
 
 ## 1. Why Meaning Needs a Calculus
 
-Most vector-based language systems treat meaning as something static. Each word or passage gets a vector, and two passages are considered similar if their vectors point in roughly the same direction. That works well for topic matching, but it misses a basic feature of how language works: sentences change the context for later sentences.
+Most vector-based language models and embedding systems treat meaning as something static. Each word or passage gets a vector, and two passages are considered similar if their vectors point in roughly the same direction [10, 11]. That works well for topic matching, but it misses a basic feature of how language works: sentences change the context for later sentences.
 
 Consider a simple story about an archive with a locked door. The rule is that a visitor can enter if and only if they have both a key and permission. Mara starts with neither. Now read two sentences:
 
@@ -23,7 +23,7 @@ We call this a *calculus of meaning* in the discrete sense of finite differences
 
 ### 1.1 Readers, probes, and linear embedding spaces
 
-To measure meaning this way, we have to specify *who* is reading the text and *what questions* we are asking. In this paper, a **reader** is any system that takes a passage $X$ and produces answers to a fixed list of questions, which we call **probes**. Throughout the paper, we use three kinds of readers: an abstract rule-follower to lay out the math (Sections 2–3), a controlled linear-algebra system to test compression cleanly (Sections 4–5), and a word-level poetry generator to see what happens in a real text model (Section 6).
+Notice that this framework sidesteps the question of whether a human or a model truly "understands" a text. A calculus of meaning is about the structure and consequences constructed by the text itself as tokens arrive; the **reader** and its **probes** (a fixed list of questions) are simply the measuring instrument we use to observe those changes. Throughout the paper, we use three kinds of readers: an abstract rule-follower to lay out the math (Sections 2–3), a controlled linear-algebra system to test compression cleanly (Sections 4–5), and a word-level poetry generator to see what happens in a real text model (Section 6).
 
 In the experiments, everything happens using **linear algebra in semantic embedding spaces**. Passages and internal memories are vectors of numbers. Compressing a passage means projecting a high-dimensional vector down to a smaller number of coordinates. Updating a memory or answering a question is a linear map. Throughout the paper, we keep two vectors distinct: the **probe vector** $M(X)$ records the answers to our questions, while the **summary vector** $F(X)$ is the smaller compressed memory from which a reader tries to predict those answers (and how later sentences will change them). Working in this clean linear setting lets us see exactly what different compression objectives keep and what they throw away, without mixing compression up with tokenization or parsing bugs.
 
@@ -84,23 +84,23 @@ F(U_w X) = V_w(F(X))
 $$
 for every passage $X$ and expression $w$ if and only if
 $$
-F(X) = F(Y) \implies F(U_w X) = F(U_w Y)
+F(X) = F(Y) \quad⇒\quad F(U_w X) = F(U_w Y)
 $$
 for all such $X, Y, w$.
 
-*Proof.* If $V_w$ exists, equal summaries give identical inputs to $V_w$, so their updated summaries must match. Conversely, if the implication holds, we can define $V_w(s)$ for any summary $s$ by picking any passage $X$ with $F(X) = s$ and setting $V_w(s) = F(U_w X)$; the implication guarantees the choice of $X$ does not matter. $\square$
+*Proof.* If $V_w$ exists, equal summaries give identical inputs to $V_w$, so their updated summaries must match. Conversely, if the implication holds, we can define $V_w(s)$ for any summary $s$ by picking any passage $X$ with $F(X) = s$ and setting $V_w(s) = F(U_w X)$; the implication guarantees the choice of $X$ does not matter. □
 
-Following our companion paper [3], we call $F$ an *intertwiner* for the updates: whether you append a sentence first and then summarize, or summarize first and then update the summary, you land in the same place. Mathematically, this is the standard quotient condition (Myhill–Nerode congruence in automata theory). Note that a useless constant summary also satisfies Proposition 1, so we always need a second condition: can we actually read answers out of the summary?
+Following our companion paper [3], we call $F$ an *intertwiner* for the updates: whether you append a sentence first and then summarize, or summarize first and then update the summary, you land in the same place. Mathematically, this is the standard quotient condition (Myhill–Nerode congruence in automata theory [13]). Note that a useless constant summary also satisfies Proposition 1, so we always need a second condition: can we actually read answers out of the summary?
 
 ### 3.2 Can the summary answer a new question?
 
 **Proposition 2 (Readout sufficiency).** Let $L(X)$ be the correct answer to a new question on the domain of passages. There exists a deterministic readout $R$ satisfying $R(F(X)) = L(X)$ if and only if
 $$
-F(X) = F(Y) \implies L(X) = L(Y)
+F(X) = F(Y) \quad⇒\quad L(X) = L(Y)
 $$
 for all passages $X, Y$.
 
-*Proof.* If $R$ exists, equal summaries must produce equal answers. Conversely, if the implication holds, we can define $R(s)$ by picking any passage $X$ with $F(X) = s$ and returning $L(X)$. $\square$
+*Proof.* If $R$ exists, equal summaries must produce equal answers. Conversely, if the implication holds, we can define $R(s)$ by picking any passage $X$ with $F(X) = s$ and returning $L(X)$. □
 
 Proposition 1 asks whether two passages can share an update; Proposition 2 asks whether they can share an answer. If even one pair of passages gets mapped to the same summary $F(X) = F(Y)$ while having different answers $L(X) \neq L(Y)$, no deterministic readout can ever succeed, no matter how much computation it uses. Conversely, when the condition holds, a readout exists in principle, though a real learning algorithm might still fail to find it.
 
@@ -124,7 +124,7 @@ Both stories contain the exact same words, just swapped between two people. Only
 
 Now we force a reader to compress that 64-dimensional fact vector down to just **8 numbers**, using 1,458 training stories per test. We compare two ways of choosing those 8 numbers:
 1. **The similarity reader** uses singular value decomposition (SVD) to keep the 8 directions that best reconstruct the original 64-dimensional story vectors. This is the standard unsupervised way to preserve story-to-story similarity.
-2. **The consequence reader** uses reduced-rank regression to pick the 8 directions that best predict how an individual permission grant will change each visitor's entry eligibility (an 8-dimensional target).
+2. **The consequence reader** uses reduced-rank regression [14] to pick the 8 directions that best predict how an individual permission grant will change each visitor's entry eligibility (an 8-dimensional target).
 
 After compressing to 8 numbers, both readers fit a linear classifier to decide whether the visitor is cleared to enter. To keep the output format like a text generator, a fixed template turns the decision into a sentence, and a grading function reads that sentence as *cleared*, *refused*, or *unresolved*.
 
@@ -133,7 +133,7 @@ After compressing to 8 numbers, both readers fit a linear classifier to decide w
 | Mara has the key | Cleared | Cleared |
 | Lina has the key | Cleared | Refused |
 
-**The results.** To test generalization, we always withheld one pair of visitors and one pair of objects (the key and an alternative object) during training. Across all $\binom{8}{2} = 28$ visitor pairs and 7 alternative objects, there are $28 \times 7 = 196$ test families. A family counted as passed only if the reader got every variation right (both object assignments, both grant orders, both permission recipients, and three lengths of filler text).
+**The results.** To test generalization, we always withheld one pair of visitors and one pair of objects (the key and an alternative object) during training. Across all 28 visitor pairs and 7 alternative objects, there are $28 \times 7 = 196$ test families. A family counted as passed only if the reader got every variation right (both object assignments, both grant orders, both permission recipients, and three lengths of filler text).
 
 - The **consequence reader** passed **196 of 196** families.
 - The **similarity reader** passed **0 of 196** families. (With all 64 coordinates and no compression, both passed 196 of 196.)
@@ -151,26 +151,26 @@ The first experiment showed that training on individual permission grants lets a
 **The setup.** Instead of granting permission to one visitor at a time, the archive grants permission to *groups* of visitors and only reports **how many** visitors in the group can enter. Mathematically, if $h \in \{0,1\}^8$ is the binary vector recording who holds the key, and each row of a matrix $G$ marks which visitors are in a group, the archive only reports the vector of group counts $Gh$.
 
 We compared two group designs, both compressing the 64 facts into 8 numbers:
-- **Overlapping groups:** 8 groups of 3 consecutive visitors arranged around a circle. Here the group matrix $G$ has full rank ($\operatorname{rank}(G) = 8$).
-- **Disjoint pairs:** 4 separate pairs of visitors, always placing the two test visitors in the same pair. Here the group counts only give 4 independent directions ($\operatorname{rank}(G) = 4$).
+- **Overlapping groups:** 8 groups of 3 consecutive visitors arranged around a circle. Here the group matrix $G$ has full rank ($\text{rank}(G) = 8$).
+- **Disjoint pairs:** 4 separate pairs of visitors, always placing the two test visitors in the same pair. Here the group counts only give 4 independent directions ($\text{rank}(G) = 4$).
 
 After training the 8-dimensional compression solely on group counts, we introduced a **new rule** the reader had never seen: visitor $A$ may lend the key to visitor $B$ if and only if $A$ holds the key. Using only the training stories, we fitted a linear reconstruction of the 64 facts from the 8-dimensional state. We then applied the lending rule to the reconstructed facts and output a sentence, allowing the reader to *defer* when the evidence was ambiguous.
 
-We withheld one visitor pair and two alternative objects in each fit, giving $\binom{8}{2} \times \binom{7}{2} = 28 \times 21 = 588$ test families and 16 individual questions per family ($588 \times 16 = 9,408$ questions).
+We withheld one visitor pair and two alternative objects in each fit, giving $28 \times 21 = 588$ test families and 16 individual questions per family ($588 \times 16 = 9,408$ questions).
 
 | Observations used for compression | Group counts correct | Key lending correct | Lending to a map holder correct |
 |---|---:|---:|---:|
-| Overlapping groups ($\operatorname{rank} G = 8$) | 588 / 588 | 588 / 588 | 0 / 588 |
-| Disjoint pairs ($\operatorname{rank} G = 4$) | 588 / 588 | 0 / 588 | 0 / 588 |
+| Overlapping groups ($\text{rank } G = 8$) | 588 / 588 | 588 / 588 | 0 / 588 |
+| Disjoint pairs ($\text{rank } G = 4$) | 588 / 588 | 0 / 588 | 0 / 588 |
 | Full record (64 coordinates) | 588 / 588 | 588 / 588 | 588 / 588 |
 
 **The results.** Both compressed readers got every single group count right (**588 / 588**). Yet on the unseen key-lending question, the overlapping-group reader answered all **9,408 / 9,408** questions correctly, while the disjoint-pair reader **deferred on all 9,408**. When we inspected the 8-dimensional states, we found that swapping the key between two paired visitors collapsed to the exact same vector in the paired design—a direct violation of Proposition 2.
 
-Linear algebra explains why. Just as overlapping clues in a logic puzzle can pinpoint a single suspect even when no single clue names them, 8 overlapping group counts give enough independent equations ($\operatorname{rank}(G) = 8$) to solve uniquely for who holds the key—even though lending was never mentioned during training. By contrast, 4 disjoint pairs always leave the two visitors inside a pair indistinguishable. (Of course, these 9,408 cases enumerate a finite combinatorial world rather than independent samples of natural language.)
+Linear algebra explains why. Just as overlapping clues in a logic puzzle can pinpoint a single suspect even when no single clue names them, 8 overlapping group counts give enough independent equations ($\text{rank}(G) = 8$) to solve uniquely for who holds the key—even though lending was never mentioned during training. By contrast, 4 disjoint pairs always leave the two visitors inside a pair indistinguishable. (Of course, these 9,408 cases enumerate a finite combinatorial world rather than independent samples of natural language.)
 
 ### 5.1 The limit of any fixed probe set: the map-holder test
 
-Next, we changed the lending rule slightly: the borrower must also hold a **map**. We kept the lender and key fixed and swapped the borrower's object between a map and a bell. Because neither group-count design had ever probed who held a map, both compressed readers collapsed the two stories to the same state in every family. The overlapping-group reader refused every restricted loan, getting half of the individual decisions right and **0 / 588** families. Even a full-rank consequence-preserving state cannot answer a new question whose governing fact lies outside the subspace spanned by the training probes.
+Next, we changed the lending rule slightly: the borrower must also hold a **map**. We kept the lender and key fixed and swapped the borrower's object between a map and a bell. Because neither group-count design had ever probed who held a map, both compressed readers collapsed the two stories to the same state in every family. The overlapping-group reader refused every restricted loan, getting half of the individual decisions right and **0 / 588** families. Even a full-rank consequence-preserving state cannot answer a new question whose governing fact lies outside what the questions used during training can distinguish.
 
 ---
 
@@ -210,7 +210,7 @@ We tried approximating the departing vector from the current mean using ridge re
 
 This proposal connects to four existing lines of work.
 
-**Dynamic semantics** treats a sentence not as a static truth value, but as an update to an information state [1]. **Predictive state representations (PSRs)** define a system's state through its predictions about future observations [2]. In the same spirit, Propositions 1 and 2 are the deterministic counterparts of Myhill–Nerode congruence in automata theory and lumpability or linear observability in control theory.
+**Dynamic semantics** treats a sentence not as a static truth value, but as an update to an information state [1]. **Predictive state representations (PSRs)** define a system's state through its predictions about future observations [2]. In the same spirit, Propositions 1 and 2 are the deterministic counterparts of Myhill–Nerode congruence in automata theory [13] and lumpability or linear observability in control theory [12].
 
 **Relevance logic** [7, 8] rejects vacuous classical implication ($A \to B$ holding even when $A$ has nothing to do with $B$) and requires that a premise actually be used to derive a conclusion. Our second difference $I_{u,v}(X) = D_v M(Xu) - D_v M(X)$ is a behavioral counterpart of that requirement. In the archive, $u$ is relevant to $v$'s effect on entry because $I_{u,v}(X) = (0,0,1) \neq 0$, whereas an irrelevant grant (*Lina receives a bell*) gives $I = 0$. In Routley–Meyer semantics for relevance logic, truth is evaluated via a ternary relation $Rabc$ describing how combining state $a$ with $b$ supports $c$ [7], which parallels our update framing $X \mapsto Xu \mapsto Xuv$. Likewise, the map-holder test (Section 5.1) reflects that relevance is always relative to a target question.
 
@@ -220,7 +220,9 @@ Finally, **Belnap's four-valued logic** (`True`, `False`, `Unknown`, `Contradict
 
 ## 8. Open Problems and a Conjecture
 
-Several hard problems remain before this could become a full calculus of meaning.
+This paper addresses two requirements of a semantic state: **updating** as new text arrives (Proposition 1) and **reading out answers**, including to new questions (Proposition 2). A third requirement is just as central to the broader project, and we leave it open here: **forward projection**—choosing where to go next. Together, these three requirements mirror the classical state-space split in control theory: state transition, observability, and controllability [12]. Given the current state and a goal, how should a generator pick the next word or sentence so that its semantic difference $D_w M(X)$ moves the passage in the right direction? A standard language model learns by trial-and-error next-token prediction against a corpus; a calculated model would instead project where the state should move next, using the corpus for validation rather than as a training score. Answering that turns a descriptive calculus of meaning into a generative one.
+
+Several technical problems also remain before this could become a full calculus of meaning.
 
 First, measuring an interaction $I_{u,v}(X)$ requires four readings ($X, Xu, Xv, Xuv$), and $k$-way interactions scale as $2^k$. A natural corpus usually gives us only one path, and using a language model to fill in the missing counterfactuals risks validating the model's own assumptions. Second, a probe like *"Will Mara enter before closing?"* keeps its target fixed, whereas next-word prediction moves the target at every token and mixes grammar with semantic state changes. Third, in Sections 4 and 5, the parser supplied the 64 fact coordinates and we supplied the probes. A stronger test on language models would reserve whole classes of questions before choosing probes, require the model to extract participants and transfers from raw text, and use independent evaluators that record ambiguity separately. Finally, as the map-holder test shows, no finite set of probes can anticipate every future question.
 
@@ -229,6 +231,8 @@ Even so, the results in Sections 4 through 6 suggest a testable conjecture:
 > **Conjecture.** At equal storage cost, a reader whose compressed state preserves how later expressions change downstream outcomes will answer unfamiliar questions more often than a reader whose state preserves prompt similarity alone, relative to a specified distribution of future questions.
 
 The archive gives us an answer key; poetry and open-ended prose rarely do. The open question is how a language model can discover which distinctions a future reader will need directly from language itself, while still leaving room for genuine ambiguity.
+
+Finally, a note on formalization: the propositions in this paper are elementary enough to verify by inspection, so we have not mechanized them. As the framework grows to include composition rules for interactions, rollout-drift bounds for approximate updates, and formal conditions for forward projection, machine-checking those laws in a proof assistant such as Lean will become a natural next step—especially for catching edge cases around partial domains, non-commuting revocations, and rank-deficient states.
 
 ---
 
@@ -243,3 +247,8 @@ The archive gives us an answer key; poetry and open-ended prose rarely do. The o
 7. Edwin Mares. [Relevance Logic](https://plato.stanford.edu/entries/logic-relevance/). *Stanford Encyclopedia of Philosophy*.
 8. Alan Ross Anderson and Nuel D. Belnap, Jr. *Entailment: The Logic of Relevance and Necessity*, Vol. 1. Princeton University Press, 1975.
 9. Nuel D. Belnap, Jr. "A Useful Four-Valued Logic." In *Modern Uses of Multiple-Valued Logic*, J. M. Dunn and G. Epstein (eds.), D. Reidel, 1977, pp. 5–37.
+10. Gerard Salton, A. Wong, and C. S. Yang. "A Vector Space Model for Automatic Indexing." *Communications of the ACM*, 18(11), 1975, pp. 613–620.
+11. Peter D. Turney and Patrick Pantel. "From Frequency to Meaning: Vector Space Models of Semantics." *Journal of Artificial Intelligence Research*, 37, 2010, pp. 141–188.
+12. Rudolf E. Kálmán. "On the General Theory of Control Systems." *Proceedings of the First International Congress of the International Federation of Automatic Control (IFAC)*, Moscow, 1960, pp. 481–492.
+13. Anil Nerode. "Linear Automaton Transformations." *Proceedings of the American Mathematical Society*, 9(4), 1958, pp. 541–544.
+14. Alan J. Izenman. "Reduced-Rank Regression for the Multivariate Linear Model." *Journal of Multivariate Analysis*, 5(2), 1975, pp. 248–264.
