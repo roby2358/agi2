@@ -177,6 +177,10 @@ be stated in every use.
 | C34 | Reference neighborhood | Set of occurrence addresses | Identified by the construction split, query occurrence, matching rule and exclusions. Equal text at different addresses can supply distinct observations. |
 | C35 | Write gate | Gate (C11) | Assigns total evidence mass to one head at one occurrence before allocation among sources. |
 | C36 | Evidence writer | Attention head (C06) | Accumulates a read into an evidence matrix under a specified source and target convention. |
+| C37 | Address encoder | Causal map | Represents an eligible occurrence using a declared history. Distinct occurrences can have identical keys. |
+| C38 | Payload | Value attached to an address | The object retrieved at that address, such as an ID, a vector or a reference to another occurrence. |
+| C39 | Sink | Optional attention alternative | Competes for probability with ordinary addresses and returns a zero payload. |
+| C40 | Feature gate | Gate (C11) | Scales individual coordinates of a read in a declared basis before a write. |
 
 ## 3. Typed relations
 
@@ -203,6 +207,9 @@ more arguments is recorded as a relation instance with named fields.
 | represents | Role → domain element | 1 or more | All and only the members of one block. |
 | refines | Partition → Partition | 0 or more | Partial order on partitions of a fixed set. |
 | addresses | Attention head × query → eligible occurrences or types | 0 or more | An empty eligible set requires an abstention policy. |
+| keys | Address encoder × occurrence → key vector | 1 per encoder and stream | Equal keys need not imply equal payloads. |
+| retrieves | Read × eligible address → Payload | 1 per address | Record the weight separately from the payload. |
+| modulates | Feature gate × query state → coordinate weights | 1 vector | Coordinates must match the space where the gate acts. |
 | writesTo | Write → state component | 1 | The update law determines composition with other writes. |
 | readsFrom | Read → state component | 1 or more | Record causal dependencies before aggregating. |
 | predicts | State × context → distribution of a consequence | 1 per model and readout | Outcomes and normalization set are fixed. |
@@ -679,6 +686,59 @@ $p(j)$ fixed on visible IDs and reallocate the remaining mass among
 unseen IDs. Such a rule cannot directly reverse two already visible
 answers.
 
+### D25 · From a contextual address to a state change
+
+**Which occurrence did the processor find, what did it take from that
+occurrence, and what did the next operation receive?** Each question
+has its own observable. D25 refines D18 for a single read. Let $x_j$
+be the input state at position $j$. A causal address encoder and a
+payload map may use different histories.
+
+$$
+k_j=C_K(x_{j-r:j}),\qquad v_j=C_V(x_{j-s:j}),\qquad
+\ell_{tj}=S(q_t,k_j)+b_t(t-j).
+$$
+
+Intervals include both endpoints and stop at the stream boundary.
+Normalize the eligible scores together with an optional sink score.
+The sink has zero payload. For attention weights $a_{tj}$, one
+residual head computes
+
+$$
+r_t=\sum_{j\ \mathrm{eligible}}a_{tj}v_j,\qquad
+w_t=O\big(g(x_t)\odot r_t\big),\qquad x'_t=x_t+w_t.
+$$
+
+The sink reduces total read mass. A feature gate can change the read's
+direction. The output map $O$ then transfers that result into the
+receiving space. Moving a coordinate gate across $O$ generally changes
+the computation. A decoder that mixes votes over word IDs instead uses
+D18's probability update. Record the receiving space in either case.
+
+**A necessary distinction.** Suppose the prefix contains both
+$X\,A\,B$ and $Y\,A\,D$. The requested continuation after $X\,A$
+is $B$, and after $Y\,A$ it is $D$. A successor table indexed only
+by the final $A$ returns the same mixture for both requests. Even
+starting one step earlier can fail. For the empirical one-step table
+$P$, if $P(X,\cdot)=P(Y,\cdot)=\delta_A$, then
+
+$$
+P^2(X,\cdot)=P^2(Y,\cdot)=P(A,\cdot).
+$$
+
+The first read lost **which occurrence of A** it reached. No
+deterministic continuation of that read alone can answer both requests
+correctly (L1). Keeping the occurrence address through the second read
+or indexing successors by a pair can preserve the distinction. Other
+channels may still rescue the full processor.
+
+**Intertwiner test.** Let $F$ collapse occurrences to types and let
+$T$ advance an occurrence to its successor. If two occurrences of $A$
+advance to different types, no deterministic type action $S$ satisfies
+$FT=SF$ on both. For a proposed refinement, test closure again on the
+declared domain. Correct answers on two examples establish only that
+the readout separates those cases.
+
 ### D19 · Inference and search
 
 A **deduction** holds in every admissible model of consistent premises.
@@ -996,8 +1056,10 @@ write mass, then rebuild the entire model.
 The [ex110 series](ex110/NOTES.md) adds an experimental readout to
 Whitman. A passage can influence the next decision through two routes.
 The emitted word enters the visible prefix. A vector $S_t$ can also
-pass directly to the next step. Production Whitman still uses the
-prefix alone.
+pass directly to the next step. Whitman at revision `4863bc8` recomputes
+its traces from the visible prefix. It adds Burst, Chiral and Arch
+scores before the forecast normalization in step 4 above. The seven
+steps describe the earlier ex109 baseline.
 
 For an incoming word $y$, let $v(y)$ be its embedding weighted by
 negative log prior. Initialize $S$ with the mean over the first 16
@@ -1110,7 +1172,7 @@ split): **LittleStories** (1,471 plot-driven children's stories),
 
 Four empirical lessons stand out:
 
-1. **Proposition 1 (rollout drift) is universal.** In every corpus, an
+1. **Rollout drift recurred in all three corpora.** In each, an
    approximate ridge update of a 16-word sliding window drifts worse by
    64 steps than a matched-rate EMA intertwiner—even when ridge wins
    1-step and 4-step accuracy (as in LittleStories).
@@ -1125,7 +1187,7 @@ Four empirical lessons stand out:
    topic as what was just read. Consequence compression only separates
    from similarity compression when probes target low-variance,
    non-topical state (bindings, commitments, who holds what).
-4. **Forward momentum is universal; U-arch tracks self-containment.**
+4. **Forward momentum recurred across genres. Arch return varied.**
    All three genres turn $5.4^\circ$–$6.6^\circ$ more forward than their
    within-document shuffled null ($120^\circ$). Returning to the opening
    is strong in poems (`+0.040`), mild in fables (`+0.015`), and absent
@@ -1163,14 +1225,39 @@ trajectories in detail:
    carry entity bindings. Use low-rank topical/geometric heads for
    fluency and directional momentum, and keep explicit discrete or
    relational memory for binding-sensitive second differences.
-3. **Wire Burst and Chiral forward-projection heads into the decoder.**
-   Forward momentum (`+5.4°` to `+6.6°`) is not a Whitman quirk—it is a
-   general property of writing. Adding the Burst ($H_{1..12}$) and
-   Chiral ($-J_{16}$) heads from [ex115d](ex115/ex115d/NOTES.md) gives
-   SOTA a calculated forward-projection route alongside its existing
-   retrieval and forecast paths.
-4. **Gate the opening-arch head by document form.** A fixed or slow
-   opening reminder helps self-contained forms (poems, short stories)
-   but does not match open-ended chapters or long streams; SOTA should
-   treat arch return as a configurable or gated head rather than a
-   universal prior.
+3. **Measure Burst and Chiral in the integrated decoder.** Whitman
+   now includes both scores. Its Chiral operator uses word pairs 16
+   positions apart. [Ex115d](ex115/ex115d/NOTES.md) used adjacent
+   blocks of 16 content words. Measure each operator with the same
+   forecasts, retrieval and invention rules before transferring the
+   earlier estimate of predictive gain.
+4. **Test whether document form should gate Arch.** Whitman activates
+   Arch after 16 known words. It uses the first 16 known words of the
+   visible window, which can eventually exclude the poem's opening.
+   Compare a persistent opening with this moving reference across
+   poems, stories and chapters.
+
+### Contextual addressing in Inkling and Whitman [M]
+
+[Inky and the mathematics of a read](INKY_MATH.md) compares a trained
+transformer with a calculated one. In Inkling's first layer, inserting
+an earlier copy of the query raised head 5's attention to that position
+from 2.32% to 61.37%. Head 13's attention to the following position
+rose from 0.53% to 88.36%. The two heads locate different parts of the
+same event. These probes measured addresses, leaving the effect on the
+decoder open.
+
+In 256 synthetic Whitman prefixes with one earlier match, the direct
+read gave its successor all its mass. The successor won the final
+prediction in 133 cases. With two competing matches, changing the
+preceding cue reversed the preference between the two successors in
+only 2 of 256 pairs, once in each direction. D25 explains the exact
+tie in the direct read. The whole model preferred the more recent
+successor in 237 cases under each cue.
+
+**Next test [P].** Keep the facts and output allocation fixed. Compare
+a type read, a contextual key and a read that retains the occurrence
+through the next step. Exchange the bindings and reverse their order.
+Measure address mass, returned value, write and decision separately.
+Run the competing-cue test on Inkling before attributing this ability
+to its contextual keys.
