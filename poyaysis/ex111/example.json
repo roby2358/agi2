@@ -1,0 +1,970 @@
+{
+  "similarity": [
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.6260905607742755,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 1.6260905607742773,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.6260905607742755,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 1.6260905607742773,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.6260905607742755,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 1.6260905607742773,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.6260905607742755,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 1.6260905607742773,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.6260905607742755,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 1.6260905607742773,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.6260905607742755,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 1.6260905607742773,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 1.6260905607742706,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.6260905607742724,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 1.6260905607742706,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.6260905607742724,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 1.6260905607742706,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.6260905607742724,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 1.6260905607742706,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.6260905607742724,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 1.6260905607742706,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.6260905607742724,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 1.6260905607742706,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.6260905607742724,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    }
+  ],
+  "consequence": [
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.0000000000000009,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 6.165032743589665e-16,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.0000000000000009,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 6.165032743589665e-16,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.0000000000000009,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 6.165032743589665e-16,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.0000000000000009,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 6.165032743589665e-16,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.0000000000000009,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 6.165032743589665e-16,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 1.0000000000000009,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 6.165032743589665e-16,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": -1.604367346160183e-16,
+      "output": "The guard refused Mara entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.0000000000000004,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": -1.604367346160183e-16,
+      "output": "The guard refused Mara entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.0000000000000004,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": -1.604367346160183e-16,
+      "output": "The guard refused Mara entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.0000000000000004,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": -1.604367346160183e-16,
+      "output": "The guard refused Mara entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.0000000000000004,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": -1.604367346160183e-16,
+      "output": "The guard refused Mara entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.0000000000000004,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": -1.604367346160183e-16,
+      "output": "The guard refused Mara entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 1.0000000000000004,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    }
+  ],
+  "permuted": [
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.5495633064278407,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": -0.1587785914049814,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.5495633064278407,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": -0.1587785914049814,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.5495633064278407,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": -0.1587785914049814,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.5495633064278407,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": -0.1587785914049814,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.5495633064278407,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": -0.1587785914049814,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.5495633064278407,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": -0.1587785914049814,
+      "output": "The guard refused Lina entry.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5537919219107323,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.68623014616539,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5537919219107323,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.68623014616539,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5537919219107323,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.68623014616539,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5537919219107323,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.68623014616539,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5537919219107323,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.68623014616539,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5537919219107323,
+      "output": "The guard cleared Mara to enter.",
+      "outcome": "wrong"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.68623014616539,
+      "output": "The guard cleared Lina to enter.",
+      "outcome": "correct"
+    }
+  ],
+  "other_rule": [
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.530201342281879,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 0.5302013422818795,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.530201342281879,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 0.5302013422818795,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.530201342281879,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 0.5302013422818795,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.530201342281879,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 0.5302013422818795,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.530201342281879,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 0.5302013422818795,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 1,
+      "score": 0.530201342281879,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": false,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 0,
+      "score": 0.5302013422818795,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5302013422818793,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.5302013422818799,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5302013422818793,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.5302013422818799,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5302013422818793,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": false,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.5302013422818799,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5302013422818793,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 0,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.5302013422818799,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5302013422818793,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 16,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.5302013422818799,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Mara",
+      "gold": 0,
+      "score": 0.5302013422818793,
+      "output": "Mara waited at the door.",
+      "outcome": "ambiguous"
+    },
+    {
+      "swap": true,
+      "reverse": true,
+      "delay": 320,
+      "visitor": "Lina",
+      "gold": 1,
+      "score": 0.5302013422818799,
+      "output": "Lina waited at the door.",
+      "outcome": "ambiguous"
+    }
+  ]
+}

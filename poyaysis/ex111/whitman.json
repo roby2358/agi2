@@ -1,0 +1,324 @@
+{
+  "unknown": [
+    "mara",
+    "lina",
+    "key",
+    "map",
+    "archive",
+    "permission"
+  ],
+  "cases": [
+    {
+      "delay": 0,
+      "reverse": false,
+      "who": 0,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and",
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and"
+        ],
+        [
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near",
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near"
+        ],
+        [
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i",
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i"
+        ],
+        [
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud",
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud"
+        ]
+      ]
+    },
+    {
+      "delay": 0,
+      "reverse": false,
+      "who": 1,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and",
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and"
+        ],
+        [
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near",
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near"
+        ],
+        [
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i",
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i"
+        ],
+        [
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud",
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud"
+        ]
+      ]
+    },
+    {
+      "delay": 0,
+      "reverse": true,
+      "who": 0,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and",
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and"
+        ],
+        [
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near",
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near"
+        ],
+        [
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i",
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i"
+        ],
+        [
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud",
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud"
+        ]
+      ]
+    },
+    {
+      "delay": 0,
+      "reverse": true,
+      "who": 1,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and",
+          "or her right has the long coast and it was heavy ice and the long have you have done i felt safe near the long shore stretched silently was dark bay and"
+        ],
+        [
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near",
+          "them all is as the fish and the fish and how afraid i felt glad near the gentle father and it is the white vessel and how restless i felt happy near"
+        ],
+        [
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i",
+          "and it was warm room and the like a few light shone i felt glad as the swallow flew i felt hopeful near the brave corpse and it was quiet warm i"
+        ],
+        [
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud",
+          "and you with the rest on his way and your way yet was small or the rest that shall all the rest and true the rest i felt small in the loud"
+        ]
+      ]
+    },
+    {
+      "delay": 16,
+      "reverse": false,
+      "who": 0,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on",
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on"
+        ],
+        [
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it",
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it"
+        ],
+        [
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet",
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet"
+        ],
+        [
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship",
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship"
+        ]
+      ]
+    },
+    {
+      "delay": 16,
+      "reverse": false,
+      "who": 1,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on",
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on"
+        ],
+        [
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it",
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it"
+        ],
+        [
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet",
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet"
+        ],
+        [
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship",
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship"
+        ]
+      ]
+    },
+    {
+      "delay": 16,
+      "reverse": true,
+      "who": 0,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on",
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on"
+        ],
+        [
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it",
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it"
+        ],
+        [
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet",
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet"
+        ],
+        [
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship",
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship"
+        ]
+      ]
+    },
+    {
+      "delay": 16,
+      "reverse": true,
+      "who": 1,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on",
+          "or any the rough ocean was deep in the old mother and it was deep on the old woman and it was deep in the great sea and it was weary on"
+        ],
+        [
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it",
+          "them a long long and all the green wood and how lonely i felt calm near the long road and it is in every day at last again at intervals and it"
+        ],
+        [
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet",
+          "and it was wet bank and the deep bay was wet beach and it was brave in the white ice was pale rain was fell brave in the dark evening was wet"
+        ],
+        [
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship",
+          "and in tall windows the old village and it was dark lane tall empty a little while we should not a little child was dark in the empty and the heavy ship"
+        ]
+      ]
+    },
+    {
+      "delay": 320,
+      "reverse": false,
+      "who": 0,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i",
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i"
+        ],
+        [
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and",
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and"
+        ],
+        [
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the",
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the"
+        ],
+        [
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the",
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the"
+        ]
+      ]
+    },
+    {
+      "delay": 320,
+      "reverse": false,
+      "who": 1,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i",
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i"
+        ],
+        [
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and",
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and"
+        ],
+        [
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the",
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the"
+        ],
+        [
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the",
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the"
+        ]
+      ]
+    },
+    {
+      "delay": 320,
+      "reverse": true,
+      "who": 0,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i",
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i"
+        ],
+        [
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and",
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and"
+        ],
+        [
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the",
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the"
+        ],
+        [
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the",
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the"
+        ]
+      ]
+    },
+    {
+      "delay": 320,
+      "reverse": true,
+      "who": 1,
+      "same_ids": true,
+      "changed_probabilities": 0,
+      "same_answers": 4,
+      "samples": [
+        [
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i",
+          "or her it on the bright flame and it was weary in the empty path against it was great boat and it was weary in the cool orchard and how loved i"
+        ],
+        [
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and",
+          "them all flag the rain was wet bank and how peaceful i felt safe near the happy mother was gentle bank was gentle felt free near the windows in our name and"
+        ],
+        [
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the",
+          "and it was great fish and the small i felt lonely in the quiet pasture fell steadily i remember the windows women tall windows tall softly and women was young great the"
+        ],
+        [
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the",
+          "and never been the tall grass is the dark ocean and never were alive from me and these more for the dark orchard was green in the quiet night and never the"
+        ]
+      ]
+    }
+  ]
+}

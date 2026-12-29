@@ -1,0 +1,98 @@
+{
+  "similarity_1": {
+    "correct": 2352,
+    "wrong": 2352,
+    "ambiguous": 0,
+    "complete": 0
+  },
+  "similarity_2": {
+    "correct": 2352,
+    "wrong": 2352,
+    "ambiguous": 0,
+    "complete": 0
+  },
+  "similarity_4": {
+    "correct": 2352,
+    "wrong": 2352,
+    "ambiguous": 0,
+    "complete": 0
+  },
+  "similarity_8": {
+    "correct": 2352,
+    "wrong": 2352,
+    "ambiguous": 0,
+    "complete": 0
+  },
+  "similarity_16": {
+    "correct": 2352,
+    "wrong": 2352,
+    "ambiguous": 0,
+    "complete": 0
+  },
+  "similarity_32": {
+    "correct": 2352,
+    "wrong": 2352,
+    "ambiguous": 0,
+    "complete": 0
+  },
+  "similarity_64": {
+    "correct": 4704,
+    "wrong": 0,
+    "ambiguous": 0,
+    "complete": 196
+  },
+  "consequence_1": {
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 4704,
+    "complete": 0
+  },
+  "consequence_2": {
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 4704,
+    "complete": 0
+  },
+  "consequence_4": {
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 4704,
+    "complete": 0
+  },
+  "consequence_8": {
+    "correct": 4704,
+    "wrong": 0,
+    "ambiguous": 0,
+    "complete": 196
+  },
+  "consequence_16": {
+    "correct": 4704,
+    "wrong": 0,
+    "ambiguous": 0,
+    "complete": 196
+  },
+  "consequence_32": {
+    "correct": 4704,
+    "wrong": 0,
+    "ambiguous": 0,
+    "complete": 196
+  },
+  "consequence_64": {
+    "correct": 4704,
+    "wrong": 0,
+    "ambiguous": 0,
+    "complete": 196
+  },
+  "permuted_8": {
+    "correct": 3936,
+    "wrong": 444,
+    "ambiguous": 324,
+    "complete": 101
+  },
+  "other_rule_8": {
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 4704,
+    "complete": 0
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "similarity": {
+    "tally": {
+      "key": {
+        "correct": 4704,
+        "wrong": 4704,
+        "ambiguous": 0,
+        "complete": 0
+      },
+      "map": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      },
+      "restricted": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      }
+    },
+    "max_entry_error": 0.9616450587200146,
+    "perfect_entry": 0
+  },
+  "entry": {
+    "tally": {
+      "key": {
+        "correct": 9408,
+        "wrong": 0,
+        "ambiguous": 0,
+        "complete": 588
+      },
+      "map": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      },
+      "restricted": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      }
+    },
+    "max_entry_error": 7.466249840604178e-15,
+    "perfect_entry": 588
+  },
+  "random": {
+    "tally": {
+      "key": {
+        "correct": 4704,
+        "wrong": 4704,
+        "ambiguous": 0,
+        "complete": 0
+      },
+      "map": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      },
+      "restricted": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      }
+    },
+    "max_entry_error": 1.167339944503896,
+    "perfect_entry": 0
+  },
+  "shuffled": {
+    "tally": {
+      "key": {
+        "correct": 4704,
+        "wrong": 4702,
+        "ambiguous": 2,
+        "complete": 0
+      },
+      "map": {
+        "correct": 2354,
+        "wrong": 2348,
+        "ambiguous": 2,
+        "complete": 0
+      },
+      "restricted": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      }
+    },
+    "max_entry_error": 1.1399056831732592,
+    "perfect_entry": 0
+  },
+  "paired": {
+    "tally": {
+      "key": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 9408,
+        "complete": 0
+      },
+      "map": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      },
+      "restricted": {
+        "correct": 2352,
+        "wrong": 2352,
+        "ambiguous": 0,
+        "complete": 0
+      }
+    },
+    "max_entry_error": 7.885613011135218e-15,
+    "perfect_entry": 588
+  },
+  "full": {
+    "tally": {
+      "key": {
+        "correct": 9408,
+        "wrong": 0,
+        "ambiguous": 0,
+        "complete": 588
+      },
+      "map": {
+        "correct": 4704,
+        "wrong": 0,
+        "ambiguous": 0,
+        "complete": 588
+      },
+      "restricted": {
+        "correct": 4704,
+        "wrong": 0,
+        "ambiguous": 0,
+        "complete": 588
+      }
+    },
+    "max_entry_error": 8.886988367429183e-15,
+    "perfect_entry": 588
+  }
+}

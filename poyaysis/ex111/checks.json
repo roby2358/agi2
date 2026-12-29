@@ -1,0 +1,48 @@
+{
+  "balanced": {
+    "similarity": {
+      "correct": 2352,
+      "wrong": 2352,
+      "ambiguous": 0,
+      "complete": 0,
+      "collapsed": 196
+    },
+    "consequence": {
+      "correct": 4704,
+      "wrong": 0,
+      "ambiguous": 0,
+      "complete": 196,
+      "collapsed": 0
+    },
+    "random": {
+      "correct": 3942,
+      "wrong": 426,
+      "ambiguous": 336,
+      "complete": 104,
+      "collapsed": 0
+    }
+  },
+  "resampled": {
+    "similarity": {
+      "correct": 2658,
+      "wrong": 1632,
+      "ambiguous": 414,
+      "complete": 14,
+      "collapsed": 0
+    },
+    "consequence": {
+      "correct": 4704,
+      "wrong": 0,
+      "ambiguous": 0,
+      "complete": 196,
+      "collapsed": 0
+    },
+    "random": {
+      "correct": 3924,
+      "wrong": 462,
+      "ambiguous": 318,
+      "complete": 96,
+      "collapsed": 0
+    }
+  }
+}

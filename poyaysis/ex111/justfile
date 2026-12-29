@@ -1,0 +1,16 @@
+export OPENBLAS_NUM_THREADS := "1"
+export OMP_NUM_THREADS := "1"
+whitman := justfile_directory() / "../../../whitman"
+export PYTHONPATH := whitman
+
+run:
+    uv run --locked --project "{{whitman}}" python archive.py
+    uv run --locked --project "{{whitman}}" python checks.py
+    uv run --locked --project "{{whitman}}" python whitman_probe.py
+
+check:
+    uv run --locked --project "{{whitman}}" python -m unittest test_archive ex111a.test_lending
+
+lending:
+    uv run --locked --project "{{whitman}}" python -m ex111a.lending
+    uv run --locked --project "{{whitman}}" python -m ex111a.audit

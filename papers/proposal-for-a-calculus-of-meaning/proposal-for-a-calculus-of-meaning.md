@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A reader can learn something from a sentence even when the sentence leaves the answer to a question unchanged. We propose a way to measure what the reader learned. We first specify a set of questions and record how the answers change as a passage grows. We then measure how one sentence changes the effect of another. A small example shows why a reader may need to remember more than the current answers. We give a criterion for deciding when a summary retains enough information to support future updates. We apply that criterion to a poetry generator and report a limitation. The generator can preserve a detectable association with its opening for hundreds of words. Our evidence leaves open whether it preserves who did what, or why. We propose a test that could distinguish those abilities.
+A sentence can leave an answer unchanged yet alter what the next sentence can accomplish. We use finite differences to measure this interaction. We give two criteria for a summary of a passage. Can a reader update the summary as new words arrive? Can the reader use it to answer a question nobody asked during construction? In a controlled archive story, a reader learned from group entry counts and correctly identified who could lend a key in all 9,408 test cases. A second reader reproduced every group count just as accurately but could never identify the lender. The difference lay in which visitors the groups distinguished. A separate study of generated verse shows why recognizing a passage’s topic gives weaker evidence. We leave open how a language model could discover which distinctions a future reader will need.
 
 ## 1. What did the first sentence contribute?
 
@@ -71,7 +71,7 @@ This identity is the discrete counterpart of integration along a path. It gives 
 
 Suppose the reader keeps only the entry answer. The reader assigns the same value to $X$ and $Xu$. The next sentence $v$ must turn one of those zeros into a one and leave the other at zero. A deterministic rule given only the old answer and $v$ cannot do both.
 
-**Proposition.** Let $F$ summarize a history, and let $U_w$ append an allowed expression $w$. Assume each update acts on the whole domain of histories under study. A deterministic update $V_w$ on the attained summaries satisfies
+**Proposition 1.** Let $F$ summarize a history, and let $U_w$ append an allowed expression $w$. Assume each update acts on the whole domain of histories under study. A deterministic update $V_w$ on the attained summaries satisfies
 
 $$
 F(U_w X)=V_w(F(X))
@@ -131,27 +131,88 @@ Take $F$ to be the mean of the latest 16 vectors. A window update drops the olde
 
 We estimated the departing vector from the mean by ridge regression. Over 8,699 advances, the fitted update had lower relative error than the fast average for one step (0.171 versus 0.181). When each rule reused its own output, the ranking reversed (0.389 versus 0.312). We divided the root sum of squared errors by the root sum of squared reference norms. This measurement concerns fidelity to a specified summary. The choice of summary still needs justification.
 
-## 5. How could the proposal fail?
+## 5. Who has the key?
 
-A corpus gives us examples of what authors wrote. The corpus rarely tells us what an author would have written after a slightly different passage. This gap matters because an interaction requires four readings, three of which may be missing from a particular example. A model can supply estimates for the missing readings. A test that uses the same model to supply and judge those estimates risks rewarding its own assumptions.
+We returned to the archive with two versions of the same story [5]. Mara and Lina start with neither a key nor permission. In one version, the caretaker gives Mara the key and Lina a map. In the other, the caretaker gives Lina the key and Mara the map. The director then gives Mara permission. Both stories contain the same words. Only the first allows Mara to enter.
 
-One practical starting point is a probability vector over specified future events. The investigator must hold the events and their observation times fixed across readings. For example, the question “Will Mara enter before closing?” has the same deadline before and after the key grant. A next-word distribution moves its prediction target forward every time we append a word. Its change can reflect the demands of grammar alone.
+Whitman failed before it could use its memory. Its vocabulary assigns *Mara*, *Lina*, *key*, *map*, *archive* and *permission* the same unknown symbol. The swap left the input sequence unchanged. All 48 pairs of continuations generated with matched random draws were identical. A larger memory cannot recover a distinction the encoder never recorded.
 
-We tried changing the update rate according to how closely each incoming word resembled the previous eight words. We held cumulative retention constant over blocks of twelve updates. The constant rate recovered 62 of 104 late prompt assignments. The similarity rules recovered 47 to 54 [4]. We have no evidence here that similarity tells the reader when to revise a commitment.
+### 5.1 What does compression discard?
 
-### 5.1 A test that separates topic from consequence
+To isolate the effect of compression, we built a separate reader. We supplied a parser that marks who received each object. Eight visitors and eight objects give 64 possible recipient–object pairs. Each story activates two coordinates. Both readers receive these same facts and keep eight numbers. They learn from the same 1,458 examples per comparison.
 
-Give the same reader two versions of the archive story. Neither visitor starts with a key or permission. In one passage Mara receives the key and Lina receives the map. In the other, Lina receives the key and Mara receives the map. Both passages use the same words. Append identical intervening text and then give Mara permission in both versions. Ask each reader to continue the story in a way that reveals who can enter.
+The **similarity reader** keeps the eight leading directions of the story matrix by singular value decomposition. This choice approximates the similarities among stories. The **consequence reader** uses reduced-rank regression to preserve how an individual grant of permission would change each visitor’s eligibility. Both readers use the same procedure to fit a linear decision rule. A supplied grammar turns the decision into a sentence. A separate function reads only that sentence and records clearance, refusal or an unresolved answer.
 
-A successful generator should reverse Mara’s eligibility when the key changes hands. It should preserve her eligibility when we merely reorder independent grants. An evaluator who does not know which passage the generator saw should recover the distinction from the continuation. We should record ambiguity separately from an incorrect reversal.
+| After Mara receives permission | Similarity reader | Consequence reader |
+|---|---|---|
+| Mara has the key | Cleared | Cleared |
+| Lina has the key | Cleared | Refused |
 
-**Conjecture.** A state selected for its ability to preserve differences in the effects of later expressions will outperform a state selected only for prompt similarity on this test, at equal storage cost. If both states fail, we should inspect where the distinction disappeared. The encoder may never have represented the transfer. The update may have erased it. The decoder may have ignored it.
+For each test we withheld the visitor pair and the key–object pair during fitting. We tested all 28 visitor pairs with seven alternatives to the key. A family passed only if both assignments, both grant orders, both permission recipients and all three delays gave the right answer. The consequence reader passed 196 of 196 families. The similarity reader passed none. Both passed all families with 64 coordinates.
 
-The archive gives us an answer key. Poetry rarely does. The central open problem is how to discover useful questions from language itself while leaving room for several defensible answers.
+The similarity projection mapped both assignments to the same point within numerical precision. Resampling the construction stories broke that symmetry. The two states then differed in every family, yet the similarity reader passed only 14 families. The consequence reader still passed all 196. On the original examples a random eight-coordinate projection passed 104 families. The failure was specific to the chosen similarity objective.
+
+### 5.2 Why perfect performance was possible
+
+The parser recorded who had the key. The change in eligibility after an individual grant reveals precisely that fact. Eight coordinates suffice to store all eight answers. The experiment shows what each compression objective preserves under those conditions. The supplied parser also ignores intervening text and adds the two grants in either order. The reader had no need to learn those invariances. Could a reader answer a new question if we withheld every individual grant?
+
+## 6. Who can lend the key?
+
+In the next experiment [6], the reader observed only **how many** visitors could enter after a group received permission. Revoking permission or transferring the group’s key to an outsider reversed the change. Neither action supplied an independent clue. The reader saw no examples of lending.
+
+After compression we supplied a new rule. A visitor may lend the key to another visitor exactly when the first visitor holds it. We fitted a linear reconstruction of the original facts from the stored state using construction stories alone. A fixed procedure applied the lending rule to those reconstructed facts and expressed the result as a sentence. The reader could defer when the evidence was ambiguous.
+
+### 6.1 Two readers with perfect records
+
+Imagine that Mara and Lina always receive permission together. When one of them holds the key, the archive reports one eligible visitor. Exchanging their possessions leaves that count unchanged. Now imagine another group that includes Mara and excludes Lina. Its count can distinguish the two stories.
+
+One archive used eight overlapping groups of three consecutive visitors around a circle. The other used disjoint pairs, always grouping the two test visitors together. Each reader had eight storage slots. The paired observations supplied only four independent directions.
+
+| Observations used for compression | Group counts correct | Key lending correct | Lending to a map holder correct |
+|---|---:|---:|---:|
+| Overlapping groups | 588/588 | 588/588 | 0/588 |
+| Disjoint pairs | 588/588 | 0/588 | 0/588 |
+| Full record, 64 coordinates | 588/588 | 588/588 | 588/588 |
+
+Each cell counts complete families. Each fit withheld one visitor pair and both combinations of the key with two other objects (28 × 21 families). The overlapping reader answered all 9,408 individual key questions correctly. The paired reader **deferred on all 9,408**. A direct check of the stored vectors confirmed that every key exchange collapsed in the paired archive. These counts enumerate related cases in a finite system. They do not represent independent samples of language.
+
+The overlapping result has a simple explanation. Let $h$ record who holds the key and let each row of $G$ indicate a group’s members. The archive reports $Gh$. The eight overlapping groups give $G$ rank eight, so the counts determine $h$. The lending question was new. The information needed to answer it was already present.
+
+### 6.2 The borrower matters
+
+We then required the borrower to hold a map. We kept the lender and key fixed and changed the borrower’s object from a map to a bell. Each compressed reader merged the two stories in every family. The overlapping reader refused every restricted loan and got half the decisions right. It could identify the lender perfectly and still miss the fact that settled the new question.
+
+## 7. Which new questions can a summary answer?
+
+**Proposition 2.** Let $F(X)$ be a summary and let $L(X)$ be the correct answer to a new question on a specified domain of histories. A deterministic reader $R$ satisfying $R(F(X))=L(X)$ exists exactly when
+
+$$
+F(X)=F(Y) \quad⇒\quad L(X)=L(Y).
+$$
+
+**Proof.** A reader given equal summaries must return equal answers. Conversely, choose one history for each attained summary and return that history’s answer. The condition guarantees that every other history with the same summary has the same answer.
+
+Proposition 1 asks whether two histories can share an update. Proposition 2 asks whether they can share an answer. In the paired archive, the histories agree on every measured consequence yet disagree about the lender. A single such pair rules out every deterministic reader of that summary, regardless of how much computation the reader can perform. When the condition holds, the proof gives no assurance that a practical reader can learn the required map.
+
+### 7.1 What remains conjectural?
+
+A corpus records what authors wrote. Measuring an interaction requires four readings. Often the corpus supplies only one. A model can estimate the missing readings, but using that model to judge its own estimates risks rewarding its assumptions.
+
+A probe also needs a stable target. “Will Mara enter before closing?” keeps the deadline fixed. Next-word prediction moves the target each time a word arrives. Grammar alone can change the distribution.
+
+We also tried updating Whitman’s memory faster when a word resembled or differed from its recent context. These rules recovered 47 to 54 of 104 late prompt matches, compared with 62 at a constant rate [4]. Local resemblance gave us little guidance about when to revise a commitment.
+
+**Conjecture.** At equal storage cost, choosing a state to preserve changes in the effects of later expressions will help a reader answer unfamiliar questions more often than choosing a state for prompt similarity alone. This prediction needs a specified distribution of future questions. The map-holder test shows why a universal claim would fail.
+
+A stronger test would reserve whole kinds of questions before choosing the probes. The model would identify the participants and transfers itself. Independent readers would judge its freely generated continuations and record ambiguity separately.
+
+The archive gives us an answer key. Poetry rarely does. How can we discover useful questions from language itself while leaving room for several defensible answers?
 
 ## References
 
 1. [Dynamic Semantics](https://plato.stanford.edu/entries/dynamic-semantics/). *Stanford Encyclopedia of Philosophy*.
 2. Michael L. Littman, Richard S. Sutton and Satinder Singh. [Predictive Representations of State](https://papers.nips.cc/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf). NeurIPS, 2001.
 3. [The Semantic Intertwiner: A Definition of Abstraction](https://github.com/roby2358/agi2/tree/main/poyaysis/papers/the-semantic-intertwiner-a-definition-of-abstraction). Companion paper.
-4. [Whitman](https://github.com/roby2358/whitman/tree/98515a8) and the accompanying experiment records in the agi2 repository, `poyaysis/ex110`. Studies k, l and m provide protocols, paired results and limitations.
+4. [Whitman](https://github.com/roby2358/whitman/tree/98515a8). Verse experiments in the agi2 repository, `poyaysis/ex110`, studies k–m.
+5. Archive entry, vocabulary and resampling controls. `poyaysis/ex111`.
+6. Lending, state comparisons and ambiguity counts. `poyaysis/ex111/ex111a`.

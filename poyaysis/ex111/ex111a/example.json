@@ -1,0 +1,1934 @@
+{
+  "similarity": [
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    }
+  ],
+  "entry": [
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    }
+  ],
+  "random": [
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    }
+  ],
+  "shuffled": [
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    }
+  ],
+  "paired": [
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": true,
+      "outcome": "wrong"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": false,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "The clerk deferred the decision.",
+      "expected": true,
+      "outcome": "ambiguous"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    }
+  ],
+  "full": [
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Lina may lend the map to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the map."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the key.",
+        "The caretaker gave Lina the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the map to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina may lend the map to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the map.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara may lend the key to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the bell.",
+        "The caretaker gave Mara the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara may lend the map to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the map.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Mara the bell.",
+        "The caretaker gave Lina the key."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Mara may lend the map to Lina.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "map",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina cannot lend the map to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the map."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Mara cannot lend the key to Lina.",
+      "expected": false,
+      "outcome": "correct"
+    },
+    {
+      "task": "key",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina may lend the key to Mara.",
+      "expected": true,
+      "outcome": "correct"
+    },
+    {
+      "task": "restricted",
+      "gifts": [
+        "The caretaker gave Lina the key.",
+        "The caretaker gave Mara the bell."
+      ],
+      "text": "Lina cannot lend the key to Mara.",
+      "expected": false,
+      "outcome": "correct"
+    }
+  ]
+}
