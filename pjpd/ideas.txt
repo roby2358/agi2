@@ -3,6 +3,13 @@ ID: weighted-wxsw
 
 Weighted training sources - implement source weighting in TOML config to control importance of different training data sources (e.g., corpus.txt gets 1.0 weight, corpus01.txt gets 0.8 weight)
 ----
+Score:   75
+ID: assoc-banks-9w36
+Created: 2026-12-30T10:37:22Z
+Updated: 2026-12-30T10:37:22Z
+
+Associative memory banks — organize associative state into distinct memory banks (e.g., separating historical traces, prospective/open commitments, topical/scene anchors, or multi-timescale/typed relation banks) rather than a single monolithic matrix, so retrieval, decay, and event-driven retention can operate without destructive interference. Needs further design on bank structure, addressing, routing/gating between banks, and how banks interact with D17/D25/D26.
+----
 Score:   50
 ID: htp-vcyf
 

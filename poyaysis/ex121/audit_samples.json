@@ -1,0 +1,322 @@
+[
+  {
+    "fixture_id": "p01_AB_short_dir",
+    "transfer": false,
+    "arm": "B",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the next morning ,",
+    "generated": "timmy was stuck in the jungle , next to the mall , tim's friend sue came stuck in the park , she asked . . . . . . . . . . . . . \" . . . \" . . the air . . . the box . . . \" . . . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.5,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_dir",
+    "transfer": false,
+    "arm": "C",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the next morning ,",
+    "generated": "timmy was stuck in the sun . . . . \" . . . \" . . . . . \" . . . . \" . . . . \" . . . \" . . . . \" . . \" . . . \" . . \" . . \" . . . \" . . . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.75,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_dir",
+    "transfer": false,
+    "arm": "D",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the next morning ,",
+    "generated": "timmy was stuck in the jungle , next to the mall , tim's friend sue came stuck in the park , she asked . . . . . . . . . . . . . \" . . . \" . . the swings and sat down slowly climbed down the street and got hurt . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.375,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_dir",
+    "transfer": false,
+    "arm": "E",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the next morning ,",
+    "generated": "timmy went home feeling timmy realized he had to go home and morning , anna wanted to go home . . . \" . . \" . . . . \" . . . \" . . . . \" . . \" . . . \" . . \" . . \" . . . \" . . . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.625,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_dir",
+    "transfer": false,
+    "arm": "F",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the next morning ,",
+    "generated": "timmy went home feeling timmy realized he had to go home and morning , anna wanted to go home . . . \" . . \" . . . . \" . . . \" . . . . \" . . \" . . . \" . . \" . . \" . . . \" . . . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.625,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_ind",
+    "transfer": true,
+    "arm": "B",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the next morning ,",
+    "generated": "lily learned her lost next day , spot learned lost her sky was next day , lily drew a bird flew down and enjoyed the music played games together . . . the picture frame together every day after together all day long . . \" . . . . \" . . . \" . . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.25,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.25
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_ind",
+    "transfer": true,
+    "arm": "C",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the next morning ,",
+    "generated": "lily learned her lost next day , spot learned lost her sky was next day , lily drew a bird flew down and enjoyed the music played games together . . . the wise wise lost my mom always next . . . . . \" . . . . \" . . . \" . . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.25,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.25
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_ind",
+    "transfer": true,
+    "arm": "D",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the next morning ,",
+    "generated": "lily learned her lost next day , spot learned lost her sky was next day , lily drew a bird flew down and enjoyed the music played games together . . . the wise wise lost my mom always next . . . . . \" . . . . \" . . . \" . . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.25,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.25
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_ind",
+    "transfer": true,
+    "arm": "E",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the next morning ,",
+    "generated": "lily ! \" . . . . \" . . . the kids clapped and cheered . . . . . . . . . . . \" . . . . \" . . \" . . \" . . . . . . \" . . . . \" . . . \" . . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.875,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.125
+    }
+  },
+  {
+    "fixture_id": "p01_AB_short_ind",
+    "transfer": true,
+    "arm": "F",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the next morning ,",
+    "generated": "lily ! \" . . . . \" . . . the kids clapped and cheered . . . . . . . . . . . \" . . . . \" . . \" . . \" . . . . . . \" . . . . \" . . . \" . . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.875,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.125
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_dir",
+    "transfer": false,
+    "arm": "B",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "the sky . . \" . . . the sun sky . . \" . . . \" . . . . . . \" . . . . \" . . . . \" . . \" . . \" . . . \" . . \" . . \" . . \" . . \" . . \" . . . \"",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.875,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_dir",
+    "transfer": false,
+    "arm": "C",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "the sky . . \" . . . the sun sun started to spin sun started to swing on it . . . . . \" . . . \" . . . . \" . . \" . . the sun started to make bunny's sun started to dance . . . \" . . \" . . . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.625,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_dir",
+    "transfer": false,
+    "arm": "D",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "the sky . . \" . . . the sun sun started to spin sun started to swing on it . . . . . \" . . . \" . . . . \" . . \" . . the sun started to make bunny's sun started to dance . . . \" . . \" . . . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.625,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_dir",
+    "transfer": false,
+    "arm": "E",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "the kids in town laugh even laugh . . . \" . . . . . . \" . . . . . . . \" . . . \" . . . . . \" . . . . \" . . . . \" . . . . . \" . . . \" . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.75,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_dir",
+    "transfer": false,
+    "arm": "F",
+    "prefix": "lily lost her boat . ben lost his kite . lily found her boat . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "the kids in town laugh even laugh . . . \" . . . . . . \" . . . . . . . \" . . . \" . . . . . \" . . . . \" . . . . \" . . . . . \" . . . \" . . \" . . \" . .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.75,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_ind",
+    "transfer": true,
+    "arm": "B",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "sue set out soft set up the bag to morning , lily's set up her leg . . \" . . . . . \" . . \" . . . \" . . . . . . \" . . . . . \" . . . \" . . . \" . . . . . \" . . . \" .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.625,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_ind",
+    "transfer": true,
+    "arm": "C",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "sue set out soft set up the bag to morning , lily's set up her leg . . \" . . . . . \" . . \" . . . \" . . . . . . \" . . . . . \" . . . \" . . . \" . . . . . \" . . . \" .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.625,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_ind",
+    "transfer": true,
+    "arm": "D",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "sue set out soft set up the bag to morning , lily's set up her leg . . \" . . . . . \" . . \" . . . \" . . . . . . \" . . . . . \" . . . \" . . . \" . . . . . \" . . . \" .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.625,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_ind",
+    "transfer": true,
+    "arm": "E",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "sue returned home safely , sue ! . . \" . . \" . . . . \" . . \" . . . \" . . \" . . . \" . . . . . \" . . \" . . \" . . \" . . . \" . . \" . . . \" . . . . \" .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.75,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  },
+  {
+    "fixture_id": "p01_AB_long_ind",
+    "transfer": true,
+    "arm": "F",
+    "prefix": "lily lost her boat . ben lost his kite . lily found what she had lost . the sun was warm in the sky . the birds sang in the tall green trees . a soft wind blew across the quiet yard . the next morning ,",
+    "generated": "sue returned home safely , sue ! . . \" . . \" . . . . \" . . \" . . . \" . . \" . . . \" . . . . . \" . . \" . . \" . . \" . . . \" . . \" . . . \" . . . . \" .",
+    "metrics": {
+      "p_t": 0.0,
+      "resolved": 0.0,
+      "stagnated": 0.0,
+      "loop_rate": 0.75,
+      "drifted": 1.0,
+      "engaged_open": 0.0,
+      "engaged_closed": 0.0
+    }
+  }
+]

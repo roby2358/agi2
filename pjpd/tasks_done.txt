@@ -613,6 +613,23 @@ Follow poyaysis/ROADMAP.md. Favor compiled artifacts and short CPU runs without 
 ----
 Priority:   65
 Status: Done
+ID: commit-conv-ma8y
+Created: 2026-12-30T10:32:33Z
+Updated: 2026-12-30T10:41:44Z
+
+ONTOLOGY_MATH · Add event-driven commitment resolution and multi-step convergence criteria.
+
+Goal: Extend poyaysis/ONTOLOGY_MATH.md so coherence is not only binary set-nonemptiness (D12) or single-step residual (D26), and so bindings can be retired by fulfillment or contradiction rather than only by age (D17 decay lambda).
+
+Settled design:
+- Add a typed commitment/obligation state to §2 (Types) and §3 (Typed relations) distinguishing open (unresolved) bindings from satisfied, contradicted, or superseded ones, with an explicit event-driven resolution update law distinct from time-based decay in D17.
+- Extend D12 and D26 with trajectory-level progress and convergence criteria that separate (a) productive progression (shrinking open obligations / approaching S_g across steps), (b) stagnation or repetition loops (staying in J_t while recycling transitions, as in ex120), and (c) drift (locally plausible steps that silently drop earlier commitments).
+- Add a competency question in §11 and a concrete worked/contrast example (e.g., open vs. resolved referent such as lost-boat vs. found-kite) showing why decay alone fails.
+
+Done when: poyaysis/ONTOLOGY_MATH.md contains the new types, relations, definitions/extensions to D12/D17/D26, and §11 competency question, with consistent D/L/M/P marks and internal links.
+----
+Priority:   65
+Status: Done
 ID: train-log-m3xa
 Created: 2026-09-05T04:25:00Z
 Updated: 2026-09-05T06:30:00Z

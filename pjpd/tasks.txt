@@ -1,3 +1,37 @@
+Priority:   63
+Status: ToDo
+ID: bind-select-48e5
+Created: 2026-12-30T10:32:33Z
+Updated: 2026-12-30T10:32:33Z
+
+ONTOLOGY_MATH · Formalize entity- and relation-anchored selection among competing live bindings.
+
+Goal: Extend poyaysis/ONTOLOGY_MATH.md beyond D25's verbatim two-token occurrence keys so the ontology specifies how a processor selects among multiple simultaneously live, in-support relational bindings under a shared query.
+
+Settled design:
+- Add a definition (extending D17, D10, and D25) for competing-binding selection when multiple bindings are active, both referents are in candidate support, and the content slot is open.
+- Explicitly distinguish verbatim cue disambiguation (D25's two-token occurrence key) from relational/entity-anchored disambiguation (selecting the binding whose participant/relation status still constrains the requested consequence, rather than defaulting to recency).
+- Specify the required counterfactual test (exchanging which binding is open/relevant while holding recency and surface cues fixed) and add a corresponding competency question in §11.
+
+Done when: poyaysis/ONTOLOGY_MATH.md defines competing relational binding selection, its contrast with D25 verbatim addressing, its counterfactual test, and its §11 competency question, with consistent D/L/M/P marks.
+----
+Priority:   61
+Status: ToDo
+ID: gate-support-yhc7
+Created: 2026-12-30T10:32:33Z
+Updated: 2026-12-30T10:32:33Z
+
+ONTOLOGY_MATH · Promote support blindness and predictive-state permission gating into core definitions.
+
+Goal: Move candidate-support blindness and slot-level permission gating (C_t >= tau) from empirical notes in §13 into the formal type system (§2), execution definitions (§8), and discrepancy taxonomy (§9, D20) of poyaysis/ONTOLOGY_MATH.md.
+
+Settled design:
+- Add typed classes/relations in §2–§3 for candidate support (proposal pool) and predictive-state permission gate (C_t = sum_{w in C} P_base(w | H_t) >= tau) governing when memory/copy channels are permitted to intervene vs. leaving grammatical scaffolding undisturbed.
+- Formalize the gate and support expansion in §8 (alongside D18/D25/D26).
+- Update §9 (D20) to separate support failure (coherent referent excluded from the proposal pool, as in ex108/ex117e) from selection failure (referent present in pool but outranked by recency/fluency), and add a §11 competency question for verifying both.
+
+Done when: poyaysis/ONTOLOGY_MATH.md reflects these additions across §2, §3, §8, §9 (D20), and §11, and §13 cross-references the new core definitions cleanly.
+----
 Priority:   60
 Status: ToDo
 ID: generators-7wvq

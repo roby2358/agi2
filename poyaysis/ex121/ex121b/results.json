@@ -1,0 +1,186 @@
+{
+  "immediate_direct": {
+    "polarity": {
+      "scene_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "occ_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.5,
+        "binding_specificity": 0.0
+      },
+      "pred_diff": {
+        "heldout_acc": 0.625,
+        "shuffled_binding_acc": 0.7188,
+        "binding_specificity": -0.0938
+      }
+    },
+    "ownership": {
+      "scene_diff": {
+        "heldout_acc": 0.8438,
+        "shuffled_binding_acc": 0.8438,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 0.875,
+        "shuffled_binding_acc": 0.6562,
+        "binding_specificity": 0.2188
+      },
+      "occ_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 0.625,
+        "binding_specificity": 0.375
+      },
+      "pred_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.4688,
+        "binding_specificity": 0.0312
+      }
+    }
+  },
+  "immediate_indirect": {
+    "polarity": {
+      "scene_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "occ_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.5,
+        "binding_specificity": 0.0
+      },
+      "pred_diff": {
+        "heldout_acc": 0.6875,
+        "shuffled_binding_acc": 0.8438,
+        "binding_specificity": -0.1562
+      }
+    },
+    "ownership": {
+      "scene_diff": {
+        "heldout_acc": 0.6562,
+        "shuffled_binding_acc": 0.6562,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 0.875,
+        "shuffled_binding_acc": 0.4688,
+        "binding_specificity": 0.4062
+      },
+      "occ_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 0.4062,
+        "binding_specificity": 0.5938
+      },
+      "pred_diff": {
+        "heldout_acc": 0.5312,
+        "shuffled_binding_acc": 0.5312,
+        "binding_specificity": 0.0
+      }
+    }
+  },
+  "delayed_direct": {
+    "polarity": {
+      "scene_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "occ_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.5,
+        "binding_specificity": 0.0
+      },
+      "pred_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.6562,
+        "binding_specificity": -0.1562
+      }
+    },
+    "ownership": {
+      "scene_diff": {
+        "heldout_acc": 0.4375,
+        "shuffled_binding_acc": 0.4375,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 0.875,
+        "shuffled_binding_acc": 0.4688,
+        "binding_specificity": 0.4062
+      },
+      "occ_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 0.5625,
+        "binding_specificity": 0.4375
+      },
+      "pred_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.5312,
+        "binding_specificity": -0.0312
+      }
+    }
+  },
+  "delayed_indirect": {
+    "polarity": {
+      "scene_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 1.0,
+        "binding_specificity": 0.0
+      },
+      "occ_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.5,
+        "binding_specificity": 0.0
+      },
+      "pred_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.5,
+        "binding_specificity": 0.0
+      }
+    },
+    "ownership": {
+      "scene_diff": {
+        "heldout_acc": 0.5,
+        "shuffled_binding_acc": 0.5,
+        "binding_specificity": 0.0
+      },
+      "bind_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 0.5938,
+        "binding_specificity": 0.4062
+      },
+      "occ_diff": {
+        "heldout_acc": 1.0,
+        "shuffled_binding_acc": 0.625,
+        "binding_specificity": 0.375
+      },
+      "pred_diff": {
+        "heldout_acc": 0.5312,
+        "shuffled_binding_acc": 0.5312,
+        "binding_specificity": 0.0
+      }
+    }
+  }
+}

@@ -101,6 +101,8 @@ be stated in every use.
 | O21 | Anchor | Constraint | A supplied match between representations, with its provenance. |
 | O22 | Vocabulary | Set of addressable types | Includes IDs and their interpretation under one codec. |
 | O23 | Slot value | Filler in a binding | An entity, type, occurrence or structured value admissible for that slot. |
+| O24 | Commitment | Binding (O14) | A binding with a declared prospective consequence and resolution criterion. |
+| O25 | Commitment status | Finite state | Open, satisfied, contradicted, superseded, or unknown relative to a context. |
 
 ### Structure and maps
 
@@ -136,6 +138,7 @@ be stated in every use.
 | S28 | Generating set | Family of actions | Sufficient for construction under the specified composition language and budget, D6. |
 | S29 | Grammar category | Type | Atomic or recursively constructed argument and result types. |
 | S30 | Combinator | Partial operation | A rule over typed inputs, with side conditions and a result type. |
+| S31 | Projection trajectory | Ordered sequence | Prefix states, independent reader observations, and commitment transitions across checkpoints. |
 
 ### Computation and measurement
 
@@ -225,6 +228,10 @@ more arguments is recorded as a relation instance with named fields.
 | references | Evidence writer × occurrence → Reference neighborhood | 0 or 1 | A writer can use direct features without a neighborhood. |
 | admits | Write gate × occurrence → nonnegative mass | 1 | An empty source mask forces zero mass. |
 | accumulates | Evidence writer × occurrence → Write | 1 | Abstention contributes the zero matrix. |
+| status | Commitment × Context → Commitment status | 1 per scope | Evaluates whether a commitment is open, satisfied, contradicted, superseded, or unknown. |
+| updates | Span × Commitment × Commitment status × Commitment status → truth value | 0 or more | Event-driven status transition distinct from age-based decay. |
+| advances | Span × Commitment × Context → truth value | 0 or more | True when a span produces a novel consequential transition toward resolving an open commitment. |
+| retention | Commitment × Context → [0, 1] | 1 per scope | Prospective weight factor governing a commitment's influence on forward projection. |
 
 ### Integrity and inference rules
 
@@ -509,6 +516,17 @@ if $J_{\rm final}$ is nonempty. A chain of locally plausible pairs
 may have no common global interpretation. Unrestricted compatibility
 accepts everything, so specify negative controls in advance.
 
+**D · Progress and convergence.** Along an admissible interpretation
+path, **productive progress** requires a novel consequential
+transition that advances or resolves an open commitment (O24) while
+preserving historical bindings.
+
+**L · Coherence does not imply convergence.** $J_{\rm final}\neq\varnothing$
+implies neither progress nor convergence: a trajectory can remain
+locally compatible with $J_t$ while stagnating, repeating earlier
+events without consequential change, or drifting away from an open
+commitment.
+
 **Expression** asks whether an observer can recover the intended
 distinction from the answer. **Grounded accuracy** asks whether that
 interpretation agrees with external evidence. A vague answer may be
@@ -657,6 +675,24 @@ links. Earlier links can outlive the window. Reads superpose when keys
 are correlated. State dimension, write span and the number of
 independently recoverable bindings are different quantities.
 A query made **before** writing $t$ uses $M_{t-1}$.
+
+**D · Historical trace vs. prospective retention.** Retain the
+historical trace $M_t$ separately from a commitment's prospective
+weight. For a commitment $b$ and incoming event representation $e_t$,
+define event-conditioned prospective retention
+
+$$
+a_{b,t}=\lambda\,a_{b,t-1}\,\rho_\theta(b,e_t),\qquad \rho_\theta(b,e_t)\in[0,1].
+$$
+
+**L · Age-only limit.** Setting $\rho_\theta\equiv 1$ recovers
+age-only decay, which cannot distinguish an open commitment from a
+satisfied one at matched age.
+
+**P · Learned selective retirement.** Whether ordinary predictive
+training can learn event-conditioned retirement $\rho_\theta$ while
+preserving historical retrieval remains open (falsified for bag-of-words
+bilinear gates in [ex121](ex121/NOTES.md)).
 
 ### D18 · Retrieval, routing and selection
 
@@ -865,6 +901,23 @@ granting permission should enable entry only when Mara has the key.
 Keep discrepancies that survive the proposed explanation as explicit
 remainders (D20–D21).
 
+**D · Multi-step trajectory evaluation.** Evaluate a projection
+trajectory (S31) across checkpoints using an independent reader
+against a fixed goal and open commitments. Report the metric vector
+separately rather than collapsing it to a scalar: productive progress
+$P_T$, resolution rate, stagnation rate (unresolved, zero progress,
+sustained engagement), loop rate (semantic or surface event
+repetition), drift rate (unresolved disengagement), and historical
+binding recall $H_t$.
+
+**L · Legitimate disengagement.** Once a commitment reaches
+satisfaction, subsequent disengagement does not constitute drift.
+Drift applies only while a commitment remains open.
+
+**P · Convergence without loops.** Event-sensitive prospective
+retention should improve $P_T$ and resolution rate without increasing
+loop rate or drift, while keeping $H_t$ intact.
+
 ## 9. Discrepancy and evidence
 
 ### D20 · An error is indexed by what was compared
@@ -982,6 +1035,8 @@ These questions are acceptance tests for an application of the ontology.
 | Did the processor preserve a binding? | Require the right reversal with identical surface cues, I2. |
 | Did it express the binding? | Recover the distinction from the emitted continuation, D12. |
 | Did forward projection realize its goal? | Compare intended and measured changes at a fixed horizon, test invariants and reverse the goal under a reserved reader, D26. |
+| Did an event selectively retire prospective pressure at matched age? | Compare direct and indirect-resolution difference-in-differences against a shuffled-event control while verifying historical recall survives, D17. |
+| Is the trajectory converging rather than stagnating, looping, or drifting? | Evaluate the checkpoint metric vector $(P_T,\text{res},\text{stag},\text{loop},\text{drift},H_t)$ with an independent reader, D12 and D26. |
 | Did it execute the intended operation? | Compare the compiled and specified maps separately from task accuracy, D16. |
 | Did the writer select useful windows? | Move the gate among comparable windows while preserving write mass and the allocation rule, D22. |
 | Did it select useful positions? | Fix the windows and mass, then shuffle or flatten the weights within them, D23. |
@@ -1449,3 +1504,28 @@ $$
    distinguishing—among equally available competing bindings—which
    relation still imposes a constraint on what should happen next
    remains open.
+
+### Event-driven commitment resolution vs. age-only decay [M]
+
+[Ex121](ex121/NOTES.md) tests D17's historical-vs.-prospective split
+and D26's trajectory evaluation across 128 counterbalanced
+two-obligation fixtures (including indirect resolution, *"Lily found
+what she had lost"*) and 6 arms (A: frozen base, B: `ex117h` H4 +
+age-only $\lambda$, C: B + `ex120` 2-token reads, D: C + windowed
+saturation erase, E: B + bilinear $\rho_\theta(b,e_t)$ trained on 400
+disjoint TinyStories, F: E with shuffled event vectors):
+
+- **Separability confirmed:** Arm C achieved `1.000` historical binding
+  recall while still scoring negative on prospective retirement
+  ($\Delta_{\text{direct}}=-0.1212$, $\Delta_{\text{indirect}}=-0.0313$)
+  and drifting (`1.00`) in 64-token free generation, confirming that
+  historical recall and prospective obligation retirement are distinct
+  capabilities.
+- **Bilinear bag-of-words retention falsified:** Although `E - B`
+  appeared positive on direct $\Delta$ (`+0.0855`, 95% CI
+  `[+0.0229, +0.1575]`), `E` and the shuffled-event control `F` were
+  statistically indistinguishable (`E - F = +0.0001 [-0.0002, +0.0004]`
+  direct; `+0.0003 [-0.00002, +0.0006]` indirect). The gate learned
+  faster global decay (`bias = -1.84`), not event-identity retirement,
+  because mean 64-dim topical clause embeddings erase resolution
+  polarity.
