@@ -1,0 +1,61 @@
+{
+  "provenance": {
+    "whitman_git_head": "5a5434a2b497c85512a3bd51de269244db06f057",
+    "whitman_git_dirty": false,
+    "weights_embedded_digest": "5593ff76a9bdacd932fd8bab756514415dd916384f899f6c23b36b5c5393562c",
+    "weights_file_sha256": "c57f47bcdbc83fa892ed524659e415471f6ac5c9bbedfda952a43f9616e8d8dc",
+    "numpy_version": "2.1.2",
+    "seed": 97,
+    "constants": {
+      "WINDOW": 257,
+      "BETA": 20.0,
+      "S0": 32.0,
+      "GAMMA": 20.0,
+      "EPS": 1e-12,
+      "N_PREFIXES": 256,
+      "PREFIX_LEN": 128
+    }
+  },
+  "per_poem": {
+    "n_poems": 38,
+    "n_targets": 7627,
+    "improved": 15,
+    "unchanged": 2,
+    "regressed": 21,
+    "median_poem_delta": 1.9635197889833478e-05,
+    "best_poem_delta": -0.1535994760741275,
+    "worst_poem_delta": 0.042191091976405026,
+    "overall_delta_bits": -0.0034730228595800275,
+    "leave_best_poem_out_delta_bits": -0.001472580679613335,
+    "repeated_delta_bits": -0.014872307312970474,
+    "new_delta_bits": 0.007500915158982416
+  },
+  "generation": {
+    "native": {
+      "n_samples": 24,
+      "distinct_2": 0.6145424836601308,
+      "distinct_4": 0.9341238471673255,
+      "repeated_4gram_frac": 0.06587615283267458,
+      "mean_longest_span": 6.083333333333333,
+      "max_longest_span": 9,
+      "mean_event_m": 0.0
+    },
+    "g2_a20": {
+      "n_samples": 24,
+      "distinct_2": 0.584640522875817,
+      "distinct_4": 0.8898221343873519,
+      "repeated_4gram_frac": 0.11017786561264821,
+      "mean_longest_span": 7.916666666666667,
+      "max_longest_span": 11,
+      "mean_event_m": 0.48268070585809913
+    }
+  },
+  "benchmark": {
+    "n_prefixes": 500,
+    "event_unit_mib": 4.001953125,
+    "init_ms": 32.139980990905315,
+    "native_ms_per_tok": 0.44557118602097034,
+    "event_ms_per_tok": 0.5153814139775932,
+    "runtime_ratio": 1.1566758133083976
+  }
+}

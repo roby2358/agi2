@@ -15,23 +15,6 @@ Settled design:
 Done when:
 - The occurrence-preserving read reliably reverses preference between `B` and `D` when the cue switches from `X A` to `Y A` (vs. 1/256 baseline), and held-out poem loss is measured with no regression.
 ----
-Priority:   78
-Status: ToDo
-ID: part-gate-rqiv
-Created: 2026-12-30T09:08:13Z
-Updated: 2026-12-30T09:09:17Z
-
-Whitman · Replace fixed head share caps with evidence-based participation gating.
-
-Goal: Replace Whitman's fixed routing share caps (`ROUTED = [0.10, 0.06, 0.01, 0.01, 0.01]` in ../whitman/model.py) and manual Arch gating with a computed participation gate and abstention sink so strong contextual matches can override the base forecast while weak or conflicting matches abstain.
-
-Settled design:
-- Compute a participation gate from match support and disagreement among matching contexts (analogous to Inkling's attention sink + sigmoid gate in poyaysis/INKY_MATH.md, item 3 of "What to try next").
-- Allow high-confidence unique matches to claim more than the 6% cap while returning low-support or ambiguous mass to the forecast.
-
-Done when:
-- An evaluation reports correct selections, false commitments, and abstentions on both synthetic probes (single-match and competing-cue) and held-out Whitman poems, improving over fixed `ROUTED` caps.
-----
 Priority:   75
 Status: ToDo
 ID: inmodel-supp-ppvt
@@ -184,19 +167,3 @@ Settled design:
 
 Done when:
 - Cross-model comparison table between Inkling and Whitman on the paired-cue suite is recorded in NOTES.md.
-----
-Priority:   30
-Status: ToDo
-ID: whitman-mig-map7
-Created: 2026-12-30T09:41:44Z
-Updated: 2026-12-30T09:41:44Z
-
-Whitman · Migrate proven occurrence-preserving / two-pass state mechanisms into /work/whitman.
-
-Goal: Integrate the validated occurrence-addressing and state-writing architecture from poyaysis/ex119/ (and any follow-up representation/gating fixes) into /work/whitman/model.py once held-out predictive value and coherence gains are established.
-
-Settled design:
-- Port the winning mechanism into /work/whitman/model.py, update /work/whitman/test/ with the new invariants, and verify against /work/whitman/evaluate.py (38 held-out poems) and the CRITERIA.md contracts.
-
-Done when:
-- /work/whitman tests pass, held-out poem loss is verified against baseline, and paired-cue coherence is confirmed in the production runtime.
