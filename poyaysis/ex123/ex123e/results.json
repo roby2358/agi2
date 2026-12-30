@@ -1,0 +1,74 @@
+{
+  "adjacent": {
+    "lag1_adj": {
+      "route_acc": 1.0,
+      "joint_acc": 0.688
+    },
+    "first_content": {
+      "route_acc": 1.0,
+      "joint_acc": 0.25
+    },
+    "bilinear_W": {
+      "route_acc": 1.0,
+      "joint_acc": 0.812
+    },
+    "contextual_head": {
+      "route_acc": 1.0,
+      "joint_acc": 0.875
+    }
+  },
+  "separated": {
+    "lag1_adj": {
+      "route_acc": 0.0,
+      "joint_acc": 0.25
+    },
+    "first_content": {
+      "route_acc": 1.0,
+      "joint_acc": 0.25
+    },
+    "bilinear_W": {
+      "route_acc": 1.0,
+      "joint_acc": 0.625
+    },
+    "contextual_head": {
+      "route_acc": 0.0,
+      "joint_acc": 0.5
+    }
+  },
+  "intervening": {
+    "lag1_adj": {
+      "route_acc": 0.0,
+      "joint_acc": 0.25
+    },
+    "first_content": {
+      "route_acc": 1.0,
+      "joint_acc": 0.438
+    },
+    "bilinear_W": {
+      "route_acc": 0.0,
+      "joint_acc": 0.562
+    },
+    "contextual_head": {
+      "route_acc": 0.0,
+      "joint_acc": 0.438
+    }
+  },
+  "fronted_pp": {
+    "lag1_adj": {
+      "route_acc": 1.0,
+      "joint_acc": 0.938
+    },
+    "first_content": {
+      "route_acc": 0.0,
+      "joint_acc": 0.312
+    },
+    "bilinear_W": {
+      "route_acc": 0.0,
+      "joint_acc": 0.438
+    },
+    "contextual_head": {
+      "route_acc": 0.0,
+      "joint_acc": 0.312
+    }
+  }
+}

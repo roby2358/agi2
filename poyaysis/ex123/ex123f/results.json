@@ -1,0 +1,74 @@
+{
+  "statQ_statK": {
+    "adjacent": {
+      "route_acc": 1.0,
+      "joint_acc": 0.5
+    },
+    "separated": {
+      "route_acc": 1.0,
+      "joint_acc": 0.5
+    },
+    "intervening": {
+      "route_acc": 0.5,
+      "joint_acc": 0.25
+    },
+    "fronted_pp": {
+      "route_acc": 0.5,
+      "joint_acc": 0.438
+    }
+  },
+  "statQ_ctxK": {
+    "adjacent": {
+      "route_acc": 1.0,
+      "joint_acc": 0.438
+    },
+    "separated": {
+      "route_acc": 1.0,
+      "joint_acc": 0.5
+    },
+    "intervening": {
+      "route_acc": 1.0,
+      "joint_acc": 0.25
+    },
+    "fronted_pp": {
+      "route_acc": 1.0,
+      "joint_acc": 0.438
+    }
+  },
+  "ctxQ_statK": {
+    "adjacent": {
+      "route_acc": 1.0,
+      "joint_acc": 0.5
+    },
+    "separated": {
+      "route_acc": 1.0,
+      "joint_acc": 0.375
+    },
+    "intervening": {
+      "route_acc": 0.5,
+      "joint_acc": 0.25
+    },
+    "fronted_pp": {
+      "route_acc": 0.5,
+      "joint_acc": 0.5
+    }
+  },
+  "ctxQ_ctxK": {
+    "adjacent": {
+      "route_acc": 1.0,
+      "joint_acc": 0.375
+    },
+    "separated": {
+      "route_acc": 1.0,
+      "joint_acc": 0.5
+    },
+    "intervening": {
+      "route_acc": 1.0,
+      "joint_acc": 0.25
+    },
+    "fronted_pp": {
+      "route_acc": 1.0,
+      "joint_acc": 0.562
+    }
+  }
+}

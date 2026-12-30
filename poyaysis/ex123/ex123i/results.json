@@ -1,0 +1,54 @@
+{
+  "n_stories": 256,
+  "n_with_recur": 176,
+  "ranking": {
+    "J_fwd": {
+      "mrr": 0.1387,
+      "top1": 0.017
+    },
+    "J_rev": {
+      "mrr": 0.301,
+      "top1": 0.1307
+    },
+    "rand_skew": {
+      "mrr": 0.2658,
+      "top1": 0.108
+    },
+    "recency": {
+      "mrr": 0.4022,
+      "top1": 0.2443
+    }
+  },
+  "generation": {
+    "A_base": {
+      "next_f1": 0.0,
+      "new_f1": 0.0,
+      "echo": 0.0,
+      "unseen": 0.0
+    },
+    "Route1_uniform": {
+      "next_f1": 0.0,
+      "new_f1": 0.0,
+      "echo": 0.0,
+      "unseen": 0.0
+    },
+    "Route1_J_fwd": {
+      "next_f1": 0.0,
+      "new_f1": 0.0,
+      "echo": 0.0,
+      "unseen": 0.0
+    },
+    "Route1_J_rev": {
+      "next_f1": 0.0,
+      "new_f1": 0.0,
+      "echo": 0.0,
+      "unseen": 0.0
+    },
+    "Route1_rand_skew": {
+      "next_f1": 0.0,
+      "new_f1": 0.0,
+      "echo": 0.0,
+      "unseen": 0.0
+    }
+  }
+}

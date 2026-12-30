@@ -1,0 +1,43 @@
+{
+  "n_stories": 256,
+  "tau": 0.2539,
+  "adaptive_redirect_rate": 0.207,
+  "arms": {
+    "A_base": {
+      "next_f1": 0.089,
+      "new_f1": 0.0382,
+      "echo": 0.1606,
+      "unseen": 0.036
+    },
+    "Route1_uniform": {
+      "next_f1": 0.0958,
+      "new_f1": 0.0383,
+      "echo": 0.1947,
+      "unseen": 0.0787
+    },
+    "Route1_J_fwd": {
+      "next_f1": 0.0886,
+      "new_f1": 0.0353,
+      "echo": 0.1941,
+      "unseen": 0.0841
+    },
+    "Route1_J_rev": {
+      "next_f1": 0.0944,
+      "new_f1": 0.0373,
+      "echo": 0.1953,
+      "unseen": 0.0934
+    },
+    "Route1_rand_switch": {
+      "next_f1": 0.0943,
+      "new_f1": 0.036,
+      "echo": 0.1921,
+      "unseen": 0.0935
+    },
+    "Route1_adaptive": {
+      "next_f1": 0.0946,
+      "new_f1": 0.0378,
+      "echo": 0.1958,
+      "unseen": 0.0947
+    }
+  }
+}

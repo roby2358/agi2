@@ -694,6 +694,41 @@ training can learn event-conditioned retirement $\rho_\theta$ while
 preserving historical retrieval remains open (falsified for bag-of-words
 bilinear gates in [ex121](ex121/NOTES.md)).
 
+### D17a · Dual-space projected delta memory
+
+**D · Definition.** Distinguish identity memory addresses $k_j$,
+contextualized routing keys $h_j^{(1)}=[e_j;e_{j-1}]$, and unit signed
+temporal displacement values
+$v_w=\mathrm{unit}(\mathbb E[h_{\mathrm{after}}-h_{\mathrm{before}}\mid w])$.
+For routing weights $\alpha_{tj}$ over $L>1$ eligible positions, define
+
+$$
+\bar k_t=\mathrm{unit}\!\left(\sum_{j<t}\alpha_{tj}k_j\right),\qquad
+\gamma_t=\mathbf 1\!\left[1-\frac{H(\alpha_t)}{\log L}\ge\tau\right],
+$$
+
+and update
+
+$$
+M_{t+1}=M_t+\gamma_t\big[v_t-(v_t^\top M_t\bar k_t)v_t\big]\bar k_t^\top.
+$$
+
+**L · Selective overwrite identity.** From zero memory, two permitted
+writes with identical unit addresses and unit values $a,b$ satisfy
+
+$$
+m_{ab}-m_{ba}=(a^\top b)(a-b).
+$$
+
+Orthogonal values ($a^\top b=0$) commute (simultaneous storage of
+independent relations), while aligned or antipodal values ($a^\top b\ne0$,
+$a\ne b$) overwrite (order sensitivity).
+
+**P · Corpus-derived selective persistence.** Whether corpus-derived
+displacement geometry and routing sharpness support selective
+persistence of independent relations in unrestricted natural text
+remains open ([ex123a–g](ex123/NOTES.md)).
+
 ### D18 · Retrieval, routing and selection
 
 | Operation | Input → output | Obligation |
@@ -953,6 +988,31 @@ Drift applies only while a commitment remains open.
 retention should improve $P_T$ and resolution rate without increasing
 loop rate or drift, while keeping $H_t$ intact.
 
+### D26a · State-to-transition projection
+
+**D · Definition.** For participant $i$, distinguish recalled situation
+state $s_{i,t}=M_tk_i$ from predicted next transition in displacement
+space:
+
+$$
+\hat v_{i,t+1}=F\,s_{i,t},
+$$
+
+where $F$ is compiled from corpus transitions between stored participant
+states and their next write-permitted displacement values.
+
+**P · Transition projection beyond recency.** Whether a corpus-compiled
+operator predicts consequential next transitions beyond unconditional
+frequency, recency, and last-predicate bigrams—and improves generation
+coherence without fluency regression—remains open for free generation.
+In [ex123k–m](ex123/NOTES.md), a single global linear matrix $F$ failed
+on non-repeating transitions (`0.113` vs. `0.159` bigram MRR), whereas
+compiling an **asymmetric causal space** (Cause $u_w$ → Consequence $v_w$
+from non-repeating same-actor PPMI-SVD) beat discrete bigrams by +36.7%
+(`0.2166` MRR; `0.1819` when stored in Projected Delta Memory $M_t$) and
+a **nonlinear key–value transition bank** ($\mathrm{softmax}(\beta K s_t)^\top V$)
+reached `0.3582` Top-10 (+6.4 pp over bigrams).
+
 ## 9. Discrepancy and evidence
 
 ### D20 · An error is indexed by what was compared
@@ -1073,6 +1133,7 @@ These questions are acceptance tests for an application of the ontology.
 | Did an event selectively retire prospective pressure at matched age? | Compare direct and indirect-resolution difference-in-differences against a shuffled-event control while verifying historical recall survives, D17. |
 | Is the trajectory converging rather than stagnating, looping, or drifting? | Evaluate the checkpoint metric vector $(P_T,\text{res},\text{stag},\text{loop},\text{drift},H_t)$ with an independent reader, D12 and D26. |
 | Can the processor select the consequential binding among competing accessible relations without a unique surface cue? | Require actor–polarity reversals, both-open abstention, shuffled-address controls, and downstream continuation tests, D25a. |
+| Can the processor preserve independently changing relations under interference and use their accumulated state to predict held-out transitions beyond the latest event? | Test multi-relation joint recovery under syntactic separation/interference and held-out next-transition ranking against recency and last-predicate controls, D17a and D26a. |
 | Did it execute the intended operation? | Compare the compiled and specified maps separately from task accuracy, D16. |
 | Did the writer select useful windows? | Move the gate among comparable windows while preserving write mass and the allocation rule, D22. |
 | Did it select useful positions? | Fix the windows and mass, then shuffle or flatten the weights within them, D23. |
@@ -1173,9 +1234,10 @@ of what the compiler has discovered.
    once, sum the four bilinear scores from lags $k=1,\ldots,4$ with
    weights $1/k$, and add the forward-projection scores (exact-intertwiner
    EMA heads Burst $H_{1..12}$ and Chiral $J_{16}$, gated Arch on
-   prefixes $\ge 16$ known words, and exact-ID content carryover $+0.50$
-   for prefix words with $\mathrm{IDF} \ge 0.70$). Every forecast inherits
-   information from all four writers through the embedding.
+   prefixes $\ge 16$ known words, and predictive-state permission-gated
+   exact-ID content carryover $+0.50$ for prefix words with
+   $\mathrm{IDF} \ge 0.70$ when $C_t = \sum_{w\in\mathcal C}P_{\mathrm{base}}(w\mid H_t)\ge 0.60$).
+   Every forecast inherits information from all four writers through the embedding.
 5. **Retrieve from the prefix.** In the last 257 positions a soft
    pointer can claim 10% of the distribution. Two successor lookups
    keyed by recent words can claim 6% and 1%. Two dependent reads
@@ -1596,3 +1658,54 @@ disjoint TinyStories, F: E with shuffled event vectors):
   than free-generation coherence; and the temporal-asymmetry
   interpretation of `w_chiral` remains **[P]** pending orientation-reversal
   ($J^\top q_t$) and matched-abstention controls (`ex122b`).
+
+### Dual-space projected delta memory and temporal asymmetry (`ex123`–`ex123j`) [M]
+
+Across an 11-experiment arc ([ex123](ex123/NOTES.md)), we tested
+noncommuting state composition, embedding geometry, syntactic routing,
+write-permission gating, and temporal-orientation reading:
+
+- **Word-level operators falsified (`ex123`):** Rank-4 ridge
+  displacement operators $A_w$ on a single state vector failed on unseen
+  predicate pairs (`0.469`, vs. `0.594` shuffled).
+- **Projected delta + signed temporal displacement (`ex123a–c`):**
+  Keyed delta-rule overwrite solved order reversal (`1.000` pure stream)
+  and composite `(actor * obj)` keys solved same-actor different-object
+  interference (`1.000`), while same-key neutral mentions (`0.500`)
+  isolated selective overwrite. Subspace-projected delta (D17a) reached
+  `1.000` multi-relation joint recovery on an antipodal/orthogonal
+  oracle, failed on PPMI-SVD (`0.250`, `cos(lost,found)=+0.396`), and
+  jumped to **`0.875`** using 4-token signed temporal displacement
+  (`disp_w4_raw`, halving cross-relation cosine `0.257→0.135`).
+- **Contextualized routing + sharpness write gate (`ex123d–g`):**
+  Contextualized routing keys $h_j^{(1)}=[e_j;e_{j-1}]$ with
+  identity-based memory addresses $k_j$ achieved **`1.00`** routing
+  across all four syntactic regimes (`adjacent`, `separated`,
+  `intervening`, `fronted_pp`) on unseen preposition `"with"`. Adding
+  an unsupervised write-permission gate (routing sharpness
+  $1-H(\alpha_t)/\log L\ge0.50$, zero verb list) achieved **`1.00 /
+  1.00 / 0.50 / 1.00`** joint recovery (vs. `0.25` rate-matched random;
+  `1.00` oracle all four).
+- **Temporal asymmetry confirmed, adaptive switching negative
+  (`ex123h–j`):** With zero abstention and identical prefixes,
+  $J_{\mathrm{fwd}}q_t$ hit **`0.938`** direct unique-open / **`+1.01`**
+  direct $\Delta$ (`additive_B`) and **`+0.74`** indirect $\Delta$
+  (`proj_delta_disp4`), crushing $J_{\mathrm{rev}}$, identity,
+  symmetric $C$, and 32 random skew operators. On 256 natural
+  TinyStories (`ex123i–j`), $J_{\mathrm{rev}}$ tracked immediate
+  continuity (`0.301` MRR vs. `J_fwd 0.139`), and adaptive switching
+  via $\|M_t-M_{t-1}\|_F/\mathrm{len}$ yielded no advantage over
+  rate-matched random switching (`0.0946` vs. `0.0943` F1; `uniform`
+  `0.0958`).
+- **Causally pointed semantic space & nonlinear KV transition bank
+  (`ex123k–m`):** On 1,555 held-out non-repeating transitions
+  ($w_{\mathrm{next}}\neq w_{\mathrm{last}}$, 200-way, $w_{\mathrm{last}}$
+  masked), a single global linear matrix $F$ failed (`residual_F 0.1129`
+  $\approx$ `identity_F 0.1125`, losing to `last_pred_bigram 0.1585`).
+  By contrast, compiling an asymmetric **Cause ($u_w$) → Consequence
+  ($v_w$)** space via rank-32 SVD of non-repeating same-actor PPMI
+  jumped MRR to **`0.2166`** (+36.7% over bigrams; `0.1819` when stored
+  in Projected Delta Memory $M_t$), and a 3,249-slot **nonlinear
+  key–value transition bank** ($\mathrm{softmax}(\beta K s_t)^\top V$)
+  reached **`0.1691` MRR / `0.3582` Top-10** (+6.4 pp over bigrams, vs.
+  `0.0653 / 0.1299` shuffled-address control).

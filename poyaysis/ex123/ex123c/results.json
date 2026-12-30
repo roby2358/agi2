@@ -1,0 +1,51 @@
+{
+  "ppmi_svd": {
+    "cos_lost_found": 0.396,
+    "cos_broke_fixed": 0.284,
+    "abs_cos_cross": 0.257,
+    "abs_cos_liked": 0.199,
+    "joint_acc": 0.25
+  },
+  "skew_J_rows": {
+    "cos_lost_found": 0.185,
+    "cos_broke_fixed": -0.052,
+    "abs_cos_cross": 0.153,
+    "abs_cos_liked": 0.076,
+    "joint_acc": 0.5
+  },
+  "disp_w4_raw": {
+    "cos_lost_found": 0.339,
+    "cos_broke_fixed": 0.243,
+    "abs_cos_cross": 0.135,
+    "abs_cos_liked": 0.14,
+    "joint_acc": 0.875
+  },
+  "disp_w4_white": {
+    "cos_lost_found": 0.301,
+    "cos_broke_fixed": 0.122,
+    "abs_cos_cross": 0.142,
+    "abs_cos_liked": 0.089,
+    "joint_acc": 0.5
+  },
+  "disp_w12_raw": {
+    "cos_lost_found": 0.075,
+    "cos_broke_fixed": 0.127,
+    "abs_cos_cross": 0.136,
+    "abs_cos_liked": 0.289,
+    "joint_acc": 0.25
+  },
+  "disp_w12_white": {
+    "cos_lost_found": 0.159,
+    "cos_broke_fixed": -0.073,
+    "abs_cos_cross": 0.176,
+    "abs_cos_liked": 0.137,
+    "joint_acc": 0.75
+  },
+  "time_shuf_w12": {
+    "cos_lost_found": -0.074,
+    "cos_broke_fixed": 0.099,
+    "abs_cos_cross": 0.229,
+    "abs_cos_liked": 0.148,
+    "joint_acc": 0.5
+  }
+}

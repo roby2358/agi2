@@ -1,0 +1,41 @@
+{
+  "n_train": 4250,
+  "n_eval": 1555,
+  "methods": {
+    "uncond_freq": {
+      "mrr": 0.0919,
+      "top5": 0.1113,
+      "top10": 0.1859
+    },
+    "last_pred_bigram": {
+      "mrr": 0.1585,
+      "top5": 0.2058,
+      "top10": 0.2939
+    },
+    "causal_from_to": {
+      "mrr": 0.2166,
+      "top5": 0.2656,
+      "top10": 0.3492
+    },
+    "causal_state_M": {
+      "mrr": 0.1819,
+      "top5": 0.1865,
+      "top10": 0.2174
+    },
+    "kv_bank_softmax": {
+      "mrr": 0.1691,
+      "top5": 0.2334,
+      "top10": 0.3582
+    },
+    "kv_bank_shuf": {
+      "mrr": 0.0653,
+      "top5": 0.0714,
+      "top10": 0.1299
+    },
+    "combined_all": {
+      "mrr": 0.1687,
+      "top5": 0.2148,
+      "top10": 0.31
+    }
+  }
+}

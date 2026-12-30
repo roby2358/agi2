@@ -1,0 +1,114 @@
+{
+  "additive_B": {
+    "direct": {
+      "J_fwd": {
+        "inter": 0.00261,
+        "uniq": 0.938,
+        "delta": 1.0116
+      },
+      "J_rev": {
+        "inter": -0.00261,
+        "uniq": 0.062,
+        "delta": -1.0605
+      },
+      "identity": {
+        "inter": 0.00011,
+        "uniq": 0.25,
+        "delta": 0.0939
+      },
+      "sym_C": {
+        "inter": -0.00093,
+        "uniq": 0.312,
+        "delta": -0.0773
+      },
+      "rand_skew": {
+        "inter": -0.00029,
+        "uniq": 0.469,
+        "delta": -0.1365
+      }
+    },
+    "indirect": {
+      "J_fwd": {
+        "inter": 0.00135,
+        "uniq": 0.562,
+        "delta": 0.3611
+      },
+      "J_rev": {
+        "inter": -0.00135,
+        "uniq": 0.438,
+        "delta": -0.6484
+      },
+      "identity": {
+        "inter": -0.00026,
+        "uniq": 0.25,
+        "delta": 0.0342
+      },
+      "sym_C": {
+        "inter": -0.0002,
+        "uniq": 0.25,
+        "delta": 0.0224
+      },
+      "rand_skew": {
+        "inter": -5e-05,
+        "uniq": 0.5,
+        "delta": -0.1476
+      }
+    }
+  },
+  "proj_delta_disp4": {
+    "direct": {
+      "J_fwd": {
+        "inter": -0.02887,
+        "uniq": 0.5,
+        "delta": -0.1387
+      },
+      "J_rev": {
+        "inter": 0.02887,
+        "uniq": 0.5,
+        "delta": 0.0833
+      },
+      "identity": {
+        "inter": 0.01562,
+        "uniq": 0.5,
+        "delta": 0.0321
+      },
+      "sym_C": {
+        "inter": 0.05517,
+        "uniq": 1.0,
+        "delta": 0.2078
+      },
+      "rand_skew": {
+        "inter": -0.00466,
+        "uniq": 0.625,
+        "delta": -0.0461
+      }
+    },
+    "indirect": {
+      "J_fwd": {
+        "inter": 0.22616,
+        "uniq": 0.5,
+        "delta": 0.7404
+      },
+      "J_rev": {
+        "inter": -0.22616,
+        "uniq": 0.5,
+        "delta": -1.024
+      },
+      "identity": {
+        "inter": -0.02986,
+        "uniq": 0.5,
+        "delta": -0.2595
+      },
+      "sym_C": {
+        "inter": -0.06233,
+        "uniq": 1.0,
+        "delta": -0.393
+      },
+      "rand_skew": {
+        "inter": 0.00317,
+        "uniq": 0.75,
+        "delta": -0.129
+      }
+    }
+  }
+}

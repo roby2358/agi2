@@ -1,0 +1,60 @@
+{
+  "short": {
+    "same_pred_unseen_entities": {
+      "additive_M": 0.7188,
+      "directed_B": 0.5,
+      "diag_commuting": 0.5,
+      "rand_noncomm": 0.5938,
+      "shuf_compiled": 0.5938,
+      "compiled_Aw": 0.625,
+      "last_pred_only": 1.0
+    },
+    "unseen_possession_pair": {
+      "additive_M": 0.5938,
+      "directed_B": 0.5,
+      "diag_commuting": 0.5,
+      "rand_noncomm": 0.4375,
+      "shuf_compiled": 0.5,
+      "compiled_Aw": 0.4688,
+      "last_pred_only": 0.5
+    },
+    "cross_relation_pair": {
+      "additive_M": 0.5625,
+      "directed_B": 0.5,
+      "diag_commuting": 0.5,
+      "rand_noncomm": 0.5,
+      "shuf_compiled": 0.4688,
+      "compiled_Aw": 0.5,
+      "last_pred_only": 0.5
+    }
+  },
+  "long": {
+    "same_pred_unseen_entities": {
+      "additive_M": 0.6875,
+      "directed_B": 0.5,
+      "diag_commuting": 0.5,
+      "rand_noncomm": 0.5625,
+      "shuf_compiled": 0.5938,
+      "compiled_Aw": 0.625,
+      "last_pred_only": 1.0
+    },
+    "unseen_possession_pair": {
+      "additive_M": 0.5938,
+      "directed_B": 0.5,
+      "diag_commuting": 0.5,
+      "rand_noncomm": 0.5,
+      "shuf_compiled": 0.4688,
+      "compiled_Aw": 0.4688,
+      "last_pred_only": 0.5
+    },
+    "cross_relation_pair": {
+      "additive_M": 0.5625,
+      "directed_B": 0.5,
+      "diag_commuting": 0.5,
+      "rand_noncomm": 0.5,
+      "shuf_compiled": 0.5,
+      "compiled_Aw": 0.4688,
+      "last_pred_only": 0.5
+    }
+  }
+}

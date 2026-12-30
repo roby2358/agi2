@@ -1,0 +1,76 @@
+{
+  "cos_matrix": {
+    "lost": {
+      "lost": 1.0,
+      "found": 0.396,
+      "broke": 0.314,
+      "fixed": 0.297,
+      "liked": 0.27
+    },
+    "found": {
+      "lost": 0.396,
+      "found": 1.0,
+      "broke": 0.223,
+      "fixed": 0.193,
+      "liked": 0.422
+    },
+    "broke": {
+      "lost": 0.314,
+      "found": 0.223,
+      "broke": 1.0,
+      "fixed": 0.284,
+      "liked": -0.035
+    },
+    "fixed": {
+      "lost": 0.297,
+      "found": 0.193,
+      "broke": 0.284,
+      "fixed": 1.0,
+      "liked": 0.066
+    },
+    "liked": {
+      "lost": 0.27,
+      "found": 0.422,
+      "broke": -0.035,
+      "fixed": 0.066,
+      "liked": 1.0
+    }
+  },
+  "arms": {
+    "full_delta": {
+      "dist_order": 1.0995,
+      "dist_neutral": 0.0,
+      "multi_poss_acc": 0.75,
+      "multi_integ_acc": 0.75,
+      "multi_joint_acc": 0.5
+    },
+    "partial_delta": {
+      "dist_order": 0.2749,
+      "dist_neutral": 0.1374,
+      "multi_poss_acc": 1.0,
+      "multi_integ_acc": 1.0,
+      "multi_joint_acc": 1.0
+    },
+    "proj_delta": {
+      "dist_order": 0.4349,
+      "dist_neutral": 0.4308,
+      "multi_poss_acc": 0.5,
+      "multi_integ_acc": 0.5,
+      "multi_joint_acc": 0.25
+    },
+    "proj_delta_shuf": {
+      "dist_order": 0.1185,
+      "dist_neutral": 0.1173,
+      "multi_poss_acc": 0.875,
+      "multi_integ_acc": 0.75,
+      "multi_joint_acc": 0.625
+    },
+    "proj_delta_oracle": {
+      "dist_order": 2.0,
+      "dist_neutral": 2.0,
+      "multi_poss_acc": 1.0,
+      "multi_integ_acc": 1.0,
+      "multi_joint_acc": 1.0
+    }
+  }
+}

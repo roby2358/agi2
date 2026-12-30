@@ -1,0 +1,98 @@
+{
+  "adjacent": {
+    "ppmi_additive": {
+      "poss_acc": 0.5,
+      "integ_acc": 0.5,
+      "joint_acc": 0.25,
+      "wrong_entity_poss": 0.5
+    },
+    "ppmi_proj_delta": {
+      "poss_acc": 1.0,
+      "integ_acc": 1.0,
+      "joint_acc": 1.0,
+      "wrong_entity_poss": 1.0
+    },
+    "dual_ppmi_disp4_proj": {
+      "poss_acc": 1.0,
+      "integ_acc": 1.0,
+      "joint_acc": 1.0,
+      "wrong_entity_poss": 0.688
+    },
+    "dual_ortho_disp4_proj": {
+      "poss_acc": 0.5,
+      "integ_acc": 0.625,
+      "joint_acc": 0.375,
+      "wrong_entity_poss": 0.5
+    },
+    "dual_shuf_disp4_proj": {
+      "poss_acc": 0.5,
+      "integ_acc": 1.0,
+      "joint_acc": 0.5,
+      "wrong_entity_poss": 0.5
+    }
+  },
+  "separated": {
+    "ppmi_additive": {
+      "poss_acc": 0.5,
+      "integ_acc": 0.5,
+      "joint_acc": 0.25,
+      "wrong_entity_poss": 0.5
+    },
+    "ppmi_proj_delta": {
+      "poss_acc": 0.938,
+      "integ_acc": 0.5,
+      "joint_acc": 0.438,
+      "wrong_entity_poss": 0.5
+    },
+    "dual_ppmi_disp4_proj": {
+      "poss_acc": 0.5,
+      "integ_acc": 0.562,
+      "joint_acc": 0.312,
+      "wrong_entity_poss": 0.562
+    },
+    "dual_ortho_disp4_proj": {
+      "poss_acc": 0.5,
+      "integ_acc": 0.688,
+      "joint_acc": 0.375,
+      "wrong_entity_poss": 0.5
+    },
+    "dual_shuf_disp4_proj": {
+      "poss_acc": 0.5,
+      "integ_acc": 0.625,
+      "joint_acc": 0.312,
+      "wrong_entity_poss": 0.5
+    }
+  },
+  "intervening": {
+    "ppmi_additive": {
+      "poss_acc": 0.5,
+      "integ_acc": 0.5,
+      "joint_acc": 0.25,
+      "wrong_entity_poss": 0.5
+    },
+    "ppmi_proj_delta": {
+      "poss_acc": 1.0,
+      "integ_acc": 1.0,
+      "joint_acc": 1.0,
+      "wrong_entity_poss": 1.0
+    },
+    "dual_ppmi_disp4_proj": {
+      "poss_acc": 1.0,
+      "integ_acc": 1.0,
+      "joint_acc": 1.0,
+      "wrong_entity_poss": 0.5
+    },
+    "dual_ortho_disp4_proj": {
+      "poss_acc": 0.625,
+      "integ_acc": 0.625,
+      "joint_acc": 0.375,
+      "wrong_entity_poss": 0.25
+    },
+    "dual_shuf_disp4_proj": {
+      "poss_acc": 0.5,
+      "integ_acc": 1.0,
+      "joint_acc": 0.5,
+      "wrong_entity_poss": 0.5
+    }
+  }
+}

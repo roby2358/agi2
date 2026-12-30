@@ -1,0 +1,110 @@
+{
+  "all_write": {
+    "adjacent": {
+      "write_rate": 1.0,
+      "joint_acc": 0.375
+    },
+    "separated": {
+      "write_rate": 1.0,
+      "joint_acc": 0.5
+    },
+    "intervening": {
+      "write_rate": 1.0,
+      "joint_acc": 0.25
+    },
+    "fronted_pp": {
+      "write_rate": 1.0,
+      "joint_acc": 0.562
+    }
+  },
+  "disp_norm_gate": {
+    "adjacent": {
+      "write_rate": 0.0,
+      "joint_acc": 0.25
+    },
+    "separated": {
+      "write_rate": 0.0,
+      "joint_acc": 0.25
+    },
+    "intervening": {
+      "write_rate": 0.0,
+      "joint_acc": 0.25
+    },
+    "fronted_pp": {
+      "write_rate": 0.0,
+      "joint_acc": 0.25
+    }
+  },
+  "route_sharp_gate": {
+    "adjacent": {
+      "write_rate": 0.179,
+      "joint_acc": 1.0
+    },
+    "separated": {
+      "write_rate": 0.256,
+      "joint_acc": 1.0
+    },
+    "intervening": {
+      "write_rate": 0.223,
+      "joint_acc": 0.5
+    },
+    "fronted_pp": {
+      "write_rate": 0.216,
+      "joint_acc": 1.0
+    }
+  },
+  "random_matched": {
+    "adjacent": {
+      "write_rate": 0.236,
+      "joint_acc": 0.25
+    },
+    "separated": {
+      "write_rate": 0.235,
+      "joint_acc": 0.25
+    },
+    "intervening": {
+      "write_rate": 0.245,
+      "joint_acc": 0.188
+    },
+    "fronted_pp": {
+      "write_rate": 0.25,
+      "joint_acc": 0.312
+    }
+  },
+  "oracle_verb_soft": {
+    "adjacent": {
+      "write_rate": 0.103,
+      "joint_acc": 1.0
+    },
+    "separated": {
+      "write_rate": 0.093,
+      "joint_acc": 1.0
+    },
+    "intervening": {
+      "write_rate": 0.085,
+      "joint_acc": 1.0
+    },
+    "fronted_pp": {
+      "write_rate": 0.078,
+      "joint_acc": 1.0
+    }
+  },
+  "oracle_verb_hard": {
+    "adjacent": {
+      "write_rate": 0.103,
+      "joint_acc": 1.0
+    },
+    "separated": {
+      "write_rate": 0.093,
+      "joint_acc": 1.0
+    },
+    "intervening": {
+      "write_rate": 0.085,
+      "joint_acc": 1.0
+    },
+    "fronted_pp": {
+      "write_rate": 0.078,
+      "joint_acc": 1.0
+    }
+  }
+}

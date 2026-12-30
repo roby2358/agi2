@@ -1,0 +1,38 @@
+{
+  "order_only": {
+    "stream_additive": 0.5,
+    "stream_decay": 0.9688,
+    "stream_delta": 1.0,
+    "clause_dense_actor_delta": 1.0,
+    "clause_dense_comp_delta": 1.0,
+    "clause_ortho_actor_delta": 1.0,
+    "clause_ortho_comp_delta": 1.0
+  },
+  "foreign_key": {
+    "stream_additive": 0.5,
+    "stream_decay": 0.875,
+    "stream_delta": 0.8125,
+    "clause_dense_actor_delta": 1.0,
+    "clause_dense_comp_delta": 1.0,
+    "clause_ortho_actor_delta": 1.0,
+    "clause_ortho_comp_delta": 1.0
+  },
+  "same_actor_diff_obj": {
+    "stream_additive": 0.5,
+    "stream_decay": 0.9062,
+    "stream_delta": 0.7188,
+    "clause_dense_actor_delta": 0.625,
+    "clause_dense_comp_delta": 1.0,
+    "clause_ortho_actor_delta": 0.5,
+    "clause_ortho_comp_delta": 1.0
+  },
+  "same_key_neutral": {
+    "stream_additive": 0.5,
+    "stream_decay": 0.875,
+    "stream_delta": 0.5,
+    "clause_dense_actor_delta": 0.625,
+    "clause_dense_comp_delta": 0.5938,
+    "clause_ortho_actor_delta": 0.25,
+    "clause_ortho_comp_delta": 0.25
+  }
+}
