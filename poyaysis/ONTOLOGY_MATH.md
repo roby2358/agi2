@@ -1308,12 +1308,15 @@ trajectories in detail:
    rollout-drift reversal holds across all three genres, SOTA's carried
    state $S_t$ should use exact intertwiners (multi-timescale EMA banks)
    rather than fitted approximate window-drop updates.
-2. **Split topical memory from binding memory.** Since topic-space RRR
+2. **Split topical memory from binding memory, and gate retrieval by the predictive state.** Since topic-space RRR
    barely separates from SVD and bilinear $I_{u,v}$ is only ~2–3% in
    embedding space, SOTA should not expect dense topic embeddings to
-   carry entity bindings. Use low-rank topical/geometric heads for
-   fluency and directional momentum, and keep explicit discrete or
-   relational memory for binding-sensitive second differences.
+   carry entity bindings. Keep $M(H)$ intact for scene/frame retrieval
+   and directional momentum, expand candidate support with exact-ID
+   copy for referent carryover, and regulate access with a
+   predictive-state permission gate ($C_t = P_{\mathrm{base}}(\text{content}) \ge \tau$)
+   so retrieval fires at full strength on content slots and stays
+   silent on grammatical scaffolding.
 3. **Measure Burst and Chiral in the integrated decoder.** Whitman
    now includes both scores. Its Chiral operator uses word pairs 16
    positions apart. [Ex115d](ex115/ex115d/NOTES.md) used adjacent
@@ -1350,3 +1353,45 @@ through the next step. Exchange the bindings and reverse their order.
 Measure address mass, returned value, write and decision separately.
 Run the competing-cue test on Inkling before attributing this ability
 to its contextual keys.
+
+### Coherent forward projection: state, support, and gated retrieval [M/P]
+
+Coherent forward projection over real passages separates into four
+distinct mathematical requirements (empirical arc in
+[ex117](ex117/NOTES.md) and [ex118](ex118/NOTES.md)):
+
+1. **Separate the topical anchor from unresolved state.** A pooled
+   scene state $M(H)$ preserves topical neighborhood and frame;
+   orthogonalizing closed material out of $M(H)$ destroys retrieval,
+   while passage-local 2nd-order bindings $B(H)$ (D17) require a
+   separate readout channel rather than replacing $M(H)$.
+2. **Candidate support constrains projection.** Rescoring a truncated
+   local suffix bank cannot recover referents excluded from its
+   support. Expanding candidate support with rescaled backoff and
+   applying semantic addressing with exact token-ID copy/boost unlocks
+   referent carryover.
+3. **The predictive distribution can govern memory access.** Let
+   $C_t = \sum_{w \in \mathcal{C}} P_{\mathrm{base}}(w \mid H_t)$ be
+   the base decoder's probability mass on content words (computed
+   before expansion or copy). $C_t$ cleanly separates content slots
+   from grammatical scaffolding, enabling a permission gate:
+
+$$
+P_t =
+\begin{cases}
+P_{\mathrm{base}}, & C_t < \tau \\
+P_{\mathrm{expanded+copy}}, & C_t \ge \tau
+\end{cases}
+$$
+
+   A hard permission decision ($\tau = 0.60$) outperforms continuous
+   attenuation ($C_t^2$) and avoids bank blindness on out-of-bank
+   referents, preserving continuity while recovering local transition
+   compatibility.
+4. **Open frontier [P].** The remaining question is whether coherent
+   forward projection can be governed by the evolving status of
+   relations within the passage: a predictive state can preserve a
+   scene, recover its participants, and regulate access to them, but
+   distinguishing—among equally available competing bindings—which
+   relation still imposes a constraint on what should happen next
+   remains open.

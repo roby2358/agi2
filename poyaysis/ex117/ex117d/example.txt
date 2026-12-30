@@ -1,0 +1,8 @@
+Lily has an apple. What could Lily do?
+What if she wants to share it with Ben?
+He says he isn't hungry. Now what?
+/reset
+I lost my little boat in the river.
+Can you help me find it?
+I can see something red by the bridge.
+/exit

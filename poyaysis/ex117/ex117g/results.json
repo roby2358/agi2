@@ -1,0 +1,132 @@
+{
+  "opening": {
+    "counts": {
+      "recurring_content": 694,
+      "new_content": 2467,
+      "function_punct": 2959
+    },
+    "means": {
+      "recurring_content": {
+        "gate_mass": 0.5094471302403445,
+        "max_align": 0.3337397914350945,
+        "base_entropy": 3.288100311458662,
+        "base_content_prob": 0.8124804186314898,
+        "base_prefix_prob": 0.12599022594005999,
+        "syn_compat_rate": 0.46235590778097985
+      },
+      "new_content": {
+        "gate_mass": 0.48181143920716246,
+        "max_align": 0.30118054235440356,
+        "base_entropy": 2.8454009140208205,
+        "base_content_prob": 0.8035148624042588,
+        "base_prefix_prob": 0.04199638659314382,
+        "syn_compat_rate": 0.3437880016214025
+      },
+      "function_punct": {
+        "gate_mass": 0.4774929679522948,
+        "max_align": 0.2851427588480566,
+        "base_entropy": 2.00996662673082,
+        "base_content_prob": 0.3388723855945572,
+        "base_prefix_prob": 0.025974827403043705,
+        "syn_compat_rate": 0.27031936465021966
+      }
+    },
+    "aucs": {
+      "gate_mass": {
+        "rec_vs_func": 0.6344,
+        "rec_vs_new": 0.6139,
+        "rec_vs_all": 0.6251
+      },
+      "max_align": {
+        "rec_vs_func": 0.6774,
+        "rec_vs_new": 0.6158,
+        "rec_vs_all": 0.6494
+      },
+      "base_entropy": {
+        "rec_vs_func": 0.7795,
+        "rec_vs_new": 0.6183,
+        "rec_vs_all": 0.7062
+      },
+      "base_content_prob": {
+        "rec_vs_func": 0.8931,
+        "rec_vs_new": 0.5271,
+        "rec_vs_all": 0.7267
+      },
+      "base_prefix_prob": {
+        "rec_vs_func": 0.7918,
+        "rec_vs_new": 0.7213,
+        "rec_vs_all": 0.7598
+      },
+      "syn_compat_rate": {
+        "rec_vs_func": 0.7115,
+        "rec_vs_new": 0.6339,
+        "rec_vs_all": 0.6762
+      }
+    }
+  },
+  "full_window": {
+    "counts": {
+      "recurring_content": 959,
+      "new_content": 2149,
+      "function_punct": 2648
+    },
+    "means": {
+      "recurring_content": {
+        "gate_mass": 0.4949991308545229,
+        "max_align": 0.34015455267772216,
+        "base_entropy": 3.1816425789891296,
+        "base_content_prob": 0.8232958448213786,
+        "base_prefix_prob": 0.14883397710599,
+        "syn_compat_rate": 0.4124087591240876
+      },
+      "new_content": {
+        "gate_mass": 0.4815816327561709,
+        "max_align": 0.3263741240245363,
+        "base_entropy": 2.894314163524304,
+        "base_content_prob": 0.7806454733325627,
+        "base_prefix_prob": 0.06172830706505968,
+        "syn_compat_rate": 0.33149139134481154
+      },
+      "function_punct": {
+        "gate_mass": 0.4793817632553204,
+        "max_align": 0.30750087766379336,
+        "base_entropy": 2.1091117558482715,
+        "base_content_prob": 0.3743109030636948,
+        "base_prefix_prob": 0.04100025788717558,
+        "syn_compat_rate": 0.2747356495468278
+      }
+    },
+    "aucs": {
+      "gate_mass": {
+        "rec_vs_func": 0.5686,
+        "rec_vs_new": 0.5604,
+        "rec_vs_all": 0.5649
+      },
+      "max_align": {
+        "rec_vs_func": 0.6311,
+        "rec_vs_new": 0.5576,
+        "rec_vs_all": 0.5981
+      },
+      "base_entropy": {
+        "rec_vs_func": 0.7391,
+        "rec_vs_new": 0.5712,
+        "rec_vs_all": 0.6639
+      },
+      "base_content_prob": {
+        "rec_vs_func": 0.8865,
+        "rec_vs_new": 0.5724,
+        "rec_vs_all": 0.7458
+      },
+      "base_prefix_prob": {
+        "rec_vs_func": 0.7628,
+        "rec_vs_new": 0.6796,
+        "rec_vs_all": 0.7256
+      },
+      "syn_compat_rate": {
+        "rec_vs_func": 0.6615,
+        "rec_vs_new": 0.598,
+        "rec_vs_all": 0.633
+      }
+    }
+  }
+}
