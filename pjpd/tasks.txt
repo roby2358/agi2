@@ -1,20 +1,3 @@
-Priority:   63
-Status: ToDo
-ID: bind-select-48e5
-Created: 2026-12-30T10:32:33Z
-Updated: 2026-12-30T10:32:33Z
-
-ONTOLOGY_MATH · Formalize entity- and relation-anchored selection among competing live bindings.
-
-Goal: Extend poyaysis/ONTOLOGY_MATH.md beyond D25's verbatim two-token occurrence keys so the ontology specifies how a processor selects among multiple simultaneously live, in-support relational bindings under a shared query.
-
-Settled design:
-- Add a definition (extending D17, D10, and D25) for competing-binding selection when multiple bindings are active, both referents are in candidate support, and the content slot is open.
-- Explicitly distinguish verbatim cue disambiguation (D25's two-token occurrence key) from relational/entity-anchored disambiguation (selecting the binding whose participant/relation status still constrains the requested consequence, rather than defaulting to recency).
-- Specify the required counterfactual test (exchanging which binding is open/relevant while holding recency and surface cues fixed) and add a corresponding competency question in §11.
-
-Done when: poyaysis/ONTOLOGY_MATH.md defines competing relational binding selection, its contrast with D25 verbatim addressing, its counterfactual test, and its §11 competency question, with consistent D/L/M/P marks.
-----
 Priority:   61
 Status: ToDo
 ID: gate-support-yhc7

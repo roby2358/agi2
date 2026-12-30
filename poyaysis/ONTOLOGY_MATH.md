@@ -780,6 +780,41 @@ $FT=SF$ on both. For a proposed refinement, test closure again on the
 declared domain. Correct answers on two examples establish only that
 the readout separates those cases.
 
+### D25a · Selection among competing relational bindings
+
+**D · Definition.** D25 addresses which historical occurrence matches a
+contextual cue, including verbatim two-token cue disambiguation.
+Competing relational binding selection asks which accessible relation
+should influence continuation when multiple bindings are live, in
+candidate support, the content slot is open, and no unique surface cue
+is supplied.
+
+Given $k\ge2$ prefix-derived participant addresses, define
+
+$$
+\bar e=k^{-1}\sum_i e_i,\qquad
+d_i=\Delta B(e_i-\bar e),\qquad
+s_i=w_t^\top d_i,\qquad
+\pi_i=\mathrm{softmax}_i(\beta s_i),
+$$
+
+where $\Delta B=B(Hu)-B(H)$ is the directed associative change under
+D17. Abstain when normalized selection entropy exceeds a declared
+threshold (such as when both bindings remain open). Evaluate relevance
+against a specified continuation consequence under D10.
+
+**L · Centering cancels shared event noise.** $\sum_i d_i=0$ and
+$d_i-d_j=\Delta B(e_i-e_j)$. Centering removes candidate-common read
+components while preserving pairwise contrasts. It guarantees neither
+consequential relevance nor calibrated abstention.
+
+**P · Autonomous selection.** Whether a corpus-derived direction $w_t$
+(such as a chiral forward-sweep operator $Jq_t$) can select
+consequential bindings without resolution supervision—and whether
+permission-gated redistribution of retrieval influence improves
+free-generation coherence while preserving historical recall and
+fluency—remains open.
+
 ### D19 · Inference and search
 
 A **deduction** holds in every admissible model of consistent premises.
@@ -1037,6 +1072,7 @@ These questions are acceptance tests for an application of the ontology.
 | Did forward projection realize its goal? | Compare intended and measured changes at a fixed horizon, test invariants and reverse the goal under a reserved reader, D26. |
 | Did an event selectively retire prospective pressure at matched age? | Compare direct and indirect-resolution difference-in-differences against a shuffled-event control while verifying historical recall survives, D17. |
 | Is the trajectory converging rather than stagnating, looping, or drifting? | Evaluate the checkpoint metric vector $(P_T,\text{res},\text{stag},\text{loop},\text{drift},H_t)$ with an independent reader, D12 and D26. |
+| Can the processor select the consequential binding among competing accessible relations without a unique surface cue? | Require actor–polarity reversals, both-open abstention, shuffled-address controls, and downstream continuation tests, D25a. |
 | Did it execute the intended operation? | Compare the compiled and specified maps separately from task accuracy, D16. |
 | Did the writer select useful windows? | Move the gate among comparable windows while preserving write mass and the allocation rule, D22. |
 | Did it select useful positions? | Fix the windows and mass, then shuffle or flatten the weights within them, D23. |
@@ -1529,3 +1565,34 @@ disjoint TinyStories, F: E with shuffled event vectors):
   faster global decay (`bias = -1.84`), not event-identity retirement,
   because mean 64-dim topical clause embeddings erase resolution
   polarity.
+
+### Competing relational binding selection (`ex121b`, `ex122`) [M]
+
+- **Directed binding bank $B(H)$ preserves ownership across delay
+  ([ex121b](ex121/ex121b/NOTES.md)):** Freezing the `ex117h` processor,
+  `pred_diff` ($P_{\mathrm{base}}$) is blind to ownership (`0.500`) and
+  loses polarity after 3 neutral filler clauses (`0.500`), while
+  `scene_diff` ($\Delta M$) loses ownership after delay
+  (`0.438–0.500`). By contrast, `bind_diff` ($B(H)e_{\mathrm{actor}}$)
+  preserves both polarity (`1.000`) and binding-specific ownership
+  (`0.875–1.000`, specificity `+0.219` to `+0.406`) across delay, even
+  on indirect resolution.
+- **Supervised accessibility and Route 1 reranking
+  ([ex122](ex122/NOTES.md)):** On disjoint held-out families,
+  centered contrasts $d_i=\Delta B(e_i-\bar e)$ support `1.000`
+  supervised unique-open selection (`w_sup`) on both direct and
+  indirect resolution, and Route 1 (clause-frozen $\pi_i$
+  redistributing H4's copy budget under $C_t\ge0.60$ with single-use
+  per-clause boost) yields $\Delta_{\mathrm{direct}}=+1.2561$ /
+  $\Delta_{\mathrm{indirect}}=+0.5458$ for `w_sup` and $+2.9772$ /
+  $+2.8821$ for `oracle` (vs. H4 `-0.0328 / -0.1167`).
+- **Unsupervised selectors remain open:** Next-clause subject ranking
+  (`w_next`) produced negative consequential interactions (`-0.2646 /
+  -0.8407`). A corpus-derived skew operator (`w_chiral`, $Jq_t$)
+  produced positive interactions and Stage 2 $\Delta$ (`+0.5120 /
+  +0.9618`) despite weak discrete selection (`0.438`). Three caveats
+  apply: supervised accessibility does not establish autonomous
+  selection; positive $\Delta$ measures controlled reranking rather
+  than free-generation coherence; and the temporal-asymmetry
+  interpretation of `w_chiral` remains **[P]** pending orientation-reversal
+  ($J^\top q_t$) and matched-abstention controls (`ex122b`).
