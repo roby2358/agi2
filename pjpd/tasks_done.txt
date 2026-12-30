@@ -348,6 +348,24 @@ Introduce a rival leader into a running conversational model and then add decisi
 
 See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control results. Document the procedure, findings and failures in the experiment’s NOTES.md.
 ----
+Priority:   82
+Status: Done
+ID: resid-write-8vn3
+Created: 2026-12-30T09:08:13Z
+Updated: 2026-12-30T09:47:50Z
+
+Whitman · Write head outputs into a shared residual state before decoding.
+
+Goal: Replace Whitman's flat vocab-space voting (where lag heads, ForwardProjection, Pointer, and prefix routes all sum directly into R^V) with a shared residual vector state that heads write into before a final decode, enabling multi-pass composition.
+
+Settled design:
+- Introduce an intermediate residual state vector (in the 256-dim shared embedding space of ../whitman/model.py) initialized from the current context.
+- Project head reads into the residual state rather than voting directly into vocab probabilities, and decode to vocabulary logits/probabilities only after reads complete.
+- Compare direct vocab voting vs. vector write + subsequent query inspection at equal output allocation, following item 2 of "What to try next" in poyaysis/INKY_MATH.md.
+
+Done when:
+- A clean experiment compares direct vocab voting against residual-state writes on both held-out Whitman poem loss and the paired-cue probe (`X A B ... Y A D ... X A` vs `Y A`), with reproducible results recorded in experiment NOTES.md.
+----
 Priority:   81
 Status: Done
 ID: followups-8kqa

@@ -15,24 +15,6 @@ Settled design:
 Done when:
 - The occurrence-preserving read reliably reverses preference between `B` and `D` when the cue switches from `X A` to `Y A` (vs. 1/256 baseline), and held-out poem loss is measured with no regression.
 ----
-Priority:   82
-Status: ToDo
-ID: resid-write-8vn3
-Created: 2026-12-30T09:08:13Z
-Updated: 2026-12-30T09:09:17Z
-
-Whitman · Write head outputs into a shared residual state before decoding.
-
-Goal: Replace Whitman's flat vocab-space voting (where lag heads, ForwardProjection, Pointer, and prefix routes all sum directly into R^V) with a shared residual vector state that heads write into before a final decode, enabling multi-pass composition.
-
-Settled design:
-- Introduce an intermediate residual state vector (in the 256-dim shared embedding space of ../whitman/model.py) initialized from the current context.
-- Project head reads into the residual state rather than voting directly into vocab probabilities, and decode to vocabulary logits/probabilities only after reads complete.
-- Compare direct vocab voting vs. vector write + subsequent query inspection at equal output allocation, following item 2 of "What to try next" in poyaysis/INKY_MATH.md.
-
-Done when:
-- A clean experiment compares direct vocab voting against residual-state writes on both held-out Whitman poem loss and the paired-cue probe (`X A B ... Y A D ... X A` vs `Y A`), with reproducible results recorded in experiment NOTES.md.
-----
 Priority:   78
 Status: ToDo
 ID: part-gate-rqiv
