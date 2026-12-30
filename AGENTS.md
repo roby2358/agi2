@@ -11,3 +11,7 @@ The goal is to carry a thought forward. Given a passage, what should the continu
 - Distinguish engineered behavior from emergent behavior.
 - Treat negative results as valuable observations.
 - Evaluate success against the original question.
+
+## Git commits
+
+- Do not run `git commit` until the user explicitly says to commit, so we can talk through the changes first.

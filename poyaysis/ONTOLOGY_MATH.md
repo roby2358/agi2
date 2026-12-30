@@ -1354,6 +1354,54 @@ Measure address mass, returned value, write and decision separately.
 Run the competing-cue test on Inkling before attributing this ability
 to its contextual keys.
 
+### Occurrence-preserving vector writes and residual bottlenecks [M]
+
+[Ex119](ex119/NOTES.md) executes the competing-cue test on Whitman
+(`5a5434a`, read-only) using unit-normalized 256-dimensional
+embeddings $E$, a two-token cosine occurrence address with a fixed
+zero-value sink ($\beta=20, s_0=32$), and an intermediate state
+$(r, m)$ decoded by a second query over unique known prefix words
+($\gamma=20$, with no direct access to the original cue $q$).
+
+- **Paired-cue retrieval and causal state.** Across all five matched
+  conditions (standard, B/D swap, order reversal, long gap 16/96, and
+  both distant 48/96), the two-pass vector write repaired final
+  preference from `0–2/256` to **`256/256`** (`+0.09973` signed
+  margin at 0.10 allocation). Causal interventions confirmed that $r$
+  itself carries the binding: zeroing $r$ (holding $m$) neutralized
+  the route (`0/256`) and collapsed final preference to chance, while
+  swapping $r$ between paired runs flipped final preference
+  **`256/256`** in the donor's direction. Missing-cue controls
+  abstained cleanly (`0.20%` false activation on No-A; `1.56%` on
+  A-only distractors).
+- **Held-out poetry and coverage.** On the 38 held-out Whitman poems
+  (7,627 targets), two-word occurrence reads activated ($m>0.5$) on
+  `6.66%` of positions. On that active slice, vector-state decoding
+  outperformed direct successor scattering (`-0.0137` vs `+0.0078`
+  bits). Replacing Pointer outright regressed overall (`+0.1079` bits)
+  by discarding Pointer on the remaining `93.34%` of positions; with a
+  participation-weighted Pointer fallback $(1-m)P_{\mathrm{ptr}}+R_{\mathrm{ev}}$,
+  the two-pass read improved overall loss (`7.6251` vs `7.6275`,
+  `-0.0024` bits overall; `-0.0296` active).
+- **Unimodal vs. multi-modal bottleneck.** [Ex119a](ex119/ex119a/NOTES.md)
+  tested writing Pointer's multi-modal attention into the same 256-dim
+  residual vector alongside the event read. Unimodal event bindings
+  survived cleanly (`256/256` synthetic; `-0.0112` active bits), but
+  compressing Pointer's multi-word distribution into a single centroid
+  caused destructive interference on inactive positions (`+0.0258`
+  bits; `+0.0569` with a two-pass re-read), and pure logit-space
+  residual writes without probability-space mixing regressed by
+  `+0.1254` bits.
+
+**Structural implication (D21, D25).** Whitman's compiled 256-dim
+space supports causally active, two-pass vector writes for *unimodal*
+event bindings, but a single vector cannot serve as a drop-in
+bottleneck for *multi-modal* prefix copy distributions. Multi-modal
+copy should remain separate from sharp event-state writes; the next
+bottlenecks are evidence-based participation gating (lifting the fixed
+0.10 cap when confident) and broader contextual coverage beyond exact
+two-word recurrence.
+
 ### Coherent forward projection: state, support, and gated retrieval [M/P]
 
 Coherent forward projection over real passages separates into four
