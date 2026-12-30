@@ -1013,6 +1013,28 @@ from non-repeating same-actor PPMI-SVD) beat discrete bigrams by +36.7%
 a **nonlinear key–value transition bank** ($\mathrm{softmax}(\beta K s_t)^\top V$)
 reached `0.3582` Top-10 (+6.4 pp over bigrams).
 
+### Three places to store memory [D]
+
+Memory in a compiled processor divides cleanly across three layers, each
+with a distinct role and failure mode:
+
+1. **Semantic space (static directional coordinates):** Stores
+   corpus-wide directional relations—what generally points to what
+   (e.g., asymmetric Cause → Consequence coordinates $u_w, v_w$ in
+   `ex123m`, signed temporal displacement axes in `ex123c`, and
+   Burst/Chiral/Causal heads). Cannot store passage-specific bindings.
+2. **Control and update rules (structural policies):** Governs *when*
+   and *how* memory interacts with syntax and prior state—read
+   permission ($C_t \ge \tau$), write permission (routing sharpness
+   $1 - H(\alpha_t)/\log L \ge \tau$), subspace-projected delta updates
+   (D17a), and repetition control. Without these rules, memory clobbers
+   independent relations or degrades grammatical fluency.
+3. **Associative memory heads and banks (live state and keyed lookup):**
+   Stores *what is true in the current passage* (who holds what,
+   D17/D17a/D25) and sparse, nonlinear situation-to-transition lookup
+   banks ($\mathrm{softmax}(\beta K s_t)^\top V$, `ex123m`) that a
+   single global linear map cannot represent without blurring.
+
 ## 9. Discrepancy and evidence
 
 ### D20 · An error is indexed by what was compared
