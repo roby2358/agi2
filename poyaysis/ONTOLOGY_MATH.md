@@ -1366,7 +1366,8 @@ to its contextual keys.
 Current state of two-pass event reads and in-model suppression in
 Whitman (full experimental logs in [ex119](ex119/NOTES.md),
 [ex119a](ex119/ex119a/NOTES.md), [ex119b](ex119/ex119b/NOTES.md),
-[ex119c](ex119/ex119c/NOTES.md), and [ex120](ex120/NOTES.md)):
+[ex119c](ex119/ex119c/NOTES.md), [ex120](ex120/NOTES.md),
+[ex120a](ex120/ex120a/NOTES.md), and [ex120b](ex120/ex120b/NOTES.md)):
 
 - **Unimodal event bindings survive a 256-dim residual write.**
   A two-token cosine occurrence read over unit-normalized 256-dim
@@ -1378,25 +1379,34 @@ Whitman (full experimental logs in [ex119](ex119/NOTES.md),
   $\alpha_{\max}=0.20$) and Pointer fallback $(1-m)P_{\mathrm{ptr}}$,
   held-out Whitman loss is `7.6240` bits (vs. `7.6275` native) and
   single-match top-1 is `98.83%`.
+- **Two-token addressing is the precision-recall optimum for verbatim
+  copying.** Fuzzier occurrence keys (4-tap local context, gapped
+  two-step reads) increase false-positive copies and degrade active
+  held-out loss; content-anchored keys preserve active gain but halve
+  coverage (`3.62%` vs. `6.66%`).
 - **Multi-modal copy must remain separate from single-vector state.**
   Compressing Pointer's multi-word attention into the same 256-dim
   centroid causes destructive interference, and pure logit-space
   residual writes without probability-space mixing regress on both
   paired-cue margins and held-out poems.
-- **Saturation erase controls free-generation loops.** Additive-only
-  event reads amplify repeated bigrams during free generation (`mean_m`
-  rising from `6.66%` to `48.27%`). Damping the event write when the
-  retrieved continuation $r/m$ already appeared within the last 32
-  tokens removes the repetition jump (`rep4` `0.0721`, max span `7`)
-  while remaining non-regressive on held-out poems (`7.6273`, Top-32
-  `57.40%`). Logit-space negative writes are selective but bounded by
-  `routes(x, 1)`'s fixed 6% probability-space floor.
+- **Free-generation loop control remains an open trade-off.**
+  Additive-only event reads amplify repeated bigrams during free
+  generation (`mean_m` rising from `6.66%` to `48.27%`). Windowed
+  saturation erase (`recent_window=32`) removes the repetition jump
+  (`rep4` `0.0721`, max span `7`) but surrenders held-out gain and
+  suppresses near-distance recalls; transition-count saturation
+  ($n_B = \sum_i \mathbf{1}[(x_{i-1},x_i,x_{i+1})=(X,A,B)]$)
+  preserves `256/256` binding and held-out gain (`7.6245`–`7.6256`)
+  but leaves `rep4` at `0.0800`–`0.0972`. Logit-space negative writes
+  are selective but bounded by `routes(x, 1)`'s fixed 6%
+  probability-space floor. Whitman therefore ships the event route
+  opt-in (`event_weight=0.0` default, toggleable via `/event W`).
 
 **Structural implication (D21, D25).** Keep multi-modal copy (Pointer)
-separate from sharp 256-dim event-state writes, gate participation by
-support and agreement ($g = m \cdot \|r/m\|^2$) with saturation erase
-for free generation, and broaden contextual addressing beyond exact
-two-word recurrence (`6.66%` coverage on held-out poems).
+separate from sharp 256-dim event-state writes, and keep exact
+two-token occurrence keys for verbatim binding. Higher real-text
+coverage requires semantic/relational forward projection rather than
+looser verbatim copying.
 
 ### Coherent forward projection: state, support, and gated retrieval [M/P]
 
