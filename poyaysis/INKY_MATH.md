@@ -143,7 +143,10 @@ Whitman instead gives its pointer up to 10% of the probability mass.
 Direct reads receive 6% and 1%, and the two dependent reads receive
 1% each. The decoder returns unused mass to the forecast. Invention
 redistributes only the share assigned to absent words. It therefore
-cannot reverse the ranking of two visible successors.
+cannot reverse the ranking of two visible successors. Similarly,
+Whitman has no in-model anti-match or erase heads; its only recency
+suppression (`p[ids[-8:]] *= 0.5`) is a post-prediction sampling
+heuristic in `generate()`.
 
 ### Where forward projection fits
 
@@ -151,12 +154,26 @@ Whitman's four evidence writers shape a common embedding during
 compilation. Four runtime forecasts use that space at different lags.
 The two sets of four serve different purposes.
 
-The current model adds three further scores before normalizing the
-forecast. Burst uses symmetric associations over lags 1–12. Chiral
-uses the skew part of the lag-16 word-pair matrix. Arch uses the mean
-of the first 16 known words in the visible window once enough words
-are present. Its activation depends on length. It has no document-form
-classifier.
+The current model (`4863bc8`) adds three further scores before
+normalizing the forecast. Burst uses symmetric associations over
+lags 1–12. Chiral uses the skew part of the lag-16 word-pair matrix.
+Arch uses the mean of the first 16 known words in the visible window
+once enough words are present. Its activation depends on length (with
+manual `/arch W` gating in the REPL, and no automatic document-form
+classifier).
+
+On the 38 held-out poems (7,627 known targets), adding these three
+scores to the integrated `ex109` baseline (`98515a8`) lowered overall
+loss from `7.6397` to `7.6324 bits` (`-0.0073`), repeated-word loss
+from `5.0193` to `5.0159 bits` (`-0.0034`), new-to-window loss from
+`10.1624` to `10.1512 bits` (`-0.0112`), and conditional absent-word
+loss from `9.0732` to `9.0502 bits` (`-0.0230`), with Top-32 rising
+from `56.96%` to `57.11%`. Almost all of the gain landed on absent
+words rather than repeated ones—consistent with [ex116](ex116/NOTES.md),
+which found that dense topic embeddings carry universal forward
+momentum (`+5.4°` to `+6.6°` across LittleStories, Whitman, and
+Moby-Dick) but only ~2–3% bilinear interaction $I_{u,v}$, leaving
+event-level binding to contextual-key or occurrence-preserving reads.
 
 Burst and Chiral recompute exponential averages over at most 64 known
 words with half-lives of 8 and 16. Each average agrees with the

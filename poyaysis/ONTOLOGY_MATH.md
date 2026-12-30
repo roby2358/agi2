@@ -181,6 +181,9 @@ be stated in every use.
 | C38 | Payload | Value attached to an address | The object retrieved at that address, such as an ID, a vector or a reference to another occurrence. |
 | C39 | Sink | Optional attention alternative | Competes for probability with ordinary addresses and returns a zero payload. |
 | C40 | Feature gate | Gate (C11) | Scales individual coordinates of a read in a declared basis before a write. |
+| C41 | Semantic goal | Specification of an action | Fixes a target change, protected distinctions, probe coordinates, horizon and tolerances before generation. |
+| C42 | Forward projector | Map from state and goal to proposed extensions | Supplies candidates or a distribution over them under a declared policy and budget. |
+| C43 | Realization residual | Discrepancy (C20) | Signed difference between observed and intended probe changes for one prefix, goal and extension. |
 
 ## 3. Typed relations
 
@@ -210,6 +213,8 @@ more arguments is recorded as a relation instance with named fields.
 | keys | Address encoder × occurrence → key vector | 1 per encoder and stream | Equal keys need not imply equal payloads. |
 | retrieves | Read × eligible address → Payload | 1 per address | Record the weight separately from the payload. |
 | modulates | Feature gate × query state → coordinate weights | 1 vector | Coordinates must match the space where the gate acts. |
+| proposes | Forward projector × state × semantic goal → candidate | 0 or more | Retain an empty proposal set as a failed attempt. |
+| realizesChange | Prefix × candidate × semantic goal → realization residual | 1 per fixed reader | Measure both endpoints with the same ordered probes at the declared horizon. |
 | writesTo | Write → state component | 1 | The update law determines composition with other writes. |
 | readsFrom | Read → state component | 1 or more | Record causal dependencies before aggregating. |
 | predicts | State × context → distribution of a consequence | 1 per model and readout | Outcomes and normalization set are fixed. |
@@ -786,6 +791,80 @@ Sources: [ex09](ex09/NOTES.md), [ex16](ex16/NOTES.md),
 [fuzzy solver](../docs/fuzzy_solver.md),
 [span memory](whitman_studies/experiments/span_memory/NOTES.md).
 
+### D26 · Forward projection and the calculus of meaning
+
+**The projector proposes how to continue a passage. A reader measures
+what the continuation changed.** The two operations meet at a semantic
+goal. Several passages can realize the same goal, and some goals may
+be unreachable with the available words or within the allowed length.
+
+Following [§8 of the calculus paper](../papers/proposal-for-a-calculus-of-meaning/proposal-for-a-calculus-of-meaning.md#8-open-problems-and-a-conjecture),
+let $M(X)$ collect a fixed reader's answers to an ordered set of
+probes about passage $X$. Fix a goal $g$ before proposing text. Its
+action $S_g$ specifies the desired answers after an extension. For a
+candidate word or passage $w$, compare two changes in the same space.
+
+$$
+\Delta_g(X)=S_g(M(X))-M(X),\qquad D_wM(X)=M(Xw)-M(X).
+$$
+
+$$
+r_g(X,w)=D_wM(X)-\Delta_g(X)=M(Xw)-S_g(M(X)).
+$$
+
+For example, suppose Mara holds a key and lacks permission. The goal
+is to grant permission while keeping the key with Mara. In the order
+“Mara holds the key, Mara has permission, Mara may enter,” the intended
+change is $(0,1,1)$ under the rule that entry requires both. A passage
+that grants permission but transfers the key away yields $(-1,1,0)$.
+Its residual $(-1,0,-1)$ tells us which commitment broke and which
+consequence failed. Merely counting mentions of the key misses both.
+
+**The intertwiner test.** Let $T_g(X)=Xw$ include the projector and
+the selection policy. For deterministic generation the residual
+vanishes throughout the declared domain exactly when
+
+$$
+M\circ T_g=S_g\circ M.
+$$
+
+This is D4 with the reader as the representation map. For a fixed
+displacement $\Delta$, $S_g(m)=m+\Delta$ wherever the target is
+admissible. If two prefixes with identical readings require different
+targets under the same goal, no such $S_g$ exists on those readings
+alone (L1). Enrich the reader or specify the missing condition in the
+goal. For sampled text, report the fraction of draws within tolerance
+and the distribution of residual norms. Opposite failures can cancel
+in the mean vector. A stochastic target calls for D4's law comparison.
+
+**Selection and validation [P].** A calculated generator could apply
+D19's fuzzy solver in the following loop.
+
+1. Fix the intended change, horizon and invariants. For each protected
+   readout $A$, require $A(M(Xw))=A(M(X))$ within its tolerance.
+   Check intermediate states too when a commitment must hold throughout.
+2. Propose several extensions from the same prefix. Reject violations
+   of hard constraints. For a soft goal, one possible membership is
+   $\exp(-\lVert W r_g(X,w)\rVert^2)$, with $W$ fixing the relative
+   scales of the probes. Retain the signed residual alongside the score.
+3. Commit one extension, measure the resulting state and project again.
+   Record abstentions and failed proposals. For a multiword goal, judge
+   progress at its stated horizon. A first step may enable a later one.
+4. Audit the emitted text with reserved probes or an independent reader
+   whose expected answers were specified before selection. Compare
+   against the same proposal pool without semantic selection and with
+   exchanged goals. Record how often the pool contained a valid choice
+   and how often the selector found it.
+
+The score used to choose a candidate measures fit to that objective.
+Independent validation asks whether a reader can recover the intended
+distinction (D12). A useful negative control preserves the topic and
+exchanges the participants. To test a claimed interaction, compare
+$D_vM(Xu)$ with $D_vM(X)$ using all four readings. For example,
+granting permission should enable entry only when Mara has the key.
+Keep discrepancies that survive the proposed explanation as explicit
+remainders (D20–D21).
+
 ## 9. Discrepancy and evidence
 
 ### D20 · An error is indexed by what was compared
@@ -902,6 +981,7 @@ These questions are acceptance tests for an application of the ontology.
 | Can two words be exchanged throughout a computation? | Check future probes and closure, D9 and L5. |
 | Did the processor preserve a binding? | Require the right reversal with identical surface cues, I2. |
 | Did it express the binding? | Recover the distinction from the emitted continuation, D12. |
+| Did forward projection realize its goal? | Compare intended and measured changes at a fixed horizon, test invariants and reverse the goal under a reserved reader, D26. |
 | Did it execute the intended operation? | Compare the compiled and specified maps separately from task accuracy, D16. |
 | Did the writer select useful windows? | Move the gate among comparable windows while preserving write mass and the allocation rule, D22. |
 | Did it select useful positions? | Fix the windows and mass, then shuffle or flatten the weights within them, D23. |
@@ -1128,6 +1208,15 @@ late recovery (47–54 matches versus 62, with 63 for random timing).
 This leaves D10's question open. Does the word change what follows?
 
 ### What would complete the system [P]
+
+Whitman's Burst, Chiral and Arch currently score candidate words.
+They do not yet declare a target in a reader's probe space. D26
+suggests a first test using Arch. Give one prefix two possible goals,
+return toward the opening or sustain the newer theme. Choose passages
+where the themes are distinguishable. Freeze the candidate pool and
+ask a separate reader which goal each selected passage expresses.
+Exclude copied phrases in a second evaluation. A higher Arch score
+alone establishes only that the selector followed its own ranking.
 
 A good forecast can still lose the relation that motivated a line.
 The [samples](ex109/samples.md) include repeated phrases, and 50 of

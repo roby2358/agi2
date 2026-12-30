@@ -1,0 +1,5 @@
+# Sample passages to pipe into repl.py:
+#   /work/agi2/.venv/bin/python3 repl.py < example.txt
+Lily found a shiny red ball in the garden. She bounced the red ball near the garden fence. Suddenly a big brown dog jumped over the fence.
+Tom wanted to bake a chocolate cake for his mom. He mixed flour and sugar in a bowl. Then he noticed the oven was broken.
+The little bird built a warm nest in the tall tree. Every morning the bird sang from the tall tree. One rainy night the wind shook the branches.

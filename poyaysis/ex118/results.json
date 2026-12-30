@@ -1,0 +1,452 @@
+{
+  "littlestories": {
+    "corpus": "littlestories",
+    "train_docs": 1198,
+    "test_docs": 297,
+    "vocab": 2210,
+    "n_cases": 2430,
+    "results": {
+      "stalled_loop": {
+        "local_M1": {
+          "acc": 0.4551,
+          "mean_margin": -0.01347,
+          "snr": -0.1291
+        },
+        "burst_H": {
+          "acc": 0.4416,
+          "mean_margin": -0.01356,
+          "snr": -0.181
+        },
+        "chiral_J": {
+          "acc": 0.6613,
+          "mean_margin": 0.03243,
+          "snr": 0.4571
+        },
+        "arch_open": {
+          "acc": 0.3761,
+          "mean_margin": -0.10367,
+          "snr": -0.3699
+        },
+        "sota_combined": {
+          "acc": 0.5358,
+          "mean_margin": 0.01125,
+          "snr": 0.0613
+        },
+        "beat_chiral_J": {
+          "acc": 0.6967,
+          "mean_margin": 0.03722,
+          "snr": 0.5091
+        },
+        "phase_chiral_J": {
+          "acc": 0.7082,
+          "mean_margin": 0.04799,
+          "snr": 0.5505
+        },
+        "velocity_momentum": {
+          "acc": 0.5994,
+          "mean_margin": 0.05345,
+          "snr": 0.2058
+        },
+        "velocity_W_step": {
+          "acc": 0.5193,
+          "mean_margin": 0.00649,
+          "snr": 0.0366
+        },
+        "open_state_H": {
+          "acc": 0.5712,
+          "mean_margin": 0.02531,
+          "snr": 0.1624
+        },
+        "novelty_anti_loop": {
+          "acc": 0.9973,
+          "mean_margin": 0.39034,
+          "snr": 2.4204
+        },
+        "single_W": {
+          "acc": 0.5568,
+          "mean_margin": 0.01116,
+          "snr": 0.1056
+        },
+        "contextual_pair_W": {
+          "acc": 0.5494,
+          "mean_margin": 0.00933,
+          "snr": 0.0861
+        },
+        "coherence_combined": {
+          "acc": 0.8971,
+          "mean_margin": 0.27655,
+          "snr": 1.2386
+        }
+      },
+      "wrong_phase_jump": {
+        "local_M1": {
+          "acc": 0.5091,
+          "mean_margin": 0.00126,
+          "snr": 0.0121
+        },
+        "burst_H": {
+          "acc": 0.5095,
+          "mean_margin": 0.00106,
+          "snr": 0.0141
+        },
+        "chiral_J": {
+          "acc": 0.4621,
+          "mean_margin": -0.0033,
+          "snr": -0.0745
+        },
+        "arch_open": {
+          "acc": 0.5115,
+          "mean_margin": 0.00765,
+          "snr": 0.0336
+        },
+        "sota_combined": {
+          "acc": 0.4975,
+          "mean_margin": -0.00188,
+          "snr": -0.0097
+        },
+        "beat_chiral_J": {
+          "acc": 0.4173,
+          "mean_margin": -0.01366,
+          "snr": -0.2071
+        },
+        "phase_chiral_J": {
+          "acc": 0.3914,
+          "mean_margin": -0.02191,
+          "snr": -0.2935
+        },
+        "velocity_momentum": {
+          "acc": 0.5183,
+          "mean_margin": 0.01206,
+          "snr": 0.0492
+        },
+        "velocity_W_step": {
+          "acc": 0.5774,
+          "mean_margin": 0.03377,
+          "snr": 0.1845
+        },
+        "open_state_H": {
+          "acc": 0.4654,
+          "mean_margin": -0.00732,
+          "snr": -0.0509
+        },
+        "novelty_anti_loop": {
+          "acc": 0.4632,
+          "mean_margin": -0.01934,
+          "snr": -0.0962
+        },
+        "single_W": {
+          "acc": 0.551,
+          "mean_margin": 0.01277,
+          "snr": 0.1171
+        },
+        "contextual_pair_W": {
+          "acc": 0.5551,
+          "mean_margin": 0.01485,
+          "snr": 0.1322
+        },
+        "coherence_combined": {
+          "acc": 0.4959,
+          "mean_margin": -0.00475,
+          "snr": -0.0229
+        }
+      },
+      "reversed_order": {
+        "local_M1": {
+          "acc": 0.5636,
+          "mean_margin": 0.00047,
+          "snr": 0.1187
+        },
+        "burst_H": {
+          "acc": 0.5006,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "chiral_J": {
+          "acc": 0.5586,
+          "mean_margin": 0.01449,
+          "snr": 0.1095
+        },
+        "arch_open": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "sota_combined": {
+          "acc": 0.5578,
+          "mean_margin": 0.02221,
+          "snr": 0.11
+        },
+        "beat_chiral_J": {
+          "acc": 0.5681,
+          "mean_margin": 0.02018,
+          "snr": 0.157
+        },
+        "phase_chiral_J": {
+          "acc": 0.6019,
+          "mean_margin": 0.02896,
+          "snr": 0.2119
+        },
+        "velocity_momentum": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "velocity_W_step": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "open_state_H": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "novelty_anti_loop": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "single_W": {
+          "acc": 0.513,
+          "mean_margin": 0.00228,
+          "snr": 0.0355
+        },
+        "contextual_pair_W": {
+          "acc": 0.4961,
+          "mean_margin": -0.0002,
+          "snr": -0.0027
+        },
+        "coherence_combined": {
+          "acc": 0.5829,
+          "mean_margin": 0.03445,
+          "snr": 0.1761
+        }
+      }
+    }
+  },
+  "whitman": {
+    "corpus": "whitman",
+    "train_docs": 242,
+    "test_docs": 62,
+    "vocab": 3148,
+    "n_cases": 373,
+    "results": {
+      "stalled_loop": {
+        "local_M1": {
+          "acc": 0.5174,
+          "mean_margin": 0.00272,
+          "snr": 0.0362
+        },
+        "burst_H": {
+          "acc": 0.5013,
+          "mean_margin": -0.00301,
+          "snr": -0.0642
+        },
+        "chiral_J": {
+          "acc": 0.5416,
+          "mean_margin": 0.00059,
+          "snr": 0.0501
+        },
+        "arch_open": {
+          "acc": 0.4021,
+          "mean_margin": -0.1306,
+          "snr": -0.4145
+        },
+        "sota_combined": {
+          "acc": 0.4799,
+          "mean_margin": -0.01245,
+          "snr": -0.0949
+        },
+        "beat_chiral_J": {
+          "acc": 0.4906,
+          "mean_margin": 0.00123,
+          "snr": 0.0602
+        },
+        "phase_chiral_J": {
+          "acc": 0.5308,
+          "mean_margin": 0.00227,
+          "snr": 0.0988
+        },
+        "velocity_momentum": {
+          "acc": 0.63,
+          "mean_margin": 0.06792,
+          "snr": 0.3216
+        },
+        "velocity_W_step": {
+          "acc": 0.5469,
+          "mean_margin": 0.01917,
+          "snr": 0.1231
+        },
+        "open_state_H": {
+          "acc": 0.5925,
+          "mean_margin": 0.05184,
+          "snr": 0.3275
+        },
+        "novelty_anti_loop": {
+          "acc": 1.0,
+          "mean_margin": 0.58035,
+          "snr": 4.8233
+        },
+        "single_W": {
+          "acc": 0.5576,
+          "mean_margin": 0.01184,
+          "snr": 0.141
+        },
+        "contextual_pair_W": {
+          "acc": 0.5603,
+          "mean_margin": 0.00836,
+          "snr": 0.0975
+        },
+        "coherence_combined": {
+          "acc": 0.9732,
+          "mean_margin": 0.32605,
+          "snr": 1.8601
+        }
+      },
+      "wrong_phase_jump": {
+        "local_M1": {
+          "acc": 0.4692,
+          "mean_margin": -0.0004,
+          "snr": -0.0053
+        },
+        "burst_H": {
+          "acc": 0.4611,
+          "mean_margin": -0.00206,
+          "snr": -0.0443
+        },
+        "chiral_J": {
+          "acc": 0.5147,
+          "mean_margin": -0.0004,
+          "snr": -0.0331
+        },
+        "arch_open": {
+          "acc": 0.5201,
+          "mean_margin": -0.00024,
+          "snr": -0.0013
+        },
+        "sota_combined": {
+          "acc": 0.4665,
+          "mean_margin": -0.00308,
+          "snr": -0.0232
+        },
+        "beat_chiral_J": {
+          "acc": 0.4745,
+          "mean_margin": -0.0008,
+          "snr": -0.0367
+        },
+        "phase_chiral_J": {
+          "acc": 0.4611,
+          "mean_margin": -0.00102,
+          "snr": -0.0434
+        },
+        "velocity_momentum": {
+          "acc": 0.571,
+          "mean_margin": 0.03458,
+          "snr": 0.1667
+        },
+        "velocity_W_step": {
+          "acc": 0.5603,
+          "mean_margin": 0.03073,
+          "snr": 0.205
+        },
+        "open_state_H": {
+          "acc": 0.4638,
+          "mean_margin": -0.00676,
+          "snr": -0.0628
+        },
+        "novelty_anti_loop": {
+          "acc": 0.4933,
+          "mean_margin": 0.0015,
+          "snr": 0.0102
+        },
+        "single_W": {
+          "acc": 0.5228,
+          "mean_margin": 0.01087,
+          "snr": 0.1295
+        },
+        "contextual_pair_W": {
+          "acc": 0.5442,
+          "mean_margin": 0.0107,
+          "snr": 0.1253
+        },
+        "coherence_combined": {
+          "acc": 0.5335,
+          "mean_margin": 0.02347,
+          "snr": 0.1513
+        }
+      },
+      "reversed_order": {
+        "local_M1": {
+          "acc": 0.4987,
+          "mean_margin": -4e-05,
+          "snr": -0.0451
+        },
+        "burst_H": {
+          "acc": 0.5094,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "chiral_J": {
+          "acc": 0.4987,
+          "mean_margin": 0.00072,
+          "snr": 0.0179
+        },
+        "arch_open": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "sota_combined": {
+          "acc": 0.4987,
+          "mean_margin": 0.00104,
+          "snr": 0.0171
+        },
+        "beat_chiral_J": {
+          "acc": 0.5308,
+          "mean_margin": 0.00179,
+          "snr": 0.0506
+        },
+        "phase_chiral_J": {
+          "acc": 0.5442,
+          "mean_margin": 0.00446,
+          "snr": 0.1105
+        },
+        "velocity_momentum": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "velocity_W_step": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "open_state_H": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "novelty_anti_loop": {
+          "acc": 0.5,
+          "mean_margin": 0.0,
+          "snr": 0.0
+        },
+        "single_W": {
+          "acc": 0.5308,
+          "mean_margin": 0.00084,
+          "snr": 0.022
+        },
+        "contextual_pair_W": {
+          "acc": 0.4799,
+          "mean_margin": -0.00245,
+          "snr": -0.0502
+        },
+        "coherence_combined": {
+          "acc": 0.504,
+          "mean_margin": 0.00157,
+          "snr": 0.0213
+        }
+      }
+    }
+  }
+}
