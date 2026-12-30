@@ -1,0 +1,348 @@
+{
+  "base": {
+    "all_bits": 7.611,
+    "rep_bits": 5.0429,
+    "new_bits": 10.0833,
+    "top1": 0.1318,
+    "top32": 0.5739
+  },
+  "arms": {
+    "ffn_only": {
+      "mean": {
+        "all_bits": 7.5415,
+        "rep_bits": 5.0798,
+        "new_bits": 9.9113,
+        "top1": 0.1424,
+        "top32": 0.5721
+      },
+      "seeds": [
+        {
+          "all_bits": 7.5312,
+          "rep_bits": 5.0687,
+          "new_bits": 9.9019,
+          "top1": 0.1411,
+          "top32": 0.5714
+        },
+        {
+          "all_bits": 7.5441,
+          "rep_bits": 5.0851,
+          "new_bits": 9.9113,
+          "top1": 0.1437,
+          "top32": 0.5732
+        },
+        {
+          "all_bits": 7.5492,
+          "rep_bits": 5.0856,
+          "new_bits": 9.9208,
+          "top1": 0.1423,
+          "top32": 0.5718
+        }
+      ]
+    },
+    "heads_only": {
+      "mean": {
+        "all_bits": 7.5064,
+        "rep_bits": 4.9989,
+        "new_bits": 9.9203,
+        "top1": 0.1428,
+        "top32": 0.576
+      },
+      "seeds": [
+        {
+          "all_bits": 7.5295,
+          "rep_bits": 5.0217,
+          "new_bits": 9.9438,
+          "top1": 0.1408,
+          "top32": 0.5719
+        },
+        {
+          "all_bits": 7.4889,
+          "rep_bits": 4.9916,
+          "new_bits": 9.8929,
+          "top1": 0.1446,
+          "top32": 0.5785
+        },
+        {
+          "all_bits": 7.5007,
+          "rep_bits": 4.9833,
+          "new_bits": 9.9242,
+          "top1": 0.143,
+          "top32": 0.5777
+        }
+      ]
+    },
+    "combined": {
+      "mean": {
+        "all_bits": 7.4915,
+        "rep_bits": 4.986,
+        "new_bits": 9.9034,
+        "top1": 0.144,
+        "top32": 0.5768
+      },
+      "seeds": [
+        {
+          "all_bits": 7.5088,
+          "rep_bits": 4.9752,
+          "new_bits": 9.9477,
+          "top1": 0.1462,
+          "top32": 0.5768
+        },
+        {
+          "all_bits": 7.4853,
+          "rep_bits": 5.0235,
+          "new_bits": 9.8552,
+          "top1": 0.1429,
+          "top32": 0.5762
+        },
+        {
+          "all_bits": 7.4803,
+          "rep_bits": 4.9592,
+          "new_bits": 9.9073,
+          "top1": 0.1429,
+          "top32": 0.5773
+        }
+      ]
+    },
+    "pos_blind": {
+      "mean": {
+        "all_bits": 7.4931,
+        "rep_bits": 4.9968,
+        "new_bits": 9.8961,
+        "top1": 0.1427,
+        "top32": 0.5764
+      },
+      "seeds": [
+        {
+          "all_bits": 7.5005,
+          "rep_bits": 5.0022,
+          "new_bits": 9.9055,
+          "top1": 0.1432,
+          "top32": 0.574
+        },
+        {
+          "all_bits": 7.4892,
+          "rep_bits": 4.997,
+          "new_bits": 9.8884,
+          "top1": 0.143,
+          "top32": 0.5782
+        },
+        {
+          "all_bits": 7.4895,
+          "rep_bits": 4.9912,
+          "new_bits": 9.8945,
+          "top1": 0.142,
+          "top32": 0.5769
+        }
+      ]
+    }
+  },
+  "dissection": {
+    "full": {
+      "all_bits": 7.4803,
+      "rep_bits": 4.9592,
+      "new_bits": 9.9073,
+      "top1": 0.1429,
+      "top32": 0.5773
+    },
+    "ablations": {
+      "drop_head_0": {
+        "d_all": 0.0113,
+        "d_rep": 0.01,
+        "d_new": 0.0126
+      },
+      "drop_head_1": {
+        "d_all": 0.0261,
+        "d_rep": 0.0055,
+        "d_new": 0.0461
+      },
+      "drop_head_2": {
+        "d_all": 0.005,
+        "d_rep": 0.0007,
+        "d_new": 0.0091
+      },
+      "drop_ffn": {
+        "d_all": 0.0036,
+        "d_rep": -0.0033,
+        "d_new": 0.0102
+      }
+    },
+    "lag_profiles": {
+      "head_0": {
+        "learned_bias": [
+          0.136,
+          0.77,
+          0.598,
+          0.922,
+          0.559,
+          0.168,
+          -0.609,
+          -1.06
+        ],
+        "attn_mass": [
+          0.043,
+          0.051,
+          0.044,
+          0.108,
+          0.15,
+          0.203,
+          0.187,
+          0.214
+        ]
+      },
+      "head_1": {
+        "learned_bias": [
+          0.166,
+          0.655,
+          0.581,
+          0.537,
+          0.353,
+          0.051,
+          -0.413,
+          -0.846
+        ],
+        "attn_mass": [
+          0.054,
+          0.048,
+          0.041,
+          0.074,
+          0.12,
+          0.176,
+          0.221,
+          0.267
+        ]
+      },
+      "head_2": {
+        "learned_bias": [
+          0.214,
+          0.862,
+          0.558,
+          0.871,
+          0.552,
+          0.121,
+          -0.574,
+          -1.177
+        ],
+        "attn_mass": [
+          0.049,
+          0.059,
+          0.042,
+          0.104,
+          0.152,
+          0.199,
+          0.196,
+          0.199
+        ]
+      }
+    },
+    "top_ffn_units": [
+      {
+        "unit": 11,
+        "norm": 1.317,
+        "promotes": [
+          "hay",
+          "beating",
+          "sky",
+          "pavement",
+          "born",
+          "camp"
+        ],
+        "suppresses": [
+          "it",
+          "how",
+          "women",
+          "among"
+        ]
+      },
+      {
+        "unit": 22,
+        "norm": 1.124,
+        "promotes": [
+          "neck",
+          "hair",
+          "arms",
+          "legs",
+          "coarse",
+          "wife"
+        ],
+        "suppresses": [
+          "felt",
+          "our",
+          "prairies",
+          "thy"
+        ]
+      },
+      {
+        "unit": 8,
+        "norm": 1.111,
+        "promotes": [
+          "along",
+          "tide",
+          "plains",
+          "under",
+          "works",
+          "dwellers"
+        ],
+        "suppresses": [
+          "could",
+          "am",
+          "cannot",
+          "might"
+        ]
+      },
+      {
+        "unit": 10,
+        "norm": 1.106,
+        "promotes": [
+          "makes",
+          "knows",
+          "itself",
+          "ceaseless",
+          "liberty",
+          "has"
+        ],
+        "suppresses": [
+          "reaching",
+          "hours",
+          "sinking",
+          "windows"
+        ]
+      },
+      {
+        "unit": 18,
+        "norm": 1.042,
+        "promotes": [
+          "making",
+          "greek",
+          "remain",
+          "axe",
+          "works",
+          "whose"
+        ],
+        "suppresses": [
+          "felt",
+          "i",
+          "was",
+          "star"
+        ]
+      },
+      {
+        "unit": 28,
+        "norm": 1.01,
+        "promotes": [
+          "comes",
+          "individuals",
+          "place",
+          "fear",
+          "working",
+          "end"
+        ],
+        "suppresses": [
+          "ask",
+          "doubt",
+          "columbia",
+          "pent"
+        ]
+      }
+    ]
+  }
+}
