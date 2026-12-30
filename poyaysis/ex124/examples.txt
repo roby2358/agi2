@@ -1,0 +1,8 @@
+/seed 97
+/length 24
+/mode both
+i sing the body electric
+i remember the sea
+when lilacs last in the dooryard bloomed
+o captain my captain
+/exit

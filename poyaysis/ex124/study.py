@@ -23,9 +23,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-WHITMAN_DIR = Path("/work/whitman")
-CORPUS_PATH = Path("/work/agi2/samples/whitman.txt")
 ROOT = Path(__file__).resolve().parent
+AGI2_DIR = ROOT.parent.parent
+WHITMAN_DIR = AGI2_DIR.parent / "whitman"
+CORPUS_PATH = AGI2_DIR / "samples" / "whitman.txt"
 
 sys.path.insert(0, str(WHITMAN_DIR))
 import compiler as wcomp
