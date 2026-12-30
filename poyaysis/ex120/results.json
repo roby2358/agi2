@@ -1,0 +1,146 @@
+{
+  "provenance": {
+    "whitman_git_head": "22d1079abc28f86ced0b65e1a986b115acfc2d65",
+    "whitman_git_dirty": false,
+    "weights_embedded_digest": "5593ff76a9bdacd932fd8bab756514415dd916384f899f6c23b36b5c5393562c",
+    "weights_file_sha256": "c57f47bcdbc83fa892ed524659e415471f6ac5c9bbedfda952a43f9616e8d8dc",
+    "numpy_version": "2.1.2",
+    "seed": 97,
+    "constants": {
+      "WINDOW": 257,
+      "BETA": 20.0,
+      "S0": 32.0,
+      "GAMMA": 20.0,
+      "EPS": 1e-12,
+      "N_PREFIXES": 256,
+      "PREFIX_LEN": 128
+    }
+  },
+  "selective_suppression": {
+    "lam_0.0": {
+      "mean_p_target": 0.23470364776285477,
+      "mean_p_incomp": 0.035264397066104784,
+      "mean_p_unrelated": 0.0003649955541271383,
+      "follows": 256,
+      "mean_margin": 0.19943925069674995
+    },
+    "lam_1.0": {
+      "mean_p_target": 0.2346972613414397,
+      "mean_p_incomp": 0.035103402714527616,
+      "mean_p_unrelated": 0.00036599752949285956,
+      "follows": 256,
+      "mean_margin": 0.19959385862691206
+    },
+    "lam_2.0": {
+      "mean_p_target": 0.2346914058848983,
+      "mean_p_incomp": 0.03504139182969511,
+      "mean_p_unrelated": 0.0003665958152595689,
+      "follows": 256,
+      "mean_margin": 0.19965001405520322
+    },
+    "lam_4.0": {
+      "mean_p_target": 0.23468097704288682,
+      "mean_p_incomp": 0.035008649620262663,
+      "mean_p_unrelated": 0.0003668381889847243,
+      "follows": 256,
+      "mean_margin": 0.19967232742262414
+    }
+  },
+  "generation": {
+    "native_off": {
+      "distinct_2": 0.6145424836601308,
+      "distinct_4": 0.9341238471673255,
+      "repeated_4gram_frac": 0.06587615283267458,
+      "mean_longest_span": 6.083333333333333,
+      "max_longest_span": 9,
+      "mean_event_m": 0.0
+    },
+    "event_20": {
+      "distinct_2": 0.584640522875817,
+      "distinct_4": 0.8898221343873519,
+      "repeated_4gram_frac": 0.11017786561264821,
+      "mean_longest_span": 7.916666666666667,
+      "max_longest_span": 11,
+      "mean_event_m": 0.4826807058580955
+    },
+    "ev20_sat": {
+      "distinct_2": 0.6187908496732026,
+      "distinct_4": 0.9278656126482213,
+      "repeated_4gram_frac": 0.07213438735177866,
+      "mean_longest_span": 5.958333333333333,
+      "max_longest_span": 7,
+      "mean_event_m": 0.22406160271351827
+    },
+    "ev20_inc2": {
+      "distinct_2": 0.626797385620915,
+      "distinct_4": 0.8997035573122529,
+      "repeated_4gram_frac": 0.10029644268774703,
+      "mean_longest_span": 7.5,
+      "max_longest_span": 10,
+      "mean_event_m": 0.44026354131088224
+    },
+    "ev20_sat_inc2": {
+      "distinct_2": 0.6498366013071896,
+      "distinct_4": 0.9295125164690382,
+      "repeated_4gram_frac": 0.07048748353096179,
+      "mean_longest_span": 7.125,
+      "max_longest_span": 10,
+      "mean_event_m": 0.2065128638271876
+    },
+    "ev20_rec1": {
+      "distinct_2": 0.5949346405228758,
+      "distinct_4": 0.9003623188405797,
+      "repeated_4gram_frac": 0.09963768115942029,
+      "mean_longest_span": 6.708333333333333,
+      "max_longest_span": 9,
+      "mean_event_m": 0.47741921795221187
+    }
+  },
+  "heldout": {
+    "n_targets": 7627,
+    "variants": {
+      "native_off": {
+        "overall_bits": 7.627470489884371,
+        "delta_bits": 0.0,
+        "repeated_bits": 4.971802700691122,
+        "new_bits": 10.184046197391304,
+        "top32": 0.5736200340894192
+      },
+      "event_20": {
+        "overall_bits": 7.62399746702479,
+        "delta_bits": -0.003473022859580028,
+        "repeated_bits": 4.956930393378151,
+        "new_bits": 10.191547112550285,
+        "top32": 0.5736200340894192
+      },
+      "ev20_sat": {
+        "overall_bits": 7.6273397127372276,
+        "delta_bits": -0.0001307771471429722,
+        "repeated_bits": 4.968537720085794,
+        "new_bits": 10.186932675812114,
+        "top32": 0.5740133735413662
+      },
+      "ev20_inc2": {
+        "overall_bits": 7.631331636892141,
+        "delta_bits": 0.0038611470077706774,
+        "repeated_bits": 4.983321381743337,
+        "new_bits": 10.180535539236885,
+        "top32": 0.571915563130982
+      },
+      "ev20_sat_inc2": {
+        "overall_bits": 7.63460007264822,
+        "delta_bits": 0.007129582763848652,
+        "repeated_bits": 4.99477822768724,
+        "new_bits": 10.175921102498714,
+        "top32": 0.57217778943228
+      },
+      "ev20_rec1": {
+        "overall_bits": 7.631029500403049,
+        "delta_bits": 0.0035590105186778615,
+        "repeated_bits": 4.9892751302774885,
+        "new_bits": 10.174210946270193,
+        "top32": 0.5725711288842271
+      }
+    }
+  }
+}

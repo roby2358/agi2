@@ -1074,19 +1074,26 @@ of what the compiler has discovered.
    | Distinction | Use D23's gate and uniform allocation. Of 143,840 positions, 36,632 had support and 33,008 showed a shift. |
    | Association | Look back up to 64 positions and weight sources by their initial compatibility with the observed ending. |
 
-4. **Compile the forecasts.** The [language compiler](ex109/study.py)
-   shrinks positive PMI, centers rows and factors each matrix at rank
-   64. A joint projection gives each word 256 coordinates. Fit four
-   directional forecasts in that space using observed lag counts.
-   At generation, add the log prior once and sum the four bilinear
-   scores from lags $k=1,\ldots,4$ with weights $1/k$. The writer
-   and forecast indices have different meanings. Every forecast
-   inherits information from all four writers through the embedding.
+4. **Compile the forecasts and forward projection.** The
+   [language compiler](ex109/study.py) shrinks positive PMI, centers
+   rows and factors each matrix at rank 64. A joint projection gives
+   each word 256 coordinates. Fit four directional forecasts in that
+   space using observed lag counts. At generation, add the log prior
+   once, sum the four bilinear scores from lags $k=1,\ldots,4$ with
+   weights $1/k$, and add the forward-projection scores (exact-intertwiner
+   EMA heads Burst $H_{1..12}$ and Chiral $J_{16}$, gated Arch on
+   prefixes $\ge 16$ known words, and exact-ID content carryover $+0.50$
+   for prefix words with $\mathrm{IDF} \ge 0.70$). Every forecast inherits
+   information from all four writers through the embedding.
 5. **Retrieve from the prefix.** In the last 257 positions a soft
    pointer can claim 10% of the distribution. Two successor lookups
    keyed by recent words can claim 6% and 1%. Two dependent reads
-   can claim 1% each. Unused shares return to the forecast. These
-   routes let a particular earlier occurrence affect the answer.
+   can claim 1% each. An optional sixth route (`event`, default
+   `event_weight=0.0`, toggleable up to `0.80`) performs a two-pass
+   occurrence-preserving read in the 256-dim embedding space with a
+   fixed zero-value sink ($\beta=20, s_0=32$) and agreement-weighted
+   participation ($g = m \cdot \|r/m\|^2$), scaling Pointer by $(1-m)$
+   as a fallback. Unused shares return to the forecast.
 6. **Supply words outside the prefix window.** Preserve each visible
    word's probability. Redistribute the remaining mass among absent
    words using equal parts contextual forecast and smoothed immediate
@@ -1356,51 +1363,40 @@ to its contextual keys.
 
 ### Occurrence-preserving vector writes and residual bottlenecks [M]
 
-[Ex119](ex119/NOTES.md) executes the competing-cue test on Whitman
-(`5a5434a`, read-only) using unit-normalized 256-dimensional
-embeddings $E$, a two-token cosine occurrence address with a fixed
-zero-value sink ($\beta=20, s_0=32$), and an intermediate state
-$(r, m)$ decoded by a second query over unique known prefix words
-($\gamma=20$, with no direct access to the original cue $q$).
+Current state of two-pass event reads and in-model suppression in
+Whitman (full experimental logs in [ex119](ex119/NOTES.md),
+[ex119a](ex119/ex119a/NOTES.md), [ex119b](ex119/ex119b/NOTES.md),
+[ex119c](ex119/ex119c/NOTES.md), and [ex120](ex120/NOTES.md)):
 
-- **Paired-cue retrieval and causal state.** Across all five matched
-  conditions (standard, B/D swap, order reversal, long gap 16/96, and
-  both distant 48/96), the two-pass vector write repaired final
-  preference from `0–2/256` to **`256/256`** (`+0.09973` signed
-  margin at 0.10 allocation). Causal interventions confirmed that $r$
-  itself carries the binding: zeroing $r$ (holding $m$) neutralized
-  the route (`0/256`) and collapsed final preference to chance, while
-  swapping $r$ between paired runs flipped final preference
-  **`256/256`** in the donor's direction. Missing-cue controls
-  abstained cleanly (`0.20%` false activation on No-A; `1.56%` on
-  A-only distractors).
-- **Held-out poetry and coverage.** On the 38 held-out Whitman poems
-  (7,627 targets), two-word occurrence reads activated ($m>0.5$) on
-  `6.66%` of positions. On that active slice, vector-state decoding
-  outperformed direct successor scattering (`-0.0137` vs `+0.0078`
-  bits). Replacing Pointer outright regressed overall (`+0.1079` bits)
-  by discarding Pointer on the remaining `93.34%` of positions; with a
-  participation-weighted Pointer fallback $(1-m)P_{\mathrm{ptr}}+R_{\mathrm{ev}}$,
-  the two-pass read improved overall loss (`7.6251` vs `7.6275`,
-  `-0.0024` bits overall; `-0.0296` active).
-- **Unimodal vs. multi-modal bottleneck.** [Ex119a](ex119/ex119a/NOTES.md)
-  tested writing Pointer's multi-modal attention into the same 256-dim
-  residual vector alongside the event read. Unimodal event bindings
-  survived cleanly (`256/256` synthetic; `-0.0112` active bits), but
-  compressing Pointer's multi-word distribution into a single centroid
-  caused destructive interference on inactive positions (`+0.0258`
-  bits; `+0.0569` with a two-pass re-read), and pure logit-space
-  residual writes without probability-space mixing regressed by
-  `+0.1254` bits.
+- **Unimodal event bindings survive a 256-dim residual write.**
+  A two-token cosine occurrence read over unit-normalized 256-dim
+  embeddings with a fixed zero-value sink ($\beta=20, s_0=32$) writing
+  $(r, m)$ and decoded by a second query ($\gamma=20$, no $q$ bypass)
+  achieves `256/256` on competing-cue retrieval, passes causal
+  `Zero r` / `Swap r` interventions, and abstains cleanly on missing
+  cues. With agreement-weighted participation ($g = m \cdot \|r/m\|^2$,
+  $\alpha_{\max}=0.20$) and Pointer fallback $(1-m)P_{\mathrm{ptr}}$,
+  held-out Whitman loss is `7.6240` bits (vs. `7.6275` native) and
+  single-match top-1 is `98.83%`.
+- **Multi-modal copy must remain separate from single-vector state.**
+  Compressing Pointer's multi-word attention into the same 256-dim
+  centroid causes destructive interference, and pure logit-space
+  residual writes without probability-space mixing regress on both
+  paired-cue margins and held-out poems.
+- **Saturation erase controls free-generation loops.** Additive-only
+  event reads amplify repeated bigrams during free generation (`mean_m`
+  rising from `6.66%` to `48.27%`). Damping the event write when the
+  retrieved continuation $r/m$ already appeared within the last 32
+  tokens removes the repetition jump (`rep4` `0.0721`, max span `7`)
+  while remaining non-regressive on held-out poems (`7.6273`, Top-32
+  `57.40%`). Logit-space negative writes are selective but bounded by
+  `routes(x, 1)`'s fixed 6% probability-space floor.
 
-**Structural implication (D21, D25).** Whitman's compiled 256-dim
-space supports causally active, two-pass vector writes for *unimodal*
-event bindings, but a single vector cannot serve as a drop-in
-bottleneck for *multi-modal* prefix copy distributions. Multi-modal
-copy should remain separate from sharp event-state writes; the next
-bottlenecks are evidence-based participation gating (lifting the fixed
-0.10 cap when confident) and broader contextual coverage beyond exact
-two-word recurrence.
+**Structural implication (D21, D25).** Keep multi-modal copy (Pointer)
+separate from sharp 256-dim event-state writes, gate participation by
+support and agreement ($g = m \cdot \|r/m\|^2$) with saturation erase
+for free generation, and broaden contextual addressing beyond exact
+two-word recurrence (`6.66%` coverage on held-out poems).
 
 ### Coherent forward projection: state, support, and gated retrieval [M/P]
 

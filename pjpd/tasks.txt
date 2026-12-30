@@ -15,23 +15,6 @@ Settled design:
 Done when:
 - The occurrence-preserving read reliably reverses preference between `B` and `D` when the cue switches from `X A` to `Y A` (vs. 1/256 baseline), and held-out poem loss is measured with no regression.
 ----
-Priority:   75
-Status: ToDo
-ID: inmodel-supp-ppvt
-Created: 2026-12-30T09:08:13Z
-Updated: 2026-12-30T09:09:17Z
-
-Whitman · Add in-model suppression (negative/erase writes) to prune incompatible continuations.
-
-Goal: Give Whitman an in-model suppression mechanism so it can actively demote incompatible candidates during the forward pass rather than relying solely on additive boosts and the post-hoc `p[ids[-8:]] *= 0.5` sampling heuristic in `generate()`.
-
-Settled design:
-- Implement candidate negative/erase writes inside the forward pass (following item 4 of "What to try next" in poyaysis/INKY_MATH.md).
-- Test by removing and restoring the negative write on controlled probes to verify selective suppression rather than uniform flattening.
-
-Done when:
-- Removing and restoring the negative write measurably reduces support for incompatible answers while keeping unrelated answers stable, and held-out poem loss / repetition metrics are documented.
-----
 Priority:   60
 Status: ToDo
 ID: generators-7wvq
