@@ -190,6 +190,26 @@ agi2/semantic: InfoNCE objective — cross-entropy over cosine logits. The curre
 ----
 Priority:   90
 Status: Done
+ID: event-pass-eb49
+Created: 2026-12-30T09:08:13Z
+Updated: 2026-12-30T09:44:30Z
+
+Whitman · Shortest path to coherence: occurrence-preserving reads that write into a two-pass state.
+
+Goal: Stop adding parallel vocab-space heads and run the cheapest decisive experiment from poyaysis/INKY_MATH.md: make prefix reads address occurrences (contextualized/two-word keys or occurrence-preserving two-step reads) and write into an intermediate state that a second pass can read before decoding.
+
+Settled design:
+- Build a minimal two-pass prototype on top of ../whitman/model.py:
+  1. Pass 1 addresses occurrences (preserving `X A -> B` vs `Y A -> D` instead of collapsing to word-type `A`) and writes its read into a shared state vector.
+  2. Pass 2 inspects that state before decoding to vocabulary probabilities.
+- Test on the `X A B ... Y A D` paired-cue probe (with B/D swap, order reversal, gap variation, and missing cues) and on the 38 held-out Whitman poems.
+- Separate retrieval repair from decoding/output-allocation failure so we know immediately whether retaining the occurrence fixes the final answer or where the computation still loses it.
+
+Done when:
+- Prototype and reproducible probe results are recorded in an experiment NOTES.md showing (a) whether occurrence-preserving reads + two-pass state write flip final preference on competing cues, and (b) held-out poem loss vs. the current Whitman baseline.
+----
+Priority:   90
+Status: Done
 ID: gram-44-ms46
 Created: 2026-12-18T09:31:59Z
 Updated: 2026-12-18T09:32:29Z

@@ -1,51 +1,220 @@
-Priority:   80
+Priority:   85
+Status: ToDo
+ID: occ-address-iph6
+Created: 2026-12-30T09:08:13Z
+Updated: 2026-12-30T09:09:17Z
+
+Whitman · Address contextual occurrences instead of collapsing to word types.
+
+Goal: Fix the event-binding collapse documented in poyaysis/INKY_MATH.md, where Whitman's word-type successor tables pool `X A B` and `Y A D` into the same row for `A` and only flip preference with the cue 1/256 times.
+
+Settled design:
+- Replace or augment word-type lookup in ../whitman/model.py `routes()` with occurrence-preserving addressing (comparing two-word keys `X A` and occurrence-preserving two-step reads that collapse to word types only at the end).
+- Hold output allocation equal across arms; evaluate on the paired-cue probe with swapped B/D, reversed fragment order, varied gaps, and missing cues (item 1 of "What to try next" in poyaysis/INKY_MATH.md).
+
+Done when:
+- The occurrence-preserving read reliably reverses preference between `B` and `D` when the cue switches from `X A` to `Y A` (vs. 1/256 baseline), and held-out poem loss is measured with no regression.
+----
+Priority:   82
+Status: ToDo
+ID: resid-write-8vn3
+Created: 2026-12-30T09:08:13Z
+Updated: 2026-12-30T09:09:17Z
+
+Whitman · Write head outputs into a shared residual state before decoding.
+
+Goal: Replace Whitman's flat vocab-space voting (where lag heads, ForwardProjection, Pointer, and prefix routes all sum directly into R^V) with a shared residual vector state that heads write into before a final decode, enabling multi-pass composition.
+
+Settled design:
+- Introduce an intermediate residual state vector (in the 256-dim shared embedding space of ../whitman/model.py) initialized from the current context.
+- Project head reads into the residual state rather than voting directly into vocab probabilities, and decode to vocabulary logits/probabilities only after reads complete.
+- Compare direct vocab voting vs. vector write + subsequent query inspection at equal output allocation, following item 2 of "What to try next" in poyaysis/INKY_MATH.md.
+
+Done when:
+- A clean experiment compares direct vocab voting against residual-state writes on both held-out Whitman poem loss and the paired-cue probe (`X A B ... Y A D ... X A` vs `Y A`), with reproducible results recorded in experiment NOTES.md.
+----
+Priority:   78
+Status: ToDo
+ID: part-gate-rqiv
+Created: 2026-12-30T09:08:13Z
+Updated: 2026-12-30T09:09:17Z
+
+Whitman · Replace fixed head share caps with evidence-based participation gating.
+
+Goal: Replace Whitman's fixed routing share caps (`ROUTED = [0.10, 0.06, 0.01, 0.01, 0.01]` in ../whitman/model.py) and manual Arch gating with a computed participation gate and abstention sink so strong contextual matches can override the base forecast while weak or conflicting matches abstain.
+
+Settled design:
+- Compute a participation gate from match support and disagreement among matching contexts (analogous to Inkling's attention sink + sigmoid gate in poyaysis/INKY_MATH.md, item 3 of "What to try next").
+- Allow high-confidence unique matches to claim more than the 6% cap while returning low-support or ambiguous mass to the forecast.
+
+Done when:
+- An evaluation reports correct selections, false commitments, and abstentions on both synthetic probes (single-match and competing-cue) and held-out Whitman poems, improving over fixed `ROUTED` caps.
+----
+Priority:   75
+Status: ToDo
+ID: inmodel-supp-ppvt
+Created: 2026-12-30T09:08:13Z
+Updated: 2026-12-30T09:09:17Z
+
+Whitman · Add in-model suppression (negative/erase writes) to prune incompatible continuations.
+
+Goal: Give Whitman an in-model suppression mechanism so it can actively demote incompatible candidates during the forward pass rather than relying solely on additive boosts and the post-hoc `p[ids[-8:]] *= 0.5` sampling heuristic in `generate()`.
+
+Settled design:
+- Implement candidate negative/erase writes inside the forward pass (following item 4 of "What to try next" in poyaysis/INKY_MATH.md).
+- Test by removing and restoring the negative write on controlled probes to verify selective suppression rather than uniform flattening.
+
+Done when:
+- Removing and restoring the negative write measurably reduces support for incompatible answers while keeping unrelated answers stable, and held-out poem loss / repetition metrics are documented.
+----
+Priority:   60
 Status: ToDo
 ID: generators-7wvq
 Created: 2026-12-27T19:09:44Z
-Updated: 2026-12-27T19:09:44Z
+Updated: 2026-12-30T09:09:17Z
 
 Whitman · Test small generating sets and the proposed consequence and path criteria (R-13 through R-15, X-7 and X-8)
 Use ../whitman/ONTOLOGY.md and ../whitman/CRITERIA.md. Compare supplied and selected compositions on opaque streams under common storage and execution budgets. Test a removable primitive, a distinguishing continuation that splits a collapsed class, and locally compatible steps with no consistent full path. Report primitive count separately from head count. No subjects or grammar required.
 ----
-Priority:   75
-Status: ToDo
-ID: stream-check-9tcx
-Created: 2026-12-27T18:15:56Z
-Updated: 2026-12-27T18:15:56Z
-
-Whitman · Check opaque stream and compilation contracts R-1 to R-3 and R-8
-Use ../whitman/ONTOLOGY.md and ../whitman/CRITERIA.md. Verify opaque ID admission, stream separation, incremental counts, direct versus compiled values, and prefix causality. Track X-6. Add rule-owned test directories and two-way instrument coverage checks to the normal suite when implementing. Keep discovery assumptions visible.
-----
-Priority:   70
+Priority:   58
 Status: ToDo
 ID: trace-check-v23i
 Created: 2026-12-27T18:15:56Z
-Updated: 2026-12-27T18:15:56Z
+Updated: 2026-12-30T09:09:17Z
 
 Whitman · Check context retrieval and selective removal R-4 to R-7 and R-10
 Use the anonymous contrast in ../whitman/CRITERIA.md. Separate explicit task assistance from discovery. Test reordered occurrences, scoped exclusion, reset, preserved information and collapse. Measure X-1, X-2 and X-5. No parser, subjects or word boundaries required.
 ----
-Priority:   70
-Status: ToDo
-ID: compile-test-48zr
-Created: 2026-12-27T19:14:13Z
-Updated: 2026-12-27T19:14:13Z
-
-Whitman · Verify compilation and emission stages R-16 through R-21 in ../whitman/CRITERIA.md. Check split isolation and codec compatibility, local and topical statistics, batch versus incremental Gram products under each weighting, residual writes and feed-forward signs, projection targets, and vocabulary/copy conservation. Keep supplied adapter assumptions separate from anonymous stream processing.
-----
-Priority:   65
+Priority:   56
 Status: ToDo
 ID: contrast-tvwb
 Created: 2026-12-27T18:15:56Z
-Updated: 2026-12-27T18:15:56Z
+Updated: 2026-12-30T09:09:17Z
 
 Whitman · Check generation and counterfactual contracts R-9, R-11 and R-12
 Use ../whitman/CRITERIA.md to check legality, replay, side-effect-free inspection and paired reporting. Include manual U-1 through U-4 inspection. Measure X-3 on common-prefix continuations and reserve X-4 for a separate human reading study of verse, without treating any semantic labels as required input.
 ----
-Priority:   51
+Priority:   54
+Status: ToDo
+ID: stream-check-9tcx
+Created: 2026-12-27T18:15:56Z
+Updated: 2026-12-30T09:09:17Z
+
+Whitman · Check opaque stream and compilation contracts R-1 to R-3 and R-8
+Use ../whitman/ONTOLOGY.md and ../whitman/CRITERIA.md. Verify opaque ID admission, stream separation, incremental counts, direct versus compiled values, and prefix causality. Track X-6. Add rule-owned test directories and two-way instrument coverage checks to the normal suite when implementing. Keep discovery assumptions visible.
+----
+Priority:   52
+Status: ToDo
+ID: compile-test-48zr
+Created: 2026-12-27T19:14:13Z
+Updated: 2026-12-30T09:09:17Z
+
+Whitman · Verify compilation and emission stages R-16 through R-21 in ../whitman/CRITERIA.md. Check split isolation and codec compatibility, local and topical statistics, batch versus incremental Gram products under each weighting, residual writes and feed-forward signs, projection targets, and vocabulary/copy conservation. Keep supplied adapter assumptions separate from anonymous stream processing.
+----
+Priority:   45
+Status: ToDo
+ID: occ-chaining-zn8e
+Created: 2026-12-30T09:41:44Z
+Updated: 2026-12-30T09:41:44Z
+
+Whitman · Explore explicit occurrence chaining (X -> A -> B) and iterative multi-pass reuse.
+
+Goal: Test whether successive reads can construct contextual addresses themselves (following an occurrence two steps without collapsing to word types in between) and whether reusing one set of transformations across additional passes preserves event bindings.
+
+Settled design:
+- Build on the two-pass prototype in poyaysis/ex119/ once event-pass-eb49 completes.
+- Implement explicit X -> A -> B occurrence traversal and repeated passes using shared weights; measure binding survival and B/D preference after each pass.
+
+Done when:
+- An experiment compares two-token keys against explicit occurrence chaining and multi-pass reuse on paired-cue and multi-hop probes, with results in NOTES.md.
+----
+Priority:   42
+Status: ToDo
+ID: geom-calib-mb6m
+Created: 2026-12-30T09:41:44Z
+Updated: 2026-12-30T09:41:44Z
+
+Whitman · Representation geometry, sink/temperature calibration, and harder contextual probes.
+
+Goal: Characterize failure modes of cosine occurrence addressing under embedding anisotropy, adversarial nearest-neighbor distractors, longer prefix windows, contradictory exact matches, and repetitive self-reinforcement.
+
+Settled design:
+- Sweep addressing/decoding temperatures (beta, gamma) and sink threshold (s_0) across prefix lengths > 128.
+- Add harder synthetic probes: deliberately selected nearest-neighbor distractors, multiple exact occurrences with contradictory successors, longer contextual keys, and repetitive passages.
+
+Done when:
+- Calibration curves and failure-mode diagnostics are documented in an experiment NOTES.md with recommended defaults.
+----
+Priority:   40
 Status: ToDo
 ID: freeze-emb-t3kq
 Created: 2026-09-05T18:45:00Z
-Updated: 2026-12-18T08:16:25Z
+Updated: 2026-12-30T09:09:17Z
 
 agi2/semantic: frozen-codebook third arm — test the spec's ORIGINAL thesis for the first time. The 2026-09-05 CE-vs-InfoNCE control established that embeddings were never actually frozen (AdamW receives model.parameters() in full and gradients flow into the embedding matrix through the InfoNCE logits), so both arms trained learned embeddings and the frozen-random-codebook design has never been run. Add a freeze_embeddings TOML flag (default false): when true, set token_embeddings.embedding.weight.requires_grad_(False) and exclude it from the optimizer param group. Run as a third arm vs the existing two: lilwill_rwkv config, objective = "infonce", ~30-50 epochs with val early stop (~50 min). Compare best val perplexity vs learned-embedding InfoNCE (165.0 @ epoch 32) and CE (155.8 @ epoch 30). Outcome updates SPEC_SIMILARITY_TRAINING.md either way: frozen within noise of learned = thesis holds (transformer does all the geometric work); frozen clearly worse = learned embeddings were quietly load-bearing.
+----
+Priority:   40
+Status: ToDo
+ID: alt-decode-79iq
+Created: 2026-12-30T09:41:44Z
+Updated: 2026-12-30T09:41:44Z
+
+Whitman · Alternative Pass 2 decoding, allocation-only controls, and normalized swap interventions.
+
+Goal: Test decoding and causal-control refinements parked from poyaysis/ex119/: full-vocabulary embedding decoding, position-sensitive prefix rereading, allocation-only controls that isolate event budget from lag-1 direct removal, and participation-normalized vector swaps.
+
+Settled design:
+- Compare unique-prefix-word decoding against full-vocabulary E decoding and position-sensitive rereading on the paired-cue suite and 38 held-out poems.
+- Add an allocation-only control (varying event share without removing lag-1 direct) and participation-normalized r swaps controlling for unequal m.
+
+Done when:
+- Comparative metrics for each decoding and control arm are recorded in NOTES.md.
+----
+Priority:   38
+Status: ToDo
+ID: ptr-compete-a5d2
+Created: 2026-12-30T09:41:44Z
+Updated: 2026-12-30T09:41:44Z
+
+Whitman · Learned competition between single-token Pointer and contextual event reads.
+
+Goal: Replace the fixed fallback blend `(1 - m) * P_pointer + R_event` with learned or evidence-calibrated competition between single-token Pointer and contextual event reads, distinguishing conflicting retrieved successors from weak support.
+
+Settled design:
+- Model allocation between Pointer and event reads as a function of both participation `m` and successor agreement `||r / m||`.
+- Evaluate on the 38 held-out Whitman poems (active vs. inactive strata) and competing-cue probes.
+
+Done when:
+- Learned/calibrated competition outperforms both fixed replacement and simple `(1 - m)` fallback on held-out poem bits without degrading paired-cue accuracy.
+----
+Priority:   35
+Status: ToDo
+ID: inky-probes-3q4u
+Created: 2026-12-30T09:41:44Z
+Updated: 2026-12-30T09:41:44Z
+
+Inky · Run matching paired-cue occurrence probes on Inkling heads 05 and 13.
+
+Goal: Directly compare Inkling-2-Mini-Base's induction heads (Layer 0 heads 05 and 13) against Whitman on the exact same competing-cue design (Standard, B/D swap, Order reversal, Gap variation, No-A, and A-only distractors).
+
+Settled design:
+- Adapt the 256-prefix paired-cue suite from poyaysis/ex119/ to Inkling's vocabulary and run activation probes on Layer 0 heads 05 and 13, recording attention mass, retrieval accuracy, and downstream B/D preference.
+
+Done when:
+- Cross-model comparison table between Inkling and Whitman on the paired-cue suite is recorded in NOTES.md.
+----
+Priority:   30
+Status: ToDo
+ID: whitman-mig-map7
+Created: 2026-12-30T09:41:44Z
+Updated: 2026-12-30T09:41:44Z
+
+Whitman · Migrate proven occurrence-preserving / two-pass state mechanisms into /work/whitman.
+
+Goal: Integrate the validated occurrence-addressing and state-writing architecture from poyaysis/ex119/ (and any follow-up representation/gating fixes) into /work/whitman/model.py once held-out predictive value and coherence gains are established.
+
+Settled design:
+- Port the winning mechanism into /work/whitman/model.py, update /work/whitman/test/ with the new invariants, and verify against /work/whitman/evaluate.py (38 held-out poems) and the CRITERIA.md contracts.
+
+Done when:
+- /work/whitman tests pass, held-out poem loss is verified against baseline, and paired-cue coherence is confirmed in the production runtime.
