@@ -310,6 +310,23 @@ See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control r
 ----
 Priority:   85
 Status: Done
+ID: occ-address-iph6
+Created: 2026-12-30T09:08:13Z
+Updated: 2026-12-30T10:19:12Z
+
+Whitman · Address contextual occurrences instead of collapsing to word types.
+
+Goal: Fix the event-binding collapse documented in poyaysis/INKY_MATH.md, where Whitman's word-type successor tables pool `X A B` and `Y A D` into the same row for `A` and only flip preference with the cue 1/256 times.
+
+Settled design:
+- Replace or augment word-type lookup in ../whitman/model.py `routes()` with occurrence-preserving addressing (comparing two-word keys `X A` and occurrence-preserving two-step reads that collapse to word types only at the end).
+- Hold output allocation equal across arms; evaluate on the paired-cue probe with swapped B/D, reversed fragment order, varied gaps, and missing cues (item 1 of "What to try next" in poyaysis/INKY_MATH.md).
+
+Done when:
+- The occurrence-preserving read reliably reverses preference between `B` and `D` when the cue switches from `X A` to `Y A` (vs. 1/256 baseline), and held-out poem loss is measured with no regression.
+----
+Priority:   85
+Status: Done
 ID: gram-45-826i
 Created: 2026-12-18T09:32:33Z
 Updated: 2026-12-18T09:33:18Z

@@ -1,0 +1,155 @@
+{
+  "provenance": {
+    "whitman_git_head": "22d1079abc28f86ced0b65e1a986b115acfc2d65",
+    "whitman_git_dirty": false,
+    "weights_embedded_digest": "5593ff76a9bdacd932fd8bab756514415dd916384f899f6c23b36b5c5393562c",
+    "weights_file_sha256": "c57f47bcdbc83fa892ed524659e415471f6ac5c9bbedfda952a43f9616e8d8dc",
+    "numpy_version": "2.1.2",
+    "seed": 97,
+    "constants": {
+      "WINDOW": 257,
+      "BETA": 20.0,
+      "S0": 32.0,
+      "GAMMA": 20.0,
+      "EPS": 1e-12,
+      "N_PREFIXES": 256,
+      "PREFIX_LEN": 128
+    }
+  },
+  "synthetic": {
+    "standard": {
+      "two_tok": {
+        "follows": 256,
+        "opposes": 0,
+        "ties": 0,
+        "mean_margin": 0.19943925069674995,
+        "b_wins_x": 256,
+        "b_wins_y": 0,
+        "binary_follows": 256,
+        "binary_opposes": 0,
+        "mean_m": 0.9996646501472732
+      },
+      "content_anchor": {
+        "follows": 248,
+        "opposes": 0,
+        "ties": 0,
+        "mean_margin": 0.19319569980061113,
+        "b_wins_x": 255,
+        "b_wins_y": 7,
+        "binary_follows": 248,
+        "binary_opposes": 0,
+        "mean_m": 0.9684338330026129
+      },
+      "conv4": {
+        "follows": 256,
+        "opposes": 0,
+        "ties": 0,
+        "mean_margin": 0.19440827288325868,
+        "b_wins_x": 256,
+        "b_wins_y": 0,
+        "binary_follows": 256,
+        "binary_opposes": 0,
+        "mean_m": 0.9792988036111822
+      },
+      "two_step": {
+        "follows": 256,
+        "opposes": 0,
+        "ties": 0,
+        "mean_margin": 0.19943915277823038,
+        "b_wins_x": 256,
+        "b_wins_y": 0,
+        "binary_follows": 256,
+        "binary_opposes": 0,
+        "mean_m": 0.9996646578116928
+      }
+    },
+    "a_only_distractors": {
+      "two_tok": {
+        "mean_m": 0.01579280468715839,
+        "false_activation_rate": 0.015625
+      },
+      "content_anchor": {
+        "mean_m": 0.01773461954323868,
+        "false_activation_rate": 0.017578125
+      },
+      "conv4": {
+        "mean_m": 0.11993918018940654,
+        "false_activation_rate": 0.06640625
+      },
+      "two_step": {
+        "mean_m": 0.016721021981526227,
+        "false_activation_rate": 0.015625
+      }
+    }
+  },
+  "heldout": {
+    "n_targets": 7627,
+    "variants": {
+      "native_off": {
+        "overall_bits": 7.627470489884371,
+        "delta_bits": 0.0,
+        "repeated_bits": 4.971802700691122,
+        "new_bits": 10.184046197391304,
+        "top32": 0.5736200340894192
+      },
+      "two_tok": {
+        "overall_bits": 7.62399746702479,
+        "delta_bits": -0.003473022859580028,
+        "repeated_bits": 4.956930393378151,
+        "new_bits": 10.191547112550285,
+        "top32": 0.5736200340894192,
+        "mean_m": 0.06832865132648741,
+        "activation_rate": 0.06660548052969713,
+        "active_delta_bits": -0.04626591192390252
+      },
+      "content_anchor": {
+        "overall_bits": 7.6256538093804025,
+        "delta_bits": -0.0018166805039682408,
+        "repeated_bits": 4.96353461139757,
+        "new_bits": 10.188440201468351,
+        "top32": 0.5730955814868232,
+        "mean_m": 0.03741276638474222,
+        "activation_rate": 0.03618722957912679,
+        "active_delta_bits": -0.04313054139261506
+      },
+      "conv4": {
+        "overall_bits": 7.647122048800322,
+        "delta_bits": 0.019651558915951297,
+        "repeated_bits": 4.991900513634597,
+        "new_bits": 10.203268153549418,
+        "top32": 0.57217778943228,
+        "mean_m": 0.20182358485954957,
+        "activation_rate": 0.18382063720991215,
+        "active_delta_bits": 0.07878549224245518
+      },
+      "two_step": {
+        "overall_bits": 7.625220813223266,
+        "delta_bits": -0.002249676661104122,
+        "repeated_bits": 4.958360771535769,
+        "new_bits": 10.192571151862722,
+        "top32": 0.5734889209387701,
+        "mean_m": 0.07564702290536553,
+        "activation_rate": 0.07368559066474367,
+        "active_delta_bits": -0.025816516836958035
+      }
+    }
+  },
+  "generation_best": {
+    "two_tok_no_sat": {
+      "distinct_2": 0.584640522875817,
+      "distinct_4": 0.8898221343873519,
+      "repeated_4gram_frac": 0.11017786561264821,
+      "mean_longest_span": 7.916666666666667,
+      "max_longest_span": 11,
+      "mean_event_m": 0.4826807058580955
+    },
+    "two_tok_with_sat": {
+      "distinct_2": 0.6187908496732026,
+      "distinct_4": 0.9278656126482213,
+      "repeated_4gram_frac": 0.07213438735177866,
+      "mean_longest_span": 5.958333333333333,
+      "max_longest_span": 7,
+      "mean_event_m": 0.22406160271351827
+    }
+  }
+}
