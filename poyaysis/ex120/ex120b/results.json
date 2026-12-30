@@ -1,0 +1,95 @@
+{
+  "provenance": {
+    "whitman_git_head": "22d1079abc28f86ced0b65e1a986b115acfc2d65",
+    "whitman_git_dirty": false,
+    "weights_embedded_digest": "5593ff76a9bdacd932fd8bab756514415dd916384f899f6c23b36b5c5393562c",
+    "weights_file_sha256": "c57f47bcdbc83fa892ed524659e415471f6ac5c9bbedfda952a43f9616e8d8dc",
+    "numpy_version": "2.1.2",
+    "seed": 97,
+    "constants": {
+      "WINDOW": 257,
+      "BETA": 20.0,
+      "S0": 32.0,
+      "GAMMA": 20.0,
+      "EPS": 1e-12,
+      "N_PREFIXES": 256,
+      "PREFIX_LEN": 128
+    }
+  },
+  "paired": {
+    "g2_a20": {
+      "follows": 256,
+      "opposes": 0,
+      "ties": 0,
+      "mean_margin": 0.19943925069674995,
+      "b_wins_x": 256,
+      "b_wins_y": 0,
+      "binary_follows": 256,
+      "binary_opposes": 0
+    },
+    "count2": {
+      "follows": 256,
+      "opposes": 0,
+      "ties": 0,
+      "mean_margin": 0.19943925069674995,
+      "b_wins_x": 256,
+      "b_wins_y": 0,
+      "binary_follows": 256,
+      "binary_opposes": 0
+    },
+    "count_decay": {
+      "follows": 256,
+      "opposes": 0,
+      "ties": 0,
+      "mean_margin": 0.19943925069674995,
+      "b_wins_x": 256,
+      "b_wins_y": 0,
+      "binary_follows": 256,
+      "binary_opposes": 0
+    }
+  },
+  "heldout": {
+    "native_off": {
+      "overall_bits": 7.627470489884371,
+      "delta_bits": 0.0
+    },
+    "g2_a20": {
+      "overall_bits": 7.62399746702479,
+      "delta_bits": -0.003473022859580028
+    },
+    "count2": {
+      "overall_bits": 7.625573695359447,
+      "delta_bits": -0.0018967945249246335
+    },
+    "count_decay": {
+      "overall_bits": 7.624489957802859,
+      "delta_bits": -0.0029805320815119245
+    }
+  },
+  "generation": {
+    "g2_a20": {
+      "distinct_2": 0.584640522875817,
+      "distinct_4": 0.8898221343873519,
+      "repeated_4gram_frac": 0.11017786561264821,
+      "mean_longest_span": 7.916666666666667,
+      "max_longest_span": 11,
+      "mean_event_m": 0.4826807058580955
+    },
+    "count2": {
+      "distinct_2": 0.6076797385620915,
+      "distinct_4": 0.9199604743083004,
+      "repeated_4gram_frac": 0.0800395256916996,
+      "mean_longest_span": 6.625,
+      "max_longest_span": 8,
+      "mean_event_m": 0.30200023815930627
+    },
+    "count_decay": {
+      "distinct_2": 0.5928104575163399,
+      "distinct_4": 0.902832674571805,
+      "repeated_4gram_frac": 0.09716732542819499,
+      "mean_longest_span": 7.291666666666667,
+      "max_longest_span": 11,
+      "mean_event_m": 0.3620027279396294
+    }
+  }
+}
