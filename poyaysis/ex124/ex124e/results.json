@@ -1,0 +1,31 @@
+{
+  "base": {
+    "all_bits": 4.7825,
+    "lex_bits": 5.2857,
+    "rep_bits": 3.4942,
+    "new_bits": 6.3645,
+    "sent_end_f1": 0.464,
+    "top1": 0.3172
+  },
+  "arms": {
+    "L1_big": {
+      "params": 721969,
+      "all_bits": 4.1346,
+      "lex_bits": 4.5108,
+      "rep_bits": 3.1272,
+      "new_bits": 5.3718,
+      "sent_end_f1": 0.583,
+      "top1": 0.388
+    },
+    "L1_big_plus_L2_big": {
+      "params": 1443938,
+      "all_bits": 4.1213,
+      "lex_bits": 4.4938,
+      "rep_bits": 3.1198,
+      "new_bits": 5.3512,
+      "sent_end_f1": 0.5904,
+      "top1": 0.3892
+    }
+  },
+  "winner": "L1_big_plus_L2_big"
+}
