@@ -1047,6 +1047,81 @@ $r_t = \mathrm{onehot}(y_t) - P_{\mathrm{base}}(\cdot \mid H_t)$ on the
 construction corpus and compiles the next layer directly against $r_t$,
 capturing both positive and negative evidence up front ([ex124](ex124/NOTES.md)).
 
+### Contextual depth vs. parallel boosting [M, P]
+
+Stacking independent residual layers that each read only the static
+input representation $h^{(0)}$ yields parallel 1-hop logit boosters
+whose gains saturate rapidly ([ex124f](ex124/ex124f/NOTES.md)).
+**Genuine contextual depth** feeds Layer 1's contextualized residual
+state $h^{(1)}$ into Layer 2 ($h^{(0)} \to L_1 \to h^{(1)} \to L_2$),
+allowing later heads to address and transform composed situation states
+rather than raw token embeddings.
+
+In [ex125](ex125/NOTES.md) (256-token RoPE, frozen compiled SVD
+embeddings, 2,047 BPE + `<unk>`):
+
+1. **Depth beats matched-parameter parallel boosting:** At identical
+   1.32M parameters and 10K stories, `true_2L_256_10K` beat
+   `parallel_256_10K` on every metric (`te1` `3.2228` vs. `3.2889`
+   bits/tok; `te2` `0.8406` vs. `0.8581` BPC; Top-1 `50.06%` vs.
+   `48.75%`; counterfactual `CF D = +1.126` vs. `+0.909`,
+   `both-reverse = 8%` vs. `4%`).
+2. **Compiled Layer 0 supplies counterfactual event sensitivity at small
+   data scales:** Removing compiled Layer 0 at 10K stories
+   (`true_2L_256_10K_noL0`) lowered BPC (`0.7770` vs. `0.8142`) yet
+   collapsed counterfactual coherence (`CF D = -0.057`, `both = 0%`).
+3. **Scaling contextual depth unlocks narrative coherence:** Scaling to
+   4 layers (`d = 384`, 7.94M params, 95K stories, frozen compiled SVD
+   embeddings) reached `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1,
+   and `CF D = +4.038` (`20% both-reverse`), showing strong grammatical
+   and emotional continuity while still exhibiting open-loop local slips
+   and occasional entity-binding swaps.
+
+### Programmable representation spaces and latent skills [D, P]
+
+Unlike video diffusion models, which inherit an external spatiotemporal
+coordinate grid $(t, y, x)$, language models must construct an internal
+semantic coordinate system where **semantic locality and token locality
+are different geometries**. A representation space is **programmable**
+to the extent that its internal state supports:
+
+- **Addressability:** locating the state of a specific entity, relation,
+  or event.
+- **Locality:** modifying one distinction without disturbing unrelated
+  bindings (e.g., typed orthogonal subspaces
+  $\mathcal{H} = \mathcal{H}_{\mathrm{syntax}} \oplus \mathcal{H}_{\mathrm{entity}} \oplus \mathcal{H}_{\mathrm{event}} \oplus \mathcal{H}_{\mathrm{scene}} \oplus \mathcal{H}_{\mathrm{free}}$
+  supporting $h' = h + P_{\mathrm{event}}\delta$).
+- **Persistence:** surviving subsequent layers and intervening tokens.
+- **Compositionality:** combining independent edits predictably.
+- **Observability:** allowing an independent reader to verify the change.
+- **Transferability:** generalizing the same intervention to unseen
+  entities and situations.
+
+Distinguish four properties of an operation: **Expressibility** (it
+exists in the representation), **Addressability** (its operands can be
+located), **Controllability** (it can be executed selectively), and
+**Autonomy** (the processor decides when and why to execute it without
+external supervision). External latent programming can establish the
+first three while supplying the fourth externally; our research program
+seeks all four.
+
+**Weight-space, latent-space, and compilation:** Weight-space editing
+changes the persistent machine ($W' = W + UV^\top$); latent-space
+programming changes an executing computation ($\delta(h)$); compilation
+discovers which recurring runtime interventions ($\delta(h) = U(V^\top h)$)
+deserve to become part of the persistent machine. This yields a
+four-stage experimental ladder ([ex126](ex126/NOTES.md)):
+
+$$
+\text{Representable}
+\;\longrightarrow\;
+\text{Mechanistically identifiable}
+\;\longrightarrow\;
+\text{Programmable}
+\;\longrightarrow\;
+\text{Compilable}.
+$$
+
 ## 9. Discrepancy and evidence
 
 ### D20 · An error is indexed by what was compared
