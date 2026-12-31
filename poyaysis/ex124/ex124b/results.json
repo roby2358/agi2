@@ -1,0 +1,125 @@
+{
+  "base": {
+    "all_bits": 4.7825,
+    "lex_bits": 5.2857,
+    "rep_bits": 3.4942,
+    "new_bits": 6.3645,
+    "sent_end_f1": 0.464,
+    "top1": 0.3172
+  },
+  "arms": {
+    "parallel_3_unrest": {
+      "mean": {
+        "all_bits": 4.5004,
+        "lex_bits": 4.9062,
+        "rep_bits": 3.4215,
+        "new_bits": 5.8252,
+        "sent_end_f1": 0.521,
+        "top1": 0.346
+      },
+      "seeds": [
+        {
+          "all_bits": 4.5016,
+          "lex_bits": 4.9049,
+          "rep_bits": 3.4091,
+          "new_bits": 5.8433,
+          "sent_end_f1": 0.5242,
+          "top1": 0.3457
+        },
+        {
+          "all_bits": 4.4991,
+          "lex_bits": 4.9076,
+          "rep_bits": 3.434,
+          "new_bits": 5.807,
+          "sent_end_f1": 0.5177,
+          "top1": 0.3463
+        }
+      ]
+    },
+    "parallel_2loc_1unrest": {
+      "mean": {
+        "all_bits": 4.4123,
+        "lex_bits": 4.8112,
+        "rep_bits": 3.3719,
+        "new_bits": 5.69,
+        "sent_end_f1": 0.5541,
+        "top1": 0.36
+      },
+      "seeds": [
+        {
+          "all_bits": 4.3971,
+          "lex_bits": 4.7971,
+          "rep_bits": 3.3515,
+          "new_bits": 5.6812,
+          "sent_end_f1": 0.5531,
+          "top1": 0.3596
+        },
+        {
+          "all_bits": 4.4274,
+          "lex_bits": 4.8253,
+          "rep_bits": 3.3922,
+          "new_bits": 5.6988,
+          "sent_end_f1": 0.5551,
+          "top1": 0.3604
+        }
+      ]
+    },
+    "parallel_3_local": {
+      "mean": {
+        "all_bits": 4.4748,
+        "lex_bits": 4.8808,
+        "rep_bits": 3.4641,
+        "new_bits": 5.7158,
+        "sent_end_f1": 0.553,
+        "top1": 0.3573
+      },
+      "seeds": [
+        {
+          "all_bits": 4.4673,
+          "lex_bits": 4.8727,
+          "rep_bits": 3.4514,
+          "new_bits": 5.7149,
+          "sent_end_f1": 0.5578,
+          "top1": 0.3579
+        },
+        {
+          "all_bits": 4.4822,
+          "lex_bits": 4.8889,
+          "rep_bits": 3.4768,
+          "new_bits": 5.7168,
+          "sent_end_f1": 0.5482,
+          "top1": 0.3567
+        }
+      ]
+    },
+    "stacked_2L": {
+      "mean": {
+        "all_bits": 4.6088,
+        "lex_bits": 5.0227,
+        "rep_bits": 3.5292,
+        "new_bits": 5.9345,
+        "sent_end_f1": 0.5254,
+        "top1": 0.3406
+      },
+      "seeds": [
+        {
+          "all_bits": 4.6051,
+          "lex_bits": 5.011,
+          "rep_bits": 3.5367,
+          "new_bits": 5.9172,
+          "sent_end_f1": 0.5295,
+          "top1": 0.3415
+        },
+        {
+          "all_bits": 4.6125,
+          "lex_bits": 5.0343,
+          "rep_bits": 3.5217,
+          "new_bits": 5.9519,
+          "sent_end_f1": 0.5213,
+          "top1": 0.3396
+        }
+      ]
+    }
+  },
+  "best_arch": "parallel_2loc_1unrest"
+}
