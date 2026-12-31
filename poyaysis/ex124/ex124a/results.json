@@ -1,0 +1,348 @@
+{
+  "base": {
+    "all_bits": 5.2662,
+    "rep_bits": 4.072,
+    "new_bits": 6.4231,
+    "top1": 0.2734,
+    "top32": 0.799
+  },
+  "arms": {
+    "ffn_only": {
+      "mean": {
+        "all_bits": 5.1472,
+        "rep_bits": 4.0929,
+        "new_bits": 6.1685,
+        "top1": 0.2815,
+        "top32": 0.8032
+      },
+      "seeds": [
+        {
+          "all_bits": 5.1451,
+          "rep_bits": 4.0927,
+          "new_bits": 6.1646,
+          "top1": 0.2815,
+          "top32": 0.8014
+        },
+        {
+          "all_bits": 5.1482,
+          "rep_bits": 4.0913,
+          "new_bits": 6.172,
+          "top1": 0.2813,
+          "top32": 0.8043
+        },
+        {
+          "all_bits": 5.1482,
+          "rep_bits": 4.0946,
+          "new_bits": 6.1689,
+          "top1": 0.2817,
+          "top32": 0.8038
+        }
+      ]
+    },
+    "heads_only": {
+      "mean": {
+        "all_bits": 5.0437,
+        "rep_bits": 3.9976,
+        "new_bits": 6.0572,
+        "top1": 0.2953,
+        "top32": 0.8083
+      },
+      "seeds": [
+        {
+          "all_bits": 5.0429,
+          "rep_bits": 3.9893,
+          "new_bits": 6.0636,
+          "top1": 0.2967,
+          "top32": 0.8091
+        },
+        {
+          "all_bits": 5.0494,
+          "rep_bits": 4.0021,
+          "new_bits": 6.064,
+          "top1": 0.2944,
+          "top32": 0.8071
+        },
+        {
+          "all_bits": 5.0389,
+          "rep_bits": 4.0015,
+          "new_bits": 6.044,
+          "top1": 0.2949,
+          "top32": 0.8086
+        }
+      ]
+    },
+    "combined": {
+      "mean": {
+        "all_bits": 5.0374,
+        "rep_bits": 3.9982,
+        "new_bits": 6.0441,
+        "top1": 0.2927,
+        "top32": 0.8094
+      },
+      "seeds": [
+        {
+          "all_bits": 5.0346,
+          "rep_bits": 3.9894,
+          "new_bits": 6.0471,
+          "top1": 0.2953,
+          "top32": 0.8084
+        },
+        {
+          "all_bits": 5.0459,
+          "rep_bits": 4.0109,
+          "new_bits": 6.0486,
+          "top1": 0.2936,
+          "top32": 0.8082
+        },
+        {
+          "all_bits": 5.0317,
+          "rep_bits": 3.9943,
+          "new_bits": 6.0366,
+          "top1": 0.2891,
+          "top32": 0.8117
+        }
+      ]
+    },
+    "pos_blind": {
+      "mean": {
+        "all_bits": 5.0542,
+        "rep_bits": 4.0023,
+        "new_bits": 6.0732,
+        "top1": 0.2931,
+        "top32": 0.8085
+      },
+      "seeds": [
+        {
+          "all_bits": 5.0508,
+          "rep_bits": 3.9958,
+          "new_bits": 6.0728,
+          "top1": 0.2924,
+          "top32": 0.8071
+        },
+        {
+          "all_bits": 5.0622,
+          "rep_bits": 4.0055,
+          "new_bits": 6.0859,
+          "top1": 0.2928,
+          "top32": 0.808
+        },
+        {
+          "all_bits": 5.0495,
+          "rep_bits": 4.0055,
+          "new_bits": 6.0609,
+          "top1": 0.2942,
+          "top32": 0.8104
+        }
+      ]
+    }
+  },
+  "dissection": {
+    "full": {
+      "all_bits": 5.0317,
+      "rep_bits": 3.9943,
+      "new_bits": 6.0366,
+      "top1": 0.2891,
+      "top32": 0.8117
+    },
+    "ablations": {
+      "drop_head_0": {
+        "d_all": 0.0531,
+        "d_rep": 0.0276,
+        "d_new": 0.0778
+      },
+      "drop_head_1": {
+        "d_all": 0.0352,
+        "d_rep": 0.0029,
+        "d_new": 0.0666
+      },
+      "drop_head_2": {
+        "d_all": 0.0302,
+        "d_rep": -0.0254,
+        "d_new": 0.0841
+      },
+      "drop_ffn": {
+        "d_all": 0.0015,
+        "d_rep": -0.0046,
+        "d_new": 0.0076
+      }
+    },
+    "lag_profiles": {
+      "head_0": {
+        "learned_bias": [
+          0.012,
+          0.217,
+          0.39,
+          0.491,
+          0.245,
+          -0.056,
+          -0.229,
+          -0.514
+        ],
+        "attn_mass": [
+          0.046,
+          0.046,
+          0.041,
+          0.088,
+          0.123,
+          0.165,
+          0.231,
+          0.261
+        ]
+      },
+      "head_1": {
+        "learned_bias": [
+          -0.19,
+          0.607,
+          0.353,
+          -0.021,
+          0.371,
+          -0.023,
+          -0.12,
+          -0.521
+        ],
+        "attn_mass": [
+          0.037,
+          0.062,
+          0.039,
+          0.052,
+          0.134,
+          0.164,
+          0.254,
+          0.258
+        ]
+      },
+      "head_2": {
+        "learned_bias": [
+          -0.205,
+          0.622,
+          0.412,
+          0.303,
+          0.259,
+          0.138,
+          -0.317,
+          -0.635
+        ],
+        "attn_mass": [
+          0.035,
+          0.065,
+          0.042,
+          0.075,
+          0.125,
+          0.2,
+          0.221,
+          0.237
+        ]
+      }
+    },
+    "top_ffn_units": [
+      {
+        "unit": 4,
+        "norm": 0.919,
+        "promotes": [
+          "problem",
+          "own",
+          "avocado",
+          "secret",
+          "respect",
+          "advice"
+        ],
+        "suppresses": [
+          "smiled",
+          "inside",
+          "over",
+          "agreed"
+        ]
+      },
+      {
+        "unit": 23,
+        "norm": 0.899,
+        "promotes": [
+          "sammy",
+          "act",
+          "finding",
+          "selfish",
+          "sneeze",
+          "giving"
+        ],
+        "suppresses": [
+          "lily",
+          "she",
+          "her",
+          "girl"
+        ]
+      },
+      {
+        "unit": 6,
+        "norm": 0.87,
+        "promotes": [
+          "cheered",
+          "waiting",
+          "waited",
+          "cartoon",
+          "famous",
+          "perfect"
+        ],
+        "suppresses": [
+          "paint",
+          "new",
+          "she",
+          "some"
+        ]
+      },
+      {
+        "unit": 13,
+        "norm": 0.862,
+        "promotes": [
+          "hand",
+          "feet",
+          "they",
+          "planned",
+          "attached",
+          "sharp"
+        ],
+        "suppresses": [
+          "fridge",
+          "purse",
+          "vendor",
+          "pole"
+        ]
+      },
+      {
+        "unit": 12,
+        "norm": 0.855,
+        "promotes": [
+          "many",
+          "cows",
+          "giggle",
+          "dependable",
+          "interesting",
+          "collar"
+        ],
+        "suppresses": [
+          "spilled",
+          "basket",
+          "took",
+          "sues"
+        ]
+      },
+      {
+        "unit": 2,
+        "norm": 0.855,
+        "promotes": [
+          "yourself",
+          "interesting",
+          "rot",
+          "helpful",
+          "tag",
+          "surprises"
+        ],
+        "suppresses": [
+          "yard",
+          "swing",
+          "log",
+          "mirror"
+        ]
+      }
+    ]
+  }
+}

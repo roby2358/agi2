@@ -1035,6 +1035,18 @@ with a distinct role and failure mode:
    banks ($\mathrm{softmax}(\beta K s_t)^\top V$, `ex123m`) that a
    single global linear map cannot represent without blurring.
 
+### Stage-wise residual compilation [P]
+
+Gradient descent is an iterative, after-the-fact estimator of statistical
+moments and residual correlations. Compiling additional layers directly
+from raw corpus statistics can double-count associations already
+explained by earlier layers (causing new-word gains to steal mass from
+repeated targets). **Stage-wise residual compilation** instead measures
+the frozen base model's prediction error
+$r_t = \mathrm{onehot}(y_t) - P_{\mathrm{base}}(\cdot \mid H_t)$ on the
+construction corpus and compiles the next layer directly against $r_t$,
+capturing both positive and negative evidence up front ([ex124](ex124/NOTES.md)).
+
 ## 9. Discrepancy and evidence
 
 ### D20 · An error is indexed by what was compared

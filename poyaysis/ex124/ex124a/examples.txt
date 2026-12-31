@@ -1,0 +1,8 @@
+/seed 97
+/length 24
+/mode both
+once upon a time there was a little girl named lily
+lily lost her boat by the river
+ben found his kite in the tall grass
+the big dog wanted to play with the red ball
+/exit
