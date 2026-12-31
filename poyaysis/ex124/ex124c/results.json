@@ -1,0 +1,97 @@
+{
+  "base": {
+    "all_bits": 4.9639,
+    "bpc": 1.3409,
+    "rep_bits": 3.692,
+    "new_bits": 6.3581,
+    "top1": 0.2802,
+    "top32": 0.8296
+  },
+  "arms": {
+    "parallel_3_unrest": {
+      "mean": {
+        "all_bits": 4.5027,
+        "bpc": 1.2163,
+        "rep_bits": 3.5069,
+        "new_bits": 5.5941,
+        "top1": 0.3577,
+        "top32": 0.8434
+      },
+      "seeds": [
+        {
+          "all_bits": 4.5174,
+          "bpc": 1.2203,
+          "rep_bits": 3.5355,
+          "new_bits": 5.5937,
+          "top1": 0.3577,
+          "top32": 0.8428
+        },
+        {
+          "all_bits": 4.488,
+          "bpc": 1.2124,
+          "rep_bits": 3.4783,
+          "new_bits": 5.5946,
+          "top1": 0.3576,
+          "top32": 0.8439
+        }
+      ]
+    },
+    "parallel_2loc_1unrest": {
+      "mean": {
+        "all_bits": 4.4515,
+        "bpc": 1.2025,
+        "rep_bits": 3.4455,
+        "new_bits": 5.5539,
+        "top1": 0.3634,
+        "top32": 0.8456
+      },
+      "seeds": [
+        {
+          "all_bits": 4.4625,
+          "bpc": 1.2055,
+          "rep_bits": 3.4697,
+          "new_bits": 5.5506,
+          "top1": 0.3625,
+          "top32": 0.8446
+        },
+        {
+          "all_bits": 4.4404,
+          "bpc": 1.1995,
+          "rep_bits": 3.4213,
+          "new_bits": 5.5572,
+          "top1": 0.3644,
+          "top32": 0.8466
+        }
+      ]
+    },
+    "parallel_3_local": {
+      "mean": {
+        "all_bits": 4.4923,
+        "bpc": 1.2136,
+        "rep_bits": 3.4908,
+        "new_bits": 5.5899,
+        "top1": 0.363,
+        "top32": 0.8434
+      },
+      "seeds": [
+        {
+          "all_bits": 4.485,
+          "bpc": 1.2116,
+          "rep_bits": 3.4869,
+          "new_bits": 5.5788,
+          "top1": 0.3648,
+          "top32": 0.8434
+        },
+        {
+          "all_bits": 4.4996,
+          "bpc": 1.2155,
+          "rep_bits": 3.4946,
+          "new_bits": 5.6011,
+          "top1": 0.3613,
+          "top32": 0.8434
+        }
+      ]
+    }
+  },
+  "best_arch": "parallel_2loc_1unrest"
+}

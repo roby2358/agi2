@@ -1,0 +1,7 @@
+/seed 97
+/length 32
+/mode both
+Lily had a red ball. Jake had a blue ball.
+Once upon a time, there was a little girl named Lily.
+Lily lost her boat by the river.
+/exit
