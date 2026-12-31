@@ -1,0 +1,278 @@
+{
+  "poem": {
+    "chars": 13098,
+    "utf8_bytes": 13150,
+    "gzip_bytes": 5491,
+    "lines": 272,
+    "bpe_tokens": 4124,
+    "raw_bpe_uint16_bytes": 8250,
+    "sha256": "b8b3e62ab0d214a1f4200d1ac6c304e5f07f66fcd530fa4e3406b9f98ad0a358",
+    "k_star": 10,
+    "median_min_k": 2,
+    "p95_min_k": 4
+  },
+  "tokenizer_bytes": 122461,
+  "compiled": {
+    "path": "/work/agi2/poyaysis/ex127/compiled.npz",
+    "file_bytes": 26539,
+    "params": 480403,
+    "k_star": 10,
+    "code_bits": 11,
+    "key_dim": 110,
+    "num_records": 4125,
+    "beta": 7.0,
+    "beta_min": 4.1623
+  },
+  "learned_selected": {
+    "name": "2L_d32",
+    "d": 32,
+    "n_layers": 2,
+    "n_heads": 4,
+    "ffn": 64,
+    "ctx": 128,
+    "params": 82080,
+    "exact": true,
+    "exact_step": 2750,
+    "final_matched": 4125,
+    "total_tokens": 4125,
+    "elapsed_s": 56.71,
+    "curve": [
+      {
+        "step": 250,
+        "loss": 2.99755,
+        "matched": 0
+      },
+      {
+        "step": 500,
+        "loss": 0.68392,
+        "matched": 1
+      },
+      {
+        "step": 750,
+        "loss": 0.32178,
+        "matched": 154
+      },
+      {
+        "step": 1000,
+        "loss": 0.21461,
+        "matched": 1029
+      },
+      {
+        "step": 1250,
+        "loss": 0.15951,
+        "matched": 154
+      },
+      {
+        "step": 1500,
+        "loss": 0.13466,
+        "matched": 2850
+      },
+      {
+        "step": 1750,
+        "loss": 0.10177,
+        "matched": 3619
+      },
+      {
+        "step": 2000,
+        "loss": 0.08977,
+        "matched": 4122
+      },
+      {
+        "step": 2250,
+        "loss": 0.07548,
+        "matched": 4124
+      },
+      {
+        "step": 2500,
+        "loss": 0.06944,
+        "matched": 3124
+      },
+      {
+        "step": 2750,
+        "loss": 0.07617,
+        "matched": 4125
+      },
+      {
+        "step": 3000,
+        "loss": 0.07075,
+        "matched": 4125
+      }
+    ],
+    "file_bytes": 156468
+  },
+  "learned_sweep": [
+    {
+      "name": "2L_d32",
+      "d": 32,
+      "n_layers": 2,
+      "n_heads": 4,
+      "ffn": 64,
+      "ctx": 128,
+      "params": 82080,
+      "exact": true,
+      "exact_step": 2750,
+      "final_matched": 4125,
+      "total_tokens": 4125,
+      "elapsed_s": 56.71,
+      "curve": [
+        {
+          "step": 250,
+          "loss": 2.99755,
+          "matched": 0
+        },
+        {
+          "step": 500,
+          "loss": 0.68392,
+          "matched": 1
+        },
+        {
+          "step": 750,
+          "loss": 0.32178,
+          "matched": 154
+        },
+        {
+          "step": 1000,
+          "loss": 0.21461,
+          "matched": 1029
+        },
+        {
+          "step": 1250,
+          "loss": 0.15951,
+          "matched": 154
+        },
+        {
+          "step": 1500,
+          "loss": 0.13466,
+          "matched": 2850
+        },
+        {
+          "step": 1750,
+          "loss": 0.10177,
+          "matched": 3619
+        },
+        {
+          "step": 2000,
+          "loss": 0.08977,
+          "matched": 4122
+        },
+        {
+          "step": 2250,
+          "loss": 0.07548,
+          "matched": 4124
+        },
+        {
+          "step": 2500,
+          "loss": 0.06944,
+          "matched": 3124
+        },
+        {
+          "step": 2750,
+          "loss": 0.07617,
+          "matched": 4125
+        },
+        {
+          "step": 3000,
+          "loss": 0.07075,
+          "matched": 4125
+        }
+      ]
+    },
+    {
+      "name": "2L_d48",
+      "d": 48,
+      "n_layers": 2,
+      "n_heads": 4,
+      "ffn": 96,
+      "ctx": 128,
+      "params": 135408,
+      "exact": false,
+      "exact_step": 1750,
+      "final_matched": 1405,
+      "total_tokens": 4125,
+      "elapsed_s": 28.18,
+      "curve": [
+        {
+          "step": 250,
+          "loss": 1.0737,
+          "matched": 1
+        },
+        {
+          "step": 500,
+          "loss": 0.17096,
+          "matched": 165
+        },
+        {
+          "step": 750,
+          "loss": 0.0756,
+          "matched": 1070
+        },
+        {
+          "step": 1000,
+          "loss": 0.05956,
+          "matched": 219
+        },
+        {
+          "step": 1250,
+          "loss": 0.03188,
+          "matched": 634
+        },
+        {
+          "step": 1500,
+          "loss": 0.02188,
+          "matched": 4123
+        },
+        {
+          "step": 1750,
+          "loss": 0.01292,
+          "matched": 4125
+        },
+        {
+          "step": 2000,
+          "loss": 0.01274,
+          "matched": 1405
+        }
+      ]
+    },
+    {
+      "name": "2L_d64",
+      "d": 64,
+      "n_layers": 2,
+      "n_heads": 4,
+      "ffn": 128,
+      "ctx": 128,
+      "params": 196928,
+      "exact": true,
+      "exact_step": 1000,
+      "final_matched": 4125,
+      "total_tokens": 4125,
+      "elapsed_s": 27.48,
+      "curve": [
+        {
+          "step": 250,
+          "loss": 0.56605,
+          "matched": 260
+        },
+        {
+          "step": 500,
+          "loss": 0.06254,
+          "matched": 555
+        },
+        {
+          "step": 750,
+          "loss": 0.02887,
+          "matched": 1724
+        },
+        {
+          "step": 1000,
+          "loss": 0.01497,
+          "matched": 4125
+        },
+        {
+          "step": 1250,
+          "loss": 0.00711,
+          "matched": 4125
+        }
+      ]
+    }
+  ]
+}

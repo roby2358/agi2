@@ -1122,6 +1122,41 @@ $$
 \text{Compilable}.
 $$
 
+### Iterative depth, structured storage, and passage-to-machine compilation [M, P]
+
+Controlled single-poem and random-sequence experiments in
+[ex127](ex127/NOTES.md) (byte-exact Leaves of Grass BPE, 4,124 tokens /
+13,150 UTF-8 bytes) separate three computational resources—stored
+information, iterative depth, and construction procedure:
+
+1. **Computation depth is independent of parameter count:** At `ctx=16`,
+   a single 37.3K-parameter block (`1L_d32`) failed exact recitation,
+   whereas applying the *exact same* block twice (`tied2L_d32`,
+   identical 37.3K parameters) achieved 100% byte-exact recitation—an
+   empirical witness that iterative latent computation can substitute
+   for stored parameters.
+2. **Parameter count, information content, and serialized size are
+   distinct:** A zero-training 2-layer suffix-key attention transformer
+   (`compiled.npz`, $K^*=10$, 480K nominal params, **25.9 KB**) beat the
+   smallest byte-exact learned `int8` transformer (`learned.npz`,
+   `2L_d24_c16`, 31.1K active params, **40.4 KB**) on disk because
+   structured $\pm 1$ binary codes have far lower entropy.
+3. **Learned embeddings store transition geometry, not only lookup IDs:**
+   Replacing the 21.8K learned embedding table with fixed 11-bit $\pm 1$
+   identity codes failed exactness even when the transformer blocks were
+   enlarged to 38.2K parameters (more total parameters than the exact
+   31.1K learned model).
+4. **Universal machinery + instance-specific generated fast weights:**
+   A 77.9K-parameter `AssociativeCompiler` trained solely on freshly
+   generated random 32-token sequences emits child fast weights
+   $(K_P, V_P)$ in one forward pass, achieving `99.31%` token accuracy
+   (`99.0%` exact full sequence) on unseen random sequences, `99.0%`
+   exact reproduction of a mutated token with `98.45%` preservation of
+   unchanged tokens, and `74.38%` token accuracy (`40.0%` exact)
+   zero-shot on unseen *Leaves of Grass* excerpts. This provides a
+   concrete witness for compiling an incoming passage directly into a
+   temporary executable machine.
+
 ## 9. Discrepancy and evidence
 
 ### D20 · An error is indexed by what was compared
