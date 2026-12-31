@@ -1,0 +1,371 @@
+{
+  "base": {
+    "te1": {
+      "all_bits": 4.9477,
+      "bpc": 1.25,
+      "rep_bits": 3.6646,
+      "new_bits": 6.2712,
+      "top1": 0.2794,
+      "top32": 0.8322,
+      "tokens": 10084
+    },
+    "te2": {
+      "all_bits": 5.0084,
+      "bpc": 1.2799,
+      "rep_bits": 3.692,
+      "new_bits": 6.3159,
+      "top1": 0.2745,
+      "top32": 0.8303,
+      "tokens": 19822
+    },
+    "cf": {
+      "mean_D": 1.4344,
+      "pref_acc": 0.5,
+      "both_reverse": 0.0,
+      "by_dist": {
+        "0": {
+          "mean_D": 1.3352,
+          "pref_acc": 0.5,
+          "both_reverse": 0.0
+        },
+        "16": {
+          "mean_D": 1.3903,
+          "pref_acc": 0.5,
+          "both_reverse": 0.0
+        },
+        "32": {
+          "mean_D": 1.4349,
+          "pref_acc": 0.5,
+          "both_reverse": 0.0
+        },
+        "64": {
+          "mean_D": 1.5009,
+          "pref_acc": 0.5,
+          "both_reverse": 0.0
+        },
+        "128": {
+          "mean_D": 1.5107,
+          "pref_acc": 0.5,
+          "both_reverse": 0.0
+        }
+      }
+    }
+  },
+  "arms": {
+    "parallel_256_10K": {
+      "params": 1315047,
+      "use_base": true,
+      "cfg": {
+        "d_model": 192,
+        "n_heads": 6,
+        "ffn_dim": 768,
+        "n_layers": 2,
+        "mode": "parallel",
+        "zero_init_out": true
+      },
+      "best_dev": 3.4992,
+      "te1": {
+        "all_bits": 3.2889,
+        "bpc": 0.8309,
+        "rep_bits": 2.3988,
+        "new_bits": 4.2068,
+        "top1": 0.4875,
+        "top32": 0.912,
+        "tokens": 10084
+      },
+      "te2": {
+        "all_bits": 3.3578,
+        "bpc": 0.8581,
+        "rep_bits": 2.4514,
+        "new_bits": 4.2581,
+        "top1": 0.4808,
+        "top32": 0.9084,
+        "tokens": 19822
+      },
+      "cf": {
+        "mean_D": 0.909,
+        "pref_acc": 0.48,
+        "both_reverse": 0.04,
+        "by_dist": {
+          "0": {
+            "mean_D": 0.4669,
+            "pref_acc": 0.4,
+            "both_reverse": 0.0
+          },
+          "16": {
+            "mean_D": 1.1082,
+            "pref_acc": 0.4,
+            "both_reverse": 0.0
+          },
+          "32": {
+            "mean_D": 0.9845,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "64": {
+            "mean_D": 0.858,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "128": {
+            "mean_D": 1.1274,
+            "pref_acc": 0.6,
+            "both_reverse": 0.2
+          }
+        }
+      }
+    },
+    "true_2L_256_10K": {
+      "params": 1315047,
+      "use_base": true,
+      "cfg": {
+        "d_model": 192,
+        "n_heads": 6,
+        "ffn_dim": 768,
+        "n_layers": 2,
+        "mode": "sequential",
+        "zero_init_out": true
+      },
+      "best_dev": 3.4313,
+      "te1": {
+        "all_bits": 3.2228,
+        "bpc": 0.8142,
+        "rep_bits": 2.3249,
+        "new_bits": 4.1489,
+        "top1": 0.5006,
+        "top32": 0.917,
+        "tokens": 10084
+      },
+      "te2": {
+        "all_bits": 3.2895,
+        "bpc": 0.8406,
+        "rep_bits": 2.3627,
+        "new_bits": 4.2099,
+        "top1": 0.4924,
+        "top32": 0.9117,
+        "tokens": 19822
+      },
+      "cf": {
+        "mean_D": 1.1262,
+        "pref_acc": 0.54,
+        "both_reverse": 0.08,
+        "by_dist": {
+          "0": {
+            "mean_D": 1.1042,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "16": {
+            "mean_D": 1.0196,
+            "pref_acc": 0.6,
+            "both_reverse": 0.2
+          },
+          "32": {
+            "mean_D": 1.1724,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "64": {
+            "mean_D": 1.2424,
+            "pref_acc": 0.6,
+            "both_reverse": 0.2
+          },
+          "128": {
+            "mean_D": 1.0924,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          }
+        }
+      }
+    },
+    "true_2L_256_10K_noL0": {
+      "params": 1315047,
+      "use_base": false,
+      "cfg": {
+        "d_model": 192,
+        "n_heads": 6,
+        "ffn_dim": 768,
+        "n_layers": 2,
+        "mode": "sequential",
+        "zero_init_out": false
+      },
+      "best_dev": 3.3087,
+      "te1": {
+        "all_bits": 3.0754,
+        "bpc": 0.777,
+        "rep_bits": 2.3901,
+        "new_bits": 3.7822,
+        "top1": 0.5147,
+        "top32": 0.9172,
+        "tokens": 10084
+      },
+      "te2": {
+        "all_bits": 3.1789,
+        "bpc": 0.8124,
+        "rep_bits": 2.5064,
+        "new_bits": 3.8468,
+        "top1": 0.508,
+        "top32": 0.9125,
+        "tokens": 19822
+      },
+      "cf": {
+        "mean_D": -0.0566,
+        "pref_acc": 0.5,
+        "both_reverse": 0.0,
+        "by_dist": {
+          "0": {
+            "mean_D": -0.3653,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "16": {
+            "mean_D": 0.0113,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "32": {
+            "mean_D": 0.1345,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "64": {
+            "mean_D": -0.072,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "128": {
+            "mean_D": 0.0084,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          }
+        }
+      }
+    },
+    "true_3L_256_10K": {
+      "params": 1758759,
+      "use_base": true,
+      "cfg": {
+        "d_model": 192,
+        "n_heads": 6,
+        "ffn_dim": 768,
+        "n_layers": 3,
+        "mode": "sequential",
+        "zero_init_out": true
+      },
+      "best_dev": 3.3546,
+      "te1": {
+        "all_bits": 3.1306,
+        "bpc": 0.7909,
+        "rep_bits": 2.2458,
+        "new_bits": 4.0432,
+        "top1": 0.5108,
+        "top32": 0.9212,
+        "tokens": 10084
+      },
+      "te2": {
+        "all_bits": 3.2054,
+        "bpc": 0.8191,
+        "rep_bits": 2.2835,
+        "new_bits": 4.1211,
+        "top1": 0.504,
+        "top32": 0.9134,
+        "tokens": 19822
+      },
+      "cf": {
+        "mean_D": 1.0647,
+        "pref_acc": 0.44,
+        "both_reverse": 0.0,
+        "by_dist": {
+          "0": {
+            "mean_D": 0.6577,
+            "pref_acc": 0.4,
+            "both_reverse": 0.0
+          },
+          "16": {
+            "mean_D": 1.0985,
+            "pref_acc": 0.4,
+            "both_reverse": 0.0
+          },
+          "32": {
+            "mean_D": 1.1058,
+            "pref_acc": 0.4,
+            "both_reverse": 0.0
+          },
+          "64": {
+            "mean_D": 1.2023,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "128": {
+            "mean_D": 1.2594,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          }
+        }
+      }
+    },
+    "true_4L_big_95K_noL0": {
+      "params": 7941927,
+      "use_base": false,
+      "cfg": {
+        "d_model": 384,
+        "n_heads": 6,
+        "ffn_dim": 1536,
+        "n_layers": 4,
+        "mode": "sequential",
+        "zero_init_out": false
+      },
+      "best_dev": 2.0861,
+      "te1": {
+        "all_bits": 1.9558,
+        "bpc": 0.4941,
+        "rep_bits": 1.3674,
+        "new_bits": 2.5628,
+        "top1": 0.6497,
+        "top32": 0.9704,
+        "tokens": 10084
+      },
+      "te2": {
+        "all_bits": 1.9583,
+        "bpc": 0.5004,
+        "rep_bits": 1.3535,
+        "new_bits": 2.5589,
+        "top1": 0.6496,
+        "top32": 0.969,
+        "tokens": 19822
+      },
+      "cf": {
+        "mean_D": 4.0382,
+        "pref_acc": 0.6,
+        "both_reverse": 0.2,
+        "by_dist": {
+          "0": {
+            "mean_D": 3.9085,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "16": {
+            "mean_D": 4.473,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          },
+          "32": {
+            "mean_D": 5.1273,
+            "pref_acc": 0.8,
+            "both_reverse": 0.6
+          },
+          "64": {
+            "mean_D": 3.981,
+            "pref_acc": 0.7,
+            "both_reverse": 0.4
+          },
+          "128": {
+            "mean_D": 2.701,
+            "pref_acc": 0.5,
+            "both_reverse": 0.0
+          }
+        }
+      }
+    }
+  }
+}
