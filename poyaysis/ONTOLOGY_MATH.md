@@ -1324,7 +1324,7 @@ rather than collapsed into a single leaderboard.
 
 | Track | Reference | Corpus & Codec | Headline Measurement | Mode & Status |
 |---|---|---|---|---|
-| **Compiled Whitman** | `ex109` trial 10 / `whitman` (`4863bc8`) | *Leaves of Grass* + grounding; `<unk>` + 2,048 whole words (38 held-out poems, 7,627 known targets) | `7.6397` bits/target (`ex109`); `7.6110` bits/target (`ex124` base); `46/104` late prompt matches (`ex110k`) | **Compiled-only** · Established Whitman baseline |
+| **Compiled Whitman** | `whitman` (3L BPE, `ex129`) | *Leaves of Grass* + grounding; `2,047` BPE + `<unk>` preserving punctuation & line breaks (`38` held-out poems, `17,157` known targets, 100% coverage) | `6.9122` bits/token (`18.41%` Top-1, `7.55` cond. absent); legacy whole-word baseline: `7.6110` bits/target (`ex124` base), `46/104` late prompt matches (`ex110k`) | **Compiled-only** · Established Whitman baseline |
 | **Whitman + Learned Residual** | `ex124` | Same 38 held-out Whitman poems (7,627 known targets) | `7.4915` bits/target (`-0.1195` bits over compiled base) | **Hybrid** · Demonstrated on Whitman |
 | **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
@@ -1667,3 +1667,34 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   are complementary and causally dissociable, and fast state beats fast
   displacement once matrix memory is present. Transfer to Whitman
   remains untested (§12.5).
+
+### `ex129` · Prelude → Looped Abstract Core → Coda on pure-calculated BPE Whitman
+
+- **Question:** Can a shared, analytically compiled residual transition
+  operator $W_\Delta[:,m] = \mathbb{E}[z_{t+h}-z_t \mid \text{proto } m]$
+  improve Whitman's forward projection via iterative readdressing
+  ($K=1,2,4$, adaptive halting) over frozen-address stepping
+  ($a^{(k)}=a^{(0)}$), shuffled transitions, and production Whitman with
+  zero gradient descent?
+- **Construction:** Frozen Whitman Prelude (Layer 0 + separate 3-token
+  memory bank) emitting runtime-matched 64-token unit state
+  $z^{(0)} \in \mathbb{R}^{320}$, 9-arm matrix on 38 held-out poems
+  (`17,157` BPE targets) with dev-poem calibration of $(\alpha,\beta)$
+  and both Fixed-K1 and Refitted closed-form ridge Codas.
+- **Measurement:** Dev calibration selected $\alpha=0.25, \beta=24.0$
+  ($N_{\text{eff}}=12.7$ vs. `179.2` at $\beta=6.0$). On held-out poems,
+  `C_loop2` and `D_loop4` reached **`6.9122` bits/token** (`18.41%`
+  Top-1), beating production Whitman (`6.9245`, `18.35%`) and
+  `A_prelude` (`6.9312`), with `A0_coda` (`K=0`) already capturing most
+  of the gain (`6.9128`). `D_loop4` more than doubled future-displacement
+  alignment over shuffled transitions `G_shuffle4` (`h1: 0.187 vs. 0.079`,
+  `h4: 0.148 vs. 0.076`, `h16: 0.126 vs. 0.080`), rising monotonically
+  with depth (`F_adaptive: h1=0.209, h4=0.169, h16=0.146`). However,
+  the frozen-address control `E_frozen4` matched `D_loop4` on bits
+  (`6.9122`) and slightly exceeded it on alignment (`h1=0.191`).
+- **Licensed conclusion:** Sharper prototype temperature ($\beta=24$)
+  and runtime-matched Prelude residual fitting improved pure-calculated
+  Whitman (`6.9245 → 6.9122` bits/token), and compiled transitions align
+  with true future displacements, but a static prototype-average
+  operator did not yet benefit from dynamic multi-hop readdressing over
+  frozen-address stepping.
