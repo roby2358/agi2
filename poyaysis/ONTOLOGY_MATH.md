@@ -1538,6 +1538,21 @@ probes. Record any surviving discrepancy under §9. This would connect
 the fuzzy solver and the abstraction test to the generator. Neither
 is part of trial 10.
 
+**Four-space geometry and competition-compiled addressing (`ex126`–`ex126e`).**
+Causal patching of `ex125` and five-arm associative-memory experiments
+in `ex126d–e` show that a single embedding geometry cannot serve all
+four computational roles at once: **Scene** wants related concepts
+close (PPMI-SVD), **Identity** wants competing referents orthogonal,
+**Transition** wants related state changes in shared editable
+subspaces, and **Routing** wants contextually relevant occurrences
+accessible. Because Projected-Delta write interference scales as
+$(k_i^\top k_j)^2$, SOTA addressing can be compiled up front with zero
+gradient descent by minimizing story-level competition interference
+$\sum_{i<j} C_{ij}(c_i^\top c_j)^2$ via coordinate-wise minimum
+eigenvectors ($G_i = \sum_{j \ne i} C_{ij} c_j c_j^\top$,
+$c_i \leftarrow \mathrm{eigvec}_{\min}(G_i)$), separating learned
+contextual routing from a stable, compiled identity codebook.
+
 ## 13. Empirical findings [M]
 
 Recent examinations test the calculus of meaning and forward-projection
@@ -1853,3 +1868,53 @@ write-permission gating, and temporal-orientation reading:
   key–value transition bank** ($\mathrm{softmax}(\beta K s_t)^\top V$)
   reached **`0.1691` MRR / `0.3582` Top-10** (+6.4 pp over bigrams, vs.
   `0.0653 / 0.1299` shuffled-address control).
+
+### Causal situation-state transplantation and competition-compiled identity addressing (`ex126`–`ex126e`) [M]
+
+Across a 5-step experimental arc ([ex126](ex126/NOTES.md)), we probed
+the frozen `ex125` 4-layer checkpoint (`true_4L_big_95K_noL0.pt`) and
+tested token-agnostic gated state and competition-compiled associative
+addressing on 10K LittleStories:
+
+- **No boundary situation register in standard attention (`ex126`):**
+  On 20 matched counterfactual pairs (`d=0` `mean_D=+7.60`, `d=32`
+  `+7.37`), patching only the final prefix token (`last_tok`) yielded
+  `<5%` recovery (`L2=+0.114`, beaten by `unrelated_donor=+0.569`), and
+  zero-oracle / low-rank steering at `last_tok` failed (`0.5%–3.4%`).
+  Instead, situation state stayed in place on the swapped predicate
+  tokens (`diff_toks`: `100%` at `L0`, `98%` at `L1`, `47.6%` at `L2`,
+  then a sharp cliff to `-2.1%` at `L3`), read out primarily by `L2H0`
+  (`27.7%` recovery alone) and `L1H3` (`17.8%`).
+- **Emergent semantic boundaries in token-agnostic gated state
+  (`ex126a–c`):** A compiled IDF+novelty gate (`ex126a`) opened on
+  content nouns/verbs (`Lily`, `kite`, `river`, `boat`) but failed
+  `s_last` controls (`+3.0%` vs `random_norm +3.2%`). A learned 64-D
+  content-addressed gate (`ex126b–c`, zero punctuation rules)
+  spontaneously opened highest on sentence boundaries and
+  state-changing verbs (`['.', 'found', 'lost']`) and passed all
+  controls on `s_last` (`+6.6%` vs `reversed -5.4%`), though full
+  attention shortcutted around it and restricting attention to `W=16`
+  (`ex126c`) revealed that a 64-D vector bottleneck was too narrow for
+  strong long-range bindings (`d=32` `mean_D=+0.039`).
+- **Associative matrix beats vector at equal state capacity
+  (`ex126d`):** On the same `W=16` 2-layer backbone with **256 dynamic
+  state coordinates**, `vec256` lost long-range discrimination
+  (`CF d64 = -0.281`), whereas single-head `16×16` **Projected-Delta**
+  (`projdelta16`, 1.33M params) held steady from `d=0 (+0.247)` to
+  `d=64 (+0.225)` — collapsing to `+0.033` on state-reset ablation —
+  and outperformed standard DeltaNet (`+0.152`). However, learned keys
+  remained non-orthogonal across entities (`cos(k_A, k_B) = 0.55–0.67`,
+  `eff_rank = 4.2–5.3`), preventing Four-World hybrid isolation.
+- **Zero-gradient interference compiler wins long-range retention
+  (`ex126e`):** Compiling a 16-D identity codebook up front by
+  minimizing story-level competition $\sum_{i<j} C_{ij}(c_i^\top c_j)^2$
+  reduced held-out dev interference from `0.06230` (`C_random`) and
+  `0.06112` (`D_shuf`) to **`0.05834`** (`D_compiled`) before training.
+  Paired with learned contextual routing on the identical `W=16`
+  Projected-Delta-16 backbone, **`D_compiled_codes`** achieved the
+  strongest `CF d64` (`+0.242`, dropping to `+0.075` on state-reset) —
+  more than **2× `D_shuf_codes` (`+0.114`)**, beating `C_random_codes`
+  (`+0.225`), `B_whiten` (`-0.045`), and `A_learned` (`-0.086`), while
+  halving cross-entity key overlap (`0.543 → 0.259`). Stage 2 retrieval
+  diagnostics (`q·kA - q·kB < 0`) isolated the remaining bottleneck to
+  read-query alignment rather than storage.

@@ -1,0 +1,79 @@
+{
+  "model": "ex126b_learned_gated_state_2L_10K",
+  "trainable_params": 1352423,
+  "dev_bpc": 0.8331,
+  "cf": {
+    "d0": {
+      "mean_D": 0.941,
+      "pref_acc": 0.5,
+      "both_reverse": 0.0
+    },
+    "d32": {
+      "mean_D": 1.0914,
+      "pref_acc": 0.525,
+      "both_reverse": 0.05
+    }
+  },
+  "patch_s_last": {
+    "donor_B": {
+      "mean_shift": 0.0767,
+      "mean_recovery": 0.0663,
+      "neut_lp_delta": -0.1146
+    },
+    "identity": {
+      "mean_shift": 0.0,
+      "mean_recovery": 0.0,
+      "neut_lp_delta": 0.0
+    },
+    "random_norm": {
+      "mean_shift": 0.0506,
+      "mean_recovery": 0.0171,
+      "neut_lp_delta": -0.0095
+    },
+    "unrelated_donor": {
+      "mean_shift": -0.2175,
+      "mean_recovery": -0.1602,
+      "neut_lp_delta": -0.1078
+    },
+    "reversed": {
+      "mean_shift": -0.066,
+      "mean_recovery": -0.0543,
+      "neut_lp_delta": 0.0887
+    }
+  },
+  "top_gate_tokens_pair0": [
+    [
+      ".",
+      0.536
+    ],
+    [
+      ".",
+      0.531
+    ],
+    [
+      "\u0120found",
+      0.398
+    ],
+    [
+      "\u0120lost",
+      0.27
+    ],
+    [
+      "\u0120park",
+      0.259
+    ],
+    [
+      "\u0120in",
+      0.257
+    ],
+    [
+      "\u0120by",
+      0.245
+    ],
+    [
+      "\u0120red",
+      0.213
+    ]
+  ],
+  "elapsed_s": 107.64
+}
