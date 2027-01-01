@@ -1918,3 +1918,48 @@ addressing on 10K LittleStories:
   halving cross-entity key overlap (`0.543 → 0.259`). Stage 2 retrieval
   diagnostics (`q·kA - q·kB < 0`) isolated the remaining bottleneck to
   read-query alignment rather than storage.
+
+### Selective inertia: momentum, inflection, and primary/secondary timescales (`ex128`–`ex128b`) [M]
+
+Across a 3-experiment arc ([ex128](ex128/NOTES.md)), we tested whether
+transformers maintain directional trajectory (**momentum**), detect or
+construct narrative turns (**inflection**), and benefit from explicit
+**primary (slow) + secondary (fast)** timescales:
+
+- **Residual trajectories are weakly mean-reverting; heads redirect
+  rather than coast (`ex128`):** Using four disjoint windows
+  $(A,B,C,D)$ ($v_{\mathrm{past}}=B-A$, $v_{\mathrm{recent}}=D-C$,
+  eliminating the shared-$h_{t-1}$ sign artifact), `ex125`'s L2
+  residual stream had $\mu_{\mathrm{real}}\approx -0.02$ across
+  $k\in\{1,2,4,8,16\}$ (vs. `0.00` shuffled). Head preservation $P$
+  and braking $B$ were nearly balanced, whereas orthogonal
+  **Redirection $R$** was large and localized in `L3H4` (`+0.388`),
+  `L3H5` (`+0.388`), `L2H0` (`+0.251`), and `L1H2` (`+0.198`), and
+  zero in long-range heads (`L1H4, L1H5, L2H1, L2H3`). Energy-matched
+  directional ablations confirmed a small real fluency contribution
+  (`dNLL = +0.0049` vs `-0.0010` random orthogonal) without driving
+  global counterfactual persistence.
+- **Phase-separated selective inertia at narrative pivots (`ex128a`):**
+  On 20 counterfactual pivot families (`D_pivot`, baseline `+3.900`),
+  silencing long-range quiet-at-curvature heads (`L1H4, L2H1, L2H3`)
+  **at the pivot marker** (`"Suddenly, she/he"`) *improved* `D_pivot`
+  by **`+0.346`** (`+4.246`) by releasing old context inertia, whereas
+  silencing them **post-pivot** collapsed `D_pivot` by **`-1.221`**
+  (`+2.679`). `L2H0` acted surgically post-pivot (`-0.206`,
+  `dNeutNLL = +0.005`).
+- **Hybrid Slow State + Fast Displacement wins counterfactual pivots
+  (`ex128b`):** Across 8 capacity-matched `1.21M` arms (`2 × 128-D`
+  recurrent channels on 2L `W=16`, 10K LittleStories),
+  **`G_multi_state`** (State EMA `0.75/0.98`) won held-out BPC
+  (`1.1728`), while **`H_hybrid`** (**Slow State `0.98` + Fast
+  Displacement `0.75`**) won counterfactual `D_pivot` (**`+0.545`** vs
+  `G=+0.432`, `A_local=+0.150`), with both channels causally
+  contributing (`rCh2=-0.157`, `rCh1=-0.105`). In **`F_learned_disp`**,
+  decay rates spontaneously separated from `(0.750, 0.950)` to
+  **`(0.768, 0.971)`**, and resetting the slow channel collapsed
+  `D_pivot` by **`-0.414`** vs `-0.044` for the fast channel. All
+  vector-EMA arms (`CF d64 = +0.008` to `+0.059`) remained ~4× weaker
+  on long-range entity binding than `ex126e`'s compiled-code matrix
+  state (`+0.242`), confirming the division of labor: **matrix memory
+  binds identity; slow state holds the situation; fast displacement
+  handles local turns.**
