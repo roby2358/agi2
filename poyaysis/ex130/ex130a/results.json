@@ -1,0 +1,84 @@
+{
+  "test1_coref": {
+    "animate_vs_inanimate": {
+      "sym_1st_order": {
+        "acc": 0.7966666666666666,
+        "4/4_rev": 0.5266666666666666
+      },
+      "para_2nd_order": {
+        "acc": 0.8941666666666667,
+        "4/4_rev": 0.7233333333333334
+      }
+    },
+    "gender_she_vs_he": {
+      "sym_1st_order": {
+        "acc": 0.6841666666666667,
+        "4/4_rev": 0.29333333333333333
+      },
+      "para_2nd_order": {
+        "acc": 0.6225,
+        "4/4_rev": 0.15666666666666668
+      }
+    }
+  },
+  "test2_binding_Mt": {
+    "sym_1st_order": {
+      "acc": 0.8433333333333334,
+      "4/4_rev": 0.7333333333333333
+    },
+    "para_2nd_order": {
+      "acc": 0.8066666666666666,
+      "4/4_rev": 0.65
+    }
+  },
+  "test3_real_samples": [
+    {
+      "context": "the oyster might be cold lily touched the oyster and said yes it s cold",
+      "pronoun": "it",
+      "sym": "might (0.52)",
+      "para": "touched (0.53)"
+    },
+    {
+      "context": "with a confused face and asked what does grateful mean lily explained it means being",
+      "pronoun": "it",
+      "sym": "explained (0.35)",
+      "para": "mean (0.45)"
+    },
+    {
+      "context": "suddenly the fly landed on max s hand max wanted to pinch it but lily",
+      "pronoun": "it",
+      "sym": "hand (0.91)",
+      "para": "hand (0.79)"
+    },
+    {
+      "context": "us max looked at lily and said okay i won t pinch it the fly",
+      "pronoun": "it",
+      "sym": "us (0.83)",
+      "para": "won (0.52)"
+    },
+    {
+      "context": "was a bald man named bob bob had a very important job he was a",
+      "pronoun": "he",
+      "sym": "job (0.56)",
+      "para": "job (0.66)"
+    },
+    {
+      "context": "keeping the animals safe bob smiled back and said you re welcome it s my",
+      "pronoun": "it",
+      "sym": "welcome (0.58)",
+      "para": "keeping (0.50)"
+    },
+    {
+      "context": "park the statue was of a man holding a ball max thought it was a",
+      "pronoun": "it",
+      "sym": "statue (0.36)",
+      "para": "holding (0.36)"
+    },
+    {
+      "context": "statue did not move or play with him max was sad but he did not",
+      "pronoun": "he",
+      "sym": "move (0.68)",
+      "para": "move (0.39)"
+    }
+  ]
+}

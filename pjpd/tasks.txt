@@ -1,3 +1,42 @@
+Priority:   75
+Status: ToDo
+ID: ctx-routing-3xnw
+Created: 2027-01-01T21:51:15Z
+Updated: 2027-01-01T21:56:06Z
+
+Goal: Replace adjacent-content-token chaining in Whitman's live associative memory with clause-aware contextual routing and zero-gradient coreference resolution so who-did-what-to-whom bindings (subject -> verb -> object and anaphoric pronouns) are written cleanly into Projected-Delta matrices instead of raw adjacent content pairs.
+
+Settled design: Build an experiment (poyaysis/ex130) on Whitman's 3-layer BPE checkpoint comparing adjacent content chaining against contextual routing with a pure-calculated, language-agnostic coreference head (zero pronoun tables, zero gradient descent):
+- Feature matching (Q*K): At low-IDF subject/object positions t (anaphors/pronouns), attend over earlier high-IDF entity positions s < t using Layer 0 PMI-SVD semantic similarity plus recency decay: alpha_s = softmax(beta * (e_{x_t} . e_{x_s}) - lambda * (t - s)).
+- Identity copying (V): Copy the weighted D27 identity code c_bar_t = unit(sum_{s < t} alpha_s c_{x_s}) into position t before writing clause-mediated (subject -> bridge -> object) bindings into Projected-Delta matrices.
+- Evaluate held-out bits/token, Top-1, pronoun-resolution accuracy (e.g., animate/inanimate and gender-matched antecedents), and counterfactual binding reversal (swapping actor/object roles under identical surface cues).
+
+Done when: poyaysis/ex130/study.py, results.json, and NOTES.md are written; contextual routing + calculated coreference beats adjacent-token chaining on counterfactual binding reversal and pronoun resolution without regressing Whitman held-out bits/token (> 0.01 bits) or breaking just check.
+----
+Priority:   72
+Status: ToDo
+ID: local-syntax-dkqt
+Created: 2027-01-01T21:51:15Z
+Updated: 2027-01-01T21:51:15Z
+
+Goal: Add sharp local grammatical and subword composition to Whitman (and Teddy) to eliminate open-loop generation collisions (e.g., repeated function-word loops and broken BPE subwords) while preserving the compiled-only foundation and reporting Compiled-only vs. Hybrid modes separately.
+
+Settled design: Build a controlled study comparing (a) a compiled-only local grammatical filter / higher-order suffix bank against (b) a small hybrid frozen-base residual FFN + local attention block (following ex124/§12.5 Port 1) on Whitman's 38 held-out poems (17,158 BPE targets). Evaluate held-out bits/token, Top-1, Top-32, conditional absent bits, 4-gram repetition rate, and paired free-generation samples under fixed seeds.
+
+Done when: Controlled comparison results and NOTES.md are recorded; any promoted component improves held-out prediction (or coherence with <= 0.01 bits noninferiority), keeps repeated 4-gram increase <= 1 percentage point, and sits behind an independent disable switch with just check passing.
+----
+Priority:   70
+Status: ToDo
+ID: text-to-rel-jcsx
+Created: 2027-01-01T21:51:15Z
+Updated: 2027-01-01T21:51:15Z
+
+Goal: Scale ex129e's autonomous distributional text -> typed relational matrices {M^(r)} extractor from structured synthetic stories to unrestricted natural prose and verse (Whitman and Roosevelt) so analogy.py's zero-gradient D4 intertwiner can operate directly on real passages.
+
+Settled design: Extend ex129e's zero-gradient distributional discovery (sentence-boundary statistics, left/right entity-context clustering into R latent relation types, pronoun/coreference handling, and D27 identity codes) to parse real Whitman stanzas and Roosevelt paragraphs into typed 64x64 matrices {M^(r)}. Evaluate cross-passage D4 intertwining (zero-anchor and anchored), counterfactual role-swap reversal, D8 symmetric abstention, and S^T M_S S forward projection on real-text passage pairs.
+
+Done when: The autonomous parser extracts non-degenerate typed {M^(r)} matrices from real Whitman and Roosevelt text with zero hand-supplied verb lists or edges, achieves clear above-chance cross-passage role alignment and counterfactual reversal, and is documented with reproducible study.py, results.json, and NOTES.md.
+----
 Priority:   61
 Status: ToDo
 ID: gate-support-yhc7

@@ -1512,7 +1512,13 @@ components behind independent disable switches until promoted.
   zero gradients, but contextual routing projections and channel gates
   in `ex128c` remain gradient-trained.
 - **Lexical vs. entity identity:** D27 assigns codes to lexical types
-  and does not solve coreference or multi-token entity spans.
+  and does not solve coreference by itself; `ex130`–`ex130a` show that a
+  zero-gradient dual-geometry coreference head (2nd-order paradigmatic
+  `Q·K` for animacy/role + 1st-order PMI `Q·K` for gender/story
+  co-occurrence, copying `D27` `V` codes) resolves pronoun-mediated
+  bindings (`85.8%` / `73.7%` 4/4 reversal on LittleStories), leaving
+  distributional entity-candidate filtering on unrestricted prose as the
+  next integration step.
 
 ## 13. Empirical findings [M]
 
@@ -1760,3 +1766,34 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   end-to-end on structured English narratives (`98.0%` all-5 exact).
   Scaling autonomous typed-relation extraction to unrestricted natural
   corpora (Whitman, LittleStories, Roosevelt) remains the next frontier.
+
+### `ex130`–`ex130a` · Zero-gradient language-agnostic coreference head (`1st-order` vs. `2nd-order` paradigmatic `Q·K`)
+
+- **Question:** Can a purely calculated, zero-gradient coreference head
+  (zero pronoun tables: corpus PMI-SVD `Q·K` feature matching + recency
+  decay copying the matched entity's `D27` `V` identity code) resolve
+  pronouns under adversarial recency and enable pronoun-mediated
+  counterfactual binding in live Projected-Delta memory $M_t$?
+- **Construction:** Compiled `128-D` first-order symmetric PMI-SVD
+  (`ex130`), `128-D` second-order directed paradigmatic SVD
+  (`[PPMI_right(+1,+2), PPMI_left(-1,-2)]`, `ex130a`), and `64-D` `D27`
+  identity codes directly from `10,000` LittleStories (`samples/data00.json`),
+  evaluated on `300` paired adversarial-recency episodes (`she` vs. `it`,
+  `she` vs. `he`), `300` pronoun-mediated counterfactual `M_t` binding
+  episodes, and unseen LittleStories passages.
+- **Measurement:** On **animate vs. inanimate (`she` vs. `it`)**,
+  second-order paradigmatic `Q·K` reached **`89.4%` acc (`72.3%` 4/4)**,
+  beating first-order symmetric (`79.7%` / `52.7%`), shuffled (`59.9%`),
+  and recency-only (`50.0%` / `0.0%`). On **gender (`she` vs. `he`)** and
+  **pronoun-mediated `M_t` binding**, first-order symmetric `Q·K` won
+  (`68.4%` vs. `62.3%` gender; **`85.8%` acc / `73.7%` 4/4 reversal** in
+  `M_t` vs. `49.2%` / `9.0%` for adjacent chaining). On unseen raw
+  stories, simple `idf >= 0.90` filtering still let verbs enter the
+  candidate pool.
+- **Licensed conclusion:** Zero-gradient coreference exhibits a clean
+  dual-geometry split—2nd-order paradigmatic `Q·K` separates
+  animacy/syntactic roles while 1st-order story co-occurrence separates
+  gender—and unlocks an 8× jump in pronoun-mediated `M_t` binding
+  (`9.0% → 73.7%` 4/4) without any pronoun table. Combining both `Q·K`
+  heads with distributional entity filtering (`ex129e`) is the natural
+  next integration.

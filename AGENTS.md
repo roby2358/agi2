@@ -12,6 +12,10 @@ The goal is to carry a thought forward. Given a passage, what should the continu
 - Treat negative results as valuable observations.
 - Evaluate success against the original question.
 
+## Documentation
+
+- After every experiment (or sub-experiment), automatically update `poyaysis/ONTOLOGY_MATH.md` (`§13` Empirical findings) with the findings, and keep `§12` (SOTA) up to date whenever positive results establish a new reference or transfer candidate.
+
 ## Git commits
 
 - Do not run `git commit` until the user explicitly says to commit, so we can talk through the changes first.
