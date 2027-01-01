@@ -1135,27 +1135,32 @@ key-specific bindings while the slow state carries global frame inertia.
 ### D29 · Cross-world relational intertwining and analogical transfer
 
 **D · Definition.** Given two independently encoded relational worlds
-represented as associative matrices $M_S, M_T \in \mathbb{R}^{d \times d}$
-(D17a, D27) with disjoint lexical identities and a single anchor
-correspondence $S^{(0)} = c_A c_C^\top$, define the **anchored `D4`
-intertwiner** $S^* \in \mathbb{R}^{d \times d}$ as the unique minimizer of
+represented as associative matrices $\{M_S^{(r)}\}, \{M_T^{(r)}\} \subset \mathbb{R}^{d \times d}$
+(D17a, D27) with disjoint lexical identities and an initial correspondence
+$S^{(0)}$—either a single anchor $c_A c_C^\top$ or a **zero-anchor**
+initialization from coordinate-free structural signatures
+$\phi_M(x)=[\|Mx\|,\|M^\top x\|,\|M^2x\|,\|(M^\top)^2x\|]$—define the
+**`D4` intertwiner** $S^* \in \mathbb{R}^{d \times d}$ as the unique
+minimizer of
 
 $$
 \min_{S \in \mathbb{R}^{d \times d}}\;
-\frac{1}{2}\|M_S S - S M_T\|_F^2
-+ \frac{1}{2}\|M_S^\top S - S M_T^\top\|_F^2
+\sum_r \left(\frac{1}{2}\|M_S^{(r)} S - S M_T^{(r)}\|_F^2
++ \frac{1}{2}\|(M_S^{(r)})^\top S - S (M_T^{(r)})^\top\|_F^2\right)
 + \frac{\gamma}{2}\|S - S^{(0)}\|_F^2,
 \qquad \gamma > 0.
 $$
 
-For a source query $c_B$, analogical transfer decodes the target
+For a source query $c_B$, analogical role transfer decodes the target
 counterpart directly via **codebook similarity**
 $\mathrm{score}(D) = c_D^\top (S^*)^\top c_B$, abstaining when the
 normalized margin $|s_D - s_Y|/(|s_D| + |s_Y| + \varepsilon)$ falls below
-threshold (D8). Unlike purely positive compatibility propagation
-($S^{(k+1)} = \mathcal{N}(S^{(0)} + \lambda M_S S^{(k)} M_T^\top + \lambda M_S^\top S^{(k)} M_T)$),
-which exhibits structural-richness bias toward longer branches, the
-quadratic `D4` objective explicitly penalizes unmatched edges.
+threshold (D8). **Analogical forward projection** transfers a missing
+transition from $M_S$ into an incomplete $M_T$ via
+$M_T^{\text{proj}} = (S^*)^\top M_S S^*$. Unlike purely positive
+compatibility propagation, which exhibits structural-richness bias toward
+longer branches, the quadratic `D4` objective explicitly penalizes
+unmatched edges.
 
 ### Architectural principles [D, P]
 
@@ -1355,7 +1360,7 @@ rather than collapsed into a single leaderboard.
 | **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
 | **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
-| **Zero-Gradient Analogical Core** | `ex129a`–`ex129c` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, Whitman `D27_compiled`, `Random_64D`, `PPMI_SVD_64D`) | `100.0%` 2-hop/3-hop chaining (`ex129a`); `100.0%` 4/4 cross-world analogy + `100.0%` `D8` abstention on `Ortho_64D`; `90.7%` acc (`70.7%` 4/4) on Whitman `D27` (`ex129c`) | **Compiled-only** · Controlled relational-analogy reference |
+| **Zero-Gradient Analogical Core** | `ex129a`–`ex129d` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, Whitman `D27_compiled`, `Random_64D`, `PPMI_SVD_64D`) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`Ortho`), `90.7%` on `D27` (`ex129c`); `100%` zero-anchor 4-role & multi-relation typed `D4`, `100%`/`76%` missing-edge projection $S^\top M_S S$ (`ex129d`) | **Compiled-only** · Controlled relational-analogy reference |
 
 ### 12.2 Construction pipeline (offline)
 
@@ -1695,13 +1700,13 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   displacement once matrix memory is present. Transfer to Whitman
   remains untested (§12.5).
 
-### `ex129`–`ex129c` · Looped abstract core, multi-hop chaining, codebook decoding, and `D4` analogical intertwining
+### `ex129`–`ex129d` · Looped abstract core, multi-hop chaining, codebook decoding, and `D4` analogical intertwining
 
 - **Question:** What kind of looped abstract core actually benefits from
   iterative readdressing with zero gradient descent—a static prototype
   transition map (`ex129`), a live Projected-Delta associative matrix
   (`ex129a`–`ex129b`), or a cross-world `D4` relational intertwiner
-  (`ex129c`)?
+  (`ex129c`–`ex129d`)?
 - **Construction:** (1) `ex129`: frozen Whitman Prelude (`17,157` BPE
   targets) + looped prototype displacement core $W_\Delta$; (2) `ex129a`–`b`:
   live `64×64` Projected-Delta matrix $M_t$ inside the loop on controlled
@@ -1711,7 +1716,11 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   correspondence loop $S$ anchored at $S^{(0)}=c_A c_C^\top$ comparing
   bidirectional compatibility propagation against anchored `D4`
   intertwining (D29) on depth, directed-orientation, and `D8`-symmetric
-  analogies (`150` paired episodes, reversed queries `B` vs. `X`).
+  analogies (`150` paired episodes, reversed queries `B` vs. `X`);
+  (4) `ex129d`: raw-stream zero-anchor 4-role mapping via structural
+  signatures $\phi_M(x)$, multi-relation typed `D4` intertwining on
+  untyped-symmetric graphs, and analogical forward projection
+  $M_T^{\text{proj}} = S^\top M_S S$ for missing target edges.
 - **Measurement:** In `ex129`, dev-selected $\beta=24.0$ + runtime-matched
   Prelude Coda beat production Whitman (`6.9245 → 6.9122` bits/tok) and
   doubled future-displacement alignment over shuffled transitions, but
@@ -1727,10 +1736,19 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   4/4), whereas **`I_D4_intertwiner`** achieved **`100.0%` 4/4 reversal**
   on both depth and orientation + **`100.0%` `D8` abstention** under
   `Ortho_64D`, and **`90.7%` acc (`70.7%` 4/4)** on Whitman's `D27`
-  codes (vs. Random `67.3%`, PPMI-SVD `42.7%`).
+  codes (vs. Random `67.3%`, PPMI-SVD `42.7%`). In `ex129d`, **zero-anchor**
+  `D4` hit **`100.0%` exact** on all 4 roles on both `Ortho_64D` and
+  Whitman `D27`; multi-relation typed `D4` hit **`100.0%` 4/4 reversal**
+  where untyped `D4` got `0.0%`; and analogical forward projection
+  $S^\top M_S S$ predicted the missing target edge at **`100.0%`**
+  (`Ortho_64D`) and **`76.0%`** (`D27`, vs. `26.7%` direct incomplete
+  $M_T$).
 - **Licensed conclusion:** Iteration earns its keep when looping over
   **live relational bindings** (multi-hop chaining, `ex129a`) or
-  **cross-world correspondences** (`D4` intertwining, `ex129c`), decoded
-  via codebook similarity rather than static corpus readouts. Extracting
-  clean relational graphs $(M_S, M_T)$ autonomously from natural text
-  remains the next bridge to production Whitman.
+  **cross-world correspondences** (`D4` intertwining, `ex129c`–`d`),
+  decoded via codebook similarity. Zero-anchor structural-signature
+  initialization, multi-relation typed intertwining, and analogical
+  forward projection ($S^\top M_S S$) all work with zero gradient descent;
+  autonomously parsing unrestricted natural prose/verse into clean typed
+  relational matrices $\{M^{(r)}\}$ remains the next bridge to production
+  Whitman.

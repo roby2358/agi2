@@ -1,0 +1,54 @@
+{
+  "Ortho_64D": {
+    "part1_stream_zero_anchor": {
+      "single_anchor": {
+        "role_acc": 1.0,
+        "all4_exact": 1.0
+      },
+      "zero_anchor": {
+        "role_acc": 1.0,
+        "all4_exact": 1.0
+      }
+    },
+    "part2_multi_relation": {
+      "untyped_D4": {
+        "acc": 0.0,
+        "4/4_rev": 0.0
+      },
+      "typed_multi_D4": {
+        "acc": 1.0,
+        "4/4_rev": 1.0
+      }
+    },
+    "part3_projection": {
+      "direct_incomplete_MT_acc": 0.0,
+      "projected_ST_MS_S_acc": 1.0
+    }
+  },
+  "D27_compiled": {
+    "part1_stream_zero_anchor": {
+      "single_anchor": {
+        "role_acc": 1.0,
+        "all4_exact": 1.0
+      },
+      "zero_anchor": {
+        "role_acc": 1.0,
+        "all4_exact": 1.0
+      }
+    },
+    "part2_multi_relation": {
+      "untyped_D4": {
+        "acc": 0.5,
+        "4/4_rev": 0.0
+      },
+      "typed_multi_D4": {
+        "acc": 1.0,
+        "4/4_rev": 1.0
+      }
+    },
+    "part3_projection": {
+      "direct_incomplete_MT_acc": 0.26666666666666666,
+      "projected_ST_MS_S_acc": 0.76
+    }
+  }
+}
