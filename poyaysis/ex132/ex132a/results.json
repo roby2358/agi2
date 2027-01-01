@@ -1,0 +1,106 @@
+{
+  "test1_coref": {
+    "animate_vs_inanimate": {
+      "mean_u_para": 0.37649677271978144,
+      "arms": {
+        "sym": {
+          "acc": 0.7916666666666666,
+          "4/4_rev": 0.5666666666666667
+        },
+        "para": {
+          "acc": 0.8991666666666667,
+          "4/4_rev": 0.7433333333333333
+        },
+        "flat_poe": {
+          "acc": 0.835,
+          "4/4_rev": 0.63
+        },
+        "entropy_gated": {
+          "acc": 0.8375,
+          "4/4_rev": 0.6333333333333333
+        }
+      }
+    },
+    "gender_she_vs_he": {
+      "mean_u_para": 0.45949186246395274,
+      "arms": {
+        "sym": {
+          "acc": 0.6891666666666667,
+          "4/4_rev": 0.32
+        },
+        "para": {
+          "acc": 0.6275,
+          "4/4_rev": 0.18333333333333332
+        },
+        "flat_poe": {
+          "acc": 0.665,
+          "4/4_rev": 0.30666666666666664
+        },
+        "entropy_gated": {
+          "acc": 0.6608333333333334,
+          "4/4_rev": 0.30666666666666664
+        }
+      }
+    }
+  },
+  "test2_binding_Mt": {
+    "sym": {
+      "acc": 0.81,
+      "4/4_rev": 0.6633333333333333
+    },
+    "para": {
+      "acc": 0.83,
+      "4/4_rev": 0.7
+    },
+    "flat_poe": {
+      "acc": 0.7766666666666666,
+      "4/4_rev": 0.6033333333333334
+    },
+    "entropy_gated": {
+      "acc": 0.75,
+      "4/4_rev": 0.5633333333333334
+    }
+  },
+  "test3_real_samples": [
+    {
+      "context": "the oyster might be cold lily touched the oyster and said yes it s cold",
+      "pronoun": "it",
+      "resolved": "might (0.69, u=1.00)"
+    },
+    {
+      "context": "with a confused face and asked what does grateful mean lily explained it means being",
+      "pronoun": "it",
+      "resolved": "mean (0.90, u=0.41)"
+    },
+    {
+      "context": "suddenly the fly landed on max s hand max wanted to pinch it but lily",
+      "pronoun": "it",
+      "resolved": "hand (1.00, u=0.00)"
+    },
+    {
+      "context": "us max looked at lily and said okay i won t pinch it the fly",
+      "pronoun": "it",
+      "resolved": "us (1.00, u=0.99)"
+    },
+    {
+      "context": "was a bald man named bob bob had a very important job he was a",
+      "pronoun": "he",
+      "resolved": "job (0.72, u=0.70)"
+    },
+    {
+      "context": "keeping the animals safe bob smiled back and said you re welcome it s my",
+      "pronoun": "it",
+      "resolved": "job (1.00, u=0.03)"
+    },
+    {
+      "context": "park the statue was of a man holding a ball max thought it was a",
+      "pronoun": "it",
+      "resolved": "statue (0.60, u=0.62)"
+    },
+    {
+      "context": "statue did not move or play with him max was sad but he did not",
+      "pronoun": "he",
+      "resolved": "move (0.55, u=0.80)"
+    }
+  ]
+}

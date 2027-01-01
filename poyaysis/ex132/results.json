@@ -1,0 +1,173 @@
+{
+  "top_F_m1_introducers": [
+    "named",
+    "thank",
+    "ice",
+    "mr",
+    "decided",
+    "able",
+    "hi",
+    "began",
+    "rubber",
+    "wise",
+    "wanted",
+    "red"
+  ],
+  "bot_F_m1_introducers": [
+    "once",
+    "every",
+    "one",
+    "unexpected",
+    "upon",
+    "girl",
+    "sunny",
+    "ever",
+    "accidentally",
+    "lived",
+    "happily",
+    "time"
+  ],
+  "test1_coref": {
+    "animate_vs_inanimate": {
+      "recency": {
+        "acc": 0.5,
+        "4/4_rev": 0.0
+      },
+      "sym": {
+        "acc": 0.7916666666666666,
+        "4/4_rev": 0.5666666666666667
+      },
+      "para": {
+        "acc": 0.8991666666666667,
+        "4/4_rev": 0.7433333333333333
+      },
+      "combined_poe": {
+        "acc": 0.835,
+        "4/4_rev": 0.63
+      }
+    },
+    "gender_she_vs_he": {
+      "recency": {
+        "acc": 0.5,
+        "4/4_rev": 0.0
+      },
+      "sym": {
+        "acc": 0.6891666666666667,
+        "4/4_rev": 0.32
+      },
+      "para": {
+        "acc": 0.6275,
+        "4/4_rev": 0.18333333333333332
+      },
+      "combined_poe": {
+        "acc": 0.665,
+        "4/4_rev": 0.30666666666666664
+      }
+    }
+  },
+  "test2_binding_Mt": {
+    "sym": {
+      "acc": 0.81,
+      "4/4_rev": 0.6633333333333333
+    },
+    "para": {
+      "acc": 0.83,
+      "4/4_rev": 0.7
+    },
+    "combined_poe": {
+      "acc": 0.7766666666666666,
+      "4/4_rev": 0.6033333333333334
+    }
+  },
+  "test3_polyfunctional": {
+    "acc": 1.0,
+    "details": [
+      {
+        "word": "move",
+        "noun_E": 0.726,
+        "verb_E": 0.592,
+        "ok": true
+      },
+      {
+        "word": "light",
+        "noun_E": 0.817,
+        "verb_E": 0.685,
+        "ok": true
+      },
+      {
+        "word": "water",
+        "noun_E": 0.959,
+        "verb_E": 0.841,
+        "ok": true
+      },
+      {
+        "word": "play",
+        "noun_E": 0.939,
+        "verb_E": 0.855,
+        "ok": true
+      },
+      {
+        "word": "sound",
+        "noun_E": 0.628,
+        "verb_E": 0.566,
+        "ok": true
+      },
+      {
+        "word": "watch",
+        "noun_E": 0.743,
+        "verb_E": 0.661,
+        "ok": true
+      }
+    ]
+  },
+  "test4_real_samples": [
+    {
+      "context": "the oyster might be cold lily touched the oyster and said yes it s cold",
+      "pronoun": "it",
+      "old_sym": "might (0.57)",
+      "new_poe_ectx": "might (0.60)"
+    },
+    {
+      "context": "with a confused face and asked what does grateful mean lily explained it means being",
+      "pronoun": "it",
+      "old_sym": "explained (0.40)",
+      "new_poe_ectx": "mean (0.91)"
+    },
+    {
+      "context": "suddenly the fly landed on max s hand max wanted to pinch it but lily",
+      "pronoun": "it",
+      "old_sym": "hand (0.98)",
+      "new_poe_ectx": "hand (1.00)"
+    },
+    {
+      "context": "us max looked at lily and said okay i won t pinch it the fly",
+      "pronoun": "it",
+      "old_sym": "us (0.95)",
+      "new_poe_ectx": "us (0.97)"
+    },
+    {
+      "context": "was a bald man named bob bob had a very important job he was a",
+      "pronoun": "he",
+      "old_sym": "job (0.52)",
+      "new_poe_ectx": "job (0.69)"
+    },
+    {
+      "context": "keeping the animals safe bob smiled back and said you re welcome it s my",
+      "pronoun": "it",
+      "old_sym": "welcome (0.64)",
+      "new_poe_ectx": "job (0.96)"
+    },
+    {
+      "context": "park the statue was of a man holding a ball max thought it was a",
+      "pronoun": "it",
+      "old_sym": "statue (0.39)",
+      "new_poe_ectx": "statue (0.58)"
+    },
+    {
+      "context": "statue did not move or play with him max was sad but he did not",
+      "pronoun": "he",
+      "old_sym": "move (0.83)",
+      "new_poe_ectx": "move (0.53)"
+    }
+  ]
+}

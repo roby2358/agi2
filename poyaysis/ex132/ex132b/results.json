@@ -1,0 +1,164 @@
+{
+  "part1_littlestories_gate": [
+    {
+      "pronoun": "it",
+      "idf_only": "touched (0.52)",
+      "ectx_gated": "might (1.00)",
+      "n_cands": "2->1",
+      "context": "the oyster might be cold lily touched the oyster and said yes it s cold"
+    },
+    {
+      "pronoun": "it",
+      "idf_only": "mean (0.59)",
+      "ectx_gated": "mean (0.80)",
+      "n_cands": "5->2",
+      "context": "with a confused face and asked what does grateful mean lily explained it means being"
+    },
+    {
+      "pronoun": "it",
+      "idf_only": "hand (0.89)",
+      "ectx_gated": "hand (1.00)",
+      "n_cands": "3->1",
+      "context": "suddenly the fly landed on max s hand max wanted to pinch it but lily"
+    },
+    {
+      "pronoun": "it",
+      "idf_only": "us (0.53)",
+      "ectx_gated": "won (1.00)",
+      "n_cands": "2->1",
+      "context": "us max looked at lily and said okay i won t pinch it the fly"
+    },
+    {
+      "pronoun": "he",
+      "idf_only": "job (0.69)",
+      "ectx_gated": "job (0.69)",
+      "n_cands": "2->2",
+      "context": "was a bald man named bob bob had a very important job he was a"
+    },
+    {
+      "pronoun": "it",
+      "idf_only": "keeping (0.61)",
+      "ectx_gated": "job (1.00)",
+      "n_cands": "3->1",
+      "context": "keeping the animals safe bob smiled back and said you re welcome it s my"
+    },
+    {
+      "pronoun": "it",
+      "idf_only": "statue (0.37)",
+      "ectx_gated": "statue (0.56)",
+      "n_cands": "3->2",
+      "context": "park the statue was of a man holding a ball max thought it was a"
+    },
+    {
+      "pronoun": "he",
+      "idf_only": "move (0.39)",
+      "ectx_gated": "statue (0.54)",
+      "n_cands": "3->2",
+      "context": "statue did not move or play with him max was sad but he did not"
+    }
+  ],
+  "part2_whitman": {
+    "n_entities": 1555,
+    "n_bridges": 447,
+    "clusters_preview": {
+      "0": [
+        "yet",
+        "out",
+        "so",
+        "old",
+        "there",
+        "through",
+        "more",
+        "long"
+      ],
+      "1": [
+        "north",
+        "along",
+        "south",
+        "low",
+        "power",
+        "thoughts",
+        "east",
+        "looking"
+      ],
+      "2": [
+        "young",
+        "sun",
+        "other",
+        "hands",
+        "large",
+        "round",
+        "ages",
+        "half"
+      ],
+      "3": [
+        "day",
+        "then",
+        "down",
+        "light",
+        "away",
+        "white",
+        "till",
+        "stars"
+      ]
+    },
+    "n_eval": 25,
+    "zero_anchor_untyped": 0.4811715481171548,
+    "zero_anchor_auto_typed": 0.702928870292887,
+    "missing_clause_n": 7,
+    "missing_clause_direct": 0.0,
+    "missing_clause_projected": 0.14285714285714285
+  },
+  "part2_roosevelt": {
+    "n_entities": 1202,
+    "n_bridges": 800,
+    "clusters_preview": {
+      "0": [
+        "any",
+        "so",
+        "no",
+        "such",
+        "only",
+        "very",
+        "some",
+        "good"
+      ],
+      "1": [
+        "follows",
+        "late",
+        "obtained",
+        "lieutenant",
+        "post",
+        "beside",
+        "shortly",
+        "visited"
+      ],
+      "2": [
+        "make",
+        "came",
+        "found",
+        "come",
+        "once",
+        "called",
+        "point",
+        "find"
+      ],
+      "3": [
+        "fact",
+        "fashion",
+        "entirely",
+        "secure",
+        "sense",
+        "capital",
+        "pass",
+        "doubtless"
+      ]
+    },
+    "n_eval": 90,
+    "zero_anchor_untyped": 0.6376146788990825,
+    "zero_anchor_auto_typed": 0.7477064220183486,
+    "missing_clause_n": 17,
+    "missing_clause_direct": 0.23529411764705882,
+    "missing_clause_projected": 0.29411764705882354
+  }
+}

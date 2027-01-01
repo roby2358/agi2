@@ -1360,7 +1360,7 @@ rather than collapsed into a single leaderboard.
 | **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
 | **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
-| **Zero-Gradient Analogical Core** | `ex129a`–`ex129e`, `ex131` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, `D27`, raw stories, real Whitman & Roosevelt) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`ex129c`); `98.0%` all-5 exact on raw stories (`ex129e`); **`86.3%` Roosevelt / `60.3%` Whitman zero-anchor role mapping on real text (`ex131`)** | **Compiled-only** · End-to-end relational-analogy reference |
+| **Zero-Gradient Analogical Core** | `ex129a`–`ex129e`, `ex131`, `ex132b` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, `D27`, raw stories, real Whitman & Roosevelt) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`ex129c`); `98.0%` all-5 exact on raw stories (`ex129e`); **`86.3%` Roosevelt (`ex131`) / `70.3%` Whitman (`ex132b`) zero-anchor role mapping & `29.4%` Roosevelt / `14.3%` Whitman missing-clause projection on real text** | **Compiled-only** · End-to-end relational-analogy reference |
 
 ### 12.2 Construction pipeline (offline)
 
@@ -1823,3 +1823,41 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   consistent `+20`-point zero-anchor `D4` gain over untyped matrices;
   sharper paradigmatic bridge filtering is needed to strengthen
   missing-clause projection on sparse poetic text.
+
+### `ex132` · Burstiness-bootstrapped contextual endpoint eligibility (`E_ctx`) and dual-`Q·K` coreference
+
+- **Question:** Can document-conditioned excess recurrence (burstiness
+  $B_w$) bootstrap prefix-only grammatical slot tables $F_\delta(u)$
+  with zero POS tags or gradient descent, separating polyfunctional
+  noun vs. verb occurrences and improving dual-`Q·K` coreference?
+- **Construction:** On `10,000` LittleStories (`samples/data00.json`),
+  computed $B_w = \log((O_w+5)/(X_w+5)) \to$ within-frequency-band
+  percentile $b_w$, compiled $F_\delta(u)$ for $\delta \in \{-2,-1,+1,+2\}$
+  into prefix-only $E_{\text{ctx}}(j) = \sigma(\mathrm{logit}(b_{x_j}) + \mathrm{logit}(\widetilde{S}_j))$,
+  and tested standardized product-of-experts `Q·K` (`para` + `sym` +
+  $\log E_{\text{ctx}}$) on polyfunctional noun/verb pairs, adversarial
+  coreference, `M_t` binding, and real unseen stories.
+- **Measurement:** `E_ctx` achieved **`6/6` (`100.0%`)** on
+  polyfunctional noun-vs-verb discrimination (`her move` `0.726` vs.
+  `to move` `0.592`, plus `light`, `water`, `play`, `sound`, `watch`)
+  and discovered `named, mr, hi, rubber, wise, red` as top $F_{-1}$
+  endpoint introducers with zero supervision. Standardized `para` alone
+  reached `89.9%` (`74.3%` 4/4) on animate/inanimate and `83.0%`
+  (`70.0%` 4/4) on `M_t` binding; equal-weight `combined_poe` averaged
+  the two (`83.5%` / `66.5%`). On real unseen stories, `E_ctx` sharpened
+  `statue` (`0.39 → 0.58`), fixed `welcome → job` (`0.96`), and weakened
+  `he → move` (`0.83 → 0.53`).
+- **Licensed conclusion:** Document-level persistence bootstraps
+  contextual noun-vs-verb slot knowledge (`6/6 = 100%`) purely from raw
+  token statistics; equal-weight PoE averages `para` and `sym` rather
+  than gating them. In `ex132a`, soft entropy gating ($u_{\text{para}} \cdot \beta_s z_{\text{sym}}$)
+  shifted `u_para` in the expected direction (`0.376` animate/inanimate
+  vs. `0.459` gender) but still tracked `flat_poe` (`83.8%` / `66.1%`),
+  leaving standardized `para` + `E_ctx` as the strongest zero-gradient
+  coreference configuration. In `ex132b`, using `E_ctx >= 0.65` as a hard
+  candidate gate pruned verb false positives on unseen LittleStories
+  (`keeping → job`, `move → statue`), and using burstiness $b_w$ to
+  separate persistent entities from low-burstiness bridges jumped real
+  Whitman zero-anchor `D4` role mapping by **`+10.0%`** (`60.3% → 70.3%`)
+  and lifted real-text missing-clause projection $S^\top M_S S$ on both
+  corpora (**`0.0% → 14.3%`** Whitman, **`9.8% → 29.4%`** Roosevelt).
