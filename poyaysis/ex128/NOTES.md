@@ -73,3 +73,34 @@ All 8 arms are matched at `1.21M` parameters and `256` recurrent coordinates (`2
 2. **Multiscale beats single-scale:** `E_multi_disp` (`1.2085`) beats every single-timescale displacement arm (`B=1.3190`, `D=1.2836`, `C=1.2230`) and `A_local` (`1.2279`).
 3. **Spontaneous timescale separation & causal dissociation:** In `F_learned_disp`, the two decay rates spontaneously separated from `(0.750, 0.950)` to `(0.768, 0.971)`, and resetting the slow channel collapsed `D_pivot` by `-0.414` while resetting the fast channel barely moved it (`-0.044`).
 4. **Momentum vs. Matrix Memory:** All vector-EMA arms (`d64 = +0.008` to `+0.059`) remain ~4× weaker on long-range entity binding than `ex126e`'s compiled-code matrix state (`d64 = +0.242`), confirming that **momentum tracks temporal evolution/pivots, while associative matrix memory binds identity**.
+
+---
+
+## ex128c: Combining `H_hybrid` / `G_multi_state` with `ex126e` Compiled-Code Matrix State
+Script: `poyaysis/ex128/ex128c/study.py` (`results.json`, 705.0s)
+
+All 7 arms share ONE identical backbone (frozen compiled `emb_weight` from `ex124c/weights_bpe.npz`, 2L `d=192` `W=16`, 10K LittleStories, 5 epochs, exact scored-token `BPT` and exact scored-char `BPC`).
+
+| Arm | Params | BPT | BPC | `CF d0` | `CF d32` | `CF d64` | `D_pivot` | `postNLL` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `A_H_hybrid` (256) | `1.24M` | `3.1133` | `0.8431` | `+0.718` | `+0.345` | `+0.111` | `+5.109` | `3.961` |
+| `B_mat_indep` (256) | `1.15M` | `3.1678` | `0.8578` | `+0.102` | `+0.206` | `+0.281` | `+3.300` | `4.025` |
+| `C_mat_tied` (256) | `1.14M` | `3.1717` | `0.8589` | `+0.329` | `+0.069` | `+0.128` | `+3.657` | `4.122` |
+| `D_mat_H_indep` (512) | `1.27M` | `3.1057` | `0.8410` | `+0.459` | `+0.132` | `+0.112` | `+3.685` | `3.985` |
+| `E_mat_H_tied` (512) | `1.27M` | `3.0947` | `0.8381` | `+0.565` | `+0.245` | `+0.161` | `+3.584` | `4.035` |
+| **`F_mat_G_tied` (512)** | `1.27M` | `3.1134` | `0.8431` | `+0.752` | **`+0.466`** | **`+0.377`** | **`+5.686`** | `4.074` |
+| `G_H_wide512` (512) | `1.36M` | **`3.0813`** | **`0.8344`** | **`+1.452`** | `+0.347` | `+0.113` | `+4.918` | **`3.894`** |
+
+### Triple Dissociation in `F_mat_G_tied` (`W=16` washout reset on `CF d64`; immediate reset on `D_pivot`)
+| Reset | $\Delta \text{CF d64}$ | $\Delta D_{\text{pivot}}$ | $\Delta \text{postNLL}$ |
+|---|---:|---:|---:|
+| `reset_mat` | **`-0.319`** (`-85%`) | `-0.892` (`-16%`) | `+0.018` |
+| `reset_slow` | `-0.048` (`-13%`) | **`-3.206`** (`-56%`) | **`+0.097`** |
+| `reset_fast` | `-0.001` (`0%`) | `-0.440` (`-8%`) | `+0.005` |
+| `reset_mat_slow` | **`-0.377`** (`-100%`) | `-4.096` (`-72%`) | `+0.127` |
+| `reset_all` | **`-0.377`** (`-100%`) | **`-4.480`** (`-79%`) | `+0.123` |
+
+### Key Takeaways
+1. **`F_mat_G_tied` (Compiled Projected-Delta-16 + Multiscale State EMA `0.75/0.98`, tied `W_K`) sets a new all-time record on `W=16`:** `CF d64 = +0.377` (+34% over matrix-alone `+0.281`, >3.3× over widened EMA `G_H_wide512 = +0.113`), `CF d32 = +0.466`, and `D_pivot = +5.686`.
+2. **Clean causal dissociation:** Resetting the **Matrix** destroys 85% of `CF d64` (`-0.319`) while leaving 84% of `D_pivot` intact; resetting the **Slow State** destroys 56% of `D_pivot` (`-3.206`) while leaving 87% of `CF d64` intact; resetting both eliminates 100% of `CF d64`.
+3. **Fast State beats Fast Displacement when Matrix Memory is present:** `F_mat_G_tied` beat `E_mat_H_tied` on both `CF d64` (`+0.377` vs `+0.161`) and `D_pivot` (`+5.686` vs `+3.584`). In `D_mat_H_indep` and `E_mat_H_tied`, resetting fast displacement at the pivot actually *improved* `D_pivot` (`+0.139`, `+0.215`), whereas resetting fast state in `F_mat_G_tied` hurt it (`-0.440`).

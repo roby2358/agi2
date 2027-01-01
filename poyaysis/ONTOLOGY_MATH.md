@@ -1553,6 +1553,23 @@ eigenvectors ($G_i = \sum_{j \ne i} C_{ij} c_j c_j^\top$,
 $c_i \leftarrow \mathrm{eigvec}_{\min}(G_i)$), separating learned
 contextual routing from a stable, compiled identity codebook.
 
+**Selective inertia and parallel Matrix + Multiscale State (`ex128`–`ex128c`).**
+Causal pivot interventions (`ex128a`) and constructive multi-timescale
+experiments (`ex128b–c`) show that coherent forward projection requires
+**selective inertia** — holding the slow situation frame while
+permitting rapid local redirection — implemented best as two **parallel,
+dissociable** recurrent branches between local-attention blocks:
+(1) a **competition-compiled Projected-Delta-16 matrix** with tied
+write/read candidate keys ($W_K$) for long-range entity-specific
+bindings, and (2) a **dual-timescale State EMA** (fast $\rho=0.75$ +
+slow $\rho=0.98$) for global narrative continuity and pivot handling.
+Once persistent associative matrix memory is present, fast *state*
+outperforms fast *displacement* (`F_mat_G_tied` vs. `E_mat_H_tied` in
+`ex128c`), and the two branches exhibit clean causal dissociation:
+matrix resets selectively destroy long-range entity binding (`CF d64`),
+while slow-state resets selectively destroy counterfactual pivot
+discrimination (`D_pivot`).
+
 ## 13. Empirical findings [M]
 
 Recent examinations test the calculus of meaning and forward-projection
@@ -1919,7 +1936,7 @@ addressing on 10K LittleStories:
   diagnostics (`q·kA - q·kB < 0`) isolated the remaining bottleneck to
   read-query alignment rather than storage.
 
-### Selective inertia: momentum, inflection, and primary/secondary timescales (`ex128`–`ex128b`) [M]
+### Selective inertia: momentum, inflection, and primary/secondary timescales (`ex128`–`ex128c`) [M]
 
 Across a 3-experiment arc ([ex128](ex128/NOTES.md)), we tested whether
 transformers maintain directional trajectory (**momentum**), detect or
@@ -1963,3 +1980,21 @@ construct narrative turns (**inflection**), and benefit from explicit
   state (`+0.242`), confirming the division of labor: **matrix memory
   binds identity; slow state holds the situation; fast displacement
   handles local turns.**
+- **Parallel Compiled Matrix + Multiscale State wins and dissociates
+  (`ex128c`):** Putting all 7 arms on one shared `ex126e` `W=16`
+  backbone (frozen compiled embeddings, exact scored-token `BPT` and
+  scored-char `BPC`), **`F_mat_G_tied`** (Compiled Projected-Delta-16
+  + Fast/Slow State EMA `0.75/0.98`, tied $W_K$, `1.27M` params) set a
+  new `W=16` record: **`CF d64 = +0.377`** (+34% over matrix-alone
+  `B_mat_indep = +0.281`, >3.3× over 512-coord EMA control
+  `G_H_wide512 = +0.113`), **`CF d32 = +0.466`**, and
+  **`D_pivot = +5.686`** (`BPC = 0.8431`). It also crushed
+  `E_mat_H_tied` (Matrix + Fast Displacement/Slow State:
+  `CF d64 = +0.161`, `D_pivot = +3.584`), where resetting fast
+  displacement at the pivot actually *helped* (`+0.215`). In
+  `F_mat_G_tied`, `W=16` washout and immediate resets yielded a clean
+  causal dissociation: `reset_mat` wiped out **85% of `CF d64`**
+  (`-0.319`) while leaving 84% of `D_pivot` intact (`-0.892`),
+  `reset_slow` wiped out **56% of `D_pivot`** (`-3.206`) while leaving
+  87% of `CF d64` intact (`-0.048`), and `reset_mat_slow` eliminated
+  100% of `CF d64` (`-0.377`).
