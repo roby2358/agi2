@@ -1132,6 +1132,31 @@ multi-timescale state channels ($\rho_f,\rho_s$) and associative matrix
 memory (D17a) are structurally dissociable: the matrix stores
 key-specific bindings while the slow state carries global frame inertia.
 
+### D29 · Cross-world relational intertwining and analogical transfer
+
+**D · Definition.** Given two independently encoded relational worlds
+represented as associative matrices $M_S, M_T \in \mathbb{R}^{d \times d}$
+(D17a, D27) with disjoint lexical identities and a single anchor
+correspondence $S^{(0)} = c_A c_C^\top$, define the **anchored `D4`
+intertwiner** $S^* \in \mathbb{R}^{d \times d}$ as the unique minimizer of
+
+$$
+\min_{S \in \mathbb{R}^{d \times d}}\;
+\frac{1}{2}\|M_S S - S M_T\|_F^2
++ \frac{1}{2}\|M_S^\top S - S M_T^\top\|_F^2
++ \frac{\gamma}{2}\|S - S^{(0)}\|_F^2,
+\qquad \gamma > 0.
+$$
+
+For a source query $c_B$, analogical transfer decodes the target
+counterpart directly via **codebook similarity**
+$\mathrm{score}(D) = c_D^\top (S^*)^\top c_B$, abstaining when the
+normalized margin $|s_D - s_Y|/(|s_D| + |s_Y| + \varepsilon)$ falls below
+threshold (D8). Unlike purely positive compatibility propagation
+($S^{(k+1)} = \mathcal{N}(S^{(0)} + \lambda M_S S^{(k)} M_T^\top + \lambda M_S^\top S^{(k)} M_T)$),
+which exhibits structural-richness bias toward longer branches, the
+quadratic `D4` objective explicitly penalizes unmatched edges.
+
 ### Architectural principles [D, P]
 
 1. **Memory layering and residual compilation [D, P].** Compiled
@@ -1294,6 +1319,7 @@ These questions are acceptance tests for an application of the ontology.
 | Does recovery survive recursion? | Resume the intended updates under coupled draws, D21. |
 | Do compiled identity codes reduce associative interference without gradient training? | Compare competition-compiled codes against random and frequency-shuffled controls on delayed counterfactual binding and cross-entity key overlap, D27 and L9. |
 | Are associative binding and frame/pivot inertia causally dissociable? | Apply matched-washout matrix resets and slow-state resets separately on delayed entity binding and counterfactual pivot discrimination, D28 and L10. |
+| Can the processor transfer a relational role across two independently encoded worlds with zero shared tokens? | Require 4/4 counterfactual role-swap and reversed-query (`B` vs. `X`) accuracy under disjoint identity codes plus principled abstention on `D8`-isomorphic targets, D4, D8, and D29. |
 
 ### Open claims [P]
 
@@ -1329,6 +1355,7 @@ rather than collapsed into a single leaderboard.
 | **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
 | **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
+| **Zero-Gradient Analogical Core** | `ex129a`–`ex129c` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, Whitman `D27_compiled`, `Random_64D`, `PPMI_SVD_64D`) | `100.0%` 2-hop/3-hop chaining (`ex129a`); `100.0%` 4/4 cross-world analogy + `100.0%` `D8` abstention on `Ortho_64D`; `90.7%` acc (`70.7%` 4/4) on Whitman `D27` (`ex129c`) | **Compiled-only** · Controlled relational-analogy reference |
 
 ### 12.2 Construction pipeline (offline)
 
@@ -1668,33 +1695,42 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   displacement once matrix memory is present. Transfer to Whitman
   remains untested (§12.5).
 
-### `ex129` · Prelude → Looped Abstract Core → Coda on pure-calculated BPE Whitman
+### `ex129`–`ex129c` · Looped abstract core, multi-hop chaining, codebook decoding, and `D4` analogical intertwining
 
-- **Question:** Can a shared, analytically compiled residual transition
-  operator $W_\Delta[:,m] = \mathbb{E}[z_{t+h}-z_t \mid \text{proto } m]$
-  improve Whitman's forward projection via iterative readdressing
-  ($K=1,2,4$, adaptive halting) over frozen-address stepping
-  ($a^{(k)}=a^{(0)}$), shuffled transitions, and production Whitman with
-  zero gradient descent?
-- **Construction:** Frozen Whitman Prelude (Layer 0 + separate 3-token
-  memory bank) emitting runtime-matched 64-token unit state
-  $z^{(0)} \in \mathbb{R}^{320}$, 9-arm matrix on 38 held-out poems
-  (`17,157` BPE targets) with dev-poem calibration of $(\alpha,\beta)$
-  and both Fixed-K1 and Refitted closed-form ridge Codas.
-- **Measurement:** Dev calibration selected $\alpha=0.25, \beta=24.0$
-  ($N_{\text{eff}}=12.7$ vs. `179.2` at $\beta=6.0$). On held-out poems,
-  `C_loop2` and `D_loop4` reached **`6.9122` bits/token** (`18.41%`
-  Top-1), beating production Whitman (`6.9245`, `18.35%`) and
-  `A_prelude` (`6.9312`), with `A0_coda` (`K=0`) already capturing most
-  of the gain (`6.9128`). `D_loop4` more than doubled future-displacement
-  alignment over shuffled transitions `G_shuffle4` (`h1: 0.187 vs. 0.079`,
-  `h4: 0.148 vs. 0.076`, `h16: 0.126 vs. 0.080`), rising monotonically
-  with depth (`F_adaptive: h1=0.209, h4=0.169, h16=0.146`). However,
-  the frozen-address control `E_frozen4` matched `D_loop4` on bits
-  (`6.9122`) and slightly exceeded it on alignment (`h1=0.191`).
-- **Licensed conclusion:** Sharper prototype temperature ($\beta=24$)
-  and runtime-matched Prelude residual fitting improved pure-calculated
-  Whitman (`6.9245 → 6.9122` bits/token), and compiled transitions align
-  with true future displacements, but a static prototype-average
-  operator did not yet benefit from dynamic multi-hop readdressing over
-  frozen-address stepping.
+- **Question:** What kind of looped abstract core actually benefits from
+  iterative readdressing with zero gradient descent—a static prototype
+  transition map (`ex129`), a live Projected-Delta associative matrix
+  (`ex129a`–`ex129b`), or a cross-world `D4` relational intertwiner
+  (`ex129c`)?
+- **Construction:** (1) `ex129`: frozen Whitman Prelude (`17,157` BPE
+  targets) + looped prototype displacement core $W_\Delta$; (2) `ex129a`–`b`:
+  live `64×64` Projected-Delta matrix $M_t$ inside the loop on controlled
+  2-hop/3-hop counterfactual chains (`500` episodes, `6` distractors) and
+  Whitman held-out verse with static ridge vs. codebook-similarity
+  decoding ($r^{(k)} \cdot C^\top$); (3) `ex129c`: `64×64` cross-world
+  correspondence loop $S$ anchored at $S^{(0)}=c_A c_C^\top$ comparing
+  bidirectional compatibility propagation against anchored `D4`
+  intertwining (D29) on depth, directed-orientation, and `D8`-symmetric
+  analogies (`150` paired episodes, reversed queries `B` vs. `X`).
+- **Measurement:** In `ex129`, dev-selected $\beta=24.0$ + runtime-matched
+  Prelude Coda beat production Whitman (`6.9245 → 6.9122` bits/tok) and
+  doubled future-displacement alignment over shuffled transitions, but
+  frozen-address stepping `E_frozen4` matched `D_loop4` (`6.9122`). In
+  `ex129a`, looped $M_t$ solved 2-hop and 3-hop counterfactual chains at
+  **`100.0%` both-world reversal** (`D27` 3-hop margin `+0.900` vs.
+  Random `+0.870`, PPMI-SVD `+0.794`) while 1-hop and frozen-query sat
+  at chance; static ridge failed on natural verse (`0.0000`), whereas
+  codebook-similarity decoding (`ex129b`) unlocked a real gain over
+  production Whitman (`6.9231 → 6.9227`, `Top-1: 18.35% → 18.39%`,
+  `Rep: 4.2469 → 4.2449`). In `ex129c`, naive compatibility propagation
+  (`bidir_K5`) fell into structural-richness bias (`B=0%, X=100%`, `0.0%`
+  4/4), whereas **`I_D4_intertwiner`** achieved **`100.0%` 4/4 reversal**
+  on both depth and orientation + **`100.0%` `D8` abstention** under
+  `Ortho_64D`, and **`90.7%` acc (`70.7%` 4/4)** on Whitman's `D27`
+  codes (vs. Random `67.3%`, PPMI-SVD `42.7%`).
+- **Licensed conclusion:** Iteration earns its keep when looping over
+  **live relational bindings** (multi-hop chaining, `ex129a`) or
+  **cross-world correspondences** (`D4` intertwining, `ex129c`), decoded
+  via codebook similarity rather than static corpus readouts. Extracting
+  clean relational graphs $(M_S, M_T)$ autonomously from natural text
+  remains the next bridge to production Whitman.
