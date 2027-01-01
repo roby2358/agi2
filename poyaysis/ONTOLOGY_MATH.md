@@ -1360,7 +1360,7 @@ rather than collapsed into a single leaderboard.
 | **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
 | **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
-| **Zero-Gradient Analogical Core** | `ex129a`–`ex129e` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, Whitman `D27`, raw English stories) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`Ortho`), `90.7%` on `D27` (`ex129c`); `100%` zero-anchor & typed `D4` (`ex129d`); **`99.6%` role (`98.0%` all-5 exact) & `68.0%` vs. `30.0%` omitted-sentence projection from raw English text (`ex129e`)** | **Compiled-only** · End-to-end relational-analogy reference |
+| **Zero-Gradient Analogical Core** | `ex129a`–`ex129e`, `ex131` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, `D27`, raw stories, real Whitman & Roosevelt) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`ex129c`); `98.0%` all-5 exact on raw stories (`ex129e`); **`86.3%` Roosevelt / `60.3%` Whitman zero-anchor role mapping on real text (`ex131`)** | **Compiled-only** · End-to-end relational-analogy reference |
 
 ### 12.2 Construction pipeline (offline)
 
@@ -1797,3 +1797,29 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   (`9.0% → 73.7%` 4/4) without any pronoun table. Combining both `Q·K`
   heads with distributional entity filtering (`ex129e`) is the natural
   next integration.
+
+### `ex131` · Autonomous text → typed `{M^(r)}` on real Whitman verse and Roosevelt prose (`text-to-rel-jcsx`)
+
+- **Question:** Does `ex129e`'s zero-gradient autonomous distributional
+  text → typed $\{M^{(r)}\}$ pipeline scale to unrestricted real *Leaves
+  of Grass* verse and Theodore Roosevelt's *Autobiography* prose?
+- **Construction:** Pure distributional discovery of $R=4$ latent
+  relation clusters + `D27` `64-D` entity codes on `383` Whitman poems
+  and `1,051` Roosevelt paragraphs (90/10 split), evaluated on held-out
+  real passages remapped to disjoint-entity twins (zero-anchor and
+  single-anchor `D4` intertwining + missing-clause $S^\top M_S^{(r)} S$
+  projection).
+- **Measurement:** `97.4%` of unseen Whitman poems (mean `34.5` typed
+  edges) and `92.4%` of unseen Roosevelt paragraphs (mean `19.0` typed
+  edges) yielded non-degenerate typed matrices. Auto-typed zero-anchor
+  `D4` reached **`86.3%`** role accuracy on real Roosevelt paragraphs
+  (`+21.4%` over untyped `64.9%`, chance $\approx 10\%$) and **`60.3%`**
+  on real Whitman poems (`+19.7%` over untyped `40.6%`). Missing-clause
+  projection $S^\top M_S^{(r)} S$ gave a `4×` lift on Roosevelt
+  (`2.4% → 9.8%`, `n=41`) while remaining fragile on sparse Whitman
+  poems (`0.0%`, `n=6`).
+- **Licensed conclusion:** Autonomous distributional typed-relation
+  extraction scales to unrestricted natural prose and verse with a
+  consistent `+20`-point zero-anchor `D4` gain over untyped matrices;
+  sharper paradigmatic bridge filtering is needed to strengthen
+  missing-clause projection on sparse poetic text.

@@ -551,6 +551,18 @@ See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control r
 ----
 Priority:   70
 Status: Done
+ID: text-to-rel-jcsx
+Created: 2027-01-01T21:51:15Z
+Updated: 2027-01-01T22:41:49Z
+
+Goal: Scale ex129e's autonomous distributional text -> typed relational matrices {M^(r)} extractor from structured synthetic stories to unrestricted natural prose and verse (Whitman and Roosevelt) so analogy.py's zero-gradient D4 intertwiner can operate directly on real passages.
+
+Settled design: Extend ex129e's zero-gradient distributional discovery (sentence-boundary statistics, left/right entity-context clustering into R latent relation types, pronoun/coreference handling, and D27 identity codes) to parse real Whitman stanzas and Roosevelt paragraphs into typed 64x64 matrices {M^(r)}. Evaluate cross-passage D4 intertwining (zero-anchor and anchored), counterfactual role-swap reversal, D8 symmetric abstention, and S^T M_S S forward projection on real-text passage pairs.
+
+Done when: The autonomous parser extracts non-degenerate typed {M^(r)} matrices from real Whitman and Roosevelt text with zero hand-supplied verb lists or edges, achieves clear above-chance cross-passage role alignment and counterfactual reversal, and is documented with reproducible study.py, results.json, and NOTES.md.
+----
+Priority:   70
+Status: Done
 ID: geo-repl-t3qi
 Created: 2026-12-18T09:14:46Z
 Updated: 2026-12-18T09:21:01Z

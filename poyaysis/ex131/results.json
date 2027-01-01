@@ -1,0 +1,132 @@
+{
+  "whitman": {
+    "discovery": {
+      "n_entities": 1688,
+      "n_bridges": 314,
+      "clusters_preview": {
+        "0": [
+          "out",
+          "so",
+          "old",
+          "through",
+          "more",
+          "shall",
+          "its",
+          "man"
+        ],
+        "1": [
+          "day",
+          "thy",
+          "young",
+          "white",
+          "ship",
+          "under",
+          "head",
+          "fields"
+        ],
+        "2": [
+          "take",
+          "north",
+          "west",
+          "moon",
+          "winds",
+          "sailing",
+          "between",
+          "going"
+        ],
+        "3": [
+          "far",
+          "high",
+          "mother",
+          "side",
+          "once",
+          "large",
+          "black",
+          "grass"
+        ]
+      }
+    },
+    "test_passages": 38,
+    "non_degenerate_frac": 0.9736842105263158,
+    "mean_edges_per_passage": 34.45945945945946,
+    "evaluated_rich_passages": 24,
+    "zero_anchor_role_acc": {
+      "untyped_D4": 0.40611353711790393,
+      "auto_typed_D4": 0.6026200873362445
+    },
+    "single_anchor_role_acc": {
+      "untyped_D4": 0.27074235807860264,
+      "auto_typed_D4": 0.314410480349345
+    },
+    "missing_clause_projection": {
+      "n": 6,
+      "direct_incomplete_MT": 0.16666666666666666,
+      "projected_ST_MS_S": 0.0
+    }
+  },
+  "teddy": {
+    "discovery": {
+      "n_entities": 872,
+      "n_bridges": 1130,
+      "clusters_preview": {
+        "0": [
+          "him",
+          "any",
+          "if",
+          "our",
+          "so",
+          "are",
+          "no",
+          "did"
+        ],
+        "1": [
+          "government",
+          "about",
+          "states",
+          "another",
+          "american",
+          "until",
+          "others",
+          "books"
+        ],
+        "2": [
+          "two",
+          "years",
+          "service",
+          "while",
+          "part",
+          "day",
+          "three",
+          "became"
+        ],
+        "3": [
+          "where",
+          "case",
+          "house",
+          "control",
+          "corporation",
+          "canal",
+          "usually",
+          "steel"
+        ]
+      }
+    },
+    "test_passages": 105,
+    "non_degenerate_frac": 0.9238095238095239,
+    "mean_edges_per_passage": 18.989690721649485,
+    "evaluated_rich_passages": 65,
+    "zero_anchor_role_acc": {
+      "untyped_D4": 0.6493506493506493,
+      "auto_typed_D4": 0.862708719851577
+    },
+    "single_anchor_role_acc": {
+      "untyped_D4": 0.43042671614100186,
+      "auto_typed_D4": 0.45454545454545453
+    },
+    "missing_clause_projection": {
+      "n": 41,
+      "direct_incomplete_MT": 0.024390243902439025,
+      "projected_ST_MS_S": 0.0975609756097561
+    }
+  }
+}
