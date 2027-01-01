@@ -1,0 +1,40 @@
+{
+  "discovery": {
+    "n_entities": 65,
+    "n_adjs": 8,
+    "n_bridges": 11,
+    "bridge_clusters": {
+      "0": [
+        "asked",
+        "called",
+        "found"
+      ],
+      "1": [
+        "brought",
+        "carried",
+        "fixed",
+        "held",
+        "mended",
+        "near",
+        "saved"
+      ],
+      "2": [
+        "to"
+      ]
+    }
+  },
+  "testA_raw_text_zero_anchor": {
+    "untyped_D4": {
+      "role_acc": 0.872,
+      "all5_exact": 0.54
+    },
+    "auto_typed_D4": {
+      "role_acc": 0.996,
+      "all5_exact": 0.98
+    }
+  },
+  "testB_raw_text_forward_projection": {
+    "direct_incomplete_text_acc": 0.3,
+    "projected_ST_MS_S_acc": 0.68
+  }
+}

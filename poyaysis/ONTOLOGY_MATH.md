@@ -1360,7 +1360,7 @@ rather than collapsed into a single leaderboard.
 | **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
 | **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
-| **Zero-Gradient Analogical Core** | `ex129a`–`ex129d` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, Whitman `D27_compiled`, `Random_64D`, `PPMI_SVD_64D`) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`Ortho`), `90.7%` on `D27` (`ex129c`); `100%` zero-anchor 4-role & multi-relation typed `D4`, `100%`/`76%` missing-edge projection $S^\top M_S S$ (`ex129d`) | **Compiled-only** · Controlled relational-analogy reference |
+| **Zero-Gradient Analogical Core** | `ex129a`–`ex129e` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, Whitman `D27`, raw English stories) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`Ortho`), `90.7%` on `D27` (`ex129c`); `100%` zero-anchor & typed `D4` (`ex129d`); **`99.6%` role (`98.0%` all-5 exact) & `68.0%` vs. `30.0%` omitted-sentence projection from raw English text (`ex129e`)** | **Compiled-only** · End-to-end relational-analogy reference |
 
 ### 12.2 Construction pipeline (offline)
 
@@ -1700,13 +1700,14 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   displacement once matrix memory is present. Transfer to Whitman
   remains untested (§12.5).
 
-### `ex129`–`ex129d` · Looped abstract core, multi-hop chaining, codebook decoding, and `D4` analogical intertwining
+### `ex129`–`ex129e` · Looped abstract core, multi-hop chaining, codebook decoding, `D4` analogical intertwining, and autonomous text-to-matrix parsing
 
 - **Question:** What kind of looped abstract core actually benefits from
   iterative readdressing with zero gradient descent—a static prototype
   transition map (`ex129`), a live Projected-Delta associative matrix
   (`ex129a`–`ex129b`), or a cross-world `D4` relational intertwiner
-  (`ex129c`–`ex129d`)?
+  (`ex129c`–`ex129d`)—and can typed relational matrices $\{M^{(r)}\}$ be
+  parsed autonomously from raw English text (`ex129e`)?
 - **Construction:** (1) `ex129`: frozen Whitman Prelude (`17,157` BPE
   targets) + looped prototype displacement core $W_\Delta$; (2) `ex129a`–`b`:
   live `64×64` Projected-Delta matrix $M_t$ inside the loop on controlled
@@ -1720,7 +1721,11 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   (4) `ex129d`: raw-stream zero-anchor 4-role mapping via structural
   signatures $\phi_M(x)$, multi-relation typed `D4` intertwining on
   untyped-symmetric graphs, and analogical forward projection
-  $M_T^{\text{proj}} = S^\top M_S S$ for missing target edges.
+  $M_T^{\text{proj}} = S^\top M_S S$ for missing target edges;
+  (5) `ex129e`: autonomous distributional discovery of entities,
+  adjectives, and $R=3$ relation-bridge clusters from `400` raw English
+  stories, parsing `150` unseen disjoint-entity story pairs directly into
+  typed $\{M_S^{(r)}\}, \{M_T^{(r)}\}$ with zero anchors.
 - **Measurement:** In `ex129`, dev-selected $\beta=24.0$ + runtime-matched
   Prelude Coda beat production Whitman (`6.9245 → 6.9122` bits/tok) and
   doubled future-displacement alignment over shuffled transitions, but
@@ -1742,13 +1747,16 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   where untyped `D4` got `0.0%`; and analogical forward projection
   $S^\top M_S S$ predicted the missing target edge at **`100.0%`**
   (`Ortho_64D`) and **`76.0%`** (`D27`, vs. `26.7%` direct incomplete
-  $M_T$).
-- **Licensed conclusion:** Iteration earns its keep when looping over
-  **live relational bindings** (multi-hop chaining, `ex129a`) or
-  **cross-world correspondences** (`D4` intertwining, `ex129c`–`d`),
-  decoded via codebook similarity. Zero-anchor structural-signature
-  initialization, multi-relation typed intertwining, and analogical
-  forward projection ($S^\top M_S S$) all work with zero gradient descent;
-  autonomously parsing unrestricted natural prose/verse into clean typed
-  relational matrices $\{M^{(r)}\}$ remains the next bridge to production
-  Whitman.
+  $M_T$). In `ex129e`, autonomous distributional parsing discovered 3
+  relation clusters (`['asked','called','found']`,
+  `['brought','carried','fixed','held','mended','near','saved']`,
+  `['to']`) and achieved **`99.6%` role accuracy (`98.0%` all-5 exact)**
+  from raw English text with zero anchors (vs. `87.2%` / `54.0%` untyped),
+  and **`68.0%`** vs. `30.0%` direct on projecting an omitted final
+  sentence.
+- **Licensed conclusion:** The full zero-gradient analogical pipeline
+  (**Raw Text → Autonomous Typed $\{M^{(r)}\}$ → Zero-Anchor `D4`
+  Intertwining → Analogical Forward Projection $S^\top M_S S$**) works
+  end-to-end on structured English narratives (`98.0%` all-5 exact).
+  Scaling autonomous typed-relation extraction to unrestricted natural
+  corpora (Whitman, LittleStories, Roosevelt) remains the next frontier.
