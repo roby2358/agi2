@@ -198,3 +198,76 @@ coherent forward projection:
    06–17—and whether removing/restoring candidate writes changes downstream
    preference—directly tests whether the loop is composing event-level state or
    drifting back to recency and unconditioned topic momentum.
+
+---
+
+## 6. Translation → Looped Abstract Core → Coda (Analogical Reasoning & Convergence)
+
+A specific architectural pattern in the looped-transformer literature separates
+**surface translation** from **iterative abstract reasoning**:
+
+1. **Prelude (Translation layer):** Maps raw tokens and local syntax into a
+   structured abstract representation $z^{(0)}$.
+2. **Looped Abstract Core (Recurrent block):** Applies the same abstract block
+   $K$ times with input injection:
+   $$
+   z^{(k+1)} = F_\theta\big(z^{(k)}, z^{(0)}\big), \qquad k = 0, \dots, K-1.
+   $$
+3. **Coda (Output layer):** Projects the final abstract state $z^{(K)}$ back
+   into token probabilities.
+
+### Ensuring convergence
+
+Viewing $z^{(k+1)} = F_\theta(z^{(k)}, z^{(0)})$ as a discrete dynamical system,
+convergence to a unique fixed point $z^* = F_\theta(z^*, z^{(0)})$ is
+guaranteed by the **Banach Fixed-Point Theorem** whenever $F_\theta(\cdot, z^{(0)})$
+is a contraction mapping ($\|F_\theta(z_1, z^{(0)}) - F_\theta(z_2, z^{(0)})\| \le L\|z_1 - z_2\|$
+with $0 \le L < 1$, or $\|J_z F_\theta\|_2 < 1$). In practice, convergence and
+stability are enforced through four mechanisms:
+
+- **Damped / EMA residual updates (`D28`):** Replacing raw residual addition
+  $z^{(k+1)} = z^{(k)} + \Delta(z^{(k)})$ (Jacobian $I + J_\Delta$) with a
+  damped update $z^{(k+1)} = (1 - \alpha)z^{(k)} + \alpha\,\phi(z^{(k)}, z^{(0)})$
+  ($0 < \alpha < 1$) pulls eigenvalues inside the unit circle and suppresses
+  oscillations.
+- **Input injection:** Re-injecting $z^{(0)}$ at every iteration anchors the
+  fixed point to the prompt so a contraction does not collapse all inputs to
+  the same trivial state.
+- **Norm and spectral bounds:** LayerNorm/RMSNorm keeps $z^{(k)}$ on a bounded
+  sphere, while spectral norm constraints bound the Lipschitz constant $L$.
+- **Explicit halting:** Fixing a small loop count $K$ (as in `ex127`'s
+  `tied2L_d32`, $K=2$) or halting when $\|z^{(k+1)} - z^{(k)}\| < \varepsilon$.
+
+### Relevance to analogical reasoning
+
+This three-stage sandwich maps directly onto relational structure mapping
+(`D4` intertwining, `D5` role abstraction, `D27` four-space geometry):
+
+- **Prelude (Layer 0, compilable):** Translates surface tokens and grammar into
+  who-did-what bindings with separated identity (`D27`) and transition subspaces.
+- **Looped Core:** Iteratively maps relational structure across different
+  surface entities (`[A -> B] :: [C -> ?]`) without adding parameters.
+- **Coda:** Instantiates the projected relation onto the target entities and
+  emits surface tokens.
+
+### Key references
+
+- **Dehghani et al. (2018).** *Universal Transformers.* (arXiv:1807.03819) —
+  Weight-tied looped transformer with Adaptive Computation Time (ACT) halting.
+- **Bai, Kolter & Koltun (2019).** *Deep Equilibrium Models (DEQ).* (NeurIPS
+  2019, arXiv:1909.01377) — Fixed-point equilibrium formulation
+  $z^* = F_\theta(z^*, x)$ with input injection and implicit differentiation.
+- **Giannou et al. (2023).** *Looped Transformers as Programmable Computers.*
+  (ICML 2023, arXiv:2301.13196) — Shallow encoder + looped middle transformer
+  executing multi-step algorithms.
+- **Yang et al. (2023).** *Looped Transformers are Better at Learning Learning
+  Algorithms.* (ICLR 2024, arXiv:2311.12424) — Iterative in-context optimization
+  in looped depth.
+- **Fan et al. (2024).** *Looped Transformers for Length Generalization.*
+  (arXiv:2409.15647) — Generalizing to deeper reasoning steps at test time.
+- **Hao et al. (2024).** *Training Large Language Models to Reason in a
+  Continuous Latent Space (Coconut).* (arXiv:2412.06769) — Iterative reasoning
+  in continuous latent space prior to token decoding.
+- **Geiping et al. (2025).** *Scaling up Test-Time Compute with Latent
+  Reasoning: A Recurrent Depth Approach (Huginn).* (arXiv:2502.05171) —
+  Explicit **Prelude → Recurrent Core → Coda** architecture at LLM scale.
