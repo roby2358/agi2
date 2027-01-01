@@ -656,6 +656,41 @@ Sources: [ex14](ex14/NOTES.md), [ex23](ex23/NOTES.md),
 [Relationships Before Representations](ex106/relationships-before-representations.md),
 [joint space](whitman_studies/experiments/relations/joint/NOTES.md).
 
+### D22 · From an observation rule to evidence
+
+The precompiler turns a plan into writers. For head $h$ at occurrence
+$t$, let $J_{ht}$ contain eligible earlier positions in the same stream.
+Let $g_{ht}$ be the write mass and $\alpha_{hts}$ the share assigned to
+position $s$. With word IDs $x$ and one-hot vectors $e$, the accumulated
+source-by-ending matrix is
+
+$$
+N^{(h)}=\sum_t g_{ht}
+\left(\sum_{s\in J_{ht}}\alpha_{hts}e_{x_s}\right)e_{x_t}^{\top}.
+$$
+
+**L8 · Conservation of evidence.** If shares sum to one on each
+nonempty mask and empty masks force abstention, then
+$\sum_{u,v}N^{(h)}_{uv}=\sum_t g_{ht}$. Each one-hot outer product
+has unit mass. Summing its entries leaves just its coefficient.
+
+For example, suppose two eligible positions carry *sea* and one
+carries *wind*, followed by *rises*. A uniform unit write adds $2/3$
+to (*sea*, *rises*) and $1/3$ to (*wind*, *rises*). A gate of zero
+omits the entire observation. Moving the shares changes the relation
+even when total mass stays fixed.
+
+### D23 · Two uses of predictive relevance
+
+D11 supplies a score $s_j$ for each known slot in a local window.
+The selective writer admits a supported window with positive score
+sum and assigns shares $s_j/\sum_i s_i$. The uniform-eligible writer
+keeps the same gate and assigns equal shares to all known slots. A
+single slot can therefore qualify a window in which other words receive
+most of the credit. This distinction gives two separate tests of what
+the compiler has discovered: window eligibility versus within-window
+credit assignment.
+
 ## 8. Memory, reasoning and emission
 
 ### D17 · Associative state
@@ -697,24 +732,24 @@ bilinear gates in [ex121](ex121/NOTES.md)).
 ### D17a · Dual-space projected delta memory
 
 **D · Definition.** Distinguish identity memory addresses $k_j$,
-contextualized routing keys $h_j^{(1)}=[e_j;e_{j-1}]$, and unit signed
-temporal displacement values
-$v_w=\mathrm{unit}(\mathbb E[h_{\mathrm{after}}-h_{\mathrm{before}}\mid w])$.
-For routing weights $\alpha_{tj}$ over $L>1$ eligible positions, define
+contextualized routing keys $h_j^{(1)}$, and unit value vectors $v_t$
+(e.g. signed temporal displacement
+$v_w=\mathrm{unit}(\mathbb E[h_{\mathrm{after}}-h_{\mathrm{before}}\mid w])$
+or learned unit value projections). For routing weights $\alpha_{tj}$
+over eligible positions $J_t$, define the routed unit address
+$\bar k_t=\mathrm{unit}\!\left(\sum_{j\in J_t}\alpha_{tj}k_j\right)$
+when $J_t\ne\varnothing$ and the sum is nonzero (otherwise abstain,
+D2), and write strength $\beta_t\in[0,1]$ (either a hard sharpness gate
+$\beta_t=\mathbf 1[1-H(\alpha_t)/\log|J_t|\ge\tau]$ for $|J_t|>1$ or
+a learned scalar gate). Update the associative matrix by
 
 $$
-\bar k_t=\mathrm{unit}\!\left(\sum_{j<t}\alpha_{tj}k_j\right),\qquad
-\gamma_t=\mathbf 1\!\left[1-\frac{H(\alpha_t)}{\log L}\ge\tau\right],
+M_{t+1}=M_t+\beta_t\big[v_t-(v_t^\top M_t\bar k_t)v_t\big]\bar k_t^\top.
 $$
 
-and update
-
-$$
-M_{t+1}=M_t+\gamma_t\big[v_t-(v_t^\top M_t\bar k_t)v_t\big]\bar k_t^\top.
-$$
-
-**L · Selective overwrite identity.** From zero memory, two permitted
-writes with identical unit addresses and unit values $a,b$ satisfy
+**L · Selective overwrite identity.** From zero memory, two unit-strength
+($\beta_t=1$) writes with identical unit addresses and unit values $a,b$
+satisfy
 
 $$
 m_{ab}-m_{ba}=(a^\top b)(a-b).
@@ -1013,149 +1048,124 @@ from non-repeating same-actor PPMI-SVD) beat discrete bigrams by +36.7%
 a **nonlinear key–value transition bank** ($\mathrm{softmax}(\beta K s_t)^\top V$)
 reached `0.3582` Top-10 (+6.4 pp over bigrams).
 
-### Three places to store memory [D]
+### D24 · Carry a representation across decisions
 
-Memory in a compiled processor divides cleanly across three layers, each
-with a distinct role and failure mode:
-
-1. **Semantic space (static directional coordinates):** Stores
-   corpus-wide directional relations—what generally points to what
-   (e.g., asymmetric Cause → Consequence coordinates $u_w, v_w$ in
-   `ex123m`, signed temporal displacement axes in `ex123c`, and
-   Burst/Chiral/Causal heads). Cannot store passage-specific bindings.
-2. **Control and update rules (structural policies):** Governs *when*
-   and *how* memory interacts with syntax and prior state—read
-   permission ($C_t \ge \tau$), write permission (routing sharpness
-   $1 - H(\alpha_t)/\log L \ge \tau$), subspace-projected delta updates
-   (D17a), and repetition control. Without these rules, memory clobbers
-   independent relations or degrades grammatical fluency.
-3. **Associative memory heads and banks (live state and keyed lookup):**
-   Stores *what is true in the current passage* (who holds what,
-   D17/D17a/D25) and sparse, nonlinear situation-to-transition lookup
-   banks ($\mathrm{softmax}(\beta K s_t)^\top V$, `ex123m`) that a
-   single global linear map cannot represent without blurring.
-
-### Stage-wise residual compilation [P]
-
-Gradient descent is an iterative, after-the-fact estimator of statistical
-moments and residual correlations. Compiling additional layers directly
-from raw corpus statistics can double-count associations already
-explained by earlier layers (causing new-word gains to steal mass from
-repeated targets). **Stage-wise residual compilation** instead measures
-the frozen base model's prediction error
-$r_t = \mathrm{onehot}(y_t) - P_{\mathrm{base}}(\cdot \mid H_t)$ on the
-construction corpus and compiles the next layer directly against $r_t$,
-capturing both positive and negative evidence up front ([ex124](ex124/NOTES.md)).
-
-### Contextual depth vs. parallel boosting [M, P]
-
-Stacking independent residual layers that each read only the static
-input representation $h^{(0)}$ yields parallel 1-hop logit boosters
-whose gains saturate rapidly ([ex124f](ex124/ex124f/NOTES.md)).
-**Genuine contextual depth** feeds Layer 1's contextualized residual
-state $h^{(1)}$ into Layer 2 ($h^{(0)} \to L_1 \to h^{(1)} \to L_2$),
-allowing later heads to address and transform composed situation states
-rather than raw token embeddings.
-
-In [ex125](ex125/NOTES.md) (256-token RoPE, frozen compiled SVD
-embeddings, 2,047 BPE + `<unk>`):
-
-1. **Depth beats matched-parameter parallel boosting:** At identical
-   1.32M parameters and 10K stories, `true_2L_256_10K` beat
-   `parallel_256_10K` on every metric (`te1` `3.2228` vs. `3.2889`
-   bits/tok; `te2` `0.8406` vs. `0.8581` BPC; Top-1 `50.06%` vs.
-   `48.75%`; counterfactual `CF D = +1.126` vs. `+0.909`,
-   `both-reverse = 8%` vs. `4%`).
-2. **Compiled Layer 0 supplies counterfactual event sensitivity at small
-   data scales:** Removing compiled Layer 0 at 10K stories
-   (`true_2L_256_10K_noL0`) lowered BPC (`0.7770` vs. `0.8142`) yet
-   collapsed counterfactual coherence (`CF D = -0.057`, `both = 0%`).
-3. **Scaling contextual depth unlocks narrative coherence:** Scaling to
-   4 layers (`d = 384`, 7.94M params, 95K stories, frozen compiled SVD
-   embeddings) reached `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1,
-   and `CF D = +4.038` (`20% both-reverse`), showing strong grammatical
-   and emotional continuity while still exhibiting open-loop local slips
-   and occasional entity-binding swaps.
-
-### Programmable representation spaces and latent skills [D, P]
-
-Unlike video diffusion models, which inherit an external spatiotemporal
-coordinate grid $(t, y, x)$, language models must construct an internal
-semantic coordinate system where **semantic locality and token locality
-are different geometries**. A representation space is **programmable**
-to the extent that its internal state supports:
-
-- **Addressability:** locating the state of a specific entity, relation,
-  or event.
-- **Locality:** modifying one distinction without disturbing unrelated
-  bindings (e.g., typed orthogonal subspaces
-  $\mathcal{H} = \mathcal{H}_{\mathrm{syntax}} \oplus \mathcal{H}_{\mathrm{entity}} \oplus \mathcal{H}_{\mathrm{event}} \oplus \mathcal{H}_{\mathrm{scene}} \oplus \mathcal{H}_{\mathrm{free}}$
-  supporting $h' = h + P_{\mathrm{event}}\delta$).
-- **Persistence:** surviving subsequent layers and intervening tokens.
-- **Compositionality:** combining independent edits predictably.
-- **Observability:** allowing an independent reader to verify the change.
-- **Transferability:** generalizing the same intervention to unseen
-  entities and situations.
-
-Distinguish four properties of an operation: **Expressibility** (it
-exists in the representation), **Addressability** (its operands can be
-located), **Controllability** (it can be executed selectively), and
-**Autonomy** (the processor decides when and why to execute it without
-external supervision). External latent programming can establish the
-first three while supplying the fourth externally; our research program
-seeks all four.
-
-**Weight-space, latent-space, and compilation:** Weight-space editing
-changes the persistent machine ($W' = W + UV^\top$); latent-space
-programming changes an executing computation ($\delta(h)$); compilation
-discovers which recurring runtime interventions ($\delta(h) = U(V^\top h)$)
-deserve to become part of the persistent machine. This yields a
-four-stage experimental ladder ([ex126](ex126/NOTES.md)):
+A passage can influence the next decision through two routes: the
+emitted word enters the visible prefix, and a carried state vector
+$S_t$ can pass directly to the next step. For an incoming occurrence
+with representation $v(y_t)$ and gate $g_t\in[0,1]$ (C11), the carried
+trace (C08) updates as
 
 $$
-\text{Representable}
-\;\longrightarrow\;
-\text{Mechanistically identifiable}
-\;\longrightarrow\;
-\text{Programmable}
-\;\longrightarrow\;
-\text{Compilable}.
+S_{t+1}=(1-g_t)S_t+g_t v(y_t),\qquad 0\le g_t\le 1.
 $$
 
-### Iterative depth, structured storage, and passage-to-machine compilation [M, P]
+A fixed reminder sets $g_t=0$; a half-life of $h$ steps sets
+$g_t=1-2^{-1/h}$. For any realized sequence of gates, the coefficient
+remaining on the initial state after $n$ updates is
+$\prod_{t=0}^{n-1}(1-g_t)$, allowing schedules to be compared at equal
+retention. Retention alone does not establish that the decoder still
+expresses the original distinction (D12).
 
-Controlled single-poem and random-sequence experiments in
-[ex127](ex127/NOTES.md) (byte-exact Leaves of Grass BPE, 4,124 tokens /
-13,150 UTF-8 bytes) separate three computational resources—stored
-information, iterative depth, and construction procedure:
+**Intertwiner test.** Let $F$ average the most recent $W$ vectors and
+$U_y$ advance that window. Two windows with the same words in different
+orders share a mean but diverge after advancing when their departing
+elements differ. By L1, a deterministic update on the mean alone cannot
+be exact; exactness requires tracking the departing vector.
 
-1. **Computation depth is independent of parameter count:** At `ctx=16`,
-   a single 37.3K-parameter block (`1L_d32`) failed exact recitation,
-   whereas applying the *exact same* block twice (`tied2L_d32`,
-   identical 37.3K parameters) achieved 100% byte-exact recitation—an
-   empirical witness that iterative latent computation can substitute
-   for stored parameters.
-2. **Parameter count, information content, and serialized size are
-   distinct:** A zero-training 2-layer suffix-key attention transformer
-   (`compiled.npz`, $K^*=10$, 480K nominal params, **25.9 KB**) beat the
-   smallest byte-exact learned `int8` transformer (`learned.npz`,
-   `2L_d24_c16`, 31.1K active params, **40.4 KB**) on disk because
-   structured $\pm 1$ binary codes have far lower entropy.
-3. **Learned embeddings store transition geometry, not only lookup IDs:**
-   Replacing the 21.8K learned embedding table with fixed 11-bit $\pm 1$
-   identity codes failed exactness even when the transformer blocks were
-   enlarged to 38.2K parameters (more total parameters than the exact
-   31.1K learned model).
-4. **Universal machinery + instance-specific generated fast weights:**
-   A 77.9K-parameter `AssociativeCompiler` trained solely on freshly
-   generated random 32-token sequences emits child fast weights
-   $(K_P, V_P)$ in one forward pass, achieving `99.31%` token accuracy
-   (`99.0%` exact full sequence) on unseen random sequences, `99.0%`
-   exact reproduction of a mutated token with `98.45%` preservation of
-   unchanged tokens, and `74.38%` token accuracy (`40.0%` exact)
-   zero-shot on unseen *Leaves of Grass* excerpts. This provides a
-   concrete witness for compiling an incoming passage directly into a
-   temporary executable machine.
+### D27 · Four-space geometry and competition-compiled addressing
+
+**D · Definition.** A single embedding geometry cannot simultaneously
+satisfy four distinct computational roles:
+
+1. **Scene** (related concepts close, e.g. PPMI-SVD);
+2. **Identity** (competing referents orthogonal to minimize write
+   cross-talk);
+3. **Transition** (related state changes in shared editable subspaces);
+4. **Routing** (contextually relevant occurrences accessible to queries).
+
+For a vocabulary of lexical types with symmetric nonnegative
+co-occurrence competition weights $C_{ij}=C_{ji}\ge 0$ and $C_{ii}=0$,
+assign unit-norm identity codes $c_i\in\mathbb S^{d-1}$ by minimizing
+the quadratic interference objective
+
+$$
+\mathcal J(C)=\sum_{i<j} C_{ij}(c_i^\top c_j)^2.
+$$
+
+Coordinate-wise updates $G_i=\sum_{j\ne i} C_{ij}c_j c_j^\top$,
+$c_i\leftarrow\mathrm{eigvec}_{\min}(G_i)$ monotonically decrease
+$\mathcal J$ to a stationary point (not guaranteed globally optimal)
+with zero gradient descent on downstream tasks. Note that $c_i$
+addresses *lexical* types, not resolved coreferent entities.
+
+**L9 · Quadratic interference identity.** In a Projected-Delta write
+(D17a) at unit key $c_i$, the cross-talk induced on an independent
+unit key $c_j$ scales with $(c_i^\top c_j)^2$ in squared energy.
+Minimizing $\mathcal J(C)$ directly minimizes expected same-passage
+write interference among competing lexical types.
+
+### D28 · Selective inertia and multi-timescale state
+
+**D · Definition.** Coherent forward projection requires **selective
+inertia**: holding a slow situation frame while permitting rapid local
+redirection at narrative pivots. For a stream of hidden states $h_t$ in
+common coordinates with decay rates $0<\rho_f<\rho_s<1$ and zero
+initialization ($S_0=0, V_0=0$), define two parallel recurrences:
+
+- **State EMA:** $S_t^{(\rho)}=\rho S_{t-1}^{(\rho)}+(1-\rho)h_t$.
+- **Displacement EMA:** $V_t^{(\rho)}=\rho V_{t-1}^{(\rho)}+(1-\rho)(h_t-h_{t-1})$.
+
+**L10 · Linear EMA equivalence.** Under common coordinates and
+$0<\rho<1$, a displacement EMA is a linear combination of the current
+state and the state EMA:
+
+$$
+V_t^{(\rho)}=(1-\rho)h_t-\frac{1-\rho}{\rho}\big(S_t^{(\rho)}-(1-\rho)h_t\big)
+\quad\text{for }t\ge 1\text{ (up to boundary initialization).}
+$$
+
+Thus any empirical advantage between state EMA and displacement EMA
+reflects inductive bias, gating, or interaction with parallel memory
+branches rather than a difference in linear span. Moreover,
+multi-timescale state channels ($\rho_f,\rho_s$) and associative matrix
+memory (D17a) are structurally dissociable: the matrix stores
+key-specific bindings while the slow state carries global frame inertia.
+
+### Architectural principles [D, P]
+
+1. **Memory layering and residual compilation [D, P].** Compiled
+   processors divide memory across three layers: (a) *static directional
+   coordinates* (corpus-wide relations, unable to hold passage-specific
+   bindings), (b) *control and update rules* (read/write permissions,
+   subspace projection, repetition control), and (c) *live associative
+   memory and lookup banks* (D17a, D26a). To avoid double-counting
+   associations already explained by a frozen base model,
+   **stage-wise residual compilation** fits subsequent layers against
+   the base prediction error
+   $r_t=\mathrm{onehot}(y_t)-P_{\mathrm{base}}(\cdot\mid H_t)$.
+   Genuine **contextual depth** ($h^{(0)}\to L_1\to h^{(1)}\to L_2$)
+   composes situation states rather than merely boosting static
+   1-hop logits.
+2. **Programmable representation spaces [D, P].** A representation
+   space is programmable to the extent that its state supports
+   *addressability*, *locality* (e.g. orthogonal subspaces
+   $h'=h+P_{\mathrm{event}}\delta$), *persistence*,
+   *compositionality*, *observability*, and *transferability*.
+   Distinguish **expressibility**, **addressability**,
+   **controllability**, and **autonomy**. Weight-space editing alters
+   the persistent machine ($W'=W+UV^\top$); latent-space programming
+   alters an executing computation ($\delta(h)$); compilation promotes
+   recurring runtime interventions into persistent structure along the
+   ladder:
+   $\text{Representable}\to\text{Mechanistically identifiable}\to\text{Programmable}\to\text{Compilable}$.
+3. **Iterative depth and passage-to-machine compilation [D, P].**
+   Parameter count, information content, serialized size, and iterative
+   computation depth are distinct resources. Reapplying a tied block
+   can substitute latent depth for stored parameters, and a universal
+   compiler network can map an incoming passage directly into
+   instance-specific fast weights $(K_P,V_P)$ in a single forward pass
+   (§13, `ex127`).
 
 ## 9. Discrepancy and evidence
 
@@ -1282,12 +1292,15 @@ These questions are acceptance tests for an application of the ontology.
 | Did the writer select useful windows? | Move the gate among comparable windows while preserving write mass and the allocation rule, D22. |
 | Did it select useful positions? | Fix the windows and mass, then shuffle or flatten the weights within them, D23. |
 | Does recovery survive recursion? | Resume the intended updates under coupled draws, D21. |
+| Do compiled identity codes reduce associative interference without gradient training? | Compare competition-compiled codes against random and frequency-shuffled controls on delayed counterfactual binding and cross-entity key overlap, D27 and L9. |
+| Are associative binding and frame/pivot inertia causally dissociable? | Apply matched-washout matrix resets and slow-state resets separately on delayed entity binding and counterfactual pivot discrimination, D28 and L10. |
 
 ### Open claims [P]
 
-1. Can we discover the relevant spans and frames when alignment is unknown?
-2. Can a small generating set support both structural grouping and consequential transfer?
-3. Can a temporary relation memory be compressed into persistent operations while preserving the later probes that justified keeping it?
+1. Can we discover the relevant spans, frames, and routing projections without gradient descent when alignment is unknown?
+2. Can a small generating set support both structural grouping and consequential transfer across genres (specifically from LittleStories to Whitman)?
+3. Can competition-compiled identity codes and parallel multi-timescale state achieve reliable both-world binding reversal and selective hybrid reconstruction in free generation?
+4. Can temporary relation memory be compressed into persistent operations while preserving the later probes that justified keeping it?
 
 A new proposed entity should supply its type, identity condition,
 typed relations, assumptions, distinguishing example and a test that
@@ -1296,705 +1309,361 @@ scope and record what remains unresolved.
 
 ## 12. SOTA
 
-**Whitman uses attention twice.** During construction, one program
-decides which observations will shape the word space. During generation,
-another uses that space and the current prefix to choose a word. The
-first program can inspect the observed ending. The second has to
-supply it.
+> **Evidence boundary.** A component demonstrated on LittleStories
+> remains a **transfer candidate** for Whitman until evaluated on
+> Whitman's own held-out corpus under comparable conditions. Results
+> are reported separately for **Compiled-only** (no gradient-trained
+> additions), **Hybrid** (frozen compiled base + learned residual or
+> routing machinery), and **Experimental diagnostic** (oracle
+> interventions or privileged probes) execution modes.
 
-This is the project's current synthesis. The working example is
-[ex109](ex109/NOTES.md), trial 10, selected on calibration among
-the grounded variants. [Production Whitman](https://github.com/roby2358/whitman/tree/98515a8)
-pools verse and grounding for all counts. On 7,614 shared targets,
-verse alone predicted better (7.506 versus 7.628 bits). The combined
-corpus keeps explicit examples of word relations available. Whether
-these improve sustained expression remains open.
+### 12.1 Current reference systems
 
-### D22 · From an observation rule to evidence
+Different objectives, datasets, and tokenizers are tracked separately
+rather than collapsed into a single leaderboard.
 
-The precompiler turns a plan into writers. For head $h$ at occurrence
-$t$, let $J_{ht}$ contain eligible earlier positions in the same stream.
-Let $g_{ht}$ be the write mass and $\alpha_{hts}$ the share assigned to
-position $s$. With word IDs $x$ and one-hot vectors $e$, the accumulated
-source-by-ending matrix is
+| Track | Reference | Corpus & Codec | Headline Measurement | Mode & Status |
+|---|---|---|---|---|
+| **Compiled Whitman** | `ex109` trial 10 / `whitman` (`4863bc8`) | *Leaves of Grass* + grounding; `<unk>` + 2,048 whole words (38 held-out poems, 7,627 known targets) | `7.6397` bits/target (`ex109`); `7.6110` bits/target (`ex124` base); `46/104` late prompt matches (`ex110k`) | **Compiled-only** · Established Whitman baseline |
+| **Whitman + Learned Residual** | `ex124` | Same 38 held-out Whitman poems (7,627 known targets) | `7.4915` bits/target (`-0.1195` bits over compiled base) | **Hybrid** · Demonstrated on Whitman |
+| **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
+| **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
+| **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
 
-$$
-N^{(h)}=\sum_t g_{ht}
-\left(\sum_{s\in J_{ht}}\alpha_{hts}e_{x_s}\right)e_{x_t}^{\top}.
-$$
+### 12.2 Construction pipeline (offline)
 
-**L8 · Conservation of evidence.** If shares sum to one on each
-nonempty mask and empty masks force abstention, then
-$\sum_{u,v}N^{(h)}_{uv}=\sum_t g_{ht}$. Each one-hot outer product
-has unit mass. Summing its entries leaves just its coefficient.
+1. **Codec and vocabulary.** Whitman uses `<unk>` plus the 2,048 most
+   frequent normalized whole words (`143,840` training positions across
+   307 poems and 7,081 grounding streams; unknown words occupy a
+   position but cannot vote or be emitted). LittleStories uses 2,047
+   BPE tokens + `<unk>`. Respect stream boundaries.
+2. **Corpus observation rules (D22, D23).** Build a reference space
+   from four mechanical lookbacks (`1`, `1–5`, `6–16`, `1–64`), index
+   five-word histories (≥3 aligned known IDs, ≥8 neighbors), and write
+   four evidence matrices: **Frame** ($m_j$), **Variation** ($1-m_j$),
+   **Distinction** (D23 gate + uniform eligible shares), and
+   **Association** (up to 64 words back).
+3. **Semantic and directional operators (D15, D26a).** Shrink positive
+   PMI, center rows, factor each matrix at rank 64 into a joint 256-D
+   embedding, and fit directional lag forecasts ($k=1\ldots 4$),
+   exact-intertwiner forward-projection heads (Burst $H_{1..12}$,
+   Chiral $J_{16}$, gated Arch on prefixes $\ge 16$), and asymmetric
+   Cause→Consequence coordinates where enabled.
+4. **Competition-compiled identity codes (D27, L9).** From construction
+   streams only, form symmetric co-occurrence competition counts
+   $C_{ij}$ ($C_{ii}=0$) and minimize $\sum_{i<j} C_{ij}(c_i^\top c_j)^2$
+   via coordinate-wise minimum eigenvectors ($G_i=\sum_{j\ne i} C_{ij}c_j c_j^\top$,
+   $c_i\leftarrow\mathrm{eigvec}_{\min}(G_i)$) with zero gradient descent.
+5. **Optional learned residual / routing parameters (Hybrid mode).**
+   Freeze the compiled base and fit residual attention/FFN heads
+   (`ex124`) or contextual routing projections and channel gates
+   (`ex128c`) on the training split.
 
-For example, suppose two eligible positions carry *sea* and one
-carries *wind*, followed by *rises*. A uniform unit write adds $2/3$
-to (*sea*, *rises*) and $1/3$ to (*wind*, *rises*). A gate of zero
-omits the entire observation. Moving the shares changes the relation
-even when total mass stays fixed.
+### 12.3 Runtime pipeline (per token)
 
-### D23 · Two uses of predictive relevance
+1. **Encode the incoming occurrence** into static scene coordinates
+   (D15) and lexical identity code $c_{x_t}$ (D27).
+2. **Construct contextual routing representations** from the local
+   window ($W=16$ in `ex128c`; up to 257 positions in Whitman).
+3. **Update persistent associative memory (D17a)** via Projected-Delta
+   write $M_{t+1}=M_t+\beta_t[v_t-(v_t^\top M_t\bar k_t)v_t]\bar k_t^\top$
+   with routed unit identity key $\bar k_t$.
+4. **Update parallel multiscale state channels (D24, D28)** — fast
+   state EMA ($\rho_f$) and slow state EMA ($\rho_s$) — independently
+   of the matrix branch.
+5. **Retrieve and combine evidence (D18)** using independently gated
+   reads from the associative matrix, multiscale state channels,
+   compiled forecasts, and prefix retrieval routes (pointer, successor,
+   dependent reads, and permission-gated content carryover).
+6. **Compute predictive logits** (and in Whitman, preserve visible vs.
+   absent probability mass before absent-word redistribution). Score
+   predictive fidelity *before* sampling controls.
+7. **Emit and advance.** Apply sampling-time repetition damping (e.g.
+   halving weights of words in the last 8 positions, top-32 sampling in
+   Whitman) and evaluate trajectory coherence as a separate observable
+   (D12).
 
-D11 supplies a score $s_j$ for each known slot in a local window.
-The selective writer admits a supported window with positive score
-sum and assigns shares $s_j/\sum_i s_i$. The selected trial keeps
-the same gate and assigns equal shares to all known slots. A single
-slot can therefore qualify a window in which other words receive
-most of the credit. This distinction gives us two separate tests
-of what the compiler has discovered.
+### 12.4 Best-supported architecture (`ex128c`: `F_mat_G_tied`)
 
-### From corpus to emitted word
+Across controlled `W=16` comparisons on LittleStories (`ex128c`), the
+strongest memory architecture combines **two parallel, causally
+dissociable recurrent branches** between local-attention blocks:
 
-1. **Encode the streams.** Keep the 2,048 most frequent normalized
-   whole words from 307 poems and 7,081 short grounding streams.
-   Together they supply 143,840 positions. Unknown words occupy a
-   position but cannot vote or be emitted. Respect stream boundaries.
-2. **Build the reference space.** Start with the four mechanical
-   lookbacks of 1, 1–5, 6–16 and 1–64 words. Their shared embedding
-   supplies an initial long-range association score. Separately index
-   five-word histories. A neighbor matches at least three aligned
-   known IDs. Count each address once and exclude the query itself.
-   Eight neighbors establish support. Other construction windows can
-   occur later in the corpus. This is an offline pass with calibration
-   and reserve excluded.
-3. **Write four evidence matrices.** The [precompiler](ex109/writer.py)
-   gives each head a fixed query that selects a log score from the
-   source features. Masked softmax distributes the vote. The
-   [selected plan](ex109/ex109j/plan.json) uses the following rules.
+- **Branch 1 — Competition-compiled Projected-Delta-16 matrix (D17a, D27):**
+  Uses zero-gradient competition-compiled lexical identity codes with
+  **tied write/read candidate keys ($W_K$)** and learned contextual
+  routing. Carries long-range entity-specific bindings (`reset_mat`
+  with `W=16` washout removed 85% of `CF d64` while leaving 84% of
+  `D_pivot` intact).
+- **Branch 2 — Dual-timescale State EMA (D28):** Parallel fast
+  ($\rho_f=0.75$) and slow ($\rho_s=0.98$) **state** EMAs with
+  independent read gates. Carries global narrative frame and pivot
+  inertia (`reset_slow` removed 56% of `D_pivot` while leaving 87% of
+  `CF d64` intact).
+- **Negative result that changed the recommendation:** Once persistent
+  associative matrix memory is present, **fast state beat fast
+  displacement** (`F_mat_G_tied`: `CF d64 = +0.377`, `D_pivot = +5.686`
+  vs. `E_mat_H_tied`: `CF d64 = +0.161`, `D_pivot = +3.584`, where
+  resetting fast displacement at the pivot actually *helped* by
+  `+0.215`). Fast displacement remains a standalone research option,
+  not the default combined architecture.
 
-   | Writer | Role in the shared representation |
-   |---|---|
-   | Frame | Weight stable slots by $m_j$. With insufficient support use the immediate predecessor if known. |
-   | Variation | Weight changing slots by $1-m_j$. Fall back to uniform known positions when unsupported or scores vanish. |
-   | Distinction | Use D23's gate and uniform allocation. Of 143,840 positions, 36,632 had support and 33,008 showed a shift. |
-   | Association | Look back up to 64 positions and weight sources by their initial compatibility with the observed ending. |
+### 12.5 Whitman transfer plan [P]
 
-4. **Compile the forecasts and forward projection.** The
-   [language compiler](ex109/study.py) shrinks positive PMI, centers
-   rows and factors each matrix at rank 64. A joint projection gives
-   each word 256 coordinates. Fit four directional forecasts in that
-   space using observed lag counts. At generation, add the log prior
-   once, sum the four bilinear scores from lags $k=1,\ldots,4$ with
-   weights $1/k$, and add the forward-projection scores (exact-intertwiner
-   EMA heads Burst $H_{1..12}$ and Chiral $J_{16}$, gated Arch on
-   prefixes $\ge 16$ known words, and predictive-state permission-gated
-   exact-ID content carryover $+0.50$ for prefix words with
-   $\mathrm{IDF} \ge 0.70$ when $C_t = \sum_{w\in\mathcal C}P_{\mathrm{base}}(w\mid H_t)\ge 0.60$).
-   Every forecast inherits information from all four writers through the embedding.
-5. **Retrieve from the prefix.** In the last 257 positions a soft
-   pointer can claim 10% of the distribution. Two successor lookups
-   keyed by recent words can claim 6% and 1%. Two dependent reads
-   can claim 1% each. An optional sixth route (`event`, default
-   `event_weight=0.0`, toggleable up to `0.80`) performs a two-pass
-   occurrence-preserving read in the 256-dim embedding space with a
-   fixed zero-value sink ($\beta=20, s_0=32$) and agreement-weighted
-   participation ($g = m \cdot \|r/m\|^2$), scaling Pointer by $(1-m)$
-   as a fallback. Unused shares return to the forecast.
-6. **Supply words outside the prefix window.** Preserve each visible
-   word's probability. Redistribute the remaining mass among absent
-   words using equal parts contextual forecast and smoothed immediate
-   succession. The contextual score combines a softened forecast with
-   long-range association from positions 5–64 back. Thus the long
-   block also has a direct path to the decoder. A supported two-word
-   suffix with $n$ observations can contribute a share
-   $\min(0.25,n/(n+32))$ of the absent-word proposal.
-7. **Commit and repeat.** For generation, halve the weights of words
-   seen in the last eight positions and sample from the top 32.
-   Append the chosen ID and recompute. Score predictive fidelity
-   before this sampling policy. Test coherence on the resulting
-   trajectory as a separate observable.
+Whitman differs from LittleStories in three critical ways that must be
+accounted for during transfer: (1) **whole-word codec** (`<unk>` +
+2,048 words, not BPE), (2) **retention units** (EMA half-lives in whole
+words rather than subword tokens), and (3) **poetic structure**
+(shorter stanzas, higher lexical novelty, and existing visible/absent
+mass preservation).
 
-The observation rules, indexing, statistics and factorization are
-supplied by the implementation. The construction heads execute the
-specified weighting operations. Discovering those rules automatically
-remains open.
+**Component construction status:**
 
-### What survived the comparison [M]
+| Component | Construction status | Whitman status |
+|---|---|---|
+| Vocabulary, association, Burst/Chiral/Arch operators | Corpus-compiled | Established in Whitman |
+| Competition-compiled identity codes (D27) | Corpus-compiled | Demonstrated on LittleStories (`ex126e`) |
+| Fixed fast/slow State EMA recurrence (D28) | Analytically specified | Demonstrated on LittleStories (`ex128b–c`); single-scale in `ex110` |
+| Projected-Delta-16 update law (D17a) | Analytically specified | Demonstrated on LittleStories (`ex126e`, `ex128c`) |
+| Residual attention/FFN heads (`ex124`) | Gradient-trained | Demonstrated on Whitman (`7.4915` bits/target) |
+| Contextual routing, write strengths, channel read gates | Gradient-trained | Demonstrated on LittleStories (`ex128c`) |
 
-The [reserved scores](ex109/held.json) cover 38 poems and 7,627 known
-targets. For the 3,886 targets absent from the window, conditional
-loss measures which absent word the model favors after renormalization.
-Both loss columns are in bits per target. Lower is better.
+**Porting sequence (independent, switchable, lowest risk first):**
 
-| Grounded model | Overall | Absent only | Top choice correct | Exchange preferences correct |
-|---|---:|---:|---:|---:|
-| Mechanical bands | 7.6863 | 9.0931 | 12.72% | 47/96 |
-| Selective writes (8) | 7.6450 | 9.0754 | 13.29% | 48/96 |
-| Shuffled shares (9) | 7.6340 | 9.0644 | 13.22% | 48/96 |
-| Uniform eligible writes (10) | 7.6397 | 9.0732 | 13.43% | 50/96 |
+1. **Port 1 — Frozen-base residual correction (`ex124`, Hybrid):**
+   Three 16-D attention heads + `256→32→256` FFN over frozen compiled
+   Whitman probabilities (`7.4915` bits/target reference). Keep behind
+   a selectable hybrid switch so pure compilation remains measurable.
+2. **Port 2 — Parallel fast/slow State EMA (D28):** Add dual state
+   traces initialized near $\rho_f=0.75, \rho_s=0.98$, recalibrated on
+   Whitman dev data in whole-word units. Initially preserve visible vs.
+   absent mass (`ex110h`) to isolate selection from copying. Compare
+   against production Whitman and `ex110`'s fixed-opening (`73/104`)
+   and rolling controls.
+3. **Port 3 — Competition-compiled identity codebook (D27):** Compile
+   codes from Whitman's construction corpus only. Run an isolated
+   diagnostic comparing compiled vs. random and frequency-shuffled
+   codebooks before touching generation.
+4. **Port 4 — Projected-Delta-16 with tied addressing (`F_mat_G_tied`):**
+   Add the associative matrix beside the EMA channels with independent
+   read gates and per-branch disable switches.
 
-Trial 10 saved 0.0466 bits per known word. The [paired bootstrap](ex109/paired.json)
-gave a 95% interval of $[-0.0737,-0.0141]$ for the change in overall
-loss and $[-0.0570,+0.0152]$ for absent words. The latter leaves the
-invention gain uncertain. The reserve has been used in earlier work.
+**Proposed preregistration acceptance criteria [P]** (evaluated on the
+38 held-out poems / 7,627 known targets, `ex110k–l` final-64-of-320
+prompt recovery, `/work/whitman/CRITERIA.md` binding controls, and
+blinded paired generation; poem- or family-level bootstrap):
 
-Shuffling the shares gave the lowest reserved loss. We have little
-evidence that the distinction writer located the consequential word.
-All three variants retained the same windows. To isolate eligibility,
-move the gate among windows matched for frequency, source count and
-write mass, then rebuild the entire model.
+| Endpoint | Proposed acceptance criterion [P] |
+|---|---|
+| Prediction (primary claim) | Improve All by $\ge 0.01$ bits/target, paired 95% CI excluding 0 |
+| Prediction (coherence port) | Noninferiority: upper 95% CI on regression $\le 0.01$ bits/target |
+| Repeated / New split | Neither regresses by $> 0.02$ bits/target |
+| Prompt recovery | $\ge 65/104$ late matches and improvement over rerun production baseline (note `ex110` fixed-opening control = `73/104`) |
+| Binding reversal | $\ge 75\%$ correct in both counterfactual worlds; positive paired gain over baseline and shuffled-address controls |
+| Free-generation coherence | $\ge 60\%$ blinded paired preference, lower 95% CI $> 50\%$ |
+| Repetition | Repeated 4-gram rate increases by $\le 1$ percentage point |
 
-### D24 · Carry a representation across decisions
+**Promotion rule:** Promote a component only for the capability it
+demonstrates on Whitman. Require improvement on its declared primary
+endpoint, noninferiority on protected endpoints, and an ablation
+establishing its contribution. Report Compiled-only, Hybrid, and
+Experimental diagnostic modes separately, and keep experimental
+components behind independent disable switches until promoted.
 
-The [ex110 series](ex110/NOTES.md) adds an experimental readout to
-Whitman. A passage can influence the next decision through two routes.
-The emitted word enters the visible prefix. A vector $S_t$ can also
-pass directly to the next step. Whitman at revision `4863bc8` recomputes
-its traces from the visible prefix. It adds Burst, Chiral and Arch
-scores before the forecast normalization in step 4 above. The seven
-steps describe the earlier ex109 baseline.
+### 12.6 Remaining limitations
 
-For an incoming word $y$, let $v(y)$ be its embedding weighted by
-negative log prior. Initialize $S$ with the mean over the first 16
-positions. A gate (C11) controls how much the new word changes this
-trace (C08).
-
-$$
-S_{t+1}=(1-g_t)S_t+g_t v(y),\qquad 0\le g_t\le 1.
-$$
-
-A fixed reminder sets $g_t=0$. A half-life of $h$ words sets
-$g_t=1-2^{-1/h}$. For any realized sequence of gates, the coefficient
-remaining on the initial state after $n$ updates is
-$\prod_{t=0}^{n-1}(1-g_t)$. This lets us compare different schedules
-at equal retention. The coefficient alone cannot tell us whether the
-decoder still expresses the original distinction.
-
-[Ex110h](ex110/ex110h/NOTES.md) fits a matrix from pooled calls to
-word counts in subsequent passages. Standardize the vocabulary scores
-from the carried vector times that matrix. Tilt the forecast by the
-exponential of 0.2 times those scores. Normalize separately among
-visible and absent words, preserving each group's probability mass.
-This keeps the amount of retrieval fixed before sampling.
-
-**A test for the intertwiner.** Let $F$ average the most recent 16
-vectors, and $U_y$ advance that window. Test $F(U_y X)$ against
-$V_y(F(X))$, with $V_y$ the proposed update. Two windows with the
-same words in different orders have the same mean. When their first
-vectors differ, advancing them produces different means. By L1 a
-deterministic update on this mean alone cannot be exact. Saving the
-departing vector permits an exact one-step correction. Repeated exact
-updates also require knowing which vector departs next.
-
-### Evidence for persistence [M]
-
-[Ex110k](ex110/ex110k/NOTES.md) and [ex110l](ex110/ex110l/NOTES.md)
-compare two tasks. Prediction scores 2,948 words with the real history
-available. Prompt recovery matches the final 64 of 320 generated words
-to paired openings from the same poem, excluding every word present
-in either opening. Chance is 52 correct assignments out of 104.
-
-| Readout | Bits per word ↓ | Late matches |
-|---|---:|---:|
-| Production | 7.6034 | 46 |
-| Rolling 16 | 7.5653 | 51 |
-| Rolling 256 | 7.6207 | 57 |
-| Fixed opening | 7.6210 | 73 |
-| Half-life 8 | 7.5652 | 46 |
-| Half-life 64 | 7.5969 | 62 |
-| Half-life 256 | 7.6151 | 70 |
-| Fitted departure | 7.5664 | 59 |
-
-Retaining an opening helped prompt recovery. A short memory tracked
-local changes better. On real text the fitted departure estimate had
-the smallest one-step relative error (0.171), yet the fast average
-had less recursive error (0.312 versus 0.389). Evaluate both. These
-measurements establish a persistent statistical association with the
-opening. A claim about preserving who did what still needs a binding
-reversal and an expression test.
-
-[Ex110m](ex110/ex110m/NOTES.md) held the initial state's coefficient
-fixed every twelve words and assigned faster updates by similarity
-to the last eight words. The assignment changed as intended. None
-of the similarity rules surpassed the constant half-life of 64 on
-late recovery (47–54 matches versus 62, with 63 for random timing).
-This leaves D10's question open. Does the word change what follows?
-
-### What would complete the system [P]
-
-Whitman's Burst, Chiral and Arch currently score candidate words.
-They do not yet declare a target in a reader's probe space. D26
-suggests a first test using Arch. Give one prefix two possible goals,
-return toward the opening or sustain the newer theme. Choose passages
-where the themes are distinguishable. Freeze the candidate pool and
-ask a separate reader which goal each selected passage expresses.
-Exclude copied phrases in a second evaluation. A higher Arch score
-alone establishes only that the selector followed its own ranking.
-
-A good forecast can still lose the relation that motivated a line.
-The [samples](ex109/samples.md) include repeated phrases, and 50 of
-96 exchange decisions give little assurance of correct binding.
-I2 demonstrates a reversal inside a controlled processor. The next
-integration test should carry that reversal through the decoder.
-
-Give the processor two prefixes with the same cues and opposite
-bindings. Read the binding from temporary relation memory, use it
-as a graded constraint on candidates (D18), and test whether the
-continuations reveal which prefix produced them (D12). Ablate the
-read to measure its contribution. For a proposed intertwiner, also
-check whether updating before or after abstraction agrees on these
-probes. Record any surviving discrepancy under §9. This would connect
-the fuzzy solver and the abstraction test to the generator. Neither
-is part of trial 10.
-
-**Four-space geometry and competition-compiled addressing (`ex126`–`ex126e`).**
-Causal patching of `ex125` and five-arm associative-memory experiments
-in `ex126d–e` show that a single embedding geometry cannot serve all
-four computational roles at once: **Scene** wants related concepts
-close (PPMI-SVD), **Identity** wants competing referents orthogonal,
-**Transition** wants related state changes in shared editable
-subspaces, and **Routing** wants contextually relevant occurrences
-accessible. Because Projected-Delta write interference scales as
-$(k_i^\top k_j)^2$, SOTA addressing can be compiled up front with zero
-gradient descent by minimizing story-level competition interference
-$\sum_{i<j} C_{ij}(c_i^\top c_j)^2$ via coordinate-wise minimum
-eigenvectors ($G_i = \sum_{j \ne i} C_{ij} c_j c_j^\top$,
-$c_i \leftarrow \mathrm{eigvec}_{\min}(G_i)$), separating learned
-contextual routing from a stable, compiled identity codebook.
-
-**Selective inertia and parallel Matrix + Multiscale State (`ex128`–`ex128c`).**
-Causal pivot interventions (`ex128a`) and constructive multi-timescale
-experiments (`ex128b–c`) show that coherent forward projection requires
-**selective inertia** — holding the slow situation frame while
-permitting rapid local redirection — implemented best as two **parallel,
-dissociable** recurrent branches between local-attention blocks:
-(1) a **competition-compiled Projected-Delta-16 matrix** with tied
-write/read candidate keys ($W_K$) for long-range entity-specific
-bindings, and (2) a **dual-timescale State EMA** (fast $\rho=0.75$ +
-slow $\rho=0.98$) for global narrative continuity and pivot handling.
-Once persistent associative matrix memory is present, fast *state*
-outperforms fast *displacement* (`F_mat_G_tied` vs. `E_mat_H_tied` in
-`ex128c`), and the two branches exhibit clean causal dissociation:
-matrix resets selectively destroy long-range entity binding (`CF d64`),
-while slow-state resets selectively destroy counterfactual pivot
-discrimination (`D_pivot`).
+- **Autonomous transition projection & both-world reversal:** Even
+  `ex125` (`7.94M`) reached only `20%` both-world reversal, and
+  `ex126e`/`ex128c` have not yet closed selective hybrid-world
+  reconstruction or reliable free-generation binding.
+- **Zero-gradient routing:** Identity codes (D27) are compiled with
+  zero gradients, but contextual routing projections and channel gates
+  in `ex128c` remain gradient-trained.
+- **Lexical vs. entity identity:** D27 assigns codes to lexical types
+  and does not solve coreference or multi-token entity spans.
 
 ## 13. Empirical findings [M]
 
-Recent examinations test the calculus of meaning and forward-projection
-machinery directly on real writing rather than synthetic worlds.
+This ledger summarizes the eight experimental arcs that shaped §12,
+preserving negative results and methodological caveats. Full tables and
+protocols live in each experiment's `NOTES.md` and `results.json`.
 
-### Cross-corpus examination: LittleStories, Whitman, and Moby-Dick
+### `ex109`–`ex116` · Foundational compilation, persistence, and cross-corpus baseline
 
-[Ex116](ex116/NOTES.md) applies the definitions and propositions of
-*Proposal for a Calculus of Meaning* across three distinct genres using
-a unified 64-D PPMI-SVD content-word embedding pipeline (70/30 document
-split): **LittleStories** (1,471 plot-driven children's stories),
-**Whitman** (244 poems from *Leaves of Grass*), and **Moby-Dick**
-(134 chapters).
+- **Question:** Do observation-rule writers and carried state vectors
+  improve held-out prediction and long-range persistence on Whitman,
+  and how do they behave across genres?
+- **Construction:** Four-writer precompiler (`ex109`), carried state
+  EMA readouts (`ex110`), and cross-corpus probes on LittleStories,
+  Whitman, and Moby-Dick (`ex112`–`ex116`).
+- **Measurement:** `ex109` trial 10 saved `0.0466` bits/target over
+  mechanical bands (`7.6397` vs. `7.6863`, 95% CI `[-0.0737,-0.0141]`),
+  but shuffled within-window shares scored lowest (`7.6340`). In
+  `ex110k–l`, fixed opening reached `73/104` late prompt matches
+  (`7.6210` bits) vs. `46/104` for production (`7.6034` bits) and
+  `62/104` for half-life 64 (`7.5969` bits); similarity-gated updates
+  (`ex110m`, `47–54/104`) did not beat constant half-life or random
+  timing (`63/104`).
+- **Licensed conclusion:** Window eligibility helped, but within-window
+  distinction credit was not established; constant-decay persistence
+  outperformed heuristic similarity gating.
 
-| Measurement | LittleStories | Whitman | Moby-Dick |
-|---|---:|---:|---:|
-| Path straightness ($\|M(X_n)-M(X_0)\| / \sum \|D_{w_i} M\|$) | **0.332** | 0.270 | **0.058** |
-| Context-dependence residual ratio of $D_w M(X)$ | 0.429 | 0.419 | 0.350 |
-| Order asymmetry $\|M(Xuv)-M(Xvu)\| / (\|D_u\|+\|D_v\|)$ | 0.300 | **0.601** | 0.539 |
-| Bilinear interaction $\|I_{u,v}\| / (\|D_u\|+\|D_v\|)$ | 0.023 | 0.021 | 0.028 |
-| Rollout drift at 64 steps (Ridge $-$ EMA rel. err.) | **+0.0187** | **+0.0268** | **+0.0152** |
-| 8-D Far-probe $R^2$ (Consequence RRR vs. Similarity SVD) | 0.136 vs **0.140** | 0.027 vs **0.030** | 0.071 vs **0.074** |
-| Forward momentum (16-word turning angle vs. $120^\circ$ null) | **+6.6°** | **+6.0°** | **+5.4°** |
-| U-arch return (opening-to-end minus opening-to-mid cosine) | +0.015 | **+0.040** | -0.004 |
+### `ex117`–`ex120` · Forward projection, occurrence-preserving reads, and repetition
 
-Four empirical lessons stand out:
+- **Question:** Can compiled forward-projection heads and
+  occurrence-preserving vector reads improve prediction and coherence
+  without collapsing into repetition?
+- **Construction:** Exact-intertwiner EMA heads (Burst, Chiral, gated
+  Arch), predictive-state permission gating ($C_t\ge 0.60$), and
+  two-pass occurrence-preserving `event` retrieval (`ex117`–`ex120`).
+- **Measurement:** Permission-gated content carryover improved
+  Whitman held-out prediction, while additive event reads amplified
+  4-gram repetition from `6.66%` to `48.27%` and saturation controls
+  surrendered held-out gain.
+- **Licensed conclusion:** Retrieval must be permission-gated and
+  mass-preserving; unconstrained additive memory reads cause runaway
+  repetition.
 
-1. **Rollout drift recurred in all three corpora.** In each, an
-   approximate ridge update of a 16-word sliding window drifts worse by
-   64 steps than a matched-rate EMA intertwiner—even when ridge wins
-   1-step and 4-step accuracy (as in LittleStories).
-2. **Order matters strongly (30%–60%), but topic-space $I_{u,v}$ is
-   tiny (2–3%).** In bag-of-words embedding space, topical continuation
-   is almost purely first-order additive. The sharp nonlinear second
-   differences of the archive (`key AND permission -> entry`) live in
-   discrete entity-state binding that word-vector averaging washes out.
-3. **SVD and RRR tie on topical continuation.** Unlike the symmetric
-   archive (196/196 vs. 0/196), natural writing strongly aligns topic
-   variance with topical consequence: what comes next is mostly the same
-   topic as what was just read. Consequence compression only separates
-   from similarity compression when probes target low-variance,
-   non-topical state (bindings, commitments, who holds what).
-4. **Forward momentum recurred across genres. Arch return varied.**
-   All three genres turn $5.4^\circ$–$6.6^\circ$ more forward than their
-   within-document shuffled null ($120^\circ$). Returning to the opening
-   is strong in poems (`+0.040`), mild in fables (`+0.015`), and absent
-   in open-ended novel chapters (`-0.004`).
+### `ex121`–`ex122` · Commitment resolution and competing relational bindings
 
-### Forward projection and calculated attention heads on Whitman
+- **Question:** Can compiled or lightly supervised mechanisms retire
+  prospective commitments on event arrival and autonomously select the
+  consequential binding among competing accessible relations?
+- **Construction:** Event-driven commitment resolution (`ex121`) and
+  competing-binding selection with actor–polarity reversals and
+  both-open abstention (`ex121b`, `ex122`).
+- **Measurement:** Event-conditioned retention was indistinguishable
+  from shuffled-event retention; historical recall reached `1.000`
+  while measured resolution remained `0.000`. Supervised selection
+  achieved `1.000` unique-open accuracy but poor both-open abstention,
+  and positive reranking $\Delta$ did not translate to autonomous
+  selection.
+- **Licensed conclusion:** Accessibility does not imply autonomy;
+  evaluating resolution requires shuffled-event controls and both-open
+  abstention tests.
 
-The [ex115 series](ex115/NOTES.md) examines Whitman's forward
-trajectories in detail:
+### `ex123`–`ex123m` · Associative geometry, projected delta, and causal compilation
 
-- **Long-horizon forward advantage ([ex115](ex115/NOTES.md)):** On
-  contiguous content words, forward advantage $\mathcal{F}(k)$ is
-  statistically positive at $k=64$ (`+4.01 pp`) and $k=128$ (`+6.22 pp`).
-- **Open directional sweep ([ex115c](ex115/ex115c/NOTES.md)):** The
-  leading skew-symmetric plane of $J$ generalizes out-of-sample
-  (63.3% positive poems at $h=16$, 75.0% at $h=64$, vs. 49–50% shuffled)
-  and collapses when poem means are subtracted—showing a shared open
-  directional sweep rather than a closed cycle around each poem's
-  centroid.
-- **Four calculated attention heads ([ex115d](ex115/ex115d/NOTES.md)):**
-  On 2,857 held-out Whitman content words, adding a Burst head
-  ($H_{1..12}$) and a Chiral head ($-J_{16}$) to local fluency improves
-  loss from `10.2021` to `9.9750 bits` (`+0.2271` bits, Top-10
-  `11.83% → 13.09%`, Top-50 `29.72%`).
+- **Question:** What geometry and update law allow simultaneous storage
+  and selective overwrite of independent relations, and can
+  state-to-transition maps be compiled from corpus statistics?
+- **Construction:** Dual-space Projected-Delta memory (D17a), signed
+  temporal displacement values, routing sharpness gates, and asymmetric
+  Cause→Consequence SVD (`ex123a–m`).
+- **Measurement:** Keyed full overwrite solved order reversal (`1.000`
+  pure stream) but destroyed independent relations under same-key
+  neutral interference. Ordinary PPMI-SVD projected memory sat at
+  chance joint recovery, whereas signed displacement values raised
+  joint recovery to `0.875`. Contextual displacement operators failed
+  unseen-predicate transfer; adaptive chiral switching gained only
+  `0.0003` F1 over random switching; global linear $F$ lost to
+  predicate bigrams, while asymmetric Cause→Consequence SVD succeeded
+  on held-out transition ranking.
+- **Licensed conclusion:** Geometry and write permission are decisive
+  for selective persistence; asymmetric causal factorization beats
+  global linear maps on transition ranking.
 
-### What this means for SOTA [P]
+### `ex124`–`ex125` · Residual compilation, contextual depth, and scaling
 
-1. **Keep exact intertwiners for carried state.** Because Proposition 1's
-   rollout-drift reversal holds across all three genres, SOTA's carried
-   state $S_t$ should use exact intertwiners (multi-timescale EMA banks)
-   rather than fitted approximate window-drop updates.
-2. **Split topical memory from binding memory, and gate retrieval by the predictive state.** Since topic-space RRR
-   barely separates from SVD and bilinear $I_{u,v}$ is only ~2–3% in
-   embedding space, SOTA should not expect dense topic embeddings to
-   carry entity bindings. Keep $M(H)$ intact for scene/frame retrieval
-   and directional momentum, expand candidate support with exact-ID
-   copy for referent carryover, and regulate access with a
-   predictive-state permission gate ($C_t = P_{\mathrm{base}}(\text{content}) \ge \tau$)
-   so retrieval fires at full strength on content slots and stays
-   silent on grammatical scaffolding.
-3. **Measure Burst and Chiral in the integrated decoder.** Whitman
-   now includes both scores. Its Chiral operator uses word pairs 16
-   positions apart. [Ex115d](ex115/ex115d/NOTES.md) used adjacent
-   blocks of 16 content words. Measure each operator with the same
-   forecasts, retrieval and invention rules before transferring the
-   earlier estimate of predictive gain.
-4. **Test whether document form should gate Arch.** Whitman activates
-   Arch after 16 known words. It uses the first 16 known words of the
-   visible window, which can eventually exclude the poem's opening.
-   Compare a persistent opening with this moving reference across
-   poems, stories and chapters.
+- **Question:** Does stage-wise residual fitting improve Whitman, and
+  does genuine contextual depth beat matched-parameter parallel
+  boosting?
+- **Construction:** Frozen-base learned residual on Whitman (`ex124`),
+  parallel vs. true 2L/3L/4L RoPE transformers on LittleStories
+  (`ex124f`, `ex125`, frozen compiled SVD embeddings).
+- **Measurement:** On Whitman, learned residual (`ex124`) improved
+  `7.6110 → 7.4915` bits/target, whereas analytical raw long-context
+  covariance failed to improve overall loss. On LittleStories (10K,
+  matched `1.32M` params), `true_2L_256_10K` beat `parallel_256_10K` on
+  every metric (`0.8406` vs. `0.8581` BPC; `CF D = +1.126` vs.
+  `+0.909`). Removing compiled L0 at 10K lowered BPC (`0.7770` vs.
+  `0.8142`) while collapsing `CF D` to `-0.057` (`0%` both-reverse).
+  Scaling to 4L / 95K (`7.94M`) reached `0.4941` BPC and `CF D = +4.038`
+  (`20%` both-reverse).
+- **Licensed conclusion:** Prediction gains do not establish coherence;
+  contextual depth beats parallel boosting, but scaling changed data,
+  width, and depth together and still left both-world reversal at `20%`.
 
-### Contextual addressing in Inkling and Whitman [M]
+### `ex126`–`ex126e` · Causal programmability and competition-compiled addressing
 
-[Inky and the mathematics of a read](INKY_MATH.md) compares a trained
-transformer with a calculated one. In Inkling's first layer, inserting
-an earlier copy of the query raised head 5's attention to that position
-from 2.32% to 61.37%. Head 13's attention to the following position
-rose from 0.53% to 88.36%. The two heads locate different parts of the
-same event. These probes measured addresses, leaving the effect on the
-decoder open.
+- **Question:** Where is situation state causally localized in `ex125`,
+  and can identity addressing for Projected-Delta memory be compiled
+  with zero gradient descent?
+- **Construction:** Causal activation patching on frozen `ex125`
+  (`ex126`–`ex126c`) and a 5-arm `W=16` Projected-Delta-16 study
+  comparing learned, whitened, random, frequency-shuffled, and
+  competition-compiled identity codes (`ex126d–e`).
+- **Measurement:** Final-token patching failed while early
+  predicate-position patching succeeded (`ex126c`: `75%` recovery
+  conditional on $D>0.2$, unconditional mean $D=0.039$). In `ex126e`,
+  competition-compiled codes (`E_comp_codes`) achieved `CF d64 = +0.242`
+  (more than 2× `D_shuf_codes = +0.114`, beating `C_random = +0.225`,
+  `B_whiten = -0.045`, `A_learned = -0.086`) and halved cross-entity
+  key overlap (`0.543 → 0.259`), while both-world reversal remained `0%`
+  and independent storage probes sat at `0.5625` / `0.5312`.
+  *Methodological caveats:* `ex126e`'s original BPC denominator used
+  untrimmed story characters against truncated tokens (corrected in
+  `ex128c`), and BPE-address localization had alignment noise.
+- **Licensed conclusion:** Compiled codes reduced measured interference
+  and improved delayed discrimination. Negative query alignment and
+  weak independent storage probes leave both retrieval and binding
+  fidelity unresolved.
 
-In 256 synthetic Whitman prefixes with one earlier match, the direct
-read gave its successor all its mass. The successor won the final
-prediction in 133 cases. With two competing matches, changing the
-preceding cue reversed the preference between the two successors in
-only 2 of 256 pairs, once in each direction. D25 explains the exact
-tie in the direct read. The whole model preferred the more recent
-successor in 237 cases under each cue.
+### `ex127` · Iterative depth, structured storage, and passage-to-machine compilation
 
-**Next test [P].** Keep the facts and output allocation fixed. Compare
-a type read, a contextual key and a read that retains the occurrence
-through the next step. Exchange the bindings and reverse their order.
-Measure address mass, returned value, write and decision separately.
-Run the competing-cue test on Inkling before attributing this ability
-to its contextual keys.
+- **Question:** How do parameter count, iterative depth, serialized
+  entropy, and one-shot fast-weight compilation trade off on exact
+  recitation?
+- **Construction:** Byte-exact *Leaves of Grass* BPE (`4,124` tokens,
+  `13,150` UTF-8 bytes) reciters (`1L_d32`, `tied2L_d32`, `compiled.npz`,
+  `learned.npz`) and a `77.9K`-param `AssociativeCompiler` trained on
+  random 32-token sequences.
+- **Measurement:** `tied2L_d32` (`37.3K` params) achieved `100%`
+  byte-exact recitation where untied `1L_d32` (`37.3K`) failed.
+  Zero-training `compiled.npz` (`25.9 KB`) beat learned `int8`
+  `learned.npz` (`40.4 KB`), though both exceeded standard text
+  compression. Replacing learned embeddings with fixed 11-bit $\pm 1$
+  codes broke exactness even with larger blocks (`38.2K` params).
+  `AssociativeCompiler` achieved `99.31%` token accuracy (`99.0%` exact)
+  on unseen random sequences and `74.38%` (`40.0%` exact) zero-shot on
+  unseen Whitman excerpts.
+- **Licensed conclusion:** Iterative depth substitutes for parameters,
+  structured binary codes minimize serialized entropy, and one-shot
+  passage-to-machine compilation works cleanly on synthetic sequences
+  while remaining bounded on natural verse.
 
-### Occurrence-preserving vector writes and residual bottlenecks [M]
+### `ex128`–`ex128c` · Selective inertia, inflection, and parallel Matrix + Multiscale State
 
-Current state of two-pass event reads and in-model suppression in
-Whitman (full experimental logs in [ex119](ex119/NOTES.md),
-[ex119a](ex119/ex119a/NOTES.md), [ex119b](ex119/ex119b/NOTES.md),
-[ex119c](ex119/ex119c/NOTES.md), [ex120](ex120/NOTES.md),
-[ex120a](ex120/ex120a/NOTES.md), and [ex120b](ex120/ex120b/NOTES.md)):
-
-- **Unimodal event bindings survive a 256-dim residual write.**
-  A two-token cosine occurrence read over unit-normalized 256-dim
-  embeddings with a fixed zero-value sink ($\beta=20, s_0=32$) writing
-  $(r, m)$ and decoded by a second query ($\gamma=20$, no $q$ bypass)
-  achieves `256/256` on competing-cue retrieval, passes causal
-  `Zero r` / `Swap r` interventions, and abstains cleanly on missing
-  cues. With agreement-weighted participation ($g = m \cdot \|r/m\|^2$,
-  $\alpha_{\max}=0.20$) and Pointer fallback $(1-m)P_{\mathrm{ptr}}$,
-  held-out Whitman loss is `7.6240` bits (vs. `7.6275` native) and
-  single-match top-1 is `98.83%`.
-- **Two-token addressing is the precision-recall optimum for verbatim
-  copying.** Fuzzier occurrence keys (4-tap local context, gapped
-  two-step reads) increase false-positive copies and degrade active
-  held-out loss; content-anchored keys preserve active gain but halve
-  coverage (`3.62%` vs. `6.66%`).
-- **Multi-modal copy must remain separate from single-vector state.**
-  Compressing Pointer's multi-word attention into the same 256-dim
-  centroid causes destructive interference, and pure logit-space
-  residual writes without probability-space mixing regress on both
-  paired-cue margins and held-out poems.
-- **Free-generation loop control remains an open trade-off.**
-  Additive-only event reads amplify repeated bigrams during free
-  generation (`mean_m` rising from `6.66%` to `48.27%`). Windowed
-  saturation erase (`recent_window=32`) removes the repetition jump
-  (`rep4` `0.0721`, max span `7`) but surrenders held-out gain and
-  suppresses near-distance recalls; transition-count saturation
-  ($n_B = \sum_i \mathbf{1}[(x_{i-1},x_i,x_{i+1})=(X,A,B)]$)
-  preserves `256/256` binding and held-out gain (`7.6245`–`7.6256`)
-  but leaves `rep4` at `0.0800`–`0.0972`. Logit-space negative writes
-  are selective but bounded by `routes(x, 1)`'s fixed 6%
-  probability-space floor. Whitman therefore ships the event route
-  opt-in (`event_weight=0.0` default, toggleable via `/event W`).
-
-**Structural implication (D21, D25).** Keep multi-modal copy (Pointer)
-separate from sharp 256-dim event-state writes, and keep exact
-two-token occurrence keys for verbatim binding. Higher real-text
-coverage requires semantic/relational forward projection rather than
-looser verbatim copying.
-
-### Coherent forward projection: state, support, and gated retrieval [M/P]
-
-Coherent forward projection over real passages separates into four
-distinct mathematical requirements (empirical arc in
-[ex117](ex117/NOTES.md) and [ex118](ex118/NOTES.md)):
-
-1. **Separate the topical anchor from unresolved state.** A pooled
-   scene state $M(H)$ preserves topical neighborhood and frame;
-   orthogonalizing closed material out of $M(H)$ destroys retrieval,
-   while passage-local 2nd-order bindings $B(H)$ (D17) require a
-   separate readout channel rather than replacing $M(H)$.
-2. **Candidate support constrains projection.** Rescoring a truncated
-   local suffix bank cannot recover referents excluded from its
-   support. Expanding candidate support with rescaled backoff and
-   applying semantic addressing with exact token-ID copy/boost unlocks
-   referent carryover.
-3. **The predictive distribution can govern memory access.** Let
-   $C_t = \sum_{w \in \mathcal{C}} P_{\mathrm{base}}(w \mid H_t)$ be
-   the base decoder's probability mass on content words (computed
-   before expansion or copy). $C_t$ cleanly separates content slots
-   from grammatical scaffolding, enabling a permission gate:
-
-$$
-P_t =
-\begin{cases}
-P_{\mathrm{base}}, & C_t < \tau \\
-P_{\mathrm{expanded+copy}}, & C_t \ge \tau
-\end{cases}
-$$
-
-   A hard permission decision ($\tau = 0.60$) outperforms continuous
-   attenuation ($C_t^2$) and avoids bank blindness on out-of-bank
-   referents, preserving continuity while recovering local transition
-   compatibility.
-4. **Open frontier [P].** The remaining question is whether coherent
-   forward projection can be governed by the evolving status of
-   relations within the passage: a predictive state can preserve a
-   scene, recover its participants, and regulate access to them, but
-   distinguishing—among equally available competing bindings—which
-   relation still imposes a constraint on what should happen next
-   remains open.
-
-### Event-driven commitment resolution vs. age-only decay [M]
-
-[Ex121](ex121/NOTES.md) tests D17's historical-vs.-prospective split
-and D26's trajectory evaluation across 128 counterbalanced
-two-obligation fixtures (including indirect resolution, *"Lily found
-what she had lost"*) and 6 arms (A: frozen base, B: `ex117h` H4 +
-age-only $\lambda$, C: B + `ex120` 2-token reads, D: C + windowed
-saturation erase, E: B + bilinear $\rho_\theta(b,e_t)$ trained on 400
-disjoint TinyStories, F: E with shuffled event vectors):
-
-- **Separability confirmed:** Arm C achieved `1.000` historical binding
-  recall while still scoring negative on prospective retirement
-  ($\Delta_{\text{direct}}=-0.1212$, $\Delta_{\text{indirect}}=-0.0313$)
-  and drifting (`1.00`) in 64-token free generation, confirming that
-  historical recall and prospective obligation retirement are distinct
-  capabilities.
-- **Bilinear bag-of-words retention falsified:** Although `E - B`
-  appeared positive on direct $\Delta$ (`+0.0855`, 95% CI
-  `[+0.0229, +0.1575]`), `E` and the shuffled-event control `F` were
-  statistically indistinguishable (`E - F = +0.0001 [-0.0002, +0.0004]`
-  direct; `+0.0003 [-0.00002, +0.0006]` indirect). The gate learned
-  faster global decay (`bias = -1.84`), not event-identity retirement,
-  because mean 64-dim topical clause embeddings erase resolution
-  polarity.
-
-### Competing relational binding selection (`ex121b`, `ex122`) [M]
-
-- **Directed binding bank $B(H)$ preserves ownership across delay
-  ([ex121b](ex121/ex121b/NOTES.md)):** Freezing the `ex117h` processor,
-  `pred_diff` ($P_{\mathrm{base}}$) is blind to ownership (`0.500`) and
-  loses polarity after 3 neutral filler clauses (`0.500`), while
-  `scene_diff` ($\Delta M$) loses ownership after delay
-  (`0.438–0.500`). By contrast, `bind_diff` ($B(H)e_{\mathrm{actor}}$)
-  preserves both polarity (`1.000`) and binding-specific ownership
-  (`0.875–1.000`, specificity `+0.219` to `+0.406`) across delay, even
-  on indirect resolution.
-- **Supervised accessibility and Route 1 reranking
-  ([ex122](ex122/NOTES.md)):** On disjoint held-out families,
-  centered contrasts $d_i=\Delta B(e_i-\bar e)$ support `1.000`
-  supervised unique-open selection (`w_sup`) on both direct and
-  indirect resolution, and Route 1 (clause-frozen $\pi_i$
-  redistributing H4's copy budget under $C_t\ge0.60$ with single-use
-  per-clause boost) yields $\Delta_{\mathrm{direct}}=+1.2561$ /
-  $\Delta_{\mathrm{indirect}}=+0.5458$ for `w_sup` and $+2.9772$ /
-  $+2.8821$ for `oracle` (vs. H4 `-0.0328 / -0.1167`).
-- **Unsupervised selectors remain open:** Next-clause subject ranking
-  (`w_next`) produced negative consequential interactions (`-0.2646 /
-  -0.8407`). A corpus-derived skew operator (`w_chiral`, $Jq_t$)
-  produced positive interactions and Stage 2 $\Delta$ (`+0.5120 /
-  +0.9618`) despite weak discrete selection (`0.438`). Three caveats
-  apply: supervised accessibility does not establish autonomous
-  selection; positive $\Delta$ measures controlled reranking rather
-  than free-generation coherence; and the temporal-asymmetry
-  interpretation of `w_chiral` remains **[P]** pending orientation-reversal
-  ($J^\top q_t$) and matched-abstention controls (`ex122b`).
-
-### Dual-space projected delta memory and temporal asymmetry (`ex123`–`ex123j`) [M]
-
-Across an 11-experiment arc ([ex123](ex123/NOTES.md)), we tested
-noncommuting state composition, embedding geometry, syntactic routing,
-write-permission gating, and temporal-orientation reading:
-
-- **Word-level operators falsified (`ex123`):** Rank-4 ridge
-  displacement operators $A_w$ on a single state vector failed on unseen
-  predicate pairs (`0.469`, vs. `0.594` shuffled).
-- **Projected delta + signed temporal displacement (`ex123a–c`):**
-  Keyed delta-rule overwrite solved order reversal (`1.000` pure stream)
-  and composite `(actor * obj)` keys solved same-actor different-object
-  interference (`1.000`), while same-key neutral mentions (`0.500`)
-  isolated selective overwrite. Subspace-projected delta (D17a) reached
-  `1.000` multi-relation joint recovery on an antipodal/orthogonal
-  oracle, failed on PPMI-SVD (`0.250`, `cos(lost,found)=+0.396`), and
-  jumped to **`0.875`** using 4-token signed temporal displacement
-  (`disp_w4_raw`, halving cross-relation cosine `0.257→0.135`).
-- **Contextualized routing + sharpness write gate (`ex123d–g`):**
-  Contextualized routing keys $h_j^{(1)}=[e_j;e_{j-1}]$ with
-  identity-based memory addresses $k_j$ achieved **`1.00`** routing
-  across all four syntactic regimes (`adjacent`, `separated`,
-  `intervening`, `fronted_pp`) on unseen preposition `"with"`. Adding
-  an unsupervised write-permission gate (routing sharpness
-  $1-H(\alpha_t)/\log L\ge0.50$, zero verb list) achieved **`1.00 /
-  1.00 / 0.50 / 1.00`** joint recovery (vs. `0.25` rate-matched random;
-  `1.00` oracle all four).
-- **Temporal asymmetry confirmed, adaptive switching negative
-  (`ex123h–j`):** With zero abstention and identical prefixes,
-  $J_{\mathrm{fwd}}q_t$ hit **`0.938`** direct unique-open / **`+1.01`**
-  direct $\Delta$ (`additive_B`) and **`+0.74`** indirect $\Delta$
-  (`proj_delta_disp4`), crushing $J_{\mathrm{rev}}$, identity,
-  symmetric $C$, and 32 random skew operators. On 256 natural
-  TinyStories (`ex123i–j`), $J_{\mathrm{rev}}$ tracked immediate
-  continuity (`0.301` MRR vs. `J_fwd 0.139`), and adaptive switching
-  via $\|M_t-M_{t-1}\|_F/\mathrm{len}$ yielded no advantage over
-  rate-matched random switching (`0.0946` vs. `0.0943` F1; `uniform`
-  `0.0958`).
-- **Causally pointed semantic space & nonlinear KV transition bank
-  (`ex123k–m`):** On 1,555 held-out non-repeating transitions
-  ($w_{\mathrm{next}}\neq w_{\mathrm{last}}$, 200-way, $w_{\mathrm{last}}$
-  masked), a single global linear matrix $F$ failed (`residual_F 0.1129`
-  $\approx$ `identity_F 0.1125`, losing to `last_pred_bigram 0.1585`).
-  By contrast, compiling an asymmetric **Cause ($u_w$) → Consequence
-  ($v_w$)** space via rank-32 SVD of non-repeating same-actor PPMI
-  jumped MRR to **`0.2166`** (+36.7% over bigrams; `0.1819` when stored
-  in Projected Delta Memory $M_t$), and a 3,249-slot **nonlinear
-  key–value transition bank** ($\mathrm{softmax}(\beta K s_t)^\top V$)
-  reached **`0.1691` MRR / `0.3582` Top-10** (+6.4 pp over bigrams, vs.
-  `0.0653 / 0.1299` shuffled-address control).
-
-### Causal situation-state transplantation and competition-compiled identity addressing (`ex126`–`ex126e`) [M]
-
-Across a 5-step experimental arc ([ex126](ex126/NOTES.md)), we probed
-the frozen `ex125` 4-layer checkpoint (`true_4L_big_95K_noL0.pt`) and
-tested token-agnostic gated state and competition-compiled associative
-addressing on 10K LittleStories:
-
-- **No boundary situation register in standard attention (`ex126`):**
-  On 20 matched counterfactual pairs (`d=0` `mean_D=+7.60`, `d=32`
-  `+7.37`), patching only the final prefix token (`last_tok`) yielded
-  `<5%` recovery (`L2=+0.114`, beaten by `unrelated_donor=+0.569`), and
-  zero-oracle / low-rank steering at `last_tok` failed (`0.5%–3.4%`).
-  Instead, situation state stayed in place on the swapped predicate
-  tokens (`diff_toks`: `100%` at `L0`, `98%` at `L1`, `47.6%` at `L2`,
-  then a sharp cliff to `-2.1%` at `L3`), read out primarily by `L2H0`
-  (`27.7%` recovery alone) and `L1H3` (`17.8%`).
-- **Emergent semantic boundaries in token-agnostic gated state
-  (`ex126a–c`):** A compiled IDF+novelty gate (`ex126a`) opened on
-  content nouns/verbs (`Lily`, `kite`, `river`, `boat`) but failed
-  `s_last` controls (`+3.0%` vs `random_norm +3.2%`). A learned 64-D
-  content-addressed gate (`ex126b–c`, zero punctuation rules)
-  spontaneously opened highest on sentence boundaries and
-  state-changing verbs (`['.', 'found', 'lost']`) and passed all
-  controls on `s_last` (`+6.6%` vs `reversed -5.4%`), though full
-  attention shortcutted around it and restricting attention to `W=16`
-  (`ex126c`) revealed that a 64-D vector bottleneck was too narrow for
-  strong long-range bindings (`d=32` `mean_D=+0.039`).
-- **Associative matrix beats vector at equal state capacity
-  (`ex126d`):** On the same `W=16` 2-layer backbone with **256 dynamic
-  state coordinates**, `vec256` lost long-range discrimination
-  (`CF d64 = -0.281`), whereas single-head `16×16` **Projected-Delta**
-  (`projdelta16`, 1.33M params) held steady from `d=0 (+0.247)` to
-  `d=64 (+0.225)` — collapsing to `+0.033` on state-reset ablation —
-  and outperformed standard DeltaNet (`+0.152`). However, learned keys
-  remained non-orthogonal across entities (`cos(k_A, k_B) = 0.55–0.67`,
-  `eff_rank = 4.2–5.3`), preventing Four-World hybrid isolation.
-- **Zero-gradient interference compiler wins long-range retention
-  (`ex126e`):** Compiling a 16-D identity codebook up front by
-  minimizing story-level competition $\sum_{i<j} C_{ij}(c_i^\top c_j)^2$
-  reduced held-out dev interference from `0.06230` (`C_random`) and
-  `0.06112` (`D_shuf`) to **`0.05834`** (`D_compiled`) before training.
-  Paired with learned contextual routing on the identical `W=16`
-  Projected-Delta-16 backbone, **`D_compiled_codes`** achieved the
-  strongest `CF d64` (`+0.242`, dropping to `+0.075` on state-reset) —
-  more than **2× `D_shuf_codes` (`+0.114`)**, beating `C_random_codes`
-  (`+0.225`), `B_whiten` (`-0.045`), and `A_learned` (`-0.086`), while
-  halving cross-entity key overlap (`0.543 → 0.259`). Stage 2 retrieval
-  diagnostics (`q·kA - q·kB < 0`) isolated the remaining bottleneck to
-  read-query alignment rather than storage.
-
-### Selective inertia: momentum, inflection, and primary/secondary timescales (`ex128`–`ex128c`) [M]
-
-Across a 3-experiment arc ([ex128](ex128/NOTES.md)), we tested whether
-transformers maintain directional trajectory (**momentum**), detect or
-construct narrative turns (**inflection**), and benefit from explicit
-**primary (slow) + secondary (fast)** timescales:
-
-- **Residual trajectories are weakly mean-reverting; heads redirect
-  rather than coast (`ex128`):** Using four disjoint windows
-  $(A,B,C,D)$ ($v_{\mathrm{past}}=B-A$, $v_{\mathrm{recent}}=D-C$,
-  eliminating the shared-$h_{t-1}$ sign artifact), `ex125`'s L2
-  residual stream had $\mu_{\mathrm{real}}\approx -0.02$ across
-  $k\in\{1,2,4,8,16\}$ (vs. `0.00` shuffled). Head preservation $P$
-  and braking $B$ were nearly balanced, whereas orthogonal
-  **Redirection $R$** was large and localized in `L3H4` (`+0.388`),
-  `L3H5` (`+0.388`), `L2H0` (`+0.251`), and `L1H2` (`+0.198`), and
-  zero in long-range heads (`L1H4, L1H5, L2H1, L2H3`). Energy-matched
-  directional ablations confirmed a small real fluency contribution
-  (`dNLL = +0.0049` vs `-0.0010` random orthogonal) without driving
-  global counterfactual persistence.
-- **Phase-separated selective inertia at narrative pivots (`ex128a`):**
-  On 20 counterfactual pivot families (`D_pivot`, baseline `+3.900`),
-  silencing long-range quiet-at-curvature heads (`L1H4, L2H1, L2H3`)
-  **at the pivot marker** (`"Suddenly, she/he"`) *improved* `D_pivot`
-  by **`+0.346`** (`+4.246`) by releasing old context inertia, whereas
-  silencing them **post-pivot** collapsed `D_pivot` by **`-1.221`**
-  (`+2.679`). `L2H0` acted surgically post-pivot (`-0.206`,
-  `dNeutNLL = +0.005`).
-- **Hybrid Slow State + Fast Displacement wins counterfactual pivots
-  (`ex128b`):** Across 8 capacity-matched `1.21M` arms (`2 × 128-D`
-  recurrent channels on 2L `W=16`, 10K LittleStories),
-  **`G_multi_state`** (State EMA `0.75/0.98`) won held-out BPC
-  (`1.1728`), while **`H_hybrid`** (**Slow State `0.98` + Fast
-  Displacement `0.75`**) won counterfactual `D_pivot` (**`+0.545`** vs
-  `G=+0.432`, `A_local=+0.150`), with both channels causally
-  contributing (`rCh2=-0.157`, `rCh1=-0.105`). In **`F_learned_disp`**,
-  decay rates spontaneously separated from `(0.750, 0.950)` to
-  **`(0.768, 0.971)`**, and resetting the slow channel collapsed
-  `D_pivot` by **`-0.414`** vs `-0.044` for the fast channel. All
-  vector-EMA arms (`CF d64 = +0.008` to `+0.059`) remained ~4× weaker
-  on long-range entity binding than `ex126e`'s compiled-code matrix
-  state (`+0.242`), confirming the division of labor: **matrix memory
-  binds identity; slow state holds the situation; fast displacement
-  handles local turns.**
-- **Parallel Compiled Matrix + Multiscale State wins and dissociates
-  (`ex128c`):** Putting all 7 arms on one shared `ex126e` `W=16`
-  backbone (frozen compiled embeddings, exact scored-token `BPT` and
-  scored-char `BPC`), **`F_mat_G_tied`** (Compiled Projected-Delta-16
-  + Fast/Slow State EMA `0.75/0.98`, tied $W_K$, `1.27M` params) set a
-  new `W=16` record: **`CF d64 = +0.377`** (+34% over matrix-alone
-  `B_mat_indep = +0.281`, >3.3× over 512-coord EMA control
-  `G_H_wide512 = +0.113`), **`CF d32 = +0.466`**, and
-  **`D_pivot = +5.686`** (`BPC = 0.8431`). It also crushed
-  `E_mat_H_tied` (Matrix + Fast Displacement/Slow State:
-  `CF d64 = +0.161`, `D_pivot = +3.584`), where resetting fast
-  displacement at the pivot actually *helped* (`+0.215`). In
-  `F_mat_G_tied`, `W=16` washout and immediate resets yielded a clean
-  causal dissociation: `reset_mat` wiped out **85% of `CF d64`**
-  (`-0.319`) while leaving 84% of `D_pivot` intact (`-0.892`),
-  `reset_slow` wiped out **56% of `D_pivot`** (`-3.206`) while leaving
-  87% of `CF d64` intact (`-0.048`), and `reset_mat_slow` eliminated
-  100% of `CF d64` (`-0.377`).
+- **Question:** Do trained transformers exhibit momentum or inflection
+  heads, and how do multi-timescale EMA channels interact with
+  competition-compiled Projected-Delta memory?
+- **Construction:** Disjoint-window momentum and per-head P/B/R
+  diagnostics on frozen `ex125` (`ex128`), 20-family counterfactual
+  pivot phase ablations (`ex128a`), 8-arm capacity-matched `1.21M`
+  primary/secondary EMA study (`ex128b`), and 7-arm apples-to-apples
+  parallel Matrix + Multiscale State study on one shared `ex126e`
+  `W=16` backbone with exact scored-token `BPT` and scored-char `BPC`
+  (`ex128c`).
+- **Measurement:** Using four disjoint windows (eliminating the
+  shared-$h_{t-1}$ anticorrelation artifact), `ex125` L2 residual was
+  weakly mean-reverting ($\mu\approx -0.02$); directional ablation hit
+  local fluency (`dNLL = +0.0049`) without global CF loss. In `ex128a`,
+  silencing long-range heads (`L1H4, L2H1, L2H3`) at `pivot_marker`
+  *improved* `D_pivot` (`+0.346`), while silencing them `post_pivot`
+  collapsed it (`-1.221`). In `ex128b`, `H_hybrid` (Fast Disp `0.75` +
+  Slow State `0.98`) won standalone `D_pivot` (`+0.545`), while
+  `G_multi_state` won BPC (`1.1728`). In `ex128c`, **`F_mat_G_tied`**
+  (Compiled Projected-Delta-16 + Fast/Slow State EMA `0.75/0.98`, tied
+  $W_K$, `1.27M` params) set a `W=16` record: **`CF d64 = +0.377`**,
+  **`CF d32 = +0.466`**, **`D_pivot = +5.686`** (`BPC = 0.8431`),
+  beating matrix-alone (`+0.281`), 512-coord EMA (`+0.113`), and
+  Matrix + Fast Displacement (`E_mat_H_tied`: `CF d64 = +0.161`,
+  `D_pivot = +3.584`). Resets showed clean causal dissociation:
+  `reset_mat` (`W=16` washout) removed `85%` of `CF d64` (`-0.319`)
+  while sparing `84%` of `D_pivot`, whereas `reset_slow` removed `56%`
+  of `D_pivot` (`-3.206`) while sparing `87%` of `CF d64`.
+- **Licensed conclusion:** Within the tested `W=16` LittleStories
+  architecture, associative matrix memory and dual-timescale state EMA
+  are complementary and causally dissociable, and fast state beats fast
+  displacement once matrix memory is present. Transfer to Whitman
+  remains untested (§12.5).
