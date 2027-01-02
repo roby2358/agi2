@@ -1,0 +1,672 @@
+{
+  "causal_contribution": {
+    "base": {
+      "bits": 4.703723087341535,
+      "top1": 33.55908912446015,
+      "top32": 83.9418924224578,
+      "rep_bits": 3.3932733563571356,
+      "new_bits": 6.057584244257567,
+      "cond_absent_bits": 5.403908952450626,
+      "word_init_bits": 5.27188655796394,
+      "cont_bits": 3.1035219058938677
+    },
+    "both": {
+      "bits": 4.452507812902679,
+      "top1": 36.621515508441306,
+      "top32": 84.64860620337652,
+      "rep_bits": 3.37178152978693,
+      "new_bits": 5.569035445648684,
+      "cond_absent_bits": 5.117685040705528,
+      "word_init_bits": 4.991358962498148,
+      "cont_bits": 2.934863172245801
+    },
+    "input_active_only": {
+      "bits": 4.587734221253259,
+      "top1": 35.2277188849627,
+      "top32": 84.04495484884178,
+      "rep_bits": 3.363812784927341,
+      "new_bits": 5.852200650281251,
+      "cond_absent_bits": 5.295026376423047,
+      "word_init_bits": 5.167259662157738,
+      "cont_bits": 2.9555326751059146
+    },
+    "output_active_only": {
+      "bits": 4.5050097497550645,
+      "top1": 36.022771888496266,
+      "top32": 84.77129956811935,
+      "rep_bits": 3.341943582698301,
+      "new_bits": 5.706604949685791,
+      "cond_absent_bits": 5.1886507391816625,
+      "word_init_bits": 5.045584862221435,
+      "cont_bits": 2.982509662443432
+    },
+    "delta_bits_both": -0.25121527443885583,
+    "delta_bits_input_only": -0.11598886608827641,
+    "delta_bits_output_only": -0.19871333758647047,
+    "delta_bits_drop_input": 0.052501936852385356,
+    "delta_bits_drop_output": 0.13522640835057942
+  },
+  "lag_geometry": {
+    "input": {
+      "learned_biases": {
+        "d=0": 0.046,
+        "d=1": 0.2021,
+        "d=2": 0.1194,
+        "d=3": 0.11,
+        "d=4..7": 0.0182,
+        "d=8..15": -0.0023,
+        "d=16..23": -0.121,
+        "d=24..31": -0.1115
+      },
+      "raw_attn_mass": {
+        "d=0": 0.0618,
+        "d=1": 0.0635,
+        "d=2": 0.0444,
+        "d=3": 0.0373,
+        "d=4..7": 0.1349,
+        "d=8..15": 0.2498,
+        "d=16..23": 0.212,
+        "d=24..31": 0.1963
+      },
+      "per_pos_attn_mass": {
+        "d=0": 0.0618,
+        "d=1": 0.0638,
+        "d=2": 0.0448,
+        "d=3": 0.0379,
+        "d=4..7": 0.0347,
+        "d=8..15": 0.0331,
+        "d=16..23": 0.0293,
+        "d=24..31": 0.0284
+      },
+      "mean_attn_entropy_bits": 2.6369,
+      "delta_bits_remove_lag_bias": 0.0009
+    },
+    "output": {
+      "learned_biases": {
+        "d=0": 0.0373,
+        "d=1": 0.0483,
+        "d=2": 0.0101,
+        "d=3": 0.0853,
+        "d=4..7": 0.1439,
+        "d=8..15": 0.0442,
+        "d=16..23": -0.1162,
+        "d=24..31": -0.1387
+      },
+      "raw_attn_mass": {
+        "d=0": 0.0496,
+        "d=1": 0.051,
+        "d=2": 0.0381,
+        "d=3": 0.0379,
+        "d=4..7": 0.1547,
+        "d=8..15": 0.2548,
+        "d=16..23": 0.2163,
+        "d=24..31": 0.1974
+      },
+      "per_pos_attn_mass": {
+        "d=0": 0.0496,
+        "d=1": 0.0513,
+        "d=2": 0.0385,
+        "d=3": 0.0385,
+        "d=4..7": 0.0398,
+        "d=8..15": 0.0338,
+        "d=16..23": 0.0299,
+        "d=24..31": 0.0285
+      },
+      "mean_attn_entropy_bits": 2.1978,
+      "delta_bits_remove_lag_bias": 0.0006
+    }
+  },
+  "effective_qk": {
+    "input": {
+      "top_singular_values": [
+        2.9152,
+        2.8201,
+        2.7715,
+        2.7434,
+        2.6979,
+        2.6665,
+        2.641,
+        2.5327,
+        2.5044,
+        2.3745
+      ],
+      "sym_fraction": 0.5018,
+      "skew_fraction": 0.4982,
+      "top_qk_pairs": [
+        {
+          "query": "\u2581la",
+          "key": ".",
+          "score": 15.694
+        },
+        {
+          "query": "\u2581u",
+          "key": ".",
+          "score": 14.462
+        },
+        {
+          "query": "\u2581re",
+          "key": ".",
+          "score": 12.903
+        },
+        {
+          "query": "\u2581ne",
+          "key": ".",
+          "score": 12.836
+        },
+        {
+          "query": "oug",
+          "key": ".",
+          "score": 12.494
+        },
+        {
+          "query": "\u2581ex",
+          "key": ".",
+          "score": 11.702
+        },
+        {
+          "query": "\u2581gra",
+          "key": ".",
+          "score": 11.602
+        },
+        {
+          "query": "\u2581wor",
+          "key": ".",
+          "score": 11.513
+        },
+        {
+          "query": "\u2581ro",
+          "key": ".",
+          "score": 11.323
+        },
+        {
+          "query": "\u2581la",
+          "key": "\u2581to",
+          "score": 11.1
+        },
+        {
+          "query": "\u2581pick",
+          "key": "\u2581One",
+          "score": 11.061
+        },
+        {
+          "query": "\u2581po",
+          "key": ".",
+          "score": 11.006
+        },
+        {
+          "query": "lew",
+          "key": ".",
+          "score": 10.831
+        },
+        {
+          "query": "uddenly",
+          "key": ".",
+          "score": 10.831
+        },
+        {
+          "query": "\u2581dan",
+          "key": ".",
+          "score": 10.831
+        }
+      ]
+    },
+    "output": {
+      "top_singular_values": [
+        3.2592,
+        2.921,
+        2.7865,
+        2.778,
+        2.67,
+        2.5987,
+        2.4589,
+        2.4311,
+        2.3979,
+        2.3049
+      ],
+      "sym_fraction": 0.5001,
+      "skew_fraction": 0.4999,
+      "top_qk_pairs": [
+        {
+          "query": "\u2581bird",
+          "key": "\u2581the",
+          "score": 15.675
+        },
+        {
+          "query": "\u2581big",
+          "key": "\u2581big",
+          "score": 12.689
+        },
+        {
+          "query": "\u2581car",
+          "key": "\u2581The",
+          "score": 12.671
+        },
+        {
+          "query": "\u2581toy",
+          "key": "\u2581The",
+          "score": 12.355
+        },
+        {
+          "query": "\u2581time",
+          "key": "\u2581ball",
+          "score": 12.316
+        },
+        {
+          "query": "\u2581like",
+          "key": "ort",
+          "score": 12.197
+        },
+        {
+          "query": "\u2581but",
+          "key": "\u2581the",
+          "score": 11.86
+        },
+        {
+          "query": "\u2581He",
+          "key": "\u2581Mom",
+          "score": 11.615
+        },
+        {
+          "query": ".",
+          "key": "\"",
+          "score": 11.431
+        },
+        {
+          "query": "\u2581You",
+          "key": "\u2581\"",
+          "score": 11.252
+        },
+        {
+          "query": "\u2581It",
+          "key": "\u2581Mom",
+          "score": 11.182
+        },
+        {
+          "query": "\u23ce",
+          "key": "\u201c",
+          "score": 11.154
+        },
+        {
+          "query": "\u2581It",
+          "key": "\u2581\"",
+          "score": 11.034
+        },
+        {
+          "query": ".",
+          "key": "\u2581\"",
+          "score": 10.95
+        },
+        {
+          "query": "\u2581they",
+          "key": "Lily",
+          "score": 10.908
+        }
+      ]
+    }
+  },
+  "effective_ov": {
+    "input": {
+      "top_singular_values": [
+        2.0351,
+        1.1021,
+        1.0428,
+        1.0138,
+        0.9144,
+        0.858,
+        0.8391,
+        0.7382,
+        0.7197,
+        0.6938
+      ],
+      "top_promoted": [
+        {
+          "src": "\u2581time",
+          "dst": ".",
+          "delta_logit": 4.56
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "\u2581to",
+          "delta_logit": 4.29
+        },
+        {
+          "src": "\u2581time",
+          "dst": "\u2581in",
+          "delta_logit": 3.967
+        },
+        {
+          "src": "\u2581time",
+          "dst": "\u2581to",
+          "delta_logit": 3.839
+        },
+        {
+          "src": "\u2581time",
+          "dst": "\u2581for",
+          "delta_logit": 3.776
+        },
+        {
+          "src": "bb",
+          "dst": "!",
+          "delta_logit": 3.748
+        },
+        {
+          "src": "\u2581looked",
+          "dst": "\u2581to",
+          "delta_logit": 3.731
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "\u2581for",
+          "delta_logit": 3.718
+        },
+        {
+          "src": "\u2581sk",
+          "dst": "s",
+          "delta_logit": 3.665
+        },
+        {
+          "src": "Once",
+          "dst": "\u2581to",
+          "delta_logit": 3.552
+        },
+        {
+          "src": "\u2581time",
+          "dst": "\u2581on",
+          "delta_logit": 3.536
+        },
+        {
+          "src": "\u2581time",
+          "dst": ",",
+          "delta_logit": 3.491
+        },
+        {
+          "src": "\u2581day",
+          "dst": "\u2581a",
+          "delta_logit": 3.449
+        },
+        {
+          "src": "\u2581wh",
+          "dst": "\u2581on",
+          "delta_logit": 3.413
+        },
+        {
+          "src": "ice",
+          "dst": ".",
+          "delta_logit": 3.336
+        }
+      ],
+      "top_suppressed": [
+        {
+          "src": "\u2581became",
+          "dst": "s",
+          "delta_logit": -5.141
+        },
+        {
+          "src": ".",
+          "dst": ".\"",
+          "delta_logit": -4.994
+        },
+        {
+          "src": ".",
+          "dst": ".",
+          "delta_logit": -4.606
+        },
+        {
+          "src": ".",
+          "dst": "\u2581b",
+          "delta_logit": -4.485
+        },
+        {
+          "src": "The",
+          "dst": "s",
+          "delta_logit": -4.467
+        },
+        {
+          "src": ".",
+          "dst": "\u2581and",
+          "delta_logit": -4.378
+        },
+        {
+          "src": ".",
+          "dst": "\u2581g",
+          "delta_logit": -4.314
+        },
+        {
+          "src": "\u2581home",
+          "dst": ".",
+          "delta_logit": -4.284
+        },
+        {
+          "src": "\u2581again",
+          "dst": "\u2581with",
+          "delta_logit": -4.259
+        },
+        {
+          "src": ".",
+          "dst": "\u2581r",
+          "delta_logit": -4.252
+        },
+        {
+          "src": ".",
+          "dst": "\u2581h",
+          "delta_logit": -4.186
+        },
+        {
+          "src": "\u2581him",
+          "dst": ".",
+          "delta_logit": -4.104
+        },
+        {
+          "src": "\u2581But",
+          "dst": ".",
+          "delta_logit": -4.089
+        },
+        {
+          "src": ".",
+          "dst": "\u2581s",
+          "delta_logit": -4.083
+        },
+        {
+          "src": "\u2581again",
+          "dst": "\u2581to",
+          "delta_logit": -3.975
+        }
+      ]
+    },
+    "output": {
+      "top_singular_values": [
+        2.4846,
+        1.4918,
+        1.3228,
+        1.1504,
+        1.0856,
+        1.0402,
+        0.8911,
+        0.8423,
+        0.7329,
+        0.6612
+      ],
+      "top_promoted": [
+        {
+          "src": "Once",
+          "dst": "\u2581time",
+          "delta_logit": 6.624
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "\u2581time",
+          "delta_logit": 4.902
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "\u2581named",
+          "delta_logit": 4.727
+        },
+        {
+          "src": "Once",
+          "dst": "\u2581upon",
+          "delta_logit": 4.62
+        },
+        {
+          "src": "Once",
+          "dst": "\u2581named",
+          "delta_logit": 4.451
+        },
+        {
+          "src": "\u2581la",
+          "dst": "s",
+          "delta_logit": 4.141
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "\u2581a",
+          "delta_logit": 3.803
+        },
+        {
+          "src": "Once",
+          "dst": "\u2581a",
+          "delta_logit": 3.626
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "\u2581upon",
+          "delta_logit": 3.363
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "One",
+          "delta_logit": 3.029
+        },
+        {
+          "src": "Once",
+          "dst": "Once",
+          "delta_logit": 3.007
+        },
+        {
+          "src": "\u2581upon",
+          "dst": "\u2581One",
+          "delta_logit": 2.976
+        },
+        {
+          "src": "Once",
+          "dst": "One",
+          "delta_logit": 2.964
+        },
+        {
+          "src": "Once",
+          "dst": "s",
+          "delta_logit": 2.935
+        },
+        {
+          "src": "Once",
+          "dst": "\u2581loved",
+          "delta_logit": 2.847
+        }
+      ],
+      "top_suppressed": [
+        {
+          "src": "\u2581a",
+          "dst": "\u2581time",
+          "delta_logit": -5.505
+        },
+        {
+          "src": "\u2581was",
+          "dst": "\u2581\"",
+          "delta_logit": -5.366
+        },
+        {
+          "src": "\u2581was",
+          "dst": "\u2581said",
+          "delta_logit": -5.03
+        },
+        {
+          "src": "\u2581was",
+          "dst": "\u2581time",
+          "delta_logit": -4.998
+        },
+        {
+          "src": "\u2581little",
+          "dst": "\u2581time",
+          "delta_logit": -4.994
+        },
+        {
+          "src": "\u2581there",
+          "dst": "\u2581time",
+          "delta_logit": -4.983
+        },
+        {
+          "src": "\u2581so",
+          "dst": "\u2581\"",
+          "delta_logit": -4.505
+        },
+        {
+          "src": "\u2581boy",
+          "dst": "\u2581time",
+          "delta_logit": -4.386
+        },
+        {
+          "src": "\u2581was",
+          "dst": "\u2581upon",
+          "delta_logit": -4.323
+        },
+        {
+          "src": "\u2581a",
+          "dst": "\u23ce",
+          "delta_logit": -4.282
+        },
+        {
+          "src": "\u2581girl",
+          "dst": "\u2581time",
+          "delta_logit": -4.207
+        },
+        {
+          "src": "\u2581so",
+          "dst": "\u2581One",
+          "delta_logit": -4.181
+        },
+        {
+          "src": "\u2581the",
+          "dst": "\u2581\"",
+          "delta_logit": -3.966
+        },
+        {
+          "src": "\u2581so",
+          "dst": "\u2581said",
+          "delta_logit": -3.925
+        },
+        {
+          "src": "\u2581saw",
+          "dst": "\u2581time",
+          "delta_logit": -3.916
+        }
+      ]
+    }
+  },
+  "compilation_potential": {
+    "rank_1": {
+      "bits": 4.5989,
+      "gain_bits": 0.1048,
+      "retained_pct": 41.72
+    },
+    "rank_2": {
+      "bits": 4.5909,
+      "gain_bits": 0.1128,
+      "retained_pct": 44.92
+    },
+    "rank_4": {
+      "bits": 4.544,
+      "gain_bits": 0.1597,
+      "retained_pct": 63.59
+    },
+    "rank_8": {
+      "bits": 4.4933,
+      "gain_bits": 0.2104,
+      "retained_pct": 83.77
+    },
+    "rank_16": {
+      "bits": 4.4613,
+      "gain_bits": 0.2425,
+      "retained_pct": 96.52
+    }
+  }
+}

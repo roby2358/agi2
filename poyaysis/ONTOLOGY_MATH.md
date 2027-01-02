@@ -1931,3 +1931,53 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   phrases, whereas soft `+2.0` logit nudging preserves fluency while letting
   confident n-grams override; a hybrid (soft intra-clause + hard mask on
   sentence-ending punctuation) is the natural next step.
+
+- **`ex135` (`poyaysis/ex135/study.py`, `NOTES.md`, `farm.json`, `examples.txt`) — Compiled SOTA Teddy (TinyStories) + trainable Input & Output heads (regularity farming):**
+  - **Setup:** Recompiled the full SOTA `teddy` architecture on `2,000`
+    TinyStories (`2,047` BPE + `<unk>`), froze it, and trained two minimal
+    32-dim causal attention heads (`65,544` params each, zero-init $W_O$) on
+    `65,536` out-of-compilation positions (`500` stories): an **Input head**
+    (query $e_{t-1}$, decoded via frozen lag-1 operator $D_{\text{lag1}}$) and
+    an **Output head** (query $\mathrm{RMSNorm}(E^\top p_{\text{base}})$,
+    decoded via frozen $E$). Evaluated on `20,376` held-out tokens (`100`
+    stories).
+  - **Results:**
+    - `A_compiled` (`0` params): `4.7037` bits/tok, `33.56%` Top-1, `83.94%`
+      Top-32 (`Rep=3.393`, `New=6.058`, `CondAbs=5.404`).
+    - `B_input` (`65.5K`): `4.5331` bits/tok (`-0.1706`), `36.40%` Top-1.
+    - **`C_output` (`65.5K`, predictive query):** **`4.4384` bits/tok
+      (`-0.2653` bits)**, **`37.07%` Top-1 (`+3.51%`)**, `84.79%` Top-32.
+      Beat static latest-token query `E_output_static` (`4.4953`) by `-0.0569`
+      bits.
+    - `D_both` (`131K`): `4.4525` bits/tok (`-0.2512`).
+    - `F_both_uniform` (`65.5K`, uniform pooling, no Q/K): `4.4695` bits/tok
+      (`-0.2342` — **`93.2%`** of `D_both`'s gain without attention).
+  - **Farmed regularities (`farm.json`):** Almost all gain is on `New`
+    (`-0.507` bits) and `CondAbsent` (`-0.306` bits), while `Rep` barely moves
+    (`-0.031` bits). SVD truncation of `D_both` retains `41.7%` at `rank_1`,
+    `63.6%` at `rank_4`, **`83.8%` at `rank_8`**, and **`96.5%` at
+    `rank_16`**. The Input OV operator learned **sentence-boundary &
+    morphological suppression** (after `.`, suppress `.`, `."`, `▁and`, and
+    lowercase starts; after `The`/`▁became`, suppress `s`), while the Output
+    OV operator learned **narrative-frame trope suppression** (suppressing
+    over-triggered `▁time`, `▁"`, `▁said` after `▁a`/`▁was`/`▁little`/`▁boy`).
+  - **Licensed conclusion:** The largest uncompiled regularity in SOTA Teddy
+    is a **low-rank (rank 8–16) pooled-context → signed logit correction**
+    (especially negative suppression) conditioned on the compiled model's own
+    predictive expectation $E^\top p_{\text{base}}$—directly compilable via
+    out-of-sample residual SVD (`ex135a`).
+  - **Follow-up (`ex135a`, `poyaysis/ex135/ex135a/study.py`, `NOTES.md`, `results.json`) — Zero-gradient compilation of the farmed residual operator:**
+    Using only a single closed-form ridge cross-covariance solve
+    $W = G(C + \lambda I)^{-1}$ over `[u_t; q_t; l_t]` on the exact same
+    `ex135` splits (zero SGD): `B_bias` (`4.6512`, `19.8%` of `C_output`),
+    `C_local` (`4.5930`, `41.8%`), `E_uniform_free` (`4.5948`, `41.1%`),
+    `F_predictive` (`4.5478`, `58.8%`), `G_joint` (`4.4902`, `80.5%`),
+    `H_joint_precond` (`4.4846`, `82.6%`, `Top-1 = 36.69%`), and
+    **`J_token_newton`** ($\tilde r_{t,v} = (y_{t,v}-p_{t,v})/(p_{t,v}(1-p_{t,v})+0.05)$)
+    hit **`4.4507` bits/tok (`-0.2530` bits)** — recovering **`95.4%`** of
+    SGD-trained `C_output` (`4.4384`), **`108.0%`** of `F_both_uniform`
+    (`4.4695`), and **beating** the 131K-param 2-head SGD model `D_both`
+    (`4.4525`) with **zero gradient descent** (`I_shuffle` null collapsed to
+    `4.6703`, `12.6%`). This establishes **one-step per-token Newton residual
+    ridge** over `[u_t; q_t; l_t]` as a new zero-gradient SOTA transfer
+    candidate for `whitman` and `teddy`.

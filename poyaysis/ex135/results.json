@@ -1,0 +1,110 @@
+{
+  "A_compiled": {
+    "params": 0,
+    "train_info": {
+      "epochs_run": 0,
+      "best_dev_bits": 4.52859034799144
+    },
+    "eval": {
+      "bits": 4.703723087341535,
+      "top1": 33.55908912446015,
+      "top32": 83.9418924224578,
+      "rep_bits": 3.3932733563571356,
+      "new_bits": 6.057584244257567,
+      "cond_absent_bits": 5.403908952450626,
+      "word_init_bits": 5.27188655796394,
+      "cont_bits": 3.1035219058938677
+    },
+    "elapsed_s": 0.05
+  },
+  "B_input": {
+    "params": 65544,
+    "train_info": {
+      "epochs_run": 6,
+      "best_dev_bits": 4.348843161924606
+    },
+    "eval": {
+      "bits": 4.533096861122758,
+      "top1": 36.4006674519042,
+      "top32": 84.00569297212407,
+      "rep_bits": 3.409642129382725,
+      "new_bits": 5.6937684129523625,
+      "cond_absent_bits": 5.226863501335875,
+      "word_init_bits": 5.0717873710508705,
+      "cont_bits": 3.0159046532581684
+    },
+    "elapsed_s": 14.15
+  },
+  "C_output": {
+    "params": 65544,
+    "train_info": {
+      "epochs_run": 8,
+      "best_dev_bits": 4.235064159810406
+    },
+    "eval": {
+      "bits": 4.438416182228556,
+      "top1": 37.073027090694936,
+      "top32": 84.7860227718885,
+      "rep_bits": 3.361627061628319,
+      "new_bits": 5.550876225602618,
+      "cond_absent_bits": 5.097867541239011,
+      "word_init_bits": 5.00116866290841,
+      "cont_bits": 2.8534547564965895
+    },
+    "elapsed_s": 2.31
+  },
+  "D_both": {
+    "params": 131088,
+    "train_info": {
+      "epochs_run": 6,
+      "best_dev_bits": 4.260904845788161
+    },
+    "eval": {
+      "bits": 4.452507812902679,
+      "top1": 36.621515508441306,
+      "top32": 84.64860620337652,
+      "rep_bits": 3.37178152978693,
+      "new_bits": 5.569035445648684,
+      "cond_absent_bits": 5.117685040705528,
+      "word_init_bits": 4.991358962498148,
+      "cont_bits": 2.934863172245801
+    },
+    "elapsed_s": 2.59
+  },
+  "E_output_static": {
+    "params": 65544,
+    "train_info": {
+      "epochs_run": 6,
+      "best_dev_bits": 4.2971485146427995
+    },
+    "eval": {
+      "bits": 4.495301359923813,
+      "top1": 36.69022379269729,
+      "top32": 84.33451118963487,
+      "rep_bits": 3.4007999036127945,
+      "new_bits": 5.626060497685167,
+      "cond_absent_bits": 5.166282314086614,
+      "word_init_bits": 5.02439397836808,
+      "cont_bits": 3.005141085800112
+    },
+    "elapsed_s": 1.73
+  },
+  "F_both_uniform": {
+    "params": 65536,
+    "train_info": {
+      "epochs_run": 11,
+      "best_dev_bits": 4.244917881979745
+    },
+    "eval": {
+      "bits": 4.46945452795945,
+      "top1": 36.75893207695328,
+      "top32": 84.56026698076168,
+      "rep_bits": 3.4230705676521183,
+      "new_bits": 5.550502175636771,
+      "cond_absent_bits": 5.104924988100461,
+      "word_init_bits": 4.998886889448519,
+      "cont_bits": 2.9783373862267024
+    },
+    "elapsed_s": 2.75
+  }
+}
