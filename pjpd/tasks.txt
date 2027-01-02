@@ -1,3 +1,69 @@
+Priority:   83
+Status: ToDo
+ID: schema-scale-4e5n
+Created: 2027-01-02T08:07:30Z
+Updated: 2027-01-02T08:07:30Z
+
+Goal: Scale the three-memory schema and entity re-binding module (ex140d) on larger construction evidence, testing cleaner predicate extraction, finer predicate clustering (64-128 clusters), and hierarchical schema depths 1-4.
+
+Settled design:
+- Run on TinyStories using the scaled construction corpus and untouched dev/eval splits.
+- Upgrade autonomous predicate extraction (filtering stop-predicates and improving content-verb recall on bridge/adverb clauses) and sweep predicate cluster count (24 -> 64 -> 128) and schema backoff depth (h=1..4).
+- Evaluate returning-entity BPE bits, event-level prediction, 24-family relation-interference and two-hop counterfactual fixtures (both-world accuracy, D_bind, rebinding equivariance), and leave-one-out ablations vs. random-binding and order-shuffle nulls.
+
+Done when:
+- poyaysis/ex140d/study.py, results.json, and NOTES.md are written with the schema scaling curve and counterfactual results.
+- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
+----
+Priority:   81
+Status: ToDo
+ID: vocab-scale-kzgb
+Created: 2027-01-02T08:07:30Z
+Updated: 2027-01-02T08:07:30Z
+
+Goal: Measure the effect of scaling BPE vocabulary granularity (2K / 4K / 8K / 16K tokens) in the zero-gradient compiled architecture (ex140a) while keeping all V x V operators factorized (UV^T) to avoid quadratic memory blowup.
+
+Settled design:
+- Train deterministic BPE codecs of sizes 2,048, 4,096, 8,192, and 16,384 on the same TinyStories construction split.
+- Compile the zero-gradient teddy backbone + per-token Newton residual + 3-memory schema module for each vocabulary size, ensuring dense V x V operators remain low-rank factorized.
+- Compare on bits-per-character (BPC — vocab-independent!), returning-entity word-span log-likelihood, Top-1/Top-32, serialized MB, peak RAM, and compile time on identical held-out TinyStories text.
+
+Done when:
+- poyaysis/ex140a/study.py, results.json, and NOTES.md are written reporting BPC and efficiency across all four vocab sizes.
+- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
+----
+Priority:   79
+Status: ToDo
+ID: ctx-scale-j8ma
+Created: 2027-01-02T08:07:30Z
+Updated: 2027-01-02T08:07:30Z
+
+Goal: Test multi-timescale context pooling (half-lives 4, 16, 64, 256 tokens) in the compiled backbone and per-token Newton residual (ex140c), replacing the single 32-token uniform mean u_t.
+
+Settled design:
+- On TinyStories held-out splits, compare single-window u_t (32 tokens) against multi-timescale exponential decay pools (half-lives 4, 16, 64, 256 tokens) over the full prefix up to 256 tokens in both Layer 1 EMA and Newton residual ridge.
+- Evaluate overall bits/tok, Rep/New/CondAbsent, long-distance entity persistence (tokens > 64 from first mention), and inference latency.
+
+Done when:
+- poyaysis/ex140c/study.py, results.json, and NOTES.md are written comparing single-window vs. multi-timescale context pooling.
+- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
+----
+Priority:   77
+Status: ToDo
+ID: proto-scale-tyj9
+Created: 2027-01-02T08:07:30Z
+Updated: 2027-01-02T08:07:30Z
+
+Goal: Sweep representational capacity via Layer 2 prototype count (256 -> 512 -> 1,024), directional lag rank (128 -> 256), and Newton residual SVD rank (32 -> 64 -> 128) in ex140b.
+
+Settled design:
+- Hold corpus and tokenizer fixed on TinyStories and sweep each capacity axis independently and jointly using closed-form zero-gradient compilation.
+- Report held-out bits/tok, Rep/New/CondAbsent, Top-1/Top-32, serialized MB, and compile time to identify where capacity saturates vs. overfits.
+
+Done when:
+- poyaysis/ex140b/study.py, results.json, and NOTES.md are written with the full prototype and rank sweep.
+- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
+----
 Priority:   75
 Status: ToDo
 ID: ctx-routing-3xnw
@@ -12,6 +78,22 @@ Settled design: Build an experiment (poyaysis/ex130) on Whitman's 3-layer BPE ch
 - Evaluate held-out bits/token, Top-1, pronoun-resolution accuracy (e.g., animate/inanimate and gender-matched antecedents), and counterfactual binding reversal (swapping actor/object roles under identical surface cues).
 
 Done when: poyaysis/ex130/study.py, results.json, and NOTES.md are written; contextual routing + calculated coreference beats adjacent-token chaining on counterfactual binding reversal and pronoun resolution without regressing Whitman held-out bits/token (> 0.01 bits) or breaking just check.
+----
+Priority:   73
+Status: ToDo
+ID: width-scale-ybdg
+Created: 2027-01-02T08:07:30Z
+Updated: 2027-01-02T08:07:30Z
+
+Goal: Sweep shared semantic embedding width (512 -> 1,024) in the compiled zero-gradient architecture to test whether wider embeddings improve held-out prediction and entity separation or overfit.
+
+Settled design:
+- Hold corpus, tokenizer, and downstream architecture fixed on TinyStories; compile 4-writer PMI-SVD at rank 128 (512-D) vs. rank 256 (1,024-D).
+- Measure held-out bits/tok, Rep/New/CondAbsent, returning-entity bits, serialized MB, peak RAM, and compile time.
+
+Done when:
+- Experiment script, results.json, and NOTES.md are written under poyaysis/ comparing 512-D vs. 1,024-D embeddings.
+- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
 ----
 Priority:   61
 Status: ToDo

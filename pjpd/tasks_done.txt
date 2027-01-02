@@ -310,6 +310,23 @@ See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control r
 ----
 Priority:   85
 Status: Done
+ID: corpus-scale-duhi
+Created: 2027-01-02T08:06:41Z
+Updated: 2027-01-02T10:38:20Z
+
+Goal: Measure the zero-gradient corpus scaling curve (ex140) on TinyStories with the tokenizer and architecture frozen, establishing how much predictive and coherence gain comes from construction evidence alone across 2K, 10K, 20K, 50K, and 100K stories.
+
+Settled design:
+- Freeze the 2,048-token BPE vocabulary and untouched dev/eval TinyStories splits from ex135/ex138.
+- Compile nested construction subsets of 2K, 10K, 20K, 50K, and 100K TinyStories using the compiled teddy pipeline (Layer 0/1/2 + soft CCG + per-token Newton residual + 3-memory schema & entity re-binding).
+- Evaluate every scale point on four scorecards: (1) prediction (overall bits/tok, Rep, New, CondAbsent, Top-1, Top-32), (2) coherence (returning-entity bits, 3-step schema coverage, and 24-family counterfactual relation-interference D_bind & equivariance), (3) component-level saturation (backbone vs Newton vs schema), and (4) efficiency (compile time, serialized MB, peak RAM).
+
+Done when:
+- poyaysis/ex140/study.py, results.json, and NOTES.md are written with the full scaling curve across all five corpus sizes.
+- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the scaling findings.
+----
+Priority:   85
+Status: Done
 ID: occ-address-iph6
 Created: 2026-12-30T09:08:13Z
 Updated: 2026-12-30T10:19:12Z

@@ -2060,3 +2060,16 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
     **`21.0%`** trigger rate vs **`88.9%`** always-on. Absolute 2-hop magnitude
     is small (`-0.0010` bits) due to 32-token window length and autonomous CCG
     verb recall on bridge clauses.
+
+- **Zero-gradient corpus scaling curve on TinyStories (`ex140` / `corpus-scale-duhi`, `poyaysis/ex140/study.py`, `repl.py`, `NOTES.md`, `results.json`):**
+  With the 2,048-token BPE codec and `teddy` architecture frozen, compiled nested
+  construction subsets of `2K / 10K / 20K / 50K / 98K` TinyStories (`0.40M → 20.00M`
+  BPE tokens) and evaluated on 100 untouched held-out stories:
+  - `2K`: `4.6537` bits/tok (`33.98%` Top-1, `84.35%` Top-32, `47.3 MB`)
+  - `10K`: `4.3113` (`-0.3424`, `36.01%` Top-1, `87.03%` Top-32, `121.0 MB`)
+  - `20K`: `4.2315` (`-0.4222`, `36.47%` Top-1, `87.63%` Top-32, `189.3 MB`)
+  - `50K`: `4.1591` (`-0.4946`, `36.95%` Top-1, `88.19%` Top-32, `340.1 MB`)
+  - **`98K`:** **`4.1179` bits/tok (`-0.5358` bits vs `2K`, `-0.8541` on `New`**,
+    **`37.20%` Top-1, `88.33%` Top-32**, `517.9 MB`, zero gradient descent) —
+    establishing a clean, still-unsaturated zero-gradient scaling law and a new
+    TinyStories zero-gradient reference (`poyaysis/ex140/teddy_98k.npz`).
