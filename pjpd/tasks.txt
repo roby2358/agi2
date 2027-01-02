@@ -13,59 +13,6 @@ Settled design: Build an experiment (poyaysis/ex130) on Whitman's 3-layer BPE ch
 
 Done when: poyaysis/ex130/study.py, results.json, and NOTES.md are written; contextual routing + calculated coreference beats adjacent-token chaining on counterfactual binding reversal and pronoun resolution without regressing Whitman held-out bits/token (> 0.01 bits) or breaking just check.
 ----
-Priority:   70
-Status: ToDo
-ID: schema-disc-bbzi
-Created: 2027-01-02T06:34:19Z
-Updated: 2027-01-02T06:34:19Z
-
-Goal: Discover multi-step narrative/procedural schemas from raw TinyStories text without gradient descent, lifting regularity discovery from token-level syntax to sentence/clause-level arcs.
-
-Settled design:
-- Run as a poyaysis experiment on the TinyStories corpus using the compiled Teddy/Whitman pipeline.
-- De-lexicalize sentences by replacing concrete entity spans (characters, objects, locations) with typed slot IDs (e.g., AGENT_1, OBJ_1, HELPER_1) derived from discovered noun/CCG role clusters, preserving first-appearance index within each story.
-- Run zero-gradient regularity discovery (co-occurrence, n-gram/skip-gram transitions, and SVD/clustering) over the de-lexicalized clause/sentence stream to extract recurring multi-step schemas.
-- Compare held-out next-clause/next-token predictability and schema coverage against a shuffled-clause null and raw lexical baseline.
-
-Done when:
-- The experiment script, results, and NOTES.md are written under poyaysis/, showing whether recurring de-lexicalized multi-step schemas emerge above the shuffled null and improve held-out prediction.
-- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
-----
-Priority:   68
-Status: ToDo
-ID: schema-bind-fkxj
-Created: 2027-01-02T06:34:19Z
-Updated: 2027-01-02T06:34:19Z
-
-Goal: Separate abstract multi-step schema storage from concrete entity fillers in associative memory so a retrieved procedure can be cleanly re-bound to a new story's entities on the fly.
-
-Settled design:
-- Run as a poyaysis experiment on TinyStories building on de-lexicalized schema discovery.
-- Split associative memory into two components: (1) a schema memory indexed by abstract/de-lexicalized clause patterns, and (2) a per-story binding table mapping active slot IDs (AGENT_1, OBJ_1, etc.) to the current story's concrete entities.
-- At inference time, retrieve candidate schemas in slot form, re-bind slots to the current story's active entities, and project the resulting lexicalized distribution into the decoder.
-- Evaluate analogical transfer on held-out TinyStories with unseen character/object combinations, comparing against un-separated lexical associative memory and a random-binding control.
-
-Done when:
-- The experiment script, results, and NOTES.md are written under poyaysis/, reporting held-out bits/tok, Top-1/Top-32, and entity-transfer accuracy vs. controls.
-- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
-----
-Priority:   66
-Status: ToDo
-ID: entropy-rec-9s82
-Created: 2027-01-02T06:34:19Z
-Updated: 2027-01-02T06:34:19Z
-
-Goal: Use predictive entropy (and CondAbsent uncertainty) as an insufficiency detector that triggers a recursive secondary lookup in schema memory when the active outer schema under-specifies the next step.
-
-Settled design:
-- Run as a poyaysis experiment on TinyStories with schema-separated associative memory.
-- Monitor per-step predictive entropy of the active schema-conditioned distribution; when entropy exceeds a calibrated threshold (tuned on dev, evaluated on held-out test), treat the current slot as under-specified and fire a secondary associative lookup conditioned on that slot's role and local constraints to retrieve a finer-grained sub-schema.
-- Compare gated recursive lookup against (a) no recursion (outer schema only), (b) unconditional always-on second lookup, and (c) random-step recursion at the same trigger rate.
-
-Done when:
-- The experiment script, results, and NOTES.md are written under poyaysis/, showing whether entropy-gated recursive lookup beats the no-recursion and random-trigger controls on held-out TinyStories.
-- poyaysis/ONTOLOGY_MATH.md (§13, and §12 if SOTA improves) is updated with the findings.
-----
 Priority:   61
 Status: ToDo
 ID: gate-support-yhc7

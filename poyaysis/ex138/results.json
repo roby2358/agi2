@@ -1,0 +1,202 @@
+{
+  "n_clean_events": 31539,
+  "bpe_eval": {
+    "A_base": {
+      "bits": 4.472641944885254,
+      "delta": 0.0,
+      "ret_ent_bits": 3.7195894718170166,
+      "top1": 0.3551236749116608
+    },
+    "D_lexical": {
+      "beta": 0.2,
+      "coverage": 0.28788771103258737,
+      "bits": 4.472131729125977,
+      "top1": 0.3554181389870436,
+      "top32": 0.8483510011778563,
+      "ret_ent_bits": 3.714061737060547,
+      "n_ret_ent": 3340,
+      "delta": -0.0005102157592773438,
+      "ret_delta": -0.0055277347564697266
+    },
+    "K_verb_only": {
+      "beta": 0.1,
+      "coverage": 0.9946505692972124,
+      "bits": 4.472050666809082,
+      "top1": 0.35551629367883786,
+      "top32": 0.8484982332155477,
+      "ret_ent_bits": 3.674337387084961,
+      "n_ret_ent": 3340,
+      "delta": -0.000591278076171875,
+      "ret_delta": -0.045252084732055664
+    },
+    "E_relation": {
+      "beta": 0.2,
+      "coverage": 0.3089418924224578,
+      "bits": 4.471177577972412,
+      "top1": 0.3554181389870436,
+      "top32": 0.8486454652532391,
+      "ret_ent_bits": 3.6815390586853027,
+      "n_ret_ent": 3340,
+      "delta": -0.0014643669128417969,
+      "ret_delta": -0.03805041313171387
+    },
+    "F_schema1": {
+      "beta": 0.1,
+      "coverage": 0.8887416568511974,
+      "bits": 4.472097873687744,
+      "top1": 0.3554181389870436,
+      "top32": 0.8485473105614448,
+      "ret_ent_bits": 3.6889195442199707,
+      "n_ret_ent": 3340,
+      "delta": -0.0005440711975097656,
+      "ret_delta": -0.0306699275970459
+    },
+    "G_schema3": {
+      "beta": 0.1,
+      "coverage": 0.8887416568511974,
+      "bits": 4.470983028411865,
+      "top1": 0.3554181389870436,
+      "top32": 0.8484982332155477,
+      "ret_ent_bits": 3.677682876586914,
+      "n_ret_ent": 3340,
+      "delta": -0.0016589164733886719,
+      "ret_delta": -0.04190659523010254
+    },
+    "H_combined": {
+      "beta": 0.2,
+      "coverage": 0.8887416568511974,
+      "bits": 4.470816135406494,
+      "top1": 0.3554672163329407,
+      "top32": 0.8490380840204161,
+      "ret_ent_bits": 3.6369543075561523,
+      "n_ret_ent": 3340,
+      "delta": -0.0018258094787597656,
+      "ret_delta": -0.08263516426086426
+    },
+    "I_random_binding": {
+      "beta": 0.1,
+      "coverage": 0.8887416568511974,
+      "bits": 4.471633434295654,
+      "top1": 0.35551629367883786,
+      "top32": 0.8483510011778563,
+      "ret_ent_bits": 3.683739423751831,
+      "n_ret_ent": 3340,
+      "delta": -0.0010085105895996094,
+      "ret_delta": -0.03585004806518555
+    },
+    "J_order_shuffle": {
+      "beta": 0.1,
+      "coverage": 0.8887416568511974,
+      "bits": 4.471078395843506,
+      "top1": 0.35556537102473496,
+      "top32": 0.8485473105614448,
+      "ret_ent_bits": 3.6769375801086426,
+      "n_ret_ent": 3340,
+      "delta": -0.0015635490417480469,
+      "ret_delta": -0.04265189170837402
+    }
+  },
+  "counterfactuals": {
+    "reversal": {
+      "D_lexical": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": 0.0,
+        "median_D_bind": 0.0,
+        "equivariance_rate": 0.9166666666666666
+      },
+      "K_verb_only": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": -1.0500536220810965,
+        "median_D_bind": -1.440017427764843,
+        "equivariance_rate": 0.75
+      },
+      "E_relation": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": 0.0,
+        "median_D_bind": 0.0,
+        "equivariance_rate": 1.0
+      },
+      "F_schema1": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": -8.407642846807521,
+        "median_D_bind": -12.611464270211284,
+        "equivariance_rate": 0.75
+      },
+      "G_schema3": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": -0.12356418914010896,
+        "median_D_bind": -0.1853462837101634,
+        "equivariance_rate": 0.75
+      },
+      "H_combined": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": -0.12356418914010896,
+        "median_D_bind": -0.1853462837101634,
+        "equivariance_rate": 0.75
+      },
+      "I_random_binding": {
+        "both_world_acc": 0.125,
+        "mean_D_bind": -0.7469224353508356,
+        "median_D_bind": 0.0,
+        "equivariance_rate": 0.20833333333333334
+      },
+      "J_order_shuffle": {
+        "both_world_acc": 0.6666666666666666,
+        "mean_D_bind": 0.3680592476372695,
+        "median_D_bind": 0.5520888714559042,
+        "equivariance_rate": 0.75
+      }
+    },
+    "relation_interference": {
+      "D_lexical": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": 0.0,
+        "median_D_bind": 0.0,
+        "equivariance_rate": 0.9166666666666666
+      },
+      "K_verb_only": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": -6.74882271168551,
+        "median_D_bind": -9.853230799822358,
+        "equivariance_rate": 0.75
+      },
+      "E_relation": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": 0.0,
+        "median_D_bind": 0.0,
+        "equivariance_rate": 1.0
+      },
+      "F_schema1": {
+        "both_world_acc": 0.0,
+        "mean_D_bind": 0.0,
+        "median_D_bind": 0.0,
+        "equivariance_rate": 1.0
+      },
+      "G_schema3": {
+        "both_world_acc": 0.6666666666666666,
+        "mean_D_bind": 9.541271468772608,
+        "median_D_bind": 12.052132381607507,
+        "equivariance_rate": 0.75
+      },
+      "H_combined": {
+        "both_world_acc": 0.6666666666666666,
+        "mean_D_bind": 9.541271468772608,
+        "median_D_bind": 12.052132381607507,
+        "equivariance_rate": 0.75
+      },
+      "I_random_binding": {
+        "both_world_acc": 0.5,
+        "mean_D_bind": 5.070944184060945,
+        "median_D_bind": 5.9977516295154905,
+        "equivariance_rate": 0.375
+      },
+      "J_order_shuffle": {
+        "both_world_acc": 0.6666666666666666,
+        "mean_D_bind": 8.673724576088853,
+        "median_D_bind": 10.956283675059604,
+        "equivariance_rate": 0.75
+      }
+    }
+  },
+  "elapsed_sec": 15.87
+}

@@ -1,0 +1,377 @@
+[
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V0(and/laughed), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 135,
+    "count": 181,
+    "cond_prob": 0.173,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.7911,
+    "examples": [
+      "One morning a father and his 3 year old son stood outside their house watching the beautiful sunrise. As they watched the sunrise the father said to his son, \"It sure is a difficul",
+      "Once upon a time, there was a chubby cat named Bob. Bob was blue and loved to travel. One day, Bob decided to go on an adventure. Bob walked and walked until he met a little bird. ",
+      "Once there was a boy named Jack, who was three years old. He had a pet rabbit called Bunny who he liked very much. One day, Jack walked into the garden. He saw a pear tree and ran "
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V5(go/find), B) -> (C, V0(and/laughed), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 62,
+    "count": 65,
+    "cond_prob": 0.189,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.918,
+    "examples": [
+      "One morning a father and his 3 year old son stood outside their house watching the beautiful sunrise. As they watched the sunrise the father said to his son, \"It sure is a difficul",
+      "Once upon a time, there was a little girl named Lily who loved to go to the beach. One day, she went to the beach with her mom and dad. They played in the sand and found some prett",
+      "Once upon a time, there was a little boy named Timmy. Timmy loved to eat celery because it was crunchy and yummy. One day, Timmy's mom asked him to go to the store to buy some cele"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V15(with/around), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 49,
+    "count": 53,
+    "cond_prob": 0.2356,
+    "short_prob": 0.05,
+    "info_gain_bits": 2.2361,
+    "examples": [
+      "Once upon a time, there was a little girl named Lily. One day, Lily went to the park to play. She saw a boy playing with a ball and went over to say hello. The boy said, \"Hi, my na",
+      "Once upon a time, there was a little girl named Lily. She loved playing on the slide in the park. One day, she saw her friends decorating the slide with pretty flowers. Lily wanted",
+      "Once upon a time, there was a little boy named Tim. Tim was an ordinary boy who liked to play with his toys and wear his favorite pants. He lived in a small house with his mom, dad"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (B, V0(and/laughed), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 48,
+    "count": 50,
+    "cond_prob": 0.2415,
+    "short_prob": 0.05,
+    "info_gain_bits": 2.2723,
+    "examples": [
+      "Lily and Sam liked to play in the park. They liked to slide, run, and swing. One day, they saw a big rock near the swings. It was shiny and had many colors. \"Look, Lily, a mineral!",
+      "Once upon a time, there was a young boy named Tim. Tim loved to speed with his toy car. One day, while playing, he saw a big hill. Tim thought it would be fun to race his car to th",
+      "Lila and Ben were playing with blocks in the yard. They liked to build towers and bridges and castles. But sometimes their blocks fell down and they had to start again. \"Look, I ma"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V5(go/find), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 56,
+    "count": 58,
+    "cond_prob": 0.1853,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.8899,
+    "examples": [
+      "Once upon a time, there was a kind little girl named Lily who lived in a house near a big forest. One day, Lily was walking in the forest and she saw a lot of fog. She couldn't see",
+      "Once upon a time, there was a little girl named Lily who loved to go to the beach. One day, she went to the beach with her mom and dad. They played in the sand and found some prett",
+      "Once upon a time, there was a little girl named Lily. She loved playing with her toys and reading books. One day, she wanted to find a book on the shelf, but it was too high for he"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V8(upon/favorite), B) -> (B, V12(named/white), C)",
+    "predicted_next": "(C, V15(with/around), NEW)",
+    "distinct_story_support": 68,
+    "count": 68,
+    "cond_prob": 0.1438,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.5237,
+    "examples": [
+      "Once upon a time, there was a little boy named Timmy. Timmy loved to go on airplanes and visit new places. He went to the airport with his mommy and daddy. Timmy saw a big airplane",
+      "Once upon a time, there was a little boy named Tim. Tim loved to play with his ball outside. One day, Tim was playing with his ball in his yard. He was so happy and having so much ",
+      "Once upon a time, a little boy named Timmy loved to play with his toy jet. He would fly it all around his room and make whooshing sounds. One day, Timmy's mommy asked him to polish"
+    ]
+  },
+  {
+    "history_len": 3,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V0(and/laughed), D) -> (NEW, V0(and/laughed), NEW)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 39,
+    "count": 50,
+    "cond_prob": 0.3125,
+    "short_prob": 0.05,
+    "info_gain_bits": 2.6439,
+    "examples": [
+      "Once upon a time, there was a kind man named Jack. Jack was very wealthy and had a big house with many toys. One day, Jack went to a show with his friends. They saw a clown who mad",
+      "One day, a hippo was walking by the river. He saw his reflection in the water and he felt sad. He thought he was ugly. His skin was gray and wrinkly, his teeth were big and yellow,",
+      "One day, a hippo was walking by the river. He saw his reflection in the water and he felt sad. He thought he was ugly. His skin was gray and wrinkly, his teeth were big and yellow,"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V8(upon/favorite), B) -> (B, V12(named/white), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 64,
+    "count": 64,
+    "cond_prob": 0.1353,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.4362,
+    "examples": [
+      "Once upon a time, there was a young girl named Lily. She loved to play outside in the park. One day, she saw a big slide and she wanted to try it. She climbed up the ladder and sli",
+      "Once upon a time, there was a little dog named Spot. Spot loved to play in the grass. One day, the sky was gloomy, and it was not sunny. Spot was sad because he could not play outs",
+      "Once upon a time, there was a little boy named Timmy. Timmy loved trains and he had a toy engine that he played with every day. One day, Timmy's mom asked him to clean up his toys,"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V15(with/around), B) -> (C, V0(and/laughed), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 45,
+    "count": 46,
+    "cond_prob": 0.1679,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.7475,
+    "examples": [
+      "Once upon a time, there was a little girl named Lily. One day, Lily went to the park to play. She saw a boy playing with a ball and went over to say hello. The boy said, \"Hi, my na",
+      "Once upon a time there was a bear who wanted to have the perfect wheel. She tried and tried to make it but nothing she did was perfect. One day, a rabbit came along and offered to ",
+      "Once upon a time, there was a little girl named Lily. She loved to play in her backyard, where she had a sandbox filled with shiny metal toys. One day, her friend Jack came over to"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V9(that/for), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 57,
+    "count": 57,
+    "cond_prob": 0.1105,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.1436,
+    "examples": [
+      "Once upon a time there was a girl called Clare who loved playing in the garden. Whenever her mum and dad asked her to come in for dinner, she would say no and want to stay out for ",
+      "Once upon a time, there was a big parade. Lots of people and animals marched down the street. They played music and waved flags. A little boy named Timmy watched from the sidewalk.",
+      "Once upon a time, there was a little girl named Lucy. She had an adorable cat named Fluffy. They loved to play together in the park. One sunny day, Lucy and Fluffy went to the park"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (B, V15(with/around), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 28,
+    "count": 29,
+    "cond_prob": 0.232,
+    "short_prob": 0.05,
+    "info_gain_bits": 2.2141,
+    "examples": [
+      "Once upon a time, there was a little boy named Tim. Tim had a lot of blocks. He loved to play with them and build big towers. Tim was very happy when he played with his blocks. One",
+      "Once upon a time, there was a little boy named Timmy. He loved to play with his toys all day long. One day, Timmy's mom gave him a present. It was a big sack filled with lots of to",
+      "Once upon a time, in a land with lots of snow, there was a loyal dog named Max. Max loved to play in the snow with his best friend, a little girl named Lily. They would run, jump, "
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V9(that/for), B) -> (C, V0(and/laughed), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 45,
+    "count": 45,
+    "cond_prob": 0.1197,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.2592,
+    "examples": [
+      "Once upon a time there was a girl called Clare who loved playing in the garden. Whenever her mum and dad asked her to come in for dinner, she would say no and want to stay out for ",
+      "Once upon a time, there was a little boy named Timmy. Timmy loved trains and he had a toy engine that he played with every day. One day, Timmy's mom asked him to clean up his toys,",
+      "One day, a little girl named Sue went to the park with her mom. She saw a nosy pony near the big tree. Sue wanted to play with the pony, so she asked her mom, \"Can I play with the "
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V9(that/for), D)",
+    "predicted_next": "(D, V0(and/laughed), NEW)",
+    "distinct_story_support": 51,
+    "count": 53,
+    "cond_prob": 0.1027,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.0386,
+    "examples": [
+      "Once upon a time, there was a kind little girl named Lily who lived in a house near a big forest. One day, Lily was walking in the forest and she saw a lot of fog. She couldn't see",
+      "Lily and Ben are friends. They like to play outside with chalk. They draw on the sidewalk and make shapes and colors. Lily draws a big sun and Ben draws a small moon. \"Look, Lily, ",
+      "Once upon a time, there was a little girl named Lily. She lived in a big house with her mom and dad. One day, Lily's mom asked her to sort her toys. Lily was happy to help and star"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V12(named/white), B) -> (C, V0(and/laughed), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 40,
+    "count": 40,
+    "cond_prob": 0.1235,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.304,
+    "examples": [
+      "Once upon a time, there was a chubby cat named Bob. Bob was blue and loved to travel. One day, Bob decided to go on an adventure. Bob walked and walked until he met a little bird. ",
+      "One day, a little girl named Amy went to the park to play. She saw a swing and ran to it. Amy loved to swing high in the sky. She felt calm and happy when she was on the swing. Amy",
+      "Once upon a time, there was a little girl named Lily. She loved to play with her dolls and stuffed animals. One day, Lily's mom took her to the park to play. Lily ran around and ha"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V19(put/gave), D)",
+    "predicted_next": "(D, V0(and/laughed), NEW)",
+    "distinct_story_support": 31,
+    "count": 31,
+    "cond_prob": 0.1582,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.6614,
+    "examples": [
+      "Once upon a time, there was a pirate named Tom. Tom had a big ship and many friends. One hot day, Tom and his friends found a treasure chest. Inside the chest, there were many shin",
+      "Anna liked to draw. She had many colors and papers. She drew her family, her friends, her toys and her pets. She drew what she saw and what she dreamed. She was happy when she drew",
+      "Once upon a time, there was a girl named Lily. She liked to have tea parties with her toys. One day, she wanted to have a big tea party with all her friends. But she had a hard tim"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V8(upon/favorite), B) -> (B, V12(named/white), C)",
+    "predicted_next": "(NEW, V15(with/around), NEW)",
+    "distinct_story_support": 48,
+    "count": 48,
+    "cond_prob": 0.1015,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.0212,
+    "examples": [
+      "Once upon a time, there was a little boy named Tim. Tim had a lot of blocks. He loved to play with them and build big towers. Tim was very happy when he played with his blocks. One",
+      "Once upon a time, there was a gentle boy named Tim. Tim had a toy top. He loved to play with his top every day. It was his favorite toy. One day, Tim went to the park with his mom.",
+      "Once upon a time, there was a mighty dog named Max. Max liked to wander around the big park. One day, Max saw a ball on the pitch. He was very happy and wanted to play with it. Max"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V15(with/around), B) -> (B, V0(and/laughed), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 26,
+    "count": 26,
+    "cond_prob": 0.1733,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.7935,
+    "examples": [
+      "One day, a smart cat named Tom went to a big party. There were many animals at the party. They all wanted to dance and have fun. Tom saw a little door with the word \"exit\" on it. H",
+      "Lila was a shy girl who liked to draw and read. She did not like to talk to other kids at school. She was afraid they would laugh at her or be mean. She only had one friend, Ben, w",
+      "Once upon a time, there was a little girl named Lily. One night, Lily couldn't sleep because she was scared of the dark. She called out to her mommy, \"Mommy, I'm scared!\" Her mommy"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (C, V0(and/laughed), D)",
+    "predicted_next": "(NEW, V9(that/for), NEW)",
+    "distinct_story_support": 78,
+    "count": 78,
+    "cond_prob": 0.0746,
+    "short_prob": 0.05,
+    "info_gain_bits": 0.5767,
+    "examples": [
+      "Once upon a time, there was a little girl named Lily. She loved playing on the slide in the park. One day, she saw her friends decorating the slide with pretty flowers. Lily wanted",
+      "Once there was a boy named Jack, who was three years old. He had a pet rabbit called Bunny who he liked very much. One day, Jack walked into the garden. He saw a pear tree and ran ",
+      "Once upon a time, there was a very intelligent bird. He loved to fly high in the sky and watch the aeroplanes go by. One day, the bird saw a big aeroplane that was flying very low."
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V12(named/white), B) -> (B, V0(and/laughed), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 23,
+    "count": 23,
+    "cond_prob": 0.1917,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.9386,
+    "examples": [
+      "Once upon a time, there was a pirate named Tom. Tom had a big ship and many friends. One hot day, Tom and his friends found a treasure chest. Inside the chest, there were many shin",
+      "Once upon a time, there was a little boy named Tim. He liked to play in the park. One day, while playing, a big yummy cake appeared. Tim was very happy and said, \"Wow! A yummy cake",
+      "Once upon a time, there was a little girl named Lily. She loved playing hide and seek with her friends. One day, Lily hid behind a big tree and her friends couldn't find her. They "
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V5(go/find), B) -> (B, V0(and/laughed), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 23,
+    "count": 24,
+    "cond_prob": 0.1832,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.8735,
+    "examples": [
+      "Once upon a time, a little boy named Timmy went for a walk in the forest. He saw a big bear and got scared. The bear said, \"Don't be upset little boy, I won't hurt you. I'm just lo",
+      "Once upon a time, there was a little dog named Max. Max loved to play and run around in the park. One day, Max hurt his paw and started to cry. His owner, Sarah, took him to see th",
+      "Once upon a time, in a cold land, there was a grumpy penguin named Pippin. Pippin was always sad because he did not have any friends. One day, while walking on the ice, Pippin saw "
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V19(put/gave), B) -> (C, V0(and/laughed), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 27,
+    "count": 27,
+    "cond_prob": 0.1492,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.577,
+    "examples": [
+      "Once upon a time, in a small village, there was a boy named Tim. Tim loved to balance on one foot. Every day, he would stand on one foot and try to balance for a long time. He was ",
+      "Once upon a time, there was a little girl named Lily. She loved to play with her toys and her friends. One day, Lily's mom made her a good sandwich for lunch. The sandwich include ",
+      "Once upon a time there was a little bird named Fred. He liked to sing songs all day and he was always very happy. One day Fred saw a group of animals in the forest and he wanted to"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V9(that/for), B) -> (C, V5(go/find), D)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 22,
+    "count": 22,
+    "cond_prob": 0.1897,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.9234,
+    "examples": [
+      "Once upon a time, there was a little bunny named Ben. Ben lived in a cozy home with his family. One day, while Ben was outside playing, he saw a big bird flying above him. Ben got ",
+      "Lila and Ben were playing with blocks in the yard. They liked to build towers and bridges and castles. But sometimes their blocks fell down and they had to start again. \"Look, I ma",
+      "Once upon a time, there was a little girl named Lily. She loved to play outside and run around in the grass. One day, Lily found a shiny penny on the ground. She picked it up and b"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V9(that/for), B) -> (B, V0(and/laughed), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 28,
+    "count": 28,
+    "cond_prob": 0.14,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.4854,
+    "examples": [
+      "Lily and Ben are friends. They like to play outside with chalk. They draw on the sidewalk and make shapes and colors. Lily draws a big sun and Ben draws a small moon. \"Look, Lily, ",
+      "Once upon a time, a little girl named Lily went for a walk in the park with her mommy. They saw many pretty flowers, but Lily loved the daisies the most. She picked one and gave it",
+      "Once upon a time, in a small classroom, there was a little boy named Tim. Tim was feeling miserable because he had no friends to play with. He would sit alone during playtime and w"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V19(put/gave), B) -> (B, V0(and/laughed), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 23,
+    "count": 23,
+    "cond_prob": 0.1729,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.7902,
+    "examples": [
+      "Lily and Sam liked to play in the park. They liked to slide, run, and swing. One day, they saw a big rock near the swings. It was shiny and had many colors. \"Look, Lily, a mineral!",
+      "Once upon a time, there was a boy named Jack. Jack loved to collect coins. He had a big jar filled with shiny coins that he had found on his adventures. One day, Jack met a man who",
+      "Sara and Tom were playing with their dolls in the garden. They liked to pretend that their dolls were princes and princesses who lived in a big castle. They made a castle out of ca"
+    ]
+  },
+  {
+    "history_len": 2,
+    "canonical_sequence": "(A, V0(and/laughed), B) -> (B, V9(that/for), C)",
+    "predicted_next": "(NEW, V0(and/laughed), NEW)",
+    "distinct_story_support": 23,
+    "count": 23,
+    "cond_prob": 0.1729,
+    "short_prob": 0.05,
+    "info_gain_bits": 1.7902,
+    "examples": [
+      "Once upon a time there was a pretty girl called Lucy. She liked to march, so one day she put on her fancy dress and began to walk. Before long she had marched far away, to a green ",
+      "Once upon a time there was a little bird named Fred. He liked to sing songs all day and he was always very happy. One day Fred saw a group of animals in the forest and he wanted to",
+      "Once upon a time, there was a fireman named Tim. Tim was very brave and he loved to help people. One day, Tim got a call that there was a fire in a house. He quickly put on his uni"
+    ]
+  }
+]

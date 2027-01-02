@@ -1981,3 +1981,82 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
     `4.6703`, `12.6%`). This establishes **one-step per-token Newton residual
     ridge** over `[u_t; q_t; l_t]` as a new zero-gradient SOTA transfer
     candidate for `whitman` and `teddy`.
+
+- **Zero-gradient DisCoCat functor contraction + function-word wiring on TinyStories (`ex136`, `poyaysis/ex136/study.py`, `NOTES.md`, `results.json`):**
+  Tested Clark–Coecke–Grefenstette–Pulman–Sadrzadeh (arXiv:1305.0556) low-rank
+  directional functor contraction $c(a,v,b) = [l \odot (R_v r);\, r \odot (R_v^\top l)]$
+  (compiled from 22,332 construction-only `(left_arg, functor, right_arg)` triples
+  across 138 functors) plus structural function-word wiring (`who`, `that`, `not`,
+  `and`) via closed-form Newton ridge on top of the frozen out-of-fit `ex135a`
+  baseline (`A_base = 4.4726` bits/tok, `35.51%` Top-1, `78.12%` causal parse
+  coverage):
+  - **Clean negative for bilinear contraction vs. explicit ordered role slots:**
+    `E_contract` (`4.4589`, `-0.0138`) lost to `C_ordered` (`PCA64([e_a; e_v; e_b])`,
+    **`4.4563`, `-0.0164`, `36.01%` Top-1**) and `B_bag` (`4.4566`, `-0.0160`), and
+    barely cleared `J_incomplete` (6-d causal parse-state indicators alone: **`4.4598`,
+    `-0.0129`** — **79% of the entire gain**) and `H_shuffle` (`4.4601`, `-0.0125`).
+    Wired `F_contract_wire` (`4.4595`) also lost to `G_ordered_wire` (`4.4584`).
+  - **Diagnostic geometry probes explain why:** Directional contraction cleanly
+    separated argument reversals (`mean cos(c(A,v,B), c(B,v,A)) = 0.1460` vs `0.1941`
+    symmetrized), but washed out verb identity on fixed participants (`mean
+    cos(c(A,v1,B), c(A,v2,B)) = 0.8846`) because elementwise multiplication by
+    `l, r` dominates the representation.
+  - **Licensed conclusion:** On top of `ex135a`, **causal parse-state indicators
+    (`J_incomplete`) + explicit ordered role slots `[e_a; e_v; e_b]` (`C_ordered`)**
+    strictly outperform bilinear DisCoCat contraction — preserving both role order
+    and verb identity (`Win <= 4`: `4.5310` / `4.5300` vs `4.5395` for `E_contract`).
+
+- **Zero-gradient multi-step narrative schema discovery on TinyStories (`ex137` / `schema-disc-bbzi`, `poyaysis/ex137/study.py`, `NOTES.md`, `results.json`, `schemas.json`):**
+  Extracted 22,332 construction-only `(s_t, r_t, o_t)` clause events (2,000 stories)
+  and 1,175 held-out eval events (100 stories), clustered verbs into `K=24`
+  predicate clusters via spherical k-means, and applied **window-relative entity
+  canonicalization** (`A, B, C, D, NEW` in order of first appearance within each
+  schema window):
+  - **Stage 1 (held-out next-event prediction):** `F_relational3` (`8.0839` total
+    bits/event, `10.86%` returning-subject accuracy) decisively beat `E_relational1`
+    (`12.6123`, `-4.53` bits), raw lexical `D_lexical1` (`15.4589`, `-7.38` bits),
+    `H_clause_shuffle` (`8.7052`, `-0.62` bits, `0.00%` returning-subject), and
+    `I_binding_shuffle` (`14.0674`, `-5.98` bits, `0.00%` returning-subject).
+    Entity-blind `C_verb3` (`6.3129` bits, `90.60%` `h>=2` coverage) beat
+    `F_relational3` (`86.70%`) and `J_typed3` (`9.9316`, `55.26%`) due to
+    count-fragmentation sparsity at 2,000 stories and function words (`and`/`with`)
+    leaking into `ccg_cat == 2`.
+  - **Stage 2 (BPE integration on frozen `ex135a`, `4.4726` bits/tok):** `L_verb3`
+    (`4.4574`, `-0.0152`, `36.09%` Top-1) and `N_relational3` (`4.4583`, `-0.0144`,
+    beating `M_relational1` `4.4600`, `O_clause_shuffle` `4.4586`, and
+    `P_binding_shuffle` `4.4612`) delivered modest, consistent downstream gains.
+
+- **Three-memory schema + entity re-binding on TinyStories (`ex138` / `schema-bind-fkxj`, `poyaysis/ex138/study.py`, `NOTES.md`, `results.json`):**
+  Separated abstract multi-step schema memory ($\mathcal{S}$, compiled from 31,539
+  clean construction events with function words filtered out of verb slots),
+  per-story entity-filler binding ($B_t$), and per-story relational memory ($R_t$),
+  projecting abstract slot distributions directly into frozen `ex135a` BPE logits
+  via $B_t$ with a single dev-tuned scalar $\beta$ (zero gradient descent):
+  - **Held-out returning-entity BPE (`3,340` tokens):** **`H_combined`**
+    ($\mathcal{S}_3 + R_t + B_t$) achieved **`3.6370` bits (`-0.0826` bits)** vs.
+    `A_base` (`3.7196`), beating un-separated lexical memory `D_lexical`
+    (`-0.0055`, **15× stronger**), `I_random_binding` (`-0.0359`, **`-0.0467` bits
+    causal binding effect**), `K_verb_only` (`-0.0453`), `E_relation` (`-0.0381`),
+    and `G_schema3` (`-0.0419`) — with `E_relation` + `G_schema3` combining almost
+    perfectly additively.
+  - **Counterfactual relation-interference fixture (24 counterbalanced families,
+    defeating actor-to-most-recent-object recency):** `G_schema3` / `H_combined`
+    achieved **`66.7%` both-world reversal accuracy**, **`+9.541` bits mean
+    (`+12.052` median) $D_{\text{bind}}$**, and **`75.0%` exact rebinding
+    equivariance** (vs. `0.0%` / `-6.749` bits for recency `K_verb_only` and
+    `37.5%` equivariance for `I_random_binding`).
+
+- **Entropy-gated recursive 2-hop lookup (`ex139` / `entropy-rec-9s82`, `poyaysis/ex139/study.py`, `NOTES.md`, `results.json`):**
+  Added a construction-compiled 2-hop relational chain lookup in $R_t$ on top of
+  frozen `ex138` `H_combined` (`4.4708` overall / `3.6370` returning-entity bits),
+  gated by slot entropy $H_{\text{slot}}(t)$ and 2-hop structural support:
+  - **Value of Computation $V_t$ increases monotonically with slot entropy:** On
+    returning-entity eligible tokens, `Mean V_t` rose monotonically from
+    `-0.00010` (Q1, low entropy — slightly harmful) → `+0.00126` (Q2) →
+    `+0.00149` (Q3) → **`+0.00164`** (Q4, highest entropy; `17.1%` beneficial vs
+    `14.8%` harmful, `32.7%` 2-hop support).
+  - **4.2× efficiency via entropy + support gate:** `C2_entropy_sup` matched
+    `B_always_rec`'s full gain (`3.6359`, `-0.0010` returning-entity bits) at
+    **`21.0%`** trigger rate vs **`88.9%`** always-on. Absolute 2-hop magnitude
+    is small (`-0.0010` bits) due to 32-token window length and autonomous CCG
+    verb recall on bridge clauses.
