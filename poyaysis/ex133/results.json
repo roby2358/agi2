@@ -1,0 +1,124 @@
+{
+  "dev_calibration": {
+    "w_suf": 0.2,
+    "w_cmp": 2.0,
+    "w_suf_after_hybrid": 0.05
+  },
+  "held_out_prediction": {
+    "A_prod": {
+      "all_bits": 6.933933641741595,
+      "all_top1": 0.18335470334537826,
+      "all_top32": 0.6520573493414151,
+      "rep_bits": 4.241887540915339,
+      "new_bits": 9.140098251199227,
+      "cond_absent_bits": 7.576321004469597,
+      "in_word_bits": 6.102085332101914,
+      "word_init_bits": 7.346015373656559,
+      "premature_term_rate": 0.5110837438423645
+    },
+    "B_suffix": {
+      "all_bits": 6.881684699558582,
+      "all_top1": 0.20060613125072851,
+      "all_top32": 0.6600419629327428,
+      "rep_bits": 4.211746226743962,
+      "new_bits": 9.069731838255441,
+      "cond_absent_bits": 7.570894952618021,
+      "in_word_bits": 5.71648181988802,
+      "word_init_bits": 7.458903905419467,
+      "premature_term_rate": 0.383356790992259
+    },
+    "C_completion": {
+      "all_bits": 6.719260417559612,
+      "all_top1": 0.21925632358083694,
+      "all_top32": 0.6590511714652058,
+      "rep_bits": 4.144093214844744,
+      "new_bits": 8.829641344662582,
+      "cond_absent_bits": 7.381138545994253,
+      "in_word_bits": 5.4309219571366905,
+      "word_init_bits": 7.357478633442827,
+      "premature_term_rate": 0.23574947220267417
+    },
+    "D_comp_both": {
+      "all_bits": 6.733713260253653,
+      "all_top1": 0.22753234642732253,
+      "all_top32": 0.6635971558456697,
+      "rep_bits": 4.1476189736712445,
+      "new_bits": 8.853049065843148,
+      "cond_absent_bits": 7.455633225111748,
+      "in_word_bits": 5.243299950555513,
+      "word_init_bits": 7.472035488972873,
+      "premature_term_rate": 0.196164672765658
+    },
+    "E_hybrid_ffn": {
+      "all_bits": 6.7394317797628505,
+      "all_top1": 0.2085907448420562,
+      "all_top32": 0.653630959319268,
+      "rep_bits": 4.302229683832503,
+      "new_bits": 8.736748619354538,
+      "cond_absent_bits": 7.610486019171835,
+      "in_word_bits": 5.759804074419955,
+      "word_init_bits": 7.224720595970705,
+      "premature_term_rate": 0.24894440534834625
+    },
+    "F_hybrid_attn": {
+      "all_bits": 6.688366520788694,
+      "all_top1": 0.21424408439212028,
+      "all_top32": 0.654913160041963,
+      "rep_bits": 4.263150894487213,
+      "new_bits": 8.675860302343112,
+      "cond_absent_bits": 7.564651214879161,
+      "in_word_bits": 5.646491521141807,
+      "word_init_bits": 7.204491455248608,
+      "premature_term_rate": 0.18472906403940886
+    },
+    "G_hybrid_plus_comp": {
+      "all_bits": 6.552768920675683,
+      "all_top1": 0.22910595640517542,
+      "all_top32": 0.6623149551229747,
+      "rep_bits": 4.1965117408874235,
+      "new_bits": 8.483750414355812,
+      "cond_absent_bits": 7.445389589740978,
+      "in_word_bits": 5.181832839781049,
+      "word_init_bits": 7.231904416911103,
+      "premature_term_rate": 0.11805066854327938
+    }
+  },
+  "free_generation": {
+    "A_prod": {
+      "rep4_tok": 0.03064516129032257,
+      "dup_word_rate": 0.022490880843142314,
+      "loop2_word_rate": 0.0010416666666666667,
+      "samples": [
+        "The prairie-grass dividing, its special odor al- caed, I felt, and the deep, and when the farmer stood I felt sad, and when the farmer stood I felt sad, the dark autumn and cries and the tired girl.\ndays, ",
+        "The devilish and the dark, the long- pier, the long, and it to the dark house and sto,\nO to the pier, and how strong I felt,\nThe old harbor- old harbor and it was happy.\nThe pot- fa, the old "
+      ]
+    },
+    "D_comp_both": {
+      "rep4_tok": 0.023655913978494612,
+      "dup_word_rate": 0.009089432444549595,
+      "loop2_word_rate": 0.0022222222222222222,
+      "samples": [
+        "The prairie-grass dividing, its special odor less, and valt Whitorch, and when the sister spoke I felt.\nSuch,\nEtherealpable, and you to myself,\n( Orgeous procession,\nSuch the bright,\nThey I was glad.\nThey ",
+        "The devilish and the dark, the quiet boy and quiet, I was happy near the brave woman and the quiet dawn and it was quiet.\nThe boy and it was happy.\nAll the past and decla, the young swallow a"
+      ]
+    },
+    "F_hybrid_attn": {
+      "rep4_tok": 0.00913978494623655,
+      "dup_word_rate": 0.013545560600530821,
+      "loop2_word_rate": 0.003449253449253449,
+      "samples": [
+        "The prairie-grass dividing, its special odor ld\u2019s prom in the in the inns!\nYou may- byeor\u2019s promise!\nYou may the speeds, may be all those prom in their boateds, may be acrossiding the promise!\nBut the in a",
+        "The devilish and the dark, the deep bay and wond the dark,\nO Colog and wan,\nMusterous camps, and when the deep bay I see the stim, and I heard at dark, and I remember the deep lake and it was"
+      ]
+    },
+    "G_hybrid_plus_comp": {
+      "rep4_tok": 0.008602150537634402,
+      "dup_word_rate": 0.011974409095052548,
+      "loop2_word_rate": 0.002204457364341085,
+      "samples": [
+        "The prairie-grass dividing, its special odor ld.\nMy face the one I single prairie, mountain, it is no impalpable,\nMy real realities, mountaining it was sunny grass and flowers\u2019.\nMy is one a wrep, the one o",
+        "The devilish and the dark, the deep ocean and wondrous\u2019d,\nFor every at last when the storm and wealth,\nAn old,\npetual the dead and the great clods and different-- the wentions,\nRace hencefort"
+      ]
+    }
+  }
+}

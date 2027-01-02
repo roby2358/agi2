@@ -527,6 +527,18 @@ See poyaysis/ROADMAP.md. Save a reproducible run, a worked example and control r
 ----
 Priority:   72
 Status: Done
+ID: local-syntax-dkqt
+Created: 2027-01-01T21:51:15Z
+Updated: 2027-01-01T23:29:41Z
+
+Goal: Add sharp local grammatical and subword composition to Whitman (and Teddy) to eliminate open-loop generation collisions (e.g., repeated function-word loops and broken BPE subwords) while preserving the compiled-only foundation and reporting Compiled-only vs. Hybrid modes separately.
+
+Settled design: Build a controlled study comparing (a) a compiled-only local grammatical filter / higher-order suffix bank against (b) a small hybrid frozen-base residual FFN + local attention block (following ex124/§12.5 Port 1) on Whitman's 38 held-out poems (17,158 BPE targets). Evaluate held-out bits/token, Top-1, Top-32, conditional absent bits, 4-gram repetition rate, and paired free-generation samples under fixed seeds.
+
+Done when: Controlled comparison results and NOTES.md are recorded; any promoted component improves held-out prediction (or coherence with <= 0.01 bits noninferiority), keeps repeated 4-gram increase <= 1 percentage point, and sits behind an independent disable switch with just check passing.
+----
+Priority:   72
+Status: Done
 ID: sharedbasis-sbns
 Created: 2026-12-18T08:16:25Z
 Updated: 2026-12-18T08:31:27Z

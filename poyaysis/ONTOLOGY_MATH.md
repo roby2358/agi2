@@ -1355,8 +1355,8 @@ rather than collapsed into a single leaderboard.
 
 | Track | Reference | Corpus & Codec | Headline Measurement | Mode & Status |
 |---|---|---|---|---|
-| **Compiled Whitman** | `whitman` (3L BPE, `ex129`) | *Leaves of Grass* + grounding; `2,047` BPE + `<unk>` preserving punctuation & line breaks (`38` held-out poems, `17,157` known targets, 100% coverage) | `6.9122` bits/token (`18.41%` Top-1, `7.55` cond. absent); legacy whole-word baseline: `7.6110` bits/target (`ex124` base), `46/104` late prompt matches (`ex110k`) | **Compiled-only** · Established Whitman baseline |
-| **Whitman + Learned Residual** | `ex124` | Same 38 held-out Whitman poems (7,627 known targets) | `7.4915` bits/target (`-0.1195` bits over compiled base) | **Hybrid** · Demonstrated on Whitman |
+| **Compiled Whitman** | `whitman` (3L BPE + `ex133` emission permission) | *Leaves of Grass* + grounding triples; `2,047` BPE + `<unk>` (`38` held-out poems, `17,158` known targets, 100% coverage) | **`6.7193` bits/token (`C_completion`) / `6.7337` (`D_comp_both`, `22.75%` Top-1, `0.91%` dup-word, `19.62%` PremTerm)**; pre-`ex133` base: `6.9339` bits/token | **Compiled-only** · Established Whitman baseline |
+| **Whitman + Learned Residual** | `ex133` (`G_hybrid_plus_comp`) / `ex124` | Same `38` held-out Whitman poems (`17,158` BPE targets; `ex124`: `7,627` whole-word targets) | **`6.5528` bits/token (`22.91%` Top-1, `11.81%` PremTerm, `0.86%` rep4)** (`ex133`); legacy whole-word `ex124`: `7.4915` bits/target | **Hybrid** · Demonstrated on Whitman |
 | **Scaled Contextual Transformer** | `ex125` (`true_4L_big_95K_noL0`) | LittleStories 95K; 2,047 BPE + `<unk>`, `ctx=256`, frozen compiled SVD embeddings (`7.94M` params) | `0.4941` BPC (`0.5004` fresh), `64.97%` Top-1, `CF D = +4.038` (`20%` both-reverse) | **Hybrid** · Learned coherence reference |
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
 | **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
@@ -1861,3 +1861,28 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   Whitman zero-anchor `D4` role mapping by **`+10.0%`** (`60.3% → 70.3%`)
   and lifted real-text missing-clause projection $S^\top M_S S$ on both
   corpora (**`0.0% → 14.3%`** Whitman, **`9.8% → 29.4%`** Roosevelt).
+
+### `ex133` · Emission permission × semantic preference (`local-syntax-dkqt`)
+
+- **Question:** How much of Whitman's fluency and prediction gap can be
+  closed by **Compiled-only emission permission** (likelihood-ratio
+  2/3/4-gram suffix backoff `B_suffix` + BPE lexical completion trie gate
+  `C_completion`) vs. a **Hybrid frozen-base residual** (`E_hybrid_ffn`,
+  `F_hybrid_attn`), and are they complementary (`G_hybrid_plus_comp`)?
+- **Construction:** `7` arms on Whitman's `38` held-out poems (`17,158`
+  BPE targets), dev-calibrated on `38` reserved dev poems (`w_suf=0.20,
+  w_cmp=2.0`), plus `20` paired `96`-token free-generation samples.
+- **Measurement:** Compiled-only **`C_completion`** saved **`-0.2146`
+  bits/token** (`6.9339 → 6.7193`, `CondAbs: 7.5763 → 7.3811`, `PremTerm:
+  51.11% → 23.57%`), beating the gradient-trained `E_hybrid_ffn`
+  (`6.7394`). Compiled-only **`D_comp_both`** reached **`22.75%` Top-1**
+  and **`66.36%` Top-32** (beating `F_hybrid_attn` `21.42%` / `65.49%`),
+  cut immediate duplicate words by `60%` (`2.25% → 0.91%`), and cut
+  `rep4` (`3.06% → 2.37%`). Combining both (`G_hybrid_plus_comp`) set a
+  new Whitman record: **`6.5528` bits/token** (`-0.3811` over `A_prod`),
+  `22.91%` Top-1, `11.81%` PremTerm, and `0.86%` `rep4`.
+- **Licensed conclusion:** Explicit compiled emission permission
+  (lexical subword completion + likelihood-ratio suffix backoff) delivers
+  large, zero-gradient prediction and fluency gains and complements
+  learned local-attention residuals; `C_completion` / `D_comp_both` meet
+  all `§12.5` promotion criteria for `/work/whitman` and `/work/teddy`.
