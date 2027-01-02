@@ -1361,6 +1361,7 @@ rather than collapsed into a single leaderboard.
 | **Local Recurrent Memory** | `ex128c` (`F_mat_G_tied`) | LittleStories 10K; 2,047 BPE + `<unk>`, `W=16`, frozen compiled embeddings (`1.27M` params) | `CF d64 = +0.377`, `CF d32 = +0.466`, `D_pivot = +5.686`, `BPC = 0.8431` (exact scored chars) | **Hybrid** · Long-distance CF research reference |
 | **Exact Passage Compiler** | `ex127` (`compiled.npz` / `AssociativeCompiler`) | *Leaves of Grass* byte-exact BPE (`4,124` tok) & random 32-tok sequences | `25.9 KB` zero-training byte-exact reciter; `99.0%` exact unseen random-sequence compilation (`40.0%` zero-shot Whitman) | **Compiled / Meta-learned** · Specialized construction reference |
 | **Zero-Gradient Analogical Core** | `ex129a`–`ex129e`, `ex131`, `ex132b` (`I_D4_intertwiner`) | `64×64` Projected-Delta matrices (`Ortho_64D`, `D27`, raw stories, real Whitman & Roosevelt) | `100%` 2/3-hop chaining (`ex129a`); `100%` 4/4 analogy + `D8` abstention (`ex129c`); `98.0%` all-5 exact on raw stories (`ex129e`); **`86.3%` Roosevelt (`ex131`) / `70.3%` Whitman (`ex132b`) zero-anchor role mapping & `29.4%` Roosevelt / `14.3%` Whitman missing-clause projection on real text** | **Compiled-only** · End-to-end relational-analogy reference |
+| **CCG-Constrained Decode** | `ex134c` (`B_soft_ccg`, `+2.0` logit) | LittleStories (`2,000` stories, 4-category compiled CCG stack) | **`50.0%`** complete-`S` clauses (`3.4×` over `14.9%` unconstrained, `rep4 = 0.00%`); `C_hard_ccg` hits `100.0%` but is too rigid on idioms | **Compiled-only** · Transfer candidate (soft intra-clause default) |
 
 ### 12.2 Construction pipeline (offline)
 
@@ -1886,3 +1887,47 @@ protocols live in each experiment's `NOTES.md` and `results.json`.
   large, zero-gradient prediction and fluency gains and complements
   learned local-attention residuals; `C_completion` / `D_comp_both` meet
   all `§12.5` promotion criteria for `/work/whitman` and `/work/teddy`.
+
+### `ex134` · All-compiled unsupervised 4-category CCG parse → abstract core → soft decode on Teddy
+
+- **Question:** Can a zero-gradient 4-category CCG lexicon (`N`, `M=N/N`,
+  `T=(S\N)/N`, `V=S\N`) compiled from burstiness + directional slots
+  improve modifier-separated obligation tracking, abstract-core `D4`
+  mapping, and held-out BPE prediction on `/work/teddy`?
+- **Construction:** Compiled `11,473`-word CCG lexicon on `971`
+  construction Roosevelt paragraphs, tested incremental reduction
+  (`M+N→N`, `N+T→O`, `O+N→S`, `N+V→S`) across `k in {0,1,3,6}` modifiers,
+  compared `Raw_adjacent` vs. `CCG_reduced` vs. `CCG_shuffled` on `122`
+  held-out paragraphs, and tested a causal BPE-marginalized soft
+  obligation gate on `10,000` held-out Teddy BPE targets.
+- **Measurement:** In Stage 1, `oracle_lexicon` hit `100%` head /
+  obligation / triple across all `k=0..6`; `autonomous_lexicon` hit
+  **`100%` nominal head retention** across `k=0..6` but `0%` obligation
+  because transitive verbs (`demanded`, `built`) were hard-tagged `V`
+  instead of `T`. In Stage 2, `CCG_reduced` (`19.2%`, `n=67`) beat
+  `CCG_shuffled` (`10.7%`, `n=14`) but trailed `Raw_adjacent` (`74.0%`,
+  `n=91`). In Stage 3, dev calibration cleanly rejected (`w=0.0`) adding
+  the coarse 4-category gate on top of Teddy + `EmissionPermission`
+  (`6.4365` bits/tok on the 10K subset).
+- **Licensed conclusion:** The reduction calculus and autonomous `M+N→N`
+  head tracking work cleanly, but hard `T`/`V` lexicon assignment is too
+  brittle for unrestricted prose, and coarse 4-category transitions do
+  not add bits beyond `EmissionPermission`. In `ex134a`, a `K=6` parallel
+  **Beam CCG** over soft $P(c \mid w)$ immediately broke the `T`/`V`
+  bottleneck—jumping Stage 1 obligation tracking from `0% → 100%`
+  (`k=0,1,3`) and triple extraction from `0% → 100%` (`k=1`), while
+  expanding Roosevelt triple coverage by `+67%` (`232 → 388`, `n=86`);
+  adding prepositional/subordinate categories is still needed to match
+  `Raw_adjacent`'s graph density (`74.0%` vs. `16.6%` `D4`) on long prose.
+  In `ex134b` (LittleStories, `120` held-out stories), `Hard_CCG` jumped
+  to `50%` triple extraction even at `k=6` modifiers, while `Raw_adjacent`
+  reached **`76.9%`** zero-anchor `D4` (`n=116`) vs. `21.6%` (`Hard_CCG`)
+  and `16.9%` (`Beam_CCG_K6`). On the decode side (`ex134c`, LittleStories),
+  CCG-constrained sampling over a zero-gradient LM lifted complete-`S`
+  clause rate from `14.9%` (`A_unconstrained`) to **`50.0%`** (`B_soft_ccg`,
+  `3.4×`, `rep4=0.00%`) and **`100.0%`** (`C_hard_ccg`). Qualitatively,
+  **`B_soft_ccg` is the recommended default**: hard masking on a coarse
+  4-category inventory forces choppy fragments on idioms and prepositional
+  phrases, whereas soft `+2.0` logit nudging preserves fluency while letting
+  confident n-grams override; a hybrid (soft intra-clause + hard mask on
+  sentence-ending punctuation) is the natural next step.

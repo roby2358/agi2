@@ -1,0 +1,65 @@
+{
+  "stage1": {
+    "Hard_CCG": {
+      "k0": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      },
+      "k1": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      },
+      "k3": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      },
+      "k6": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      }
+    },
+    "Beam_CCG_K6": {
+      "k0": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      },
+      "k1": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      },
+      "k3": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      },
+      "k6": {
+        "head": 0.5,
+        "obl": 0.5,
+        "triple": 0.5
+      }
+    }
+  },
+  "stage2": {
+    "Raw_adjacent": {
+      "n_eval": 116,
+      "zero_anchor_D4": 0.7693059628543499,
+      "triples": 0
+    },
+    "Hard_CCG": {
+      "n_eval": 88,
+      "zero_anchor_D4": 0.21649484536082475,
+      "triples": 328
+    },
+    "Beam_CCG_K6": {
+      "n_eval": 73,
+      "zero_anchor_D4": 0.1689291101055807,
+      "triples": 321
+    }
+  }
+}

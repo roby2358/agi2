@@ -1,0 +1,3 @@
+Lily found a shiny red ball. Tom saw the big dog.
+The little girl carried the old lantern to the bridge.
+/exit

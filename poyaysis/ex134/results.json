@@ -1,0 +1,105 @@
+{
+  "lexicon_counts": {
+    "N": 1006,
+    "M": 3463,
+    "V": 4694,
+    "T": 2310
+  },
+  "stage1_modifier_separation": {
+    "oracle_lexicon": {
+      "k0": {
+        "head_acc": 1.0,
+        "obl_acc": 1.0,
+        "triple_acc": 1.0
+      },
+      "k1": {
+        "head_acc": 1.0,
+        "obl_acc": 1.0,
+        "triple_acc": 1.0
+      },
+      "k3": {
+        "head_acc": 1.0,
+        "obl_acc": 1.0,
+        "triple_acc": 1.0
+      },
+      "k6": {
+        "head_acc": 1.0,
+        "obl_acc": 1.0,
+        "triple_acc": 1.0
+      }
+    },
+    "autonomous_lexicon": {
+      "k0": {
+        "head_acc": 1.0,
+        "obl_acc": 0.0,
+        "triple_acc": 0.0
+      },
+      "k1": {
+        "head_acc": 1.0,
+        "obl_acc": 0.0,
+        "triple_acc": 0.0
+      },
+      "k3": {
+        "head_acc": 1.0,
+        "obl_acc": 0.0,
+        "triple_acc": 0.0
+      },
+      "k6": {
+        "head_acc": 1.0,
+        "obl_acc": 0.0,
+        "triple_acc": 0.0
+      }
+    }
+  },
+  "stage2_abstract_core": {
+    "Raw_adjacent": {
+      "n_eval": 91,
+      "zero_anchor_D4_acc": 0.7401574803149606,
+      "total_triples_or_active": 218
+    },
+    "CCG_reduced": {
+      "n_eval": 67,
+      "zero_anchor_D4_acc": 0.1924812030075188,
+      "total_triples_or_active": 232
+    },
+    "CCG_shuffled": {
+      "n_eval": 14,
+      "zero_anchor_D4_acc": 0.10714285714285714,
+      "total_triples_or_active": 18
+    }
+  },
+  "stage3_decode": {
+    "dev_weights": {
+      "B_flat_bigram": 0.0,
+      "B2_flat_trigram": 0.0,
+      "C_ccg_stack": 0.0
+    },
+    "held_out_10k": {
+      "A_prod": {
+        "all_bits": 6.436536124513946,
+        "all_top1": 0.21,
+        "word_init_bits": 7.5466714912838295
+      },
+      "B_flat_bigram": {
+        "all_bits": 6.436536124513946,
+        "all_top1": 0.21,
+        "word_init_bits": 7.5466714912838295
+      },
+      "B2_flat_trigram": {
+        "all_bits": 6.436536124513946,
+        "all_top1": 0.21,
+        "word_init_bits": 7.5466714912838295
+      },
+      "C_ccg_stack": {
+        "all_bits": 6.436536124513946,
+        "all_top1": 0.21,
+        "word_init_bits": 7.5466714912838295
+      },
+      "D_shuffle": {
+        "all_bits": 6.436536124513946,
+        "all_top1": 0.21,
+        "word_init_bits": 7.5466714912838295
+      }
+    }
+  }
+}
